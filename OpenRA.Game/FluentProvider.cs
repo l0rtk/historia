@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Immutable;
+using System.Linq;
 using System.Text;
 using System.Threading;
 using OpenRA.FileSystem;
@@ -24,11 +25,47 @@ namespace OpenRA
 		static FluentBundle modFluentBundle;
 		static FluentBundle mapFluentBundle;
 
+		// Translations for the chosen language: "x.ftl" is overlaid by "x.<language>.ftl" where that file exists.
+		static FluentBundle modOverlayBundle;
+		static FluentBundle mapOverlayBundle;
+		static Manifest lastManifest;
+		static IReadOnlyFileSystem lastFileSystem;
+
+		public static string Language => Game.Settings?.Game.Language ?? "en";
+
+		/// <summary>Switches the language and reloads the messages. Widgets that already resolved their text must be recreated.</summary>
+		public static void SetLanguage(string language)
+		{
+			Game.Settings.Game.Language = language;
+			Game.Settings.Save();
+			if (lastManifest != null)
+				Initialize(lastManifest, lastFileSystem);
+		}
+
+		static FluentBundle CreateOverlay(Manifest manifest, ImmutableArray<string> files, IReadOnlyFileSystem fileSystem)
+		{
+			var language = Language;
+			if (string.IsNullOrEmpty(language) || language == "en")
+				return null;
+
+			var paths = files
+				.Where(f => f.EndsWith(".ftl", StringComparison.Ordinal))
+				.Select(f => f[..^4] + "." + language + ".ftl")
+				.Where(fileSystem.Exists)
+				.ToImmutableArray();
+
+			return paths.Length > 0 ? new FluentBundle(manifest.FluentCulture, paths, fileSystem) : null;
+		}
+
 		public static void Initialize(Manifest manifest, IReadOnlyFileSystem fileSystem)
 		{
 			lock (SyncObject)
 			{
+				lastManifest = manifest;
+				lastFileSystem = fileSystem;
 				modFluentBundle = new FluentBundle(manifest.FluentCulture, manifest.FluentMessages, fileSystem);
+				modOverlayBundle = CreateOverlay(manifest, manifest.FluentMessages, fileSystem);
+				mapOverlayBundle = null;
 				if (fileSystem is Map map && map.FluentMessageDefinitions != null)
 				{
 					var files = ImmutableArray<string>.Empty;
@@ -47,6 +84,7 @@ namespace OpenRA
 					}
 
 					mapFluentBundle = new FluentBundle(manifest.FluentCulture, files, fileSystem, text);
+					mapOverlayBundle = CreateOverlay(manifest, files, fileSystem);
 				}
 			}
 		}
@@ -57,8 +95,14 @@ namespace OpenRA
 			{
 				// By prioritizing mod-level fluent bundles we prevent maps from overwriting string keys. We do not want to
 				// allow maps to change the UI nor any other strings not exposed to the map.
+				if (modOverlayBundle != null && modOverlayBundle.TryGetMessage(key, out var translated, args))
+					return translated;
+
 				if (modFluentBundle.TryGetMessage(key, out var message, args))
 					return message;
+
+				if (mapOverlayBundle != null && mapOverlayBundle.TryGetMessage(key, out translated, args))
+					return translated;
 
 				if (mapFluentBundle != null)
 					return mapFluentBundle.GetMessage(key, args);
@@ -73,7 +117,13 @@ namespace OpenRA
 			{
 				// By prioritizing mod-level bundle we prevent maps from overwriting string keys. We do not want to
 				// allow maps to change the UI nor any other strings not exposed to the map.
+				if (modOverlayBundle != null && modOverlayBundle.TryGetMessage(key, out message, args))
+					return true;
+
 				if (modFluentBundle.TryGetMessage(key, out message, args))
+					return true;
+
+				if (mapOverlayBundle != null && mapOverlayBundle.TryGetMessage(key, out message, args))
 					return true;
 
 				if (mapFluentBundle != null && mapFluentBundle.TryGetMessage(key, out message, args))

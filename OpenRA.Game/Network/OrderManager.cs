@@ -214,6 +214,9 @@ namespace OpenRA.Network
 				if (World.IsReplay && !IsOutOfSync && NetFrameNumber < ((ReplayConnection)Connection).TickCount)
 					return World.ReplayTimestep;
 
+				if (World.TimestepOverride > 0 && !World.IsReplay)
+					return World.TimestepOverride;
+
 				if (tickScale != 1f)
 					return Math.Max((int)(tickScale * World.Timestep), 1);
 
