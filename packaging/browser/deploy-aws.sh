@@ -55,6 +55,9 @@ rsync -az -e "$SSH" "$CONTENT/" "ubuntu@$IP:content/"
 
 $SSH "ubuntu@$IP" bash -s <<REMOTE
 set -e
+# BBR copes better with unstable connections than the default.
+sudo modprobe tcp_bbr
+sudo sysctl -qw net.ipv4.tcp_congestion_control=bbr
 cd ~/game
 sudo docker build -q -f packaging/browser/Dockerfile --build-context content=\$HOME/content -t historia-browser .
 sudo docker network create historia
