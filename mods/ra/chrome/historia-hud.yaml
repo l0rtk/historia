@@ -4,8 +4,8 @@ Container@HISTORIA_HUD:
 		Container@PANEL:
 			X: 12
 			Y: 12
-			Width: 380
-			Height: 290
+			Width: 450
+			Height: 270
 			Children:
 				ColorBlock@SHADE:
 					Width: PARENT_WIDTH
@@ -28,32 +28,33 @@ Container@HISTORIA_HUD:
 					X: 14
 					Y: 72
 					Width: PARENT_WIDTH - 28
-					Height: 120
+					Height: 100
 					VAlign: Top
 					Font: Regular
 				Label@EVENT1:
 					X: 14
-					Y: 200
+					Y: 180
 					Width: PARENT_WIDTH - 28
 					Height: 20
 					Font: Bold
+					TextColor: F1EAD2
 				Label@EVENT2:
 					X: 14
-					Y: 221
+					Y: 202
 					Width: PARENT_WIDTH - 28
 					Height: 20
 					Font: Small
 					TextColor: B9BDB8
 				Label@EVENT3:
 					X: 14
-					Y: 241
+					Y: 222
 					Width: PARENT_WIDTH - 28
 					Height: 20
 					Font: Small
 					TextColor: B9BDB8
 				Label@EVENT4:
 					X: 14
-					Y: 261
+					Y: 242
 					Width: PARENT_WIDTH - 28
 					Height: 20
 					Font: Small
