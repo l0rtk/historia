@@ -151,6 +151,42 @@ One commit per finished change.
 - **Strict branding check:** a screenshot of every reachable screen (load screen, battle list, battle page, settings tabs, in-game, in-game menu, end screen) and the browser tab shows no Red Alert, OpenRA or Soviet logo and no hidden menu item. Every image file listed in section 7a was opened and looked at, and a text search of the mod's chrome and fluent files for "Red Alert" and "OpenRA" finds nothing a player can see.
 - Deployed to `/play/` and a full Watch run checked there.
 
+## 11a. How it is tested
+
+Every change is tested before its commit, and the result is written in the commit message when it is not obvious.
+
+**Where**
+
+- **Local browser build** first: `http://127.0.0.1:<port>/`, no login.
+- **Live site** after each deploy: `/play/` on the test server, which opens without a login.
+- Driven through the owner's Chrome (Claude in Chrome): real clicks, screenshots, and the browser console read for errors.
+- Desktop: build only, plus `make check` and the YAML check. The desktop game is launched once before the final deploy.
+
+**Each change**
+
+- `make check`, `./utility.sh ra --check-yaml`, and the unit tests pass.
+- The browser build loads to the battle list with no console errors and no Lua errors.
+- The thing that changed is used by hand in the browser and a screenshot is looked at, not assumed.
+
+**Each milestone**
+
+| Milestone | Test |
+|---|---|
+| Menu | Every button clicked. Screenshot of each screen. No hidden item reachable by mouse or by hotkey. |
+| Map | Screenshot of the whole map compared by eye with a real map of the battle: rivers, city, Kalach, flanks and every landmark in the right place and labelled. |
+| Watch | Three full runs at normal speed. For each: time taken, a screenshot at the start and end of every chapter, the date shown, who holds each landmark. All must match the timeline. Then pause, each speed, jump to each chapter, replay. |
+| Play | One full game per side on Normal, one per side on Easy. A win and a loss reached for each side (losing on purpose counts). Reinforcements arrive on their dates; supply loss starts when the ring closes. |
+| Language | Every screen in Georgian and in English. No missing text, no boxes instead of letters, no text cut off or overflowing. |
+| Branding | The strict check in section 11. |
+| Performance | FPS and tick time recorded during the largest fight (Uranus) in the browser. Unit count recorded. |
+| Accuracy | Every date, name, number and landmark in the game checked against `reports/Stalingrad battle game accuracy.md`. Anything the report marks disputed or legend is worded as such. |
+
+**Rules**
+
+- A test that fails is fixed or reported, never skipped silently. What was not tested is listed in the final summary.
+- Bugs found while testing get their own commit.
+- The final summary gives, for each line of section 11, pass or fail with the evidence (screenshot path, timing, command output).
+
 ## 12. Not in this version
 
 Quiz, decision cards, other battles, new unit art, voice narration, multiplayer, saving a battle in progress, translating engine screens.
