@@ -56,7 +56,7 @@ Put the current code at `/play/` with one command. It builds, then updates the r
 packaging/browser/deploy-play.sh     # about 5 minutes; AOT=false for a quicker build that runs slower
 ```
 
-It is done when it prints `Live at`: by then it has checked that the site serves the new build and asks for the password. Updating restarts `web`, which briefly interrupts the stream.
+It is done when it prints `Live at`: by then it has checked that the site serves the new build and opens without a login (`/play/` is public; the stream at `/` keeps its login). Updating restarts `web`, which briefly interrupts the stream.
 
 ## Not done yet
 

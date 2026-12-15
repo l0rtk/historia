@@ -44,14 +44,10 @@ rsync -a --delete -e "$SSH" "$SITE/" "ubuntu@$ip:site/"
 
 $SSH "ubuntu@$ip" bash -s <<REMOTE
 set -e
-HASH="\$(sudo docker run --rm caddy:2 caddy hash-password --plaintext '$password')"
 cat > ~/Caddyfile <<CADDY
 ${url#https://} {
 	redir /play /play/
 	handle_path /play/* {
-		basic_auth {
-			$user \$HASH
-		}
 		header Cache-Control no-cache
 		root * /site
 		file_server {
@@ -71,8 +67,8 @@ sudo docker run -d --name web --network historia --restart unless-stopped -p 80:
 	-v ~/Caddyfile:/etc/caddy/Caddyfile:ro -v ~/site:/site:ro -v ~/caddydata:/data caddy:2 > /dev/null
 REMOTE
 
-# Check that visitors get this build, and only with the password
-main="$(curl -fsS --retry 10 --retry-delay 2 --retry-all-errors --compressed -u "$user:$password" "$url/play/_framework/dotnet.js" | sha1sum)"
+# Check that visitors get this build, with no login (the stream at / keeps its login)
+main="$(curl -fsS --retry 10 --retry-delay 2 --retry-all-errors --compressed "$url/play/_framework/dotnet.js" | sha1sum)"
 [ "$main" = "$(sha1sum < "$SITE/_framework/dotnet.js")" ] || { echo "The site does not serve the new build"; exit 1; }
-[ "$(curl -s -o /dev/null -w '%{http_code}' "$url/play/")" = 401 ] || { echo "The site is not password protected"; exit 1; }
-echo "Live at $url/play/ (login $user / $password)"
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$url/play/")" = 200 ] || { echo "The site does not open without a login"; exit 1; }
+echo "Live at $url/play/"
