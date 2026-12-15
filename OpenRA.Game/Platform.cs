@@ -42,6 +42,9 @@ namespace OpenRA
 			if (Environment.OSVersion.Platform == PlatformID.Win32NT)
 				return PlatformType.Windows;
 
+			if (System.OperatingSystem.IsBrowser())
+				return PlatformType.Unknown;
+
 			try
 			{
 				var psi = new ProcessStartInfo("uname", "-s")

@@ -46,6 +46,10 @@ namespace OpenRA
 			Channel = System.Threading.Channels.Channel.CreateUnbounded<ChannelData>();
 			ChannelWriter = Channel.Writer;
 
+			// Browsers don't support threads: messages are written immediately instead.
+			if (OperatingSystem.IsBrowser())
+				return;
+
 			Thread = new Thread(DoWork)
 			{
 				Name = "OpenRA Logging Thread"
@@ -157,18 +161,43 @@ namespace OpenRA
 			}
 		}
 
+		static void WriteToBrowserConsole(string channelName, string value)
+		{
+			WriteValue(new ChannelData(channelName, value));
+			if (channelName != "perf")
+				Console.WriteLine($"[{channelName}] {value}");
+		}
+
 		public static void Write(string channelName, string value)
 		{
+			if (OperatingSystem.IsBrowser())
+			{
+				WriteToBrowserConsole(channelName, value);
+				return;
+			}
+
 			ChannelWriter.TryWrite(new ChannelData(channelName, value));
 		}
 
 		public static void Write(string channelName, Exception e)
 		{
+			if (OperatingSystem.IsBrowser())
+			{
+				WriteToBrowserConsole(channelName, e.ToString());
+				return;
+			}
+
 			ChannelWriter.TryWrite(new ChannelData(channelName, $"{e.Message}{Environment.NewLine}{e.StackTrace}"));
 		}
 
 		public static void Dispose()
 		{
+			if (OperatingSystem.IsBrowser())
+			{
+				FlushToDisk();
+				return;
+			}
+
 			CancellationToken.Cancel();
 			Timer.Dispose();
 			Thread.Join();

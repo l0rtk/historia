@@ -28,6 +28,9 @@ namespace OpenRA.Support
 
 		static HttpMessageHandler GetHandler()
 		{
+			if (OperatingSystem.IsBrowser())
+				return new HttpClientHandler();
+
 			return new SocketsHttpHandler
 			{
 				// https://github.com/dotnet/corefx/issues/26895
