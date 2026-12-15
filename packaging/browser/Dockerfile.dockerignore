@@ -1,0 +1,7 @@
+*
+!bin
+!glsl
+!mods
+!packaging/browser/autostart
+!global mix database.dat
+!VERSION
