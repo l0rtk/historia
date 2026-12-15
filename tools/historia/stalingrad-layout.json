@@ -1,0 +1,42 @@
+{
+  "comment": "Terrain layout for the Stalingrad map. Coordinates are cells inside the playable bounds, x to the right (east), y down (south). 1 cell is about 1.25 km in the steppe; the city on the Volga is drawn about 3 times larger. See docs/stalingrad-spec.md and reports/Stalingrad battle game accuracy.md.",
+  "tileset": "TEMPERAT",
+  "size": [160, 176],
+  "water": [
+    {"name": "Volga", "width": 8, "navigable": true,
+     "path": [[160,12],[155,30],[151,46],[144,56],[139,62],[137,67],[133,72],[130,79],[127,84],[122,89],[113,96],[113,104],[114,112],[122,124],[136,134],[160,146]]},
+    {"name": "Don", "width": 4,
+     "path": [[10,0],[16,4],[35,26],[58,12],[71,31],[80,50],[78,68],[70,76],[62,82],[56,92],[46,101],[36,110],[16,120],[0,126]]},
+    {"name": "Chir", "width": 2, "path": [[0,70],[22,90],[46,101]]},
+    {"name": "Aksay", "width": 2, "path": [[118,150],[88,147],[40,144],[14,128]]},
+    {"name": "Myshkova", "width": 2, "path": [[100,124],[67,126],[40,116],[37,111]]}
+  ],
+  "lakes": [
+    {"name": "Sarpa", "center": [122,140], "radius": [2,5]},
+    {"name": "Tsatsa", "center": [124,153], "radius": [2,4]},
+    {"name": "Barmantsak", "center": [125,165], "radius": [2,4]}
+  ],
+  "crossings": [
+    {"name": "Kalach bridge", "river": "Don", "at": [62,82]},
+    {"name": "Vertyachy bridge", "river": "Don", "at": [79,66]},
+    {"name": "Chir crossing", "river": "Chir", "at": [22,90]},
+    {"name": "Aksay crossing west", "river": "Aksay", "at": [50,144]},
+    {"name": "Aksay crossing east", "river": "Aksay", "at": [88,147]},
+    {"name": "Myshkova crossing", "river": "Myshkova", "at": [67,126]}
+  ],
+  "roads": [
+    {"name": "Kalach to the city", "path": [[40,84],[62,82],[79,81],[98,79],[118,80]]},
+    {"name": "Vertyachy to Rynok", "path": [[60,62],[79,66],[102,58],[128,48],[143,47]]},
+    {"name": "Kotelnikovo to the Myshkova", "path": [[38,174],[50,144],[56,135],[67,126],[82,104]]},
+    {"name": "Abganerovo to the city", "path": [[62,176],[88,147],[96,130],[104,118],[106,108]]},
+    {"name": "City bank road", "path": [[143,47],[136,57],[131,62],[129,67],[125,71],[121,79],[115,86],[107,96],[105,111]]}
+  ],
+  "trees": [
+    {"name": "Don valley woods", "along": "Don", "density": 0.25, "band": 3},
+    {"name": "Volga east bank woods", "area": [[132,70],[160,120]], "density": 0.06},
+    {"name": "Steppe, nearly treeless", "area": [[0,0],[160,176]], "density": 0.004}
+  ],
+  "keep_clear": [
+    {"name": "City strip (buildings are placed by another script)", "area": [[100,42],[148,116]]}
+  ]
+}
