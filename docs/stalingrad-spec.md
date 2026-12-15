@@ -41,23 +41,23 @@ Both modes share one map and one timeline of real events.
 
 ## 3. Timeline
 
-The battle runs on a visible calendar. Watch compresses about 200 days into about 10 minutes.
+The battle runs on a visible calendar. Watch compresses about 200 days into about 10 minutes; the calendar runs at a different rate in each chapter (chapter 4 is 5 days in 2 minutes).
 
 | # | Dates | Chapter | What happens on the map | Watch time |
 |---|---|---|---|---|
 | 1 | Jul to Aug 1942 | Advance to the Volga | German 6th Army (Paulus) crosses the Don and drives east. Soviet 62nd and 64th Armies fall back to the city. 28 Jul: Order No. 227, "Not a step back". | 1.5 min |
-| 2 | 23 Aug 1942 | Germans at the Volga | German tanks reach the Volga north of the city. Mass air raid; the city becomes ruins. | 1 min |
-| 3 | Sep to Nov 1942 | Fight for every house | Chuikov's 62nd Army holds a narrow strip on the Volga bank. Fighting for the factories, Mamayev Kurgan and Pavlov's House. Reinforcements cross the Volga (13th Guards, mid September). The Romanian 3rd and 4th Armies hold the long flanks. | 3 min |
-| 4 | 19 to 23 Nov 1942 | Operation Uranus | 19 Nov: Soviet attack from the north on the Romanian 3rd Army. 20 Nov: attack from the south on the Romanian 4th Army. 23 Nov: the two arms meet at Kalach. The 6th Army is surrounded. Winter begins. | 2 min |
-| 5 | Dec 1942 to 2 Feb 1943 | Encirclement and surrender | Breakout forbidden; air supply covers a fraction of the need. 12 to 23 Dec: Manstein's relief attack from the south-west fails. 10 Jan: the Soviets crush the pocket. 31 Jan: Paulus surrenders. 2 Feb: the last units surrender. | 2.5 min |
+| 2 | 23 Aug to 12 Sep 1942 | Germans at the Volga | German tanks reach the Volga at Rynok, north of the city. Mass air raid; the city becomes ruins. 3 Sep: the two German armies join up. 12 Sep: Chuikov takes over the 62nd Army. | 1 min |
+| 3 | Sep to Nov 1942 | Fight for every house | Chuikov's 62nd Army holds a narrow strip on the Volga bank. Fighting for the factories, Mamayev Kurgan and Pavlov's House. Reinforcements cross the Volga (13th Guards, night of 14/15 September). 15 Oct: the Tractor Factory falls. The Romanian 3rd Army takes over the northern flank on 10 Oct, the 4th the southern at the end of Oct. | 3 min |
+| 4 | 19 to 23 Nov 1942 | Operation Uranus | 19 Nov: Soviet attack from the north on the Romanian 3rd Army. 20 Nov: attack from the south on the Romanian 4th Army. 22 Nov: Soviet tanks seize the Kalach bridge. 23 Nov: the two arms meet at Sovetsky, near Kalach. The 6th Army is surrounded. (Frost from 7 to 9 Nov, ice blocks the ferries 13 to 15 Nov, snow and fog on 19 Nov.) | 2 min |
+| 5 | Dec 1942 to 2 Feb 1943 | Encirclement and surrender | Breakout forbidden; air supply covers a fraction of the need. 12 to 23 Dec: Manstein's relief attack from the south-west fails. 10 Jan: the Soviets crush the pocket. 26 Jan: the pocket is cut in two at Mamayev Kurgan. 31 Jan: Paulus is taken prisoner. 2 Feb: the last units surrender. | 2.5 min |
 
 Chapter texts and "what to watch for" questions come from the lesson page, in Georgian, with English translations.
 
 ## 4. The map
 
-One wide map, about 200 km across, schematic in scale but true in layout. Each unit stands for a division or part of an army, not for a single tank.
+One map of 200 × 220 km (160 × 176 cells at 1.25 km per cell): from 150 km west to 50 km east and from 100 km north to 120 km south of the city centre. True in layout; the city, a strip 19 km long and 4 km deep, is drawn about four times larger than the steppe with its landmarks in exact north-to-south order. TEMPERAT tileset for the whole battle, with a cold tint from 7 Nov and snowfall from 19 Nov. Each unit stands for a division or part of an army, not for a single tank.
 
-- **Volga** on the east edge, running north to south. The east bank is Soviet rear: artillery, reserves, the crossing points.
+- **Volga** running north-east to south-west past the factories and turning south-east at Krasnoarmeysk, with 25 to 50 km of low east bank kept on the map as the Soviet rear: artillery, reserves, ferry bases. Water tiles, so boats and ferries sail it.
 - **Stalingrad** as a long dense strip on the west bank: ruins after chapter 2.
 - **Don** in the west with its big bend, and the bridge at **Kalach**.
 - **Northern flank** along the Don (Romanian 3rd Army; Soviet bridgeheads at Serafimovich and Kletskaya).
@@ -78,7 +78,7 @@ Target size: under about 300 units alive at once, so weak school laptops stay sm
 | Romania | A third colour, allied to Germany | 3rd Army (north), 4th Army (south). Weaker: mostly infantry, few anti-tank weapons |
 
 - Flags and symbols are the real ones of the period, shown factually as history.
-- Units are existing Red Alert art with real names. **(proposed)** starting mapping: rifle infantry for both; heavy tank as T-34, medium tank as Panzer IV, light tank as Panzer III; artillery for both; V2 launcher as Katyusha; Yak as Soviet aircraft and a recoloured plane as Stuka; flak truck as anti-air; supply trucks.
+- Units are existing Red Alert art with real names. **(proposed)** starting mapping: rifle infantry for both; medium tank (`2TNK`) as T-34 for the USSR and as Panzer III/IV for Germany with different stats, heavy tank (`3TNK`) as the rare KV-1, light tank (`1TNK`) as T-60/T-70, Panzer 38(t) and Romanian R-2; artillery for both; V2 launcher as Katyusha; Yak as Soviet aircraft and a recoloured plane as Stuka; flak truck as anti-air; supply trucks.
 - Removed from the battle: anything that did not exist in 1942 (Tesla, Chrono, Iron Curtain, nuclear weapons, helicopters, jets, mammoth and MAD tanks, hero units).
 - New, accurate German and Soviet art is a later step.
 
@@ -86,11 +86,11 @@ Target size: under about 300 units alive at once, so weak school laptops stay sm
 
 The battle ends on 2 February 1943 or when one side meets its goal.
 
-- **USSR wins** by holding at least one Volga-bank landmark until 19 November, then closing the ring at Kalach and destroying or forcing the surrender of the pocket.
+- **USSR wins** by holding at least one Volga-bank landmark until 19 November, then closing the ring (Soviet control of both the Kalach bridge and Sovetsky) and destroying or forcing the surrender of the pocket.
 - **USSR loses** if the Germans take every Volga-bank landmark and the crossings.
-- **Germany wins** by taking the whole Volga bank before 19 November, or, once surrounded, by getting the 6th Army's core out of the ring to the west or linking up with the relief force.
+- **Germany wins** by taking the whole Volga bank before 19 November, or, once surrounded, by getting the 6th Army's core out of the ring to the west or linking up with the relief force; this is only practical in the windows 22 to 27 Nov and 19 to 23 Dec, because fuel-starved units move too slowly later.
 - **Germany loses** if the pocket is destroyed or still surrounded on 2 February.
-- Inside the ring, German units slowly lose strength (supply), slowed a little by each airfield they still hold.
+- Inside the ring, German units slowly lose strength (supply). Holding both airfields cuts the loss by at most a third (the airlift delivered about 100 tons a day against a 300-ton minimum). Speed drops from 22 Nov (fuel) and firepower from 13 Jan (ammunition).
 
 The end screen says what you achieved and, in two or three sentences, what really happened.
 
@@ -147,7 +147,7 @@ One commit per finished change.
 - Watch, run three times from start to finish in the browser, ends each time with the German surrender on 2 February, all five chapters shown in order with correct dates, and finishes in 9 to 11 minutes at normal speed.
 - Play as USSR and Play as Germany each start, can be won and can be lost; both results were reached in a test.
 - No more than about 300 units at once; the browser holds 25 FPS or more during the largest fight on the test machine.
-- No unit, building or power that did not exist in 1942 appears.
+- No unit is named or behaves as post-1942 equipment; accepted stand-ins are those in the report's mapping table.
 - **Strict branding check:** a screenshot of every reachable screen (load screen, battle list, battle page, settings tabs, in-game, in-game menu, end screen) and the browser tab shows no Red Alert, OpenRA or Soviet logo and no hidden menu item. Every image file listed in section 7a was opened and looked at, and a text search of the mod's chrome and fluent files for "Red Alert" and "OpenRA" finds nothing a player can see.
 - Deployed to `/play/` and a full Watch run checked there.
 
@@ -186,6 +186,16 @@ Every change is tested before its commit, and the result is written in the commi
 - A test that fails is fixed or reported, never skipped silently. What was not tested is listed in the final summary.
 - Bugs found while testing get their own commit.
 - The final summary gives, for each line of section 11, pass or fail with the evidence (screenshot path, timing, command output).
+
+## 11b. Research
+
+`reports/Stalingrad battle game accuracy.md` is the source of truth for facts: landmark coordinates, forces per phase with suggested unit counts, 60 dated events, the history-to-game mapping table, and wording for disputed stories. Notes behind it are in `research_notes/`. Where this spec and the report disagree on a fact, the report wins.
+
+- **Prototype first**, on a blank 160 × 176 map, before building the real one: a local game where the only human is a spectator; Lua and screen tint in the browser; 300 units at 25 FPS in the browser. Any of these failing changes the design.
+- **C# work the design needs** (Lua and YAML cannot do it): pause, speed and jump-to-chapter in a live game; the calendar and caption panel; the Georgian/English switch; turning snowfall on mid-game; smooth camera moves that yield to the student.
+- **Accepted gaps:** both sides share sprites (identity by colour, name and markings); no dive-bombers or air combat (German air power is scripted raids); no railway, grain elevator or trench art (labelled stand-ins); the Volga cannot freeze (ferries slow down instead); flat terrain (Mamayev Kurgan gets a range bonus).
+- **Wording for students:** raid deaths as a range, never one number; Pavlov's House as a symbol, not a major objective; the Zaitsev duel as legend; cold as "about −25 to −30 °C"; "more than a quarter of a million" surrounded.
+- **Open facts to close** before text is final: the date the Volga froze, Soviet markings and flags of 1942, per-division tank counts, exact front lines for 18 Nov and January.
 
 ## 12. Not in this version
 
