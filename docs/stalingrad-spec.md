@@ -102,6 +102,17 @@ Everything from Red Alert that is not needed is hidden, not deleted (skirmish, m
 2. **Battle page:** a short introduction and three buttons: Watch, Play as USSR, Play as Germany, plus the Easy/Normal choice.
 3. **Settings**, and **Quit** on desktop only.
 
+Nothing else is reachable: no skirmish, multiplayer, missions, replays, map editor, extras, credits, news panel, version or update notices, player profile or login badge. Inside a battle the in-game menu offers only Resume, Restart, Settings and Leave.
+
+## 7a. Logo and branding
+
+The game shows only Historia. No Red Alert, OpenRA or Soviet logo anywhere.
+
+- A new **Historia logo**: the word mark with a neutral history motif (for example a compass rose or a laurel), no star, no hammer and sickle, no faction colours.
+- Replaces every place the old logo or icon appears: main menu logo (`logos` in `mods/ra/chrome.yaml`), load screen (`mods/ra/uibits/loadscreen*.png`, `LogoStripeLoadScreen`), mod icons (`mods/ra/icon*.png`, `WebIcon32` in `mod.yaml`), browser page icon and title (`OpenRA.Web/wwwroot/icon.png`, `index.html`), packaging artwork, the window title, and the `README` images.
+- The menu background is our own: the Stalingrad map or a plain dark backdrop, not the Red Alert shell map battle.
+- Period flags and symbols stay **inside the battle** as history (section 5). They are never used as the game's own branding.
+
 ## 8. Language
 
 - Georgian by default, English as a switch.
@@ -137,6 +148,7 @@ One commit per finished change.
 - Play as USSR and Play as Germany each start, can be won and can be lost; both results were reached in a test.
 - No more than about 300 units at once; the browser holds 25 FPS or more during the largest fight on the test machine.
 - No unit, building or power that did not exist in 1942 appears.
+- **Strict branding check:** a screenshot of every reachable screen (load screen, battle list, battle page, settings tabs, in-game, in-game menu, end screen) and the browser tab shows no Red Alert, OpenRA or Soviet logo and no hidden menu item. Every image file listed in section 7a was opened and looked at, and a text search of the mod's chrome and fluent files for "Red Alert" and "OpenRA" finds nothing a player can see.
 - Deployed to `/play/` and a full Watch run checked there.
 
 ## 12. Not in this version
