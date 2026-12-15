@@ -50,19 +50,15 @@ On the server, two Docker containers: `web` (Caddy, HTTPS) and `game` (the strea
 | `/` | Stream |
 | `/play/` | Browser version, static files from `~/site`, set up in `~/Caddyfile` |
 
-The script only sets up `/`. `/play/` was added by hand, so a new server needs the Caddyfile route, the `~/site` mount and a password again.
-
-Update `/play/` on a running server, after a build:
+Put the current code at `/play/` with one command. It builds, then updates the running server or starts a new one:
 
 ```
-. ~/.config/historia-aws/latest
-cd .web/publish/wwwroot
-find . -type f ! -name '*.gz' ! -name '*.png' -exec gzip -kf9 {} +    # Caddy serves the .gz files, so stale ones hide an update
-rsync -a --delete -e "ssh -i $key -o UserKnownHostsFile=$HOME/.config/historia-aws/known_hosts" ./ ubuntu@$ip:site/
+packaging/browser/deploy-play.sh     # about 5 minutes; AOT=false for a quicker build that runs slower
 ```
+
+It is done when it prints `Live at`: by then it has checked that the site serves the new build and asks for the password. Updating restarts `web`, which briefly interrupts the stream.
 
 ## Not done yet
 
-- The fast (`Aot`) build was only tried locally, not deployed.
 - Big battles, sound and saved games are untested in the browser.
 - The lobby's time limit option logs `Unknown variable: $minutes` in the browser.
