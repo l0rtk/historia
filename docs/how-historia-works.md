@@ -1,4 +1,4 @@
-# How Will to Power works
+# How Historia works
 
 Nov 15, 2026
 
@@ -246,8 +246,8 @@ All paths below start at the project folder. The examples use the Medium Tank, `
 | A menu label | `mods/common/fluent/chrome.ftl` | `label-singleplayer-title = Singleplayer` |
 | A menu's layout | `mods/common/chrome/mainmenu.yaml` | Button position and size. Keep the button's ID, because the C# code looks it up |
 | A mission | `mods/ra/maps/<mission name>/` | The `.lua` script, `map.yaml` and `rules.yaml` |
-| The game's name in the window title | `mods/ra/fluent/ra.ftl` | `mod-title = Red Alert` |
-| The "OpenRA" heading on the main menu | `mods/common/fluent/chrome.ftl` | `label-main-menu-title = OpenRA` |
+| The game's name in the window title | `mods/ra/fluent/ra.ftl` | `mod-windowtitle = Historia` |
+| The "Historia" heading on the main menu | `mods/common/fluent/chrome.ftl` | `label-main-menu-title = Historia` |
 | Game speed choices | `mods/ra/mod.yaml`, under `GameSpeeds:` | `Timestep: 40` |
 | A new unit | `rules/`, `sequences/`, `bits/` and `fluent/rules.ftl` together | Copy the `2TNK` block, its `2tnk:` sequence and its `actor-2tnk` text, then rename |
 | A new behaviour | `OpenRA.Mods.Common/Traits/` | Write a new trait in C#, then rebuild |
