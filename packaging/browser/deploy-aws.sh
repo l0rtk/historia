@@ -1,11 +1,11 @@
 #!/bin/bash
 # Starts one AWS server that streams Historia to a browser. One player per server.
-# The server deletes itself after HOURS (default 4). Needs `make`, `aws login` and the game content.
+# The server stays up until you delete it; set HOURS to make it delete itself after that many hours. Needs `make`, `aws login` and the game content.
 #   packaging/browser/deploy-aws.sh
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-HOURS="${HOURS:-4}"
+HOURS="${HOURS:-0}"
 TYPE="${TYPE:-c7i.xlarge}"
 STATE="${STATE:-$HOME/.config/historia-aws}"
 CONTENT="${CONTENT:-$HOME/.config/openra/Content}"
@@ -19,7 +19,7 @@ MYIP="$(curl -fsS https://checkip.amazonaws.com)"
 
 cat > "$STATE/$NAME.init" <<INIT
 #!/bin/bash
-shutdown -h +$((HOURS * 60))
+$([ "$HOURS" -gt 0 ] && echo "shutdown -h +$((HOURS * 60))")
 echo '$(cat "$KEY.pub")' >> /home/ubuntu/.ssh/authorized_keys
 apt-get update && apt-get install -y docker.io docker-buildx rsync && touch /var/lib/historia-ready
 INIT
@@ -69,4 +69,4 @@ REMOTE
 
 printf 'url=https://%s\nuser=player\npassword=%s\ninstance=%s\nsecurity_group=%s\nip=%s\nkey=%s\n' \
 	"$HOST" "$PASSWORD" "$ID" "$SG" "$IP" "$KEY" | tee "$STATE/latest"
-echo "The server deletes itself in $HOURS hours. The security group stays (free) until you delete it."
+if [ "$HOURS" -gt 0 ]; then echo "The server deletes itself in $HOURS hours. The security group stays (free) until you delete it."; else echo "The server stays up (and costs money) until you delete it."; fi

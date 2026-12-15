@@ -41,7 +41,7 @@ It is working when you can open the page, press Play and start a skirmish. Game 
 
 One temporary test server in `eu-central-1`, account login through `aws login`. The same account runs unrelated servers: touch only instances named `historia-browser-*`.
 
-`packaging/browser/deploy-aws.sh` starts a new server (about $0.20/hour) and prints the command that deletes it. The server **deletes itself after 4 hours**; set `HOURS` to change that. Its address, SSH key and login are in `~/.config/historia-aws/latest`, which stays out of git.
+`packaging/browser/deploy-aws.sh` starts a new server (about $0.20/hour) and prints the command that deletes it. The server **stays up until deleted**; set `HOURS` to make it delete itself after that many hours. Its address, SSH key and login are in `~/.config/historia-aws/latest`, which stays out of git.
 
 On the server, two Docker containers: `web` (Caddy, HTTPS) and `game` (the stream).
 
