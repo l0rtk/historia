@@ -1,0 +1,144 @@
+# Historia: Battle of Stalingrad, end-to-end spec
+
+Status: agreed in a design interview on 2026-12-16. Items marked **(proposed)** were not confirmed and are the author's pick.
+
+## 1. What we are building
+
+Historia is a history lesson you watch and play. A student opens it in a browser, picks a real battle, and either watches two bots fight it the way it happened, or takes command of one side.
+
+- **Audience:** school students, Georgian first. Many have never played a strategy game.
+- **First battle:** Stalingrad, 17 July 1942 to 2 February 1943. More battles follow the same pattern.
+- **Platform:** the browser version at `/play/` is the main target. Desktop keeps working as a bonus.
+- **Source lesson:** the Georgian "Historia: სტალინგრადის ბრძოლა" page (watch 5 phases, decide, quiz). The game takes over its "watch" step and uses its phase texts. The quiz and the decision cards are **out of scope**.
+
+## 2. The two modes
+
+| | Watch | Play |
+|---|---|---|
+| Who commands | Two bots | The student commands one side, a bot the other |
+| Outcome | Always the historical one | Depends on how you play |
+| Length | About 10 minutes, speed control | About 20 to 25 minutes |
+| Camera | Automatic, student can take over | Student |
+| Fog of war | Off, whole map visible | On |
+| Side | Spectator | USSR or Germany, chosen before start |
+
+Both modes share one map and one timeline of real events.
+
+### Watch
+
+- History always wins. Scripted events fire on the timeline; the bots only improvise the fighting in between, so each run is accurate but not identical.
+- Five chapters, taken from the lesson. Each shows its date, title and text, and the camera moves to where it happens.
+- Controls: pause, speed (slow, normal, fast), jump to any chapter, replay.
+- If the fighting drifts from history (for example the Germans are losing too early), the script corrects it quietly with reinforcements or orders so each chapter ends in its historical state.
+
+### Play
+
+- A normal real-time battle. You select units and give orders freely. No decision cards, no pop-up choices.
+- **No base building, no ore, no production.** You fight with the real forces and receive reinforcements on the real dates.
+- The same events fire as in Watch (bombing of the city, winter, Operation Uranus, the relief attempt), but the result is yours.
+- Two difficulty levels: **Easy** (slower enemy bot, a short hint per chapter such as "hold the river bank" or "attack the flanks") and **Normal**.
+- A one-minute controls tutorial the first time (select, move, attack, camera).
+
+## 3. Timeline
+
+The battle runs on a visible calendar. Watch compresses about 200 days into about 10 minutes.
+
+| # | Dates | Chapter | What happens on the map | Watch time |
+|---|---|---|---|---|
+| 1 | Jul to Aug 1942 | Advance to the Volga | German 6th Army (Paulus) crosses the Don and drives east. Soviet 62nd and 64th Armies fall back to the city. 28 Jul: Order No. 227, "Not a step back". | 1.5 min |
+| 2 | 23 Aug 1942 | Germans at the Volga | German tanks reach the Volga north of the city. Mass air raid; the city becomes ruins. | 1 min |
+| 3 | Sep to Nov 1942 | Fight for every house | Chuikov's 62nd Army holds a narrow strip on the Volga bank. Fighting for the factories, Mamayev Kurgan and Pavlov's House. Reinforcements cross the Volga (13th Guards, mid September). The Romanian 3rd and 4th Armies hold the long flanks. | 3 min |
+| 4 | 19 to 23 Nov 1942 | Operation Uranus | 19 Nov: Soviet attack from the north on the Romanian 3rd Army. 20 Nov: attack from the south on the Romanian 4th Army. 23 Nov: the two arms meet at Kalach. The 6th Army is surrounded. Winter begins. | 2 min |
+| 5 | Dec 1942 to 2 Feb 1943 | Encirclement and surrender | Breakout forbidden; air supply covers a fraction of the need. 12 to 23 Dec: Manstein's relief attack from the south-west fails. 10 Jan: the Soviets crush the pocket. 31 Jan: Paulus surrenders. 2 Feb: the last units surrender. | 2.5 min |
+
+Chapter texts and "what to watch for" questions come from the lesson page, in Georgian, with English translations.
+
+## 4. The map
+
+One wide map, about 200 km across, schematic in scale but true in layout. Each unit stands for a division or part of an army, not for a single tank.
+
+- **Volga** on the east edge, running north to south. The east bank is Soviet rear: artillery, reserves, the crossing points.
+- **Stalingrad** as a long dense strip on the west bank: ruins after chapter 2.
+- **Don** in the west with its big bend, and the bridge at **Kalach**.
+- **Northern flank** along the Don (Romanian 3rd Army; Soviet bridgeheads at Serafimovich and Kletskaya).
+- **Southern flank** in the lake district south of the city (Romanian 4th Army).
+- **Kotelnikovo direction** in the south-west, where the relief attempt enters.
+- **Airfields** inside the future pocket (Pitomnik, Gumrak) for the air supply.
+
+Named landmarks, built from existing Red Alert buildings and terrain, each with a label: Mamayev Kurgan (a hill), the Tractor Factory, Barrikady and Red October factories, Pavlov's House, the grain elevator, the central railway station, the Volga crossings, Kalach bridge.
+
+Target size: under about 300 units alive at once, so weak school laptops stay smooth in the browser.
+
+## 5. Sides and forces
+
+| Side | Colour | Formations |
+|---|---|---|
+| USSR | Red | 62nd Army (Chuikov), 64th Army (Shumilov), 13th Guards Rifle Division, Volga artillery; from November the Southwestern, Don and Stalingrad Fronts |
+| Germany | Field grey | 6th Army (Paulus), 4th Panzer Army (Hoth), Luftwaffe; in December the relief force (Manstein) |
+| Romania | A third colour, allied to Germany | 3rd Army (north), 4th Army (south). Weaker: mostly infantry, few anti-tank weapons |
+
+- Flags and symbols are the real ones of the period, shown factually as history.
+- Units are existing Red Alert art with real names. **(proposed)** starting mapping: rifle infantry for both; heavy tank as T-34, medium tank as Panzer IV, light tank as Panzer III; artillery for both; V2 launcher as Katyusha; Yak as Soviet aircraft and a recoloured plane as Stuka; flak truck as anti-air; supply trucks.
+- Removed from the battle: anything that did not exist in 1942 (Tesla, Chrono, Iron Curtain, nuclear weapons, helicopters, jets, mammoth and MAD tanks, hero units).
+- New, accurate German and Soviet art is a later step.
+
+## 6. Winning and losing in Play
+
+The battle ends on 2 February 1943 or when one side meets its goal.
+
+- **USSR wins** by holding at least one Volga-bank landmark until 19 November, then closing the ring at Kalach and destroying or forcing the surrender of the pocket.
+- **USSR loses** if the Germans take every Volga-bank landmark and the crossings.
+- **Germany wins** by taking the whole Volga bank before 19 November, or, once surrounded, by getting the 6th Army's core out of the ring to the west or linking up with the relief force.
+- **Germany loses** if the pocket is destroyed or still surrounded on 2 February.
+- Inside the ring, German units slowly lose strength (supply), slowed a little by each airfield they still hold.
+
+The end screen says what you achieved and, in two or three sentences, what really happened.
+
+## 7. Menu
+
+Everything from Red Alert that is not needed is hidden, not deleted (skirmish, multiplayer, missions, map editor, extras), so it is easy to bring back and to merge OpenRA updates.
+
+1. **Battle list** is the first screen. Only real, playable battles appear. Today: Stalingrad.
+2. **Battle page:** a short introduction and three buttons: Watch, Play as USSR, Play as Germany, plus the Easy/Normal choice.
+3. **Settings**, and **Quit** on desktop only.
+
+## 8. Language
+
+- Georgian by default, English as a switch.
+- Covers our own screens: battle list, battle page, chapter captions, unit and landmark names, objectives, hints, end screen.
+- Leftover engine screens (Settings) stay English for now.
+- The main game fonts already contain Georgian letters. The large title font does not; titles in Georgian use the main font.
+
+## 9. How it is built
+
+- A new map `mods/ra/maps/stalingrad/` with one Lua script that holds the timeline, shared by both modes. The mode and side come from the battle page.
+- The bots are scripted in Lua (attack this landmark, fall back to that line), not the skirmish AI, so they follow history.
+- Watch uses the existing spectator view with a new overlay: calendar, caption, chapter and speed controls.
+- Menu: new chrome YAML and one new widget logic class for the battle list and battle page.
+- Battles are data: adding the next one means a new map folder and an entry in the list, no engine work.
+- Engine changes are kept as small as possible. See `AGENTS.md` for the browser build and deployment.
+
+## 10. Build order **(proposed)**
+
+1. New menu with battle list and battle page (buttons start a placeholder map).
+2. Stalingrad map: terrain, landmarks, starting forces, unit names.
+3. Timeline script and Watch: five chapters, camera, captions, controls.
+4. Play for both sides: reinforcements, supply, win and loss rules, Easy and Normal, tutorial.
+5. Georgian and English text.
+6. Browser build and deploy to `/play/`.
+
+One commit per finished change.
+
+## 11. Done means
+
+- `make check` and `./utility.sh ra --check-yaml` pass; desktop build has no warnings.
+- The browser build starts at the battle list, in Georgian, with no Red Alert menu items visible.
+- Watch, run three times from start to finish in the browser, ends each time with the German surrender on 2 February, all five chapters shown in order with correct dates, and finishes in 9 to 11 minutes at normal speed.
+- Play as USSR and Play as Germany each start, can be won and can be lost; both results were reached in a test.
+- No more than about 300 units at once; the browser holds 25 FPS or more during the largest fight on the test machine.
+- No unit, building or power that did not exist in 1942 appears.
+- Deployed to `/play/` and a full Watch run checked there.
+
+## 12. Not in this version
+
+Quiz, decision cards, other battles, new unit art, voice narration, multiplayer, saving a battle in progress, translating engine screens.
