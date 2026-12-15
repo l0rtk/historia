@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Browser replacement for the native Eluant/Lua 5.1 library: same API, implemented with the pure C# MoonSharp interpreter. -->
+	<PropertyGroup>
+		<AssemblyName>Eluant</AssemblyName>
+		<RootNamespace>Eluant</RootNamespace>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<OutputPath>../../.web/lua</OutputPath>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="MoonSharp" Version="2.0.0" />
+	</ItemGroup>
+</Project>

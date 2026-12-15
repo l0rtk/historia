@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Historia</title>
+	<meta name="viewport" content="width=device-width">
+	<link rel="icon" href="icon.png">
+	<style>
+		html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+		canvas { width: 100vw; height: 100vh; object-fit: contain; display: block; }
+		#overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+			gap: 24px; background: #000; color: #eee; font: 16px system-ui, sans-serif; text-align: center; padding: 24px; }
+		[hidden] { display: none !important; }
+		h1 { font-size: 48px; font-weight: 600; letter-spacing: .04em; margin: 0; }
+		progress { width: min(360px, 80vw); height: 8px; accent-color: #b22222; }
+		button { font: inherit; font-size: 20px; padding: 12px 40px; border: 0; border-radius: 4px; background: #b22222; color: #fff; cursor: pointer; }
+		button:hover { background: #cc2b2b; }
+	</style>
+</head>
+<body>
+	<canvas id="game"></canvas>
+	<div id="overlay">
+		<h1>Historia</h1>
+		<div id="status">Loading…</div>
+		<progress id="bar" value="0"></progress>
+		<button id="play" hidden>Play</button>
+		<button id="reload" hidden>Reload</button>
+	</div>
+	<script type="module" src="main.js"></script>
+</body>
+</html>
