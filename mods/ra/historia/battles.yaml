@@ -1,0 +1,10 @@
+# The battles shown in the menu, in order. Map is the folder name under maps/.
+# Sides: lobby slot of the map -> text of its Play button. The first is the slot a joining player gets.
+stalingrad:
+	Map: stalingrad
+	Title: historia-stalingrad-title
+	Dates: historia-stalingrad-dates
+	Intro: historia-stalingrad-intro
+	Sides:
+		USSR: button-historia-play-ussr
+		Germany: button-historia-play-germany

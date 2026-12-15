@@ -1,0 +1,154 @@
+Container@MAINMENU:
+	Logic: HistoriaMenuLogic
+	Children:
+		LogicKeyListener@GLOBAL_KEYHANDLER:
+			Logic: MusicHotkeyLogic, ScreenshotHotkeyLogic, MuteHotkeyLogic
+				StopMusicKey: StopMusic
+				PauseMusicKey: PauseMusic
+				PrevMusicKey: PrevMusic
+				NextMusicKey: NextMusic
+				TakeScreenshotKey: TakeScreenshot
+				MuteAudioKey: ToggleMute
+		ColorBlock@SHADE:
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
+			Color: 0E1113B8
+		Background@BORDER:
+			Background: mainmenu-border
+			X: 0 - 15
+			Y: 0 - 15
+			Width: WINDOW_WIDTH + 30
+			Height: WINDOW_HEIGHT + 30
+		Image@LOGO:
+			X: (WINDOW_WIDTH - 256) / 2
+			Y: (WINDOW_HEIGHT - 600) / 2
+			ImageCollection: logos
+			ImageName: logo
+		Background@BATTLE_LIST:
+			X: (WINDOW_WIDTH - 480) / 2
+			Y: (WINDOW_HEIGHT - 600) / 2 + 270
+			Width: 480
+			Height: 300
+			Children:
+				Label@HEADING:
+					Y: 18
+					Width: PARENT_WIDTH
+					Height: 25
+					Text: label-historia-battles
+					Align: Center
+					Font: MediumBold
+				ScrollPanel@BATTLES:
+					X: 20
+					Y: 55
+					Width: PARENT_WIDTH - 40
+					Height: 170
+					Children:
+						ScrollItem@BATTLE_TEMPLATE:
+							X: 2
+							Width: PARENT_WIDTH - 27
+							Height: 58
+							Children:
+								Label@TITLE:
+									X: 12
+									Y: 6
+									Width: PARENT_WIDTH - 24
+									Height: 26
+									Font: MediumBold
+								Label@DATES:
+									X: 12
+									Y: 31
+									Width: PARENT_WIDTH - 24
+									Height: 20
+									Font: Regular
+									TextColor: B9BDB8
+				Button@SETTINGS_BUTTON:
+					X: 20
+					Y: PARENT_HEIGHT - 55
+					Width: 140
+					Height: 35
+					Text: button-settings-title
+					Font: Bold
+				Button@LANGUAGE_BUTTON:
+					X: (PARENT_WIDTH - 140) / 2
+					Y: PARENT_HEIGHT - 55
+					Width: 140
+					Height: 35
+					Font: Bold
+				Button@QUIT_BUTTON:
+					X: PARENT_WIDTH - 160
+					Y: PARENT_HEIGHT - 55
+					Width: 140
+					Height: 35
+					Text: button-quit
+					Font: Bold
+		Background@BATTLE_PAGE:
+			X: (WINDOW_WIDTH - 480) / 2
+			Y: (WINDOW_HEIGHT - 600) / 2 + 270
+			Width: 480
+			Height: 330
+			Children:
+				Label@BATTLE_TITLE:
+					Y: 16
+					Width: PARENT_WIDTH
+					Height: 30
+					Align: Center
+					Font: BigBold
+				Label@BATTLE_DATES:
+					Y: 46
+					Width: PARENT_WIDTH
+					Height: 20
+					Align: Center
+					Font: Regular
+					TextColor: B9BDB8
+				Label@BATTLE_INTRO:
+					X: 30
+					Y: 74
+					Width: PARENT_WIDTH - 60
+					Height: 70
+					VAlign: Top
+					Font: Regular
+				Button@WATCH_BUTTON:
+					X: 30
+					Y: 150
+					Width: PARENT_WIDTH - 60
+					Height: 40
+					Text: button-historia-watch
+					Font: MediumBold
+				Button@PLAY_A_BUTTON:
+					X: 30
+					Y: 200
+					Width: (PARENT_WIDTH - 70) / 2
+					Height: 35
+					Font: Bold
+				Button@PLAY_B_BUTTON:
+					X: 40 + (PARENT_WIDTH - 70) / 2
+					Y: 200
+					Width: (PARENT_WIDTH - 70) / 2
+					Height: 35
+					Font: Bold
+				Label@DIFFICULTY_LABEL:
+					X: 30
+					Y: 247
+					Width: 190
+					Height: 25
+					Text: label-historia-difficulty
+					Align: Right
+				Button@EASY_BUTTON:
+					X: 230
+					Y: 245
+					Width: 105
+					Height: 28
+					Text: button-historia-easy
+				Button@NORMAL_BUTTON:
+					X: 345
+					Y: 245
+					Width: 105
+					Height: 28
+					Text: button-historia-normal
+				Button@BACK_BUTTON:
+					X: 30
+					Y: PARENT_HEIGHT - 45
+					Width: 120
+					Height: 30
+					Text: button-back
+					Font: Bold

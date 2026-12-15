@@ -1,0 +1,66 @@
+#region Copyright & License Information
+/*
+ * Copyright (c) The OpenRA Developers and Contributors
+ * This file is part of OpenRA, which is free software. It is made
+ * available to you under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of
+ * the License, or (at your option) any later version. For more
+ * information, see COPYING.
+ */
+#endregion
+
+using OpenRA.Mods.Common.Traits;
+using OpenRA.Scripting;
+
+namespace OpenRA.Mods.Common.Scripting
+{
+	[ScriptGlobal("Historia")]
+	public class HistoriaGlobal : ScriptGlobal
+	{
+		readonly HistoriaBridge bridge;
+
+		public HistoriaGlobal(ScriptContext context)
+			: base(context)
+		{
+			bridge = context.World.WorldActor.TraitOrDefault<HistoriaBridge>();
+		}
+
+		[Desc("Shows a value in the Historia interface (date, chapter, caption, events).")]
+		public void Set(string key, string value)
+		{
+			bridge?.Set(key, value);
+		}
+
+		[Desc("Reads a value back.")]
+		public string Get(string key)
+		{
+			return bridge?.Get(key) ?? "";
+		}
+
+		[Desc("Returns the next command sent by the interface (for example `chapter 3`), or nil.")]
+		public string PollCommand()
+		{
+			return bridge?.PollCommand();
+		}
+
+		[Desc("Turns falling snow on or off.")]
+		public bool Winter
+		{
+			get => bridge != null && bridge.Winter;
+			set { if (bridge != null) bridge.Winter = value; }
+		}
+
+		[Desc("Moves the camera smoothly to a position, unless the viewer has taken the camera over. Pass true to jump.")]
+		public void PanCamera(WPos position, bool jump = false)
+		{
+			bridge?.PanCamera(position, jump);
+		}
+
+		[Desc("Milliseconds per game tick while the battle runs. 0 restores the normal speed.")]
+		public int Timestep
+		{
+			get => Context.World.TimestepOverride;
+			set => Context.World.TimestepOverride = value;
+		}
+	}
+}

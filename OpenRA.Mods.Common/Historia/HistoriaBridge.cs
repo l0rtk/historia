@@ -1,0 +1,143 @@
+#region Copyright & License Information
+/*
+ * Copyright (c) The OpenRA Developers and Contributors
+ * This file is part of OpenRA, which is free software. It is made
+ * available to you under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of
+ * the License, or (at your option) any later version. For more
+ * information, see COPYING.
+ */
+#endregion
+
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using OpenRA.Graphics;
+using OpenRA.Traits;
+using OpenRA.Widgets;
+
+namespace OpenRA.Mods.Common.Traits
+{
+	[TraitLocation(SystemActors.World)]
+	[Desc("Carries state between a battle's Lua script and the Historia interface, and moves the camera for Watch mode.")]
+	public class HistoriaBridgeInfo : TraitInfo
+	{
+		[Desc("Condition granted to the world actor while the script asks for winter weather.")]
+		public readonly string WinterCondition = "winter";
+
+		[Desc("Share of the remaining distance the automatic camera covers each second.")]
+		public readonly float CameraEase = 2.2f;
+
+		public override object Create(ActorInitializer init) { return new HistoriaBridge(init.Self, this); }
+	}
+
+	public class HistoriaBridge : ITickRender, IWorldLoaded
+	{
+		readonly Actor self;
+		readonly HistoriaBridgeInfo info;
+		readonly Dictionary<string, string> state = [];
+		readonly Queue<string> commands = new();
+
+		int winterToken = Actor.InvalidConditionToken;
+		WPos? cameraTarget;
+		Vector2? lastCamera;
+		long lastRender;
+
+		/// <summary>True while the script may move the camera. Turns off when the viewer moves it.</summary>
+		public bool AutoCamera = true;
+
+		public HistoriaBridge(Actor self, HistoriaBridgeInfo info)
+		{
+			this.self = self;
+			this.info = info;
+		}
+
+		void IWorldLoaded.WorldLoaded(World w, WorldRenderer wr)
+		{
+			if (w.Type != WorldType.Regular)
+				return;
+
+			// The in-game interface is built by another world trait, so wait until it exists
+			Game.RunAfterTick(() =>
+			{
+				var root = Ui.Root.GetOrNull("WORLD_ROOT");
+				if (root != null && Game.IsCurrentWorld(w))
+					Game.LoadWidget(w, "HISTORIA_HUD", root, []);
+			});
+		}
+
+		public string Get(string key)
+		{
+			return state.TryGetValue(key, out var value) ? value : "";
+		}
+
+		public void Set(string key, string value)
+		{
+			state[key] = value ?? "";
+		}
+
+		/// <summary>Called by the interface. The script picks commands up with <see cref="PollCommand"/>.</summary>
+		public void SendCommand(string command)
+		{
+			commands.Enqueue(command);
+		}
+
+		public string PollCommand()
+		{
+			return commands.Count > 0 ? commands.Dequeue() : null;
+		}
+
+		public bool Winter
+		{
+			get => winterToken != Actor.InvalidConditionToken;
+			set
+			{
+				if (value == Winter)
+					return;
+
+				if (value)
+					winterToken = self.GrantCondition(info.WinterCondition);
+				else
+					winterToken = self.RevokeCondition(winterToken);
+			}
+		}
+
+		public void PanCamera(WPos target, bool jump)
+		{
+			cameraTarget = target;
+			if (jump)
+				lastCamera = null;
+		}
+
+		public void ResumeAutoCamera()
+		{
+			AutoCamera = true;
+			lastCamera = null;
+		}
+
+		void ITickRender.TickRender(WorldRenderer wr, Actor self)
+		{
+			var now = Game.RunTime;
+			var elapsed = Math.Min(now - lastRender, 100) / 1000f;
+			lastRender = now;
+
+			if (cameraTarget == null)
+				return;
+
+			var viewport = wr.Viewport;
+			var current = viewport.CenterLocation;
+
+			// The viewer scrolled since the last frame: leave the camera to them
+			if (AutoCamera && lastCamera != null && Vector2.DistanceSquared(current, lastCamera.Value) > 4)
+				AutoCamera = false;
+
+			if (!AutoCamera)
+				return;
+
+			var target = wr.ScreenPxPosition(cameraTarget.Value).ToVector2();
+			var next = lastCamera == null ? target : Vector2.Lerp(current, target, Math.Min(1, info.CameraEase * elapsed));
+			viewport.Scroll((next - current) * viewport.Zoom, false);
+			lastCamera = viewport.CenterLocation;
+		}
+	}
+}

@@ -1,0 +1,139 @@
+Container@HISTORIA_HUD:
+	Logic: HistoriaHudLogic
+	Children:
+		Container@PANEL:
+			X: 12
+			Y: 12
+			Width: 380
+			Height: 290
+			Children:
+				ColorBlock@SHADE:
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
+					Color: 0E1113C8
+				Label@DATE:
+					X: 14
+					Y: 10
+					Width: PARENT_WIDTH - 28
+					Height: 30
+					Font: BigBold
+				Label@CHAPTER:
+					X: 14
+					Y: 42
+					Width: PARENT_WIDTH - 28
+					Height: 24
+					Font: MediumBold
+					TextColor: C9A45C
+				Label@CAPTION:
+					X: 14
+					Y: 72
+					Width: PARENT_WIDTH - 28
+					Height: 120
+					VAlign: Top
+					Font: Regular
+				Label@EVENT1:
+					X: 14
+					Y: 200
+					Width: PARENT_WIDTH - 28
+					Height: 20
+					Font: Bold
+				Label@EVENT2:
+					X: 14
+					Y: 221
+					Width: PARENT_WIDTH - 28
+					Height: 20
+					Font: Small
+					TextColor: B9BDB8
+				Label@EVENT3:
+					X: 14
+					Y: 241
+					Width: PARENT_WIDTH - 28
+					Height: 20
+					Font: Small
+					TextColor: B9BDB8
+				Label@EVENT4:
+					X: 14
+					Y: 261
+					Width: PARENT_WIDTH - 28
+					Height: 20
+					Font: Small
+					TextColor: B9BDB8
+		Label@HINT:
+			X: (WINDOW_WIDTH - 700) / 2
+			Y: 14
+			Width: 700
+			Height: 26
+			Align: Center
+			Font: MediumBold
+			Contrast: true
+			TextColor: F1EAD2
+		Container@CONTROLS:
+			X: (WINDOW_WIDTH - 640) / 2
+			Y: WINDOW_HEIGHT - 58
+			Width: 640
+			Height: 46
+			Children:
+				ColorBlock@SHADE:
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
+					Color: 0E1113C8
+				Button@PAUSE_BUTTON:
+					X: 8
+					Y: 8
+					Width: 110
+					Height: 30
+					Font: Bold
+				Button@SPEED_SLOW:
+					X: 128
+					Y: 8
+					Width: 40
+					Height: 30
+					Text: button-historia-speed-slow
+				Button@SPEED_NORMAL:
+					X: 170
+					Y: 8
+					Width: 40
+					Height: 30
+					Text: button-historia-speed-normal
+				Button@SPEED_FAST:
+					X: 212
+					Y: 8
+					Width: 40
+					Height: 30
+					Text: button-historia-speed-fast
+				Button@CHAPTER_1:
+					X: 266
+					Y: 8
+					Width: 34
+					Height: 30
+					Font: Bold
+				Button@CHAPTER_2:
+					X: 302
+					Y: 8
+					Width: 34
+					Height: 30
+					Font: Bold
+				Button@CHAPTER_3:
+					X: 338
+					Y: 8
+					Width: 34
+					Height: 30
+					Font: Bold
+				Button@CHAPTER_4:
+					X: 374
+					Y: 8
+					Width: 34
+					Height: 30
+					Font: Bold
+				Button@CHAPTER_5:
+					X: 410
+					Y: 8
+					Width: 34
+					Height: 30
+					Font: Bold
+				Button@CAMERA_BUTTON:
+					X: 458
+					Y: 8
+					Width: 174
+					Height: 30
+					Text: button-historia-camera
