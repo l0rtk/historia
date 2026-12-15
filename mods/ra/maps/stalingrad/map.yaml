@@ -1,0 +1,262 @@
+MapFormat: 12
+
+RequiresMod: ra
+
+Title: Battle of Stalingrad
+
+Author: Historia
+
+Tileset: TEMPERAT
+
+MapSize: 162,178
+
+Bounds: 1,1,160,176
+
+Visibility: MissionSelector
+
+Categories: Historia
+
+LockPreview: True
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: allies
+	PlayerReference@Creeps:
+		Name: Creeps
+		NonCombatant: True
+		Faction: allies
+	PlayerReference@USSR:
+		Name: USSR
+		Playable: True
+		AllowBots: True
+		LockFaction: True
+		Faction: russia
+		LockColor: True
+		Color: D9483B
+		LockSpawn: True
+		Spawn: 1
+		LockTeam: True
+		Team: 1
+		Enemies: Germany, Romania
+	PlayerReference@Germany:
+		Name: Germany
+		Playable: True
+		AllowBots: True
+		LockFaction: True
+		Faction: germany
+		LockColor: True
+		Color: 8E97A2
+		LockSpawn: True
+		Spawn: 2
+		LockTeam: True
+		Team: 2
+		Allies: Romania
+		Enemies: USSR
+	PlayerReference@Romania:
+		Name: Romania
+		Bot: scripted
+		Faction: germany
+		Color: DCB53E
+		Allies: Germany
+		Enemies: USSR
+
+Actors:
+	A0: mpspawn
+		Location: 140,80
+		Owner: Neutral
+	A1: mpspawn
+		Location: 60,80
+		Owner: Neutral
+	Rynok: lm.rynok
+		Location: 142,46
+		Owner: Neutral
+	TractorFactory: lm.tractor
+		Location: 135,54
+		Owner: Neutral
+	Barrikady: lm.barrikady
+		Location: 130,59
+		Owner: Neutral
+	RedOctober: lm.redoctober
+		Location: 127,64
+		Owner: Neutral
+	MamayevKurgan: lm.mamayev
+		Location: 123,70
+		Owner: Neutral
+	PavlovsHouse: lm.pavlov
+		Location: 122,77
+		Owner: Neutral
+	CityCentre: lm.centre
+		Location: 118,80
+		Owner: Neutral
+	GrainElevator: lm.elevator
+		Location: 113,85
+		Owner: Neutral
+	Beketovka: lm.beketovka
+		Location: 104,111
+		Owner: Neutral
+	Pitomnik: lm.pitomnik
+		Location: 98,78
+		Owner: Neutral
+	Gumrak: lm.gumrak
+		Location: 104,68
+		Owner: Neutral
+	Kalach: lm.kalach
+		Location: 66,81
+		Owner: Neutral
+	Sovetsky: lm.sovetsky
+		Location: 70,88
+		Owner: Neutral
+	C15: v04
+		Location: 111,91
+		Owner: Neutral
+	C16: rushouse
+		Location: 120,84
+		Owner: Neutral
+	C17: v03
+		Location: 105,96
+		Owner: Neutral
+	C18: v06
+		Location: 105,103
+		Owner: Neutral
+	C19: v03
+		Location: 126,73
+		Owner: Neutral
+	C20: rushouse
+		Location: 107,90
+		Owner: Neutral
+	C21: rushouse
+		Location: 121,72
+		Owner: Neutral
+	C22: v11
+		Location: 103,92
+		Owner: Neutral
+	C23: v08
+		Location: 117,72
+		Owner: Neutral
+	C24: v11
+		Location: 129,59
+		Owner: Neutral
+	C25: v10
+		Location: 122,65
+		Owner: Neutral
+	C26: rushouse
+		Location: 141,52
+		Owner: Neutral
+	C27: rushouse
+		Location: 117,77
+		Owner: Neutral
+	C28: rushouse
+		Location: 113,80
+		Owner: Neutral
+	C29: rushouse
+		Location: 136,60
+		Owner: Neutral
+	C30: v11
+		Location: 134,49
+		Owner: Neutral
+	C31: v04
+		Location: 100,98
+		Owner: Neutral
+	C32: v10
+		Location: 109,95
+		Owner: Neutral
+	C33: rushouse
+		Location: 123,58
+		Owner: Neutral
+	C34: rushouse
+		Location: 101,105
+		Owner: Neutral
+	C35: rushouse
+		Location: 113,76
+		Owner: Neutral
+	C36: v07
+		Location: 96,95
+		Owner: Neutral
+	C37: rushouse
+		Location: 97,102
+		Owner: Neutral
+	C38: v07
+		Location: 99,110
+		Owner: Neutral
+	C39: v03
+		Location: 92,103
+		Owner: Neutral
+	C40: v11
+		Location: 108,82
+		Owner: Neutral
+	C41: v03
+		Location: 91,98
+		Owner: Neutral
+	C42: v07
+		Location: 130,52
+		Owner: Neutral
+	C43: rushouse
+		Location: 106,86
+		Owner: Neutral
+	C44: v03
+		Location: 96,106
+		Owner: Neutral
+	C45: v05
+		Location: 21,9
+		Owner: Neutral
+	C46: v04
+		Location: 16,8
+		Owner: Neutral
+	C47: v03
+		Location: 38,28
+		Owner: Neutral
+	C48: v03
+		Location: 41,34
+		Owner: Neutral
+	C49: v02
+		Location: 38,173
+		Owner: Neutral
+	C50: v02
+		Location: 42,173
+		Owner: Neutral
+	C51: v06
+		Location: 100,135
+		Owner: Neutral
+	C52: v02
+		Location: 100,129
+		Owner: Neutral
+	C53: v03
+		Location: 94,129
+		Owner: Neutral
+	C54: v07
+		Location: 60,137
+		Owner: Neutral
+	C55: v03
+		Location: 56,138
+		Owner: Neutral
+	C56: v02
+		Location: 105,59
+		Owner: Neutral
+	C57: v07
+		Location: 101,56
+		Owner: Neutral
+	C58: v06
+		Location: 101,61
+		Owner: Neutral
+	C59: v02
+		Location: 84,64
+		Owner: Neutral
+	C60: v02
+		Location: 138,85
+		Owner: Neutral
+	C61: v06
+		Location: 89,83
+		Owner: Neutral
+	C62: v02
+		Location: 19,85
+		Owner: Neutral
+	C63: v05
+		Location: 24,89
+		Owner: Neutral
+
+Rules: ra|rules/campaign-rules.yaml, rules.yaml
+
+FluentMessages: ra|fluent/lua.ftl, ra|fluent/campaign.ftl, map.ftl
