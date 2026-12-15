@@ -1555,6 +1555,11 @@ namespace OpenRA.Server
 		public ConnectionTarget GetEndpointForLocalConnection()
 		{
 			var endpoints = new List<DnsEndPoint>();
+
+			// The address is not used, see LoopbackLink
+			if (OperatingSystem.IsBrowser())
+				endpoints.Add(new DnsEndPoint(IPAddress.Loopback.ToString(), Settings.ListenPort));
+
 			foreach (var listener in listeners)
 			{
 				var endpoint = (IPEndPoint)listener.LocalEndpoint;
