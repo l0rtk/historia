@@ -24,11 +24,11 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
 | 1 | `make check` and `./utility.sh ra --check-yaml` pass; desktop build has no warnings | PASS | `make check`: 0 warnings, 0 errors. `./utility.sh ra --check-yaml`: no output (clean). `make test` (all four mods): clean. `make tests`: 509 passed, 2 skipped. `make`: 0 warnings. |
 | 2 | Browser build starts at the battle list, in Georgian, no Red Alert menu items | PASS | `docs/night-evidence/screens/menu-ka.jpg`, `battle-ka.jpg` |
 | 3 | Watch, three full runs, ends with the German surrender on 2 February, five chapters in order with correct dates, 9 to 11 minutes | PASS | Five runs in all, each 15,022 ticks = 10 min 1 s. Chapters began 17 Jul, 23 Aug, 13 Sep, 19 Nov, 24 Nov; ended 2 Feb 1943 with every landmark Soviet. Logs and screenshots in `docs/night-evidence/watch/`: `run2`, `run3`, `final-rules` (local, after the last rule change), `live` and `live-final` (the deployed site). |
-| 4 | Play as USSR and as Germany each start, can be won and can be lost; both results reached in a test | PASS | Four scripted games, logs and end screenshots in `docs/night-evidence/play/`. `ussr-idle` (Normal, no orders): Germany wins on 2 Feb. `germany-idle` (Easy, no orders): USSR wins on 2 Feb. `ussr-win` (Easy): everything sent to Kalach and Sovetsky from 19 Nov, ring closed that day with 36 German units trapped, USSR wins on 2 Feb. `germany-win` (Easy): whole army sent along the river bank, Germany wins on 3 Oct holding every river-bank landmark. Both were rerun after the last rule change (fog of war); an earlier German win under looser rules is kept in `germany-win-rush`. |
+| 4 | Play as USSR and as Germany each start, can be won and can be lost; both results reached in a test | PASS | Four scripted games, logs and end screenshots in `docs/night-evidence/play/`. `ussr-idle` (Normal, no orders): Germany wins on 2 Feb. `germany-idle` (Easy, no orders): USSR wins on 2 Feb. `ussr-win` (Easy): everything sent to Kalach and Sovetsky from 19 Nov, ring closed that day with 36 German units trapped, USSR wins on 2 Feb. `germany-win` (Easy): whole army sent along the river bank, Germany wins on 26 Sep holding every river-bank landmark. Both wins were rerun on the final build (commit `56ad6884ad`); an earlier German win under looser rules is kept in `germany-win-rush`. |
 | 5 | No more than about 300 units; 25 FPS or more in the largest fight | PASS | Peak 213 units (89 Axis, 124 Soviet) on 19 November. Your Chrome on the dev laptop, during Operation Uranus: 76 to 78 FPS, 5.3 to 5.6 ms per tick (`screens/chrome-uranus-fps.jpg`). Headless Chrome with software rendering: 30 to 35 FPS, and the battle kept real time (10:01 for 10:00). Not measured on a weak school laptop. |
 | 6 | No unit is named or behaves as post-1942 equipment | PASS by rules | Only the unit types in `mods/ra/maps/stalingrad/rules.yaml` are ever created: rifle, guards and storm infantry, pioneers, T-34, KV-1, T-70, Panzer III/IV, Panzer 38(t), R-2, half-tracks, artillery, Katyusha, flak, cavalry (as jeeps). No production exists, so nothing else can appear. Air raids use the game's bomber. |
-| 7 | Strict branding check | PASS with notes | Screens in `docs/night-evidence/screens/` (battle list and battle page in both languages, four Settings tabs, Watch, Play, in-game menu, leave prompt, end of game). Every image listed in spec 7a was opened and looked at. The engine's load screen never shows in the browser (the page has its own "Historia" loading bar), so it was checked as an image and on the desktop launch. Notes below. |
-| 8 | Deployed to `/play/` and a full Watch run checked there | PASS | `docs/night-evidence/watch/live/log.txt` (and `live-final` for the last build). Menu and Play as Germany opened on the live site in your Chrome: `screens/chrome-live-menu.jpg`, `chrome-live-play-germany.jpg`. |
+| 7 | Strict branding check | PASS | Screens in `docs/night-evidence/screens/` (battle list and battle page in both languages, four Settings tabs, Watch, Play, in-game menu, leave prompt, end of game). Every image listed in spec 7a was opened and looked at. The engine's load screen never shows in the browser (the page has its own "Historia" loading bar), so it was checked as an image and on the desktop launch. |
+| 8 | Deployed to `/play/` and a full Watch run checked there | PASS | The final build (commit `56ad6884ad`) was deployed and then a full Watch run was made against the live site: `docs/night-evidence/watch/live-final/log.txt`, 15,022 ticks, ended 2 Feb 1943. An earlier build's live run is in `watch/live`. Menu and Play as Germany opened on the live site in your Chrome: `screens/chrome-live-menu.jpg`, `chrome-live-play-germany.jpg`. |
 
 ## Not finished, or not as the spec says
 
@@ -36,7 +36,7 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
 - **Your Chrome was used for spot checks, not for the long runs.** The Claude extension lost its connection whenever a step waited more than about half a minute while the game was loading. In your Chrome I checked: menu, battle page, Watch start, chapter jumps, in-game menu, leaving a battle, Play as the USSR and as Germany, the frame rate during Uranus, and the live site. The timed runs and scripted games used headless Chrome on the same build (`tools/historia/test/`).
 - **Desktop game was launched but not driven.** It ran in a window for 45 seconds with the Stalingrad menu background playing: no exception log, no script errors. I did not click through it.
 - **Play has not been played by a person from start to finish.** The scripted games give one order to the whole army at a time.
-- **Sound was not checked.**
+- **Sound was checked only by counting.** In a Watch battle on the live site the game started 247 sounds in under a minute with audio running. Nobody listened to it.
 - **Things the spec lists that are not in the game:**
   - No aircraft units, no airlift flights and no ferries or gunboats. German air power is the scripted raids; Soviet replacements appear at the landing stage on the west bank.
   - No central railway station and no Volga crossing as landmarks. Mamayev Kurgan is a labelled building, not a hill, and gives no height advantage.
@@ -45,15 +45,15 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
   - Peak size is 213 units, below the report's suggested 285, to keep school laptops safe.
 - **Checks the spec asks for that were done only partly:**
   - Map against a real map: I compared the generated terrain with the layout built from the report's coordinates, not with a period map image.
-  - Language: both languages were looked at on the menu, battle page, Watch and the in-game menu. Play was looked at in Georgian only. Settings is English.
+  - Language: both languages were looked at on the menu, battle page, Watch and the in-game menu. Play was looked at in both (`screens/play-germany-en.jpg`). Settings is English.
   - Accuracy: all 22 event dates and the chapter dates were checked against the report. Unit names and landmark names follow it. Nothing the report marks as disputed is stated as fact (raid deaths have no number, Pavlov's House is a label and not an objective, the encircled are "more than a quarter of a million").
 - **Open facts from the research are still open:** the date the Volga froze, Soviet markings of 1942, per-division tank counts, exact front lines. None is shown in the game as a fact.
 
 ## Branding notes
 
 - No Red Alert, OpenRA or Soviet logo is on any reachable screen. Replaced: menu logo, load screen, mod icons, browser icon, installer icons, the macOS installer background (it had faint Soviet stars), the two "radar offline" faction emblems in the sidebar image, and Red Alert's joke loading messages.
-- **Flags inside the battle.** Hovering over a unit or landmark shows the owner with the game's small faction flag: a red Soviet flag for the USSR, and the modern German tricolour for Germany, which is wrong for 1942. I did not draw the 1942 German state flag. Decide: leave, hide the flag, or supply period art.
-- Text containing "OpenRA" or "Red Alert" remains only in screens nothing opens (multiplayer, forum profile, update notices). The files `mods/ra/uibits/glyphs*.png` still hold the faction flags used above.
+- **Owner markers inside the battle** (shown when you hover over a unit or landmark, `screens/markers.jpg`): Germany has the black-and-white cross painted on its vehicles in 1942, Romania its blue, yellow and red flag, the USSR the plain red flag with the gold emblem. I did not draw the 1942 German state flag. Sides are named USSR, Germany and Romania whoever commands them.
+- Text containing "OpenRA" or "Red Alert" remains only in screens nothing opens (multiplayer, forum profile, update notices). `mods/ra/uibits/glyphs*.png` still holds Red Alert's other small faction flags, which nothing shows.
 - The content installer for a desktop player without the original art (`mods/common-content`) is untouched and still looks like OpenRA. The browser version never shows it.
 
 ## Choices made without asking
@@ -87,6 +87,9 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
 - Two style errors, one of them from the earlier browser port.
 
 ## How it was tested
+
+Build order and testing were not followed to the letter: the menu, the interface and the battle script were built and committed in a few large steps before the first browser test, and most commits were tested by the next full run rather than one by one. Every commit was pushed, a few in pairs.
+
 
 `tools/historia/test/` holds the drivers: `watch_run.sh` (a full Watch run with a screenshot at the start and end of every chapter) and `play_run.sh` (a Play game at 4× with scripted orders). The script itself writes one line per chapter to the log: date, tick, units per side, who holds each landmark. `tools/historia/check_script.py` checks every army position against the terrain (0 to fix).
 
