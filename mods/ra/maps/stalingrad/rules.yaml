@@ -15,6 +15,34 @@ World:
 		Scripts: stalingrad.lua
 	HistoriaBridge:
 	HistoriaTerritory:
+	HistoriaPlaceNames:
+		Places:
+			place-spartakovka: 144,49
+			place-lazur: 131,66
+			place-station: 123,78
+			place-tsaritsa: 121,82
+			place-kuporosnoye: 109,95
+			place-krasnoarmeysk: 115,122
+			place-sloboda: 142,82
+			place-orlovka: 122,42
+			place-kotluban: 92,34
+			place-voroponovo: 106,84
+			place-karpovka: 80,79
+			place-marinovka: 70,84
+			place-vertyachy: 90,60
+			place-abganerovo: 100,136
+			place-kumsky: 76,136
+		Waters:
+			water-volga: 147,60
+			water-volga2: 118,104
+			water-don: 75,42
+			water-don2: 40,106
+			water-chir: 12,81
+			water-aksay: 68,146
+			water-myshkova: 54,121
+			water-sarpa: 122,140
+			water-tsatsa: 124,153
+			water-barmantsak: 125,165
 	ScriptLobbyDropdown@mode:
 		ID: mode
 		Label: dropdown-historia-mode.label
