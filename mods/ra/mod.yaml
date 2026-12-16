@@ -136,7 +136,7 @@ ChromeLayout:
 	ra|chrome/historia-menu.yaml
 	ra|chrome/historia-hud.yaml
 	common|chrome/mainmenu-prompts.yaml
-	common|chrome/settings.yaml
+	ra|chrome/historia-settings.yaml
 	common|chrome/settings-display.yaml
 	common|chrome/settings-audio.yaml
 	common|chrome/settings-input.yaml
