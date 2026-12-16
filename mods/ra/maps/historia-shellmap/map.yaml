@@ -49,7 +49,7 @@ Players:
 		Enemies: USSR
 	PlayerReference@Romania:
 		Name: Romania
-		Faction: germany
+		Faction: france
 		Color: DCB53E
 		Allies: Germany
 		Enemies: USSR

@@ -150,3 +150,42 @@ def macos_background(scale):
 
 macos_background(1).save("packaging/artwork/macos-background.png")
 macos_background(2).save("packaging/artwork/macos-background-2x.png")
+
+
+def battle_flags():
+    """Owner markers shown in tooltips during a battle (30 x 15 in glyphs.png, also at 2x and 3x).
+    Germany: the black-and-white cross painted on its vehicles in 1942, on field grey. Romania (in the slot of
+    the unused "france" faction): its blue, yellow and red flag. The USSR keeps the game's Soviet flag."""
+    for name, s in (("glyphs.png", 1), ("glyphs-2x.png", 2), ("glyphs-3x.png", 3)):
+        im = Image.open("mods/ra/uibits/" + name).convert("RGBA")
+        d = ImageDraw.Draw(im)
+        x, y, w, h = 226 * s, 65 * s, 30 * s, 15 * s
+        d.rectangle([x, y, x + w - 1, y + h - 1], fill=(92, 98, 100, 255))
+        cx, cy, arm, half = x + w // 2, y + h // 2, 6 * s, max(1, int(1.5 * s))
+        for grow, colour in ((s, (255, 255, 255, 255)), (0, (0, 0, 0, 255))):
+            d.rectangle([cx - arm - grow, cy - half - grow, cx + arm + grow - 1, cy + half + grow - 1], fill=colour)
+            d.rectangle([cx - half - grow, cy - arm - grow, cx + half + grow - 1, cy + arm + grow - 1], fill=colour)
+        x, y = 226 * s, 81 * s
+        for i, colour in enumerate(((0, 43, 127, 255), (252, 209, 22, 255), (206, 17, 38, 255))):
+            d.rectangle([x + i * w // 3, y, x + (i + 1) * w // 3 - 1, y + h - 1], fill=colour)
+        im.save("mods/ra/uibits/" + name)
+
+
+battle_flags()
+
+
+def soviet_flag():
+    """The "russia" slot showed the 1954 Russian republic flag (blue bar at the hoist). In 1942 the USSR flew
+    a plain red flag with the gold emblem, so the bar becomes red. Running this twice changes nothing."""
+    for name, s in (("glyphs.png", 1), ("glyphs-2x.png", 2), ("glyphs-3x.png", 3)):
+        im = Image.open("mods/ra/uibits/" + name).convert("RGBA")
+        px = im.load()
+        for x in range(226 * s, 256 * s):
+            for y in range(161 * s, 176 * s):
+                r, g, b, a = px[x, y]
+                if b > r:
+                    px[x, y] = (204, 0, 0, a)
+        im.save("mods/ra/uibits/" + name)
+
+
+soviet_flag()

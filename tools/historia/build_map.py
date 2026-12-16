@@ -98,7 +98,7 @@ Players:
 	PlayerReference@Romania:
 		Name: Romania
 		Bot: scripted
-		Faction: germany
+		Faction: france
 		Color: DCB53E
 		Allies: Germany
 		Enemies: USSR

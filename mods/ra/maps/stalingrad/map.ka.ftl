@@ -122,3 +122,8 @@ actor-lm-sovetsky-name = სოვეტსკი
 ## სკრიპტის მოთამაშეები
 bot-historia-scripted =
     .name = ისტორია
+
+## Sides
+player-name-ussr = სსრკ
+player-name-germany = გერმანია
+player-name-romania = რუმინეთი
