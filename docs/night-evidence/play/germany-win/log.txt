@@ -1,8 +1,8 @@
-19.9 [debug] historia chapter 1 begins: 17 ივლისი 1942, tick 0, axis 67, ussr 78, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
-28.7 shot start
-228.4 [debug] historia chapter 2 begins: 23 აგვისტო 1942, tick 5200, axis 78, ussr 66, Rynok=Germany TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
-365.4 [debug] historia chapter 3 begins: 13 სექტემბერი 1942, tick 8625, axis 96, ussr 86, Rynok=Germany TractorFactory=Germany Barrikady=Germany RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
-399.4 [debug] historia germany wins: 18 სექტემბერი 1942, tick 9475, axis 95, ussr 92, Rynok=Germany TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=con CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
-719.7 shot late
-719.7 reached wins
-722.9 shot end
+18.1 [debug] historia chapter 1 begins: 17 ივლისი 1942, tick 0, axis 67, ussr 78, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+27.0 shot start
+226.5 [debug] historia chapter 2 begins: 23 აგვისტო 1942, tick 5200, axis 60, ussr 72, Rynok=Germany TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
+363.5 [debug] historia chapter 3 begins: 13 სექტემბერი 1942, tick 8625, axis 82, ussr 92, Rynok=Germany TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
+395.5 [debug] historia germany wins: 18 სექტემბერი 1942, tick 9425, axis 82, ussr 98, Rynok=Germany TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=USSR CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
+717.9 shot late
+717.9 reached wins
+721.1 shot end

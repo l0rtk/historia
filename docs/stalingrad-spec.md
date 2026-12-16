@@ -24,7 +24,7 @@ Historia is a history lesson you watch and play. A student opens it in a browser
 
 Both modes share one map and one timeline of real events.
 
-Both modes show the **territory overlay** (added 16 December at the owner's request): each side's ground is softly tinted, a front line runs between them as on a history map, rings mark where the fighting is, and the panel says who leads (share of ground, units, number of battles). A button turns it off. A player sees it built only from the enemy units they can see.
+Both modes show the **territory overlay** on the minimap (added 16 December at the owner's request; the game view stays clean): each side's ground is softly tinted, a front line runs between them as on a history map, rings mark where the fighting is, and the panel says who leads (share of ground, units, number of battles). A button turns it off. A player sees it built only from the enemy units they can see. The map also carries real place names (towns, stations, rivers, lakes), and the city is rows of buildings on a street grid.
 
 ### Watch
 

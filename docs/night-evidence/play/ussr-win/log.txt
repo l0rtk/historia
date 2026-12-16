@@ -1,12 +1,12 @@
-19.9 [debug] historia chapter 1 begins: 17 ივლისი 1942, tick 0, axis 67, ussr 78, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
-28.7 shot start
-228.4 [debug] historia chapter 2 begins: 23 აგვისტო 1942, tick 5200, axis 51, ussr 70, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=Germany Sovetsky=Germany
-365.4 [debug] historia chapter 3 begins: 13 სექტემბერი 1942, tick 8625, axis 76, ussr 91, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=con CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
-779.4 [debug] historia chapter 4 begins: 19 ნოემბერი 1942, tick 18975, axis 119, ussr 210, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=con CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
-779.7 reached chapter 4 begins
-825.4 [debug] historia ring closed, 56 trapped: 19 ნოემბერი 1942, tick 20125, axis 86, ussr 205, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=USSR CityCentre=USSR GrainElevator=Germany Beketovka=USSR Pitomnik=USSR Gumrak=Germany Kalach=USSR Sovetsky=USSR
-1033.1 shot late
-1055.4 [debug] historia chapter 5 begins: 24 ნოემბერი 1942, tick 25875, axis 60, ussr 204, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=USSR CityCentre=USSR GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
-1400.4 [debug] historia ussr wins: 2 თებერვალი 1943, tick 34500, axis 89, ussr 222, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=USSR CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
-1400.4 reached wins
-1403.6 shot end
+18.0 [debug] historia chapter 1 begins: 17 ივლისი 1942, tick 0, axis 67, ussr 78, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+26.9 shot start
+226.4 [debug] historia chapter 2 begins: 23 აგვისტო 1942, tick 5200, axis 53, ussr 70, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=Germany Sovetsky=Germany
+363.4 [debug] historia chapter 3 begins: 13 სექტემბერი 1942, tick 8625, axis 78, ussr 91, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=con CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
+777.4 [debug] historia chapter 4 begins: 19 ნოემბერი 1942, tick 18975, axis 119, ussr 210, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=con CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
+777.4 reached chapter 4 begins
+817.4 [debug] historia ring closed, 59 trapped: 19 ნოემბერი 1942, tick 19975, axis 85, ussr 209, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=USSR Gumrak=Germany Kalach=USSR Sovetsky=USSR
+1030.9 shot late
+1053.4 [debug] historia chapter 5 begins: 24 ნოემბერი 1942, tick 25875, axis 65, ussr 204, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
+1398.4 [debug] historia ussr wins: 2 თებერვალი 1943, tick 34500, axis 94, ussr 222, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
+1398.7 reached wins
+1401.9 shot end
