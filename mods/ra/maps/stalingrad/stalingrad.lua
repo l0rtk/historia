@@ -565,8 +565,8 @@ Weather = function()
 	local cold = math.max(0, math.min(1, (Day - 110) / 12))
 	Lighting.Red = 1 - 0.10 * cold
 	Lighting.Green = 1 - 0.04 * cold
-	Lighting.Blue = 1 + 0.12 * cold
-	Lighting.Ambient = 1 + 0.12 * cold
+	Lighting.Blue = 1 + 0.16 * cold
+	Lighting.Ambient = 1 + 0.2 * cold
 	Historia.Winter = Day >= 125
 end
 

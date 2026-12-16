@@ -29,16 +29,11 @@ World:
 	TintPostProcessEffect:
 	WeatherOverlay:
 		RequiresCondition: winter
-		WindTick: 150, 550
-		UseSquares: false
-		ScatterDirection: 0, 0
-		Gravity: 15, 25
-		SwingOffset: 100, 150
-		SwingSpeed: 5, 15
-		SwingAmplitude: 100, 150
+		ChangingWindLevel: true
+		InstantWindChanges: false
+		UseSquares: true
 		ParticleColors: ECECEC, E4E4E4, D0D0D0, BCBCBC
 		LineTailAlphaValue: 0
-		ParticleSize: 2, 3
 		FadeInTicks: 250
 		FadeOutTicks: 250
 
