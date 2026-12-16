@@ -144,6 +144,10 @@ powerproxy.parabombs:
 		RequiresCondition: noammo
 		Modifier: 55
 
+# Houses and trees stay off the minimap so that the armies and the front line read clearly
+^CivBuilding:
+	-AppearsOnRadar:
+
 ^Landmark:
 	Inherits: ^TechBuilding
 	# Landmarks and their names stay in view through the fog: they are how a player finds their way

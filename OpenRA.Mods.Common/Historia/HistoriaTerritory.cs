@@ -13,14 +13,13 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using OpenRA.Graphics;
 using OpenRA.Primitives;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Common.Traits
 {
 	[TraitLocation(SystemActors.World)]
-	[Desc("Tints the ground each side holds and draws the front line between them, as on a history map.",
+	[Desc("Tints the ground each side holds on the minimap and draws the front line between them, as on a history map.",
 		"Who holds what is worked out from where the units stand that the viewer can see.")]
 	public class HistoriaTerritoryInfo : TraitInfo
 	{
@@ -30,8 +29,8 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Internal names of the players of the other side.")]
 		public readonly ImmutableArray<string> West = ["Germany", "Romania"];
 
-		public readonly Color EastColor = Color.FromArgb(28, 217, 72, 59);
-		public readonly Color WestColor = Color.FromArgb(40, 30, 38, 52);
+		public readonly Color EastColor = Color.FromArgb(55, 217, 72, 59);
+		public readonly Color WestColor = Color.FromArgb(70, 20, 26, 40);
 		public readonly Color LineColor = Color.FromArgb(235, 241, 234, 210);
 		public readonly Color LineShadow = Color.FromArgb(170, 16, 19, 21);
 
@@ -55,7 +54,7 @@ namespace OpenRA.Mods.Common.Traits
 		public override object Create(ActorInitializer init) { return new HistoriaTerritory(init.Self, this); }
 	}
 
-	public class HistoriaTerritory : ITick, IRenderAboveWorld
+	public class HistoriaTerritory : ITick
 	{
 		readonly World world;
 		readonly HistoriaTerritoryInfo info;
@@ -212,30 +211,21 @@ namespace OpenRA.Mods.Common.Traits
 			return upper * (1 - fy) + lower * fy;
 		}
 
-		void IRenderAboveWorld.RenderAboveWorld(Actor self, WorldRenderer wr)
+		/// <summary>Draws the overlay on the minimap. toPixel turns a map position in cells into a screen position.</summary>
+		public void DrawOnRadar(Func<float, float, Vector3> toPixel)
 		{
 			if (!Visible || !hasField)
 				return;
 
-			var tile = wr.TileSize;
-			var blockWidth = info.BlockSize * tile.Width;
-			var blockHeight = info.BlockSize * tile.Height;
-			var topLeft = wr.Viewport.TopLeft;
-			var bottomRight = wr.Viewport.BottomRight;
-			var left = Math.Max(0, topLeft.X / blockWidth - 1);
-			var top = Math.Max(0, topLeft.Y / blockHeight - 1);
-			var right = Math.Min(columns - 1, bottomRight.X / blockWidth + 1);
-			var bottom = Math.Min(rows - 1, bottomRight.Y / blockHeight + 1);
-			var renderer = Game.Renderer.WorldRgbaColorRenderer;
+			var renderer = Game.Renderer.RgbaColorRenderer;
+			var half = info.BlockSize / 2f;
 
 			// The tint: drawn at half-square steps from the blended field so that its edge follows the line,
 			// one rectangle for each run held by the same side
-			var halfWidth = blockWidth / 2f;
-			var halfHeight = blockHeight / 2f;
-			for (var j = top * 2; j <= bottom * 2 + 1; j++)
+			var last = columns * 2 - 1;
+			for (var j = 0; j < rows * 2; j++)
 			{
-				var start = left * 2;
-				var last = right * 2 + 1;
+				var start = 0;
 				while (start <= last)
 				{
 					var side = Math.Sign(Blend(start, j));
@@ -244,9 +234,7 @@ namespace OpenRA.Mods.Common.Traits
 						end++;
 
 					if (side != 0)
-						renderer.FillRect(
-							new Vector3(start * halfWidth, j * halfHeight, 0),
-							new Vector3((end + 1) * halfWidth, (j + 1) * halfHeight, 0),
+						renderer.FillRect(toPixel(start * half, j * half), toPixel((end + 1) * half, (j + 1) * half),
 							side > 0 ? info.EastColor : info.WestColor);
 
 					start = end + 1;
@@ -255,54 +243,50 @@ namespace OpenRA.Mods.Common.Traits
 
 			// The front line: where the sum changes sign between the centres of neighbouring squares
 			Span<Vector3> points = stackalloc Vector3[4];
-			for (var j = top; j < bottom; j++)
+			for (var pass = 0; pass < 2; pass++)
 			{
-				for (var i = left; i < right; i++)
+				for (var j = 0; j < rows - 1; j++)
 				{
-					var a = field[j * columns + i];
-					var b = field[j * columns + i + 1];
-					var c = field[(j + 1) * columns + i + 1];
-					var d = field[(j + 1) * columns + i];
-					var x0 = (i + 0.5f) * blockWidth;
-					var y0 = (j + 0.5f) * blockHeight;
-					var count = 0;
-					if (a > 0 != b > 0)
-						points[count++] = new Vector3(x0 + blockWidth * a / (a - b), y0, 0);
-					if (b > 0 != c > 0)
-						points[count++] = new Vector3(x0 + blockWidth, y0 + blockHeight * b / (b - c), 0);
-					if (d > 0 != c > 0)
-						points[count++] = new Vector3(x0 + blockWidth * d / (d - c), y0 + blockHeight, 0);
-					if (a > 0 != d > 0)
-						points[count++] = new Vector3(x0, y0 + blockHeight * a / (a - d), 0);
-
-					for (var k = 0; k + 1 < count; k += 2)
+					for (var i = 0; i < columns - 1; i++)
 					{
-						renderer.DrawLine(points[k], points[k + 1], 6, info.LineShadow);
-						renderer.DrawLine(points[k], points[k + 1], 3, info.LineColor);
+						var a = field[j * columns + i];
+						var b = field[j * columns + i + 1];
+						var c = field[(j + 1) * columns + i + 1];
+						var d = field[(j + 1) * columns + i];
+						var x0 = (i + 0.5f) * info.BlockSize;
+						var y0 = (j + 0.5f) * info.BlockSize;
+						var count = 0;
+						if (a > 0 != b > 0)
+							points[count++] = toPixel(x0 + info.BlockSize * a / (a - b), y0);
+						if (b > 0 != c > 0)
+							points[count++] = toPixel(x0 + info.BlockSize, y0 + info.BlockSize * b / (b - c));
+						if (d > 0 != c > 0)
+							points[count++] = toPixel(x0 + info.BlockSize * d / (d - c), y0 + info.BlockSize);
+						if (a > 0 != d > 0)
+							points[count++] = toPixel(x0, y0 + info.BlockSize * a / (a - d));
+
+						for (var k = 0; k + 1 < count; k += 2)
+							renderer.DrawLine(points[k], points[k + 1], pass == 0 ? 4 : 2, pass == 0 ? info.LineShadow : info.LineColor);
 					}
 				}
 			}
 
-			// Battles: a ring that breathes, so the eye finds the fighting
+			// Battles: a small ring that breathes, so the eye finds the fighting
 			var pulse = (float)(Game.RunTime % 1400) / 1400;
-			var radius = blockWidth * (1.5f + 0.5f * pulse);
+			var radius = 5 + 3 * pulse;
 			var ring = Color.FromArgb((int)(info.BattleColor.A * (1 - 0.6f * pulse)), info.BattleColor);
-			const int Sides = 24;
+			const int Sides = 16;
 			foreach (var (column, row, _) in battles)
 			{
-				if (column < left || column > right || row < top || row > bottom)
-					continue;
-
-				var cx = (column + 0.5f) * blockWidth;
-				var cy = (row + 0.5f) * blockHeight;
+				var centre = toPixel((column + 0.5f) * info.BlockSize, (row + 0.5f) * info.BlockSize);
 				for (var k = 0; k < Sides; k++)
 				{
 					var a0 = MathF.Tau * k / Sides;
 					var a1 = MathF.Tau * (k + 1) / Sides;
 					renderer.DrawLine(
-						new Vector3(cx + radius * MathF.Cos(a0), cy + radius * MathF.Sin(a0), 0),
-						new Vector3(cx + radius * MathF.Cos(a1), cy + radius * MathF.Sin(a1), 0),
-						3, ring);
+						centre + new Vector3(radius * MathF.Cos(a0), radius * MathF.Sin(a0), 0),
+						centre + new Vector3(radius * MathF.Cos(a1), radius * MathF.Sin(a1), 0),
+						2, ring);
 				}
 			}
 		}

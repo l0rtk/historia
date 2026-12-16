@@ -26,5 +26,5 @@ case "$NAME" in
 esac
 
 [ "${NORMAL:-}" = 1 ] && LEVEL="957,679"
-STEPS="w:10;c:800,505;w:1;c:$LEVEL;w:0.5;c:$SIDE;w:10;s:start;c:893,865;w:1;$ORDERS;s:late;u:wins|1100;w:3;s:end"
+STEPS="w:10;c:800,505;w:1;c:$LEVEL;w:0.5;c:$SIDE;w:10;s:start;c:893,865;w:1;$ORDERS;s:late;u:wins|${WAIT:-1100};w:3;s:end"
 LOGS=4000 node drive.js "${URL:-http://127.0.0.1:8123/}?Debug.PerfText=True" "$OUT" "$STEPS" 2>&1 | grep -E "historia|shot|reached|TIMEOUT|xception|rror" | grep -v "options-time-limit\|enumerated-bot\|selected-units" | tee "$OUT/log.txt"
