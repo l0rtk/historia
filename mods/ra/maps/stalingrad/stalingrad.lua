@@ -62,6 +62,8 @@ end
 
 -- Keyframe: { day, x, y, strength [, x2, y2] }. With x2, y2 the group stands in a line from x, y to x2, y2.
 -- Entry: where reinforcements come from. Radius: how far units spread around their place.
+-- Entrenched: the day from which its units are dug in. Feed: { from day, to day, days per unit } of steady
+-- replacements in Play.
 Groups =
 {
 	-- Axis
@@ -120,7 +122,7 @@ Groups =
 
 	-- USSR
 	{
-		Id = "62", Owner = "USSR", Radius = 2, Entry = { 120, 80 }, Entrenched = 50,
+		Id = "62", Owner = "USSR", Radius = 2, Entry = { 120, 80 }, Entrenched = 50, Feed = { 50, 125, 2.5 },
 		Units = { ["sov.rifle"] = 11, ["sov.storm"] = 2, ["sov.t34"] = 2, ["sov.gun"] = 1 },
 		Keys =
 		{ { 0, 30, 64, 1, 30, 80 }, { 22, 52, 62, 1, 52, 76 }, { 33, 78, 78, 0.9, 78, 92 }, { 40, 104, 66, 0.8, 104, 86 }, { 50, 130, 56, 0.8, 113, 86 }, { 58, 133, 57, 0.75, 117, 83 }, { 90, 131, 62, 0.55, 118, 83 }, { 125, 130, 63, 0.5, 118, 83 }, { 177, 131, 60, 0.8, 117, 83 }, { 193, 127, 62, 1, 115, 82 }, { 200, 121, 68, 1, 113, 82 } }
@@ -396,6 +398,14 @@ UpdateGroup = function(group, placeAtSlots)
 			end
 			group.Delivered = want
 		end
+
+		-- The 62nd Army was kept alive by men ferried across the Volga every night: one unit every few days,
+		-- up to its strength in history, for as long as that lasted
+		local feed = group.Feed
+		if feed ~= nil and Day >= feed[1] and Day < feed[2] and #alive < want and Day - (group.Fed or -99) >= feed[3] then
+			group.Fed = Day
+			SpawnUnit(group, LandCell(group.Entry[1], group.Entry[2], s.X, s.Y))
+		end
 	end
 
 	if not scripted then
@@ -431,6 +441,7 @@ ResetGroups = function()
 		group.Dug = { }
 		group.Next = 0
 		group.Delivered = 0
+		group.Fed = nil
 		group.OrderedX = nil
 	end
 end
@@ -791,8 +802,10 @@ Judge = function()
 
 	local breakout = Trapped ~= nil and math.max(4, math.floor(#Trapped * 0.3))
 	local germanWins, sovietWins = false, false
-	if Day < 125 and bank == bankTotal and sovietBank == 0 then
-		germanWins = true -- the whole river bank fell before the counter-offensive
+	if Day >= 62 and Day < 125 and bank == bankTotal and sovietBank == 0 then
+		-- The whole river bank is German after the Soviet reinforcements of mid-September have landed,
+		-- and before the counter-offensive
+		germanWins = true
 	elseif Trapped ~= nil and #Trapped >= 5 and escaped >= breakout then
 		germanWins = true -- the army broke out
 	elseif Trapped ~= nil and #Trapped >= 5 and inside == 0 then

@@ -21,7 +21,7 @@ case "$NAME" in
 	ussr-idle) ORDERS="" ;;
 	germany-idle) SIDE="907,637"; LEVEL="842,679"; ORDERS="" ;;
 	ussr-win) LEVEL="842,679"; ORDERS="u:chapter 4 begins|900;$RING;$RING;$RING;$(at 66 89 5)" ;;
-	germany-win) SIDE="907,637"; LEVEL="842,679"; ORDERS="w:6;$(at 126 50 50);$BANK;$BANK;$BANK;$BANK;$BANK" ;;
+	germany-win) SIDE="907,637"; LEVEL="842,679"; ORDERS="w:6;$(at 126 50 50);$BANK;$BANK;$BANK;$BANK;$BANK;$BANK;$BANK;$BANK" ;;
 	*) echo "unknown scenario"; exit 1 ;;
 esac
 

@@ -75,7 +75,7 @@ reinforcements-arrived = Reinforcements: { $group }
 
 ## Play
 objective-ussr = Hold the Volga bank, then close the ring at Kalach and Sovetsky.
-objective-germany = Take the whole Volga bank before 19 November, or break out if surrounded.
+objective-germany = Hold the whole Volga bank between 17 September and 19 November, or break out if surrounded.
 hint-ussr-1 = Fall back to the city in good order. Do not lose your army in the open steppe.
 hint-ussr-2 = Hold the river bank. Every landmark you keep is a foothold.
 hint-ussr-3 = Stay close to the enemy in the ruins and hold the factories.

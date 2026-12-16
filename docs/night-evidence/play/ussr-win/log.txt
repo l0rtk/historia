@@ -1,0 +1,12 @@
+20.0 [debug] historia chapter 1 begins: 17 ივლისი 1942, tick 0, axis 38, ussr 42, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+29.0 shot start
+127.9 [debug] historia chapter 2 begins: 23 აგვისტო 1942, tick 5200, axis 29, ussr 39, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+193.6 [debug] historia chapter 3 begins: 13 სექტემბერი 1942, tick 8625, axis 43, ussr 50, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=USSR PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
+415.0 [debug] historia chapter 4 begins: 19 ნოემბერი 1942, tick 18975, axis 68, ussr 116, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=Germany Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
+415.3 reached chapter 4 begins
+440.6 [debug] historia ring closed, 35 trapped: 19 ნოემბერი 1942, tick 20350, axis 50, ussr 115, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
+517.1 [debug] historia chapter 5 begins: 24 ნოემბერი 1942, tick 25875, axis 41, ussr 115, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
+606.1 [debug] historia ussr wins: 2 თებერვალი 1943, tick 34500, axis 54, ussr 125, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=Germany MamayevKurgan=Germany PavlovsHouse=Germany CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
+670.5 shot late
+670.5 reached wins
+674.0 shot end
