@@ -3,6 +3,7 @@
 # Updates the running server, or starts a new one with deploy-aws.sh if there is none.
 #   packaging/browser/deploy-play.sh           fast build, takes a few minutes
 #   AOT=false packaging/browser/deploy-play.sh quick build, the game starts and runs slower
+#   BUILD=false packaging/browser/deploy-play.sh upload the build that is already in .web/publish (repacks the mod files)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -11,9 +12,11 @@ STATE="${STATE:-$HOME/.config/historia-aws}"
 CONTENT="${CONTENT:-$HOME/.config/openra/Content}"
 SITE=.web/publish/wwwroot
 
-echo "Building..."
-rm -rf .web/publish
-dotnet publish OpenRA.Web -c Release -p:Aot="${AOT:-true}" -v quiet -clp:ErrorsOnly
+if [ "${BUILD:-true}" = true ]; then
+	echo "Building..."
+	rm -rf .web/publish
+	dotnet publish OpenRA.Web -c Release -p:Aot="${AOT:-true}" -v quiet -clp:ErrorsOnly
+fi
 python3 OpenRA.Web/pack.py "$SITE/game.data" "$CONTENT"
 
 # Caddy sends these instead of compressing on every request
@@ -36,6 +39,19 @@ if ! running; then
 	echo "No running server, starting one..."
 	packaging/browser/deploy-aws.sh
 	running
+fi
+
+# SSH is open only to the address the server was made from. If this machine's address has changed, move the rule.
+mine="$(curl -fsS https://checkip.amazonaws.com)/32"
+allowed="$(aws ec2 describe-security-groups --group-ids "$security_group" \
+	--query 'SecurityGroups[0].IpPermissions[?FromPort==`22`].IpRanges[].CidrIp' --output text)"
+if [ "$allowed" != "$mine" ]; then
+	echo "Allowing SSH from $mine instead of $allowed..."
+	aws ec2 authorize-security-group-ingress --group-id "$security_group" --protocol tcp --port 22 --cidr "$mine" > /dev/null
+	for old in $allowed; do
+		aws ec2 revoke-security-group-ingress --group-id "$security_group" --protocol tcp --port 22 --cidr "$old" > /dev/null
+	done
+	sleep 3
 fi
 
 SSH="ssh -i $key -o UserKnownHostsFile=$STATE/known_hosts -o ConnectTimeout=10 -o LogLevel=ERROR"
