@@ -6,6 +6,40 @@ Read `docs/how-historia-works.md` before changing engine, traits or game content
 .NET lives in `~/.dotnet`, so run `export PATH=$HOME/.dotnet:$PATH` first.
 The original Red Alert art is not in git. It is in `~/.config/openra/Content`, put there by the desktop game's installer.
 
+## What Historia is
+
+A history lesson you watch and play: the menu lists real battles; each can be watched (two script-driven sides, history always wins) or played as one side. First battle: Stalingrad. Spec: `docs/stalingrad-spec.md`. Facts: `reports/Stalingrad battle game accuracy.md`.
+
+| Part | Where |
+| --- | --- |
+| Menu (battle list, battle page) | `OpenRA.Mods.Common/Historia/HistoriaMenuLogic.cs`, `mods/ra/chrome/historia-menu.yaml`, list in `mods/ra/historia/battles.yaml` |
+| Calendar panel and Watch controls | `HistoriaHudLogic.cs`, `mods/ra/chrome/historia-hud.yaml` |
+| Script-to-interface bridge, camera, snow | `HistoriaBridge.cs` (world trait), `HistoriaGlobal.cs` (Lua global `Historia`) |
+| The battle | `mods/ra/maps/stalingrad/`: `stalingrad.lua` (calendar, army keyframes, landmarks, win rules), `rules.yaml`, `map.ftl` |
+| Menu background | `mods/ra/maps/historia-shellmap/` runs the same script in `shell` mode |
+| Logo, load screen, icons, slate skin | drawn by `tools/historia/make_logo.py` |
+
+**A battle is data.** Every army group in `stalingrad.lua` has keyframes `{ day, x, y, strength [, x2, y2] }`; day 0 is 17 July 1942. Watch tracks them (reinforces and wears down to match), Play uses them as arrival dates and as the bot's plan. Positions are cells of `tools/historia/stalingrad-layout.json` (map cell minus the one-cell border).
+
+Rebuild the map after changing the layout, landmarks or houses:
+
+```
+./utility.sh ra --historia-terrain tools/historia/stalingrad-layout.json mods/ra/maps/stalingrad   # terrain: map.bin, terrain-actors.yaml, crossings.json
+python3 tools/historia/build_map.py        # map.yaml for the battle and for the menu background
+python3 tools/historia/check_script.py     # must print "positions to fix: 0"
+```
+
+The terrain command reshapes rivers to fit its bridges, so re-run the checker and look at `python3 tools/historia/terrain_view.py mods/ra/maps/stalingrad out.png` before trusting old positions.
+
+**Language.** `x.ftl` is overlaid by `x.ka.ftl` when `Game.Language` is `ka` (the default). Any Georgian key can live in `mods/ra/fluent/historia.ka.ftl`; battle text is in `map.ftl` / `map.ka.ftl`. Use the `Regular`, `Bold`, `MediumBold` and `BigBold` fonts for Georgian; `Title` has no Georgian letters.
+
+**Gotchas**
+
+- The rules checker (`./utility.sh ra --check-yaml`) fails on text keys nothing references. That is why the original main menu and sidebars stay loaded under other names (`mods/ra/chrome/classic-*.yaml`, `common|chrome/mainmenu.yaml`): nothing opens them. A key used only from code needs a default `Text:` in the layout or a `[FluentReference]` constant.
+- In the browser build, a text message given a number argument throws. Pass numbers from Lua as strings (`tostring(n)`).
+- Watch controls call the script directly (`HistoriaBridge.SendCommand`), not through game orders: fine for a local game, wrong for replays or multiplayer.
+- Maps not used by Historia live in `mods/ra/unused-maps/`.
+
 ## Three ways it runs
 
 | Version | Where the game runs | Code |
@@ -29,13 +63,12 @@ Browsers have one thread and no sockets. A blocking wait (`Task.Wait`, `Thread.J
 Build and run locally:
 
 ```
-rm -rf .web/publish
-dotnet publish OpenRA.Web -c Release        # add -p:Aot=true for the fast build (about 2.5 minutes, 70 MB program)
-python3 OpenRA.Web/pack.py .web/publish/wwwroot/game.data
+tools/historia/web.sh build     # C# changed: fast (AOT) build, about 3 minutes
+tools/historia/web.sh pack      # only YAML, Lua, text or art changed: a few seconds
 python3 -m http.server 8123 --bind 127.0.0.1 -d .web/publish/wwwroot
 ```
 
-It is working when you can open the page, press Play and start a skirmish. Game errors appear in the browser console. Settings go in the URL, e.g. `?Debug.PerfText=True` shows the frame rate.
+Always the AOT build: a non-AOT publish after an AOT one reuses stale files and crashes at start. It is working when you can open the page, press Play and start Watch from the battle page. Headless test drivers: `tools/historia/test/README.md`. Game errors appear in the browser console. Settings go in the URL, e.g. `?Debug.PerfText=True` shows the frame rate.
 
 ## AWS
 
@@ -60,5 +93,5 @@ It is done when it prints `Live at`: by then it has checked that the site serves
 
 ## Not done yet
 
-- Big battles, sound and saved games are untested in the browser.
+- Sound and saved games are untested in the browser.
 - The lobby's time limit option logs `Unknown variable: $minutes` in the browser.
