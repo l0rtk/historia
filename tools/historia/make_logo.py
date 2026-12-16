@@ -105,3 +105,26 @@ def reskin():
 
 
 reskin()
+
+
+def packaging():
+    """Installer and desktop icons for the ra mod."""
+    for size in (16, 24, 32, 48, 64, 128, 256, 512, 1024):
+        icon(size).save(f"packaging/artwork/ra_{size}x{size}.png")
+    points = []
+    for k in range(8):
+        a = -math.pi / 2 + k * math.pi / 4
+        r = 46 if k % 2 == 0 else 24
+        points.append((50 + math.cos(a) * r, 50 + math.sin(a) * r))
+        b = a + math.pi / 8
+        points.append((50 + math.cos(b) * 7, 50 + math.sin(b) * 7))
+    path = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    open("packaging/artwork/ra_scalable.svg", "w").write(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+        '<circle cx="50" cy="50" r="49" fill="#1c2226"/>'
+        '<circle cx="50" cy="50" r="42" fill="none" stroke="#c9a45c" stroke-width="2.5"/>'
+        f'<polygon points="{path}" fill="#c9a45c" stroke="#101315" stroke-width="1"/>'
+        '<circle cx="50" cy="50" r="3" fill="#101315"/></svg>\n')
+
+
+packaging()

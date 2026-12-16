@@ -1,3 +1,17 @@
+# Historia
+
+History you can watch and play. Pick a real battle, then either watch two script-driven armies fight it on the real calendar, the way it happened, or take command of one side and see if you can change the result. Made for school students, in Georgian and English, and it runs in a browser.
+
+The first battle is Stalingrad, 17 July 1942 to 2 February 1943.
+
+- What it is and how it should behave: [docs/stalingrad-spec.md](docs/stalingrad-spec.md)
+- The history behind it, with sources: [reports/Stalingrad battle game accuracy.md](reports/Stalingrad%20battle%20game%20accuracy.md)
+- How the code is laid out, how to build and deploy: [AGENTS.md](AGENTS.md)
+
+Historia is a fork of OpenRA and uses the art of Red Alert. Everything below is OpenRA's own README.
+
+---
+
 # OpenRA
 
 A Libre/Free Real Time Strategy game engine supporting early Westwood classics.
