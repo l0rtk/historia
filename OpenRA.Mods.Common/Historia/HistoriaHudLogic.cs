@@ -39,19 +39,28 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			panel.Get<LabelWidget>("CHAPTER").GetText = () => bridge.Get("title");
 
 			Wrapped(panel.Get<LabelWidget>("CAPTION"), () => bridge.Get("caption"));
-			for (var i = 1; i <= 4; i++)
+
+			// The newest event may take two lines; older ones are cut to fit one
+			Wrapped(panel.Get<LabelWidget>("EVENT1"), () => bridge.Get("event1"));
+			for (var i = 2; i <= 4; i++)
 			{
 				var key = "event" + i;
-				panel.Get<LabelWidget>("EVENT" + i).GetText = () => bridge.Get(key);
+				Fitted(panel.Get<LabelWidget>("EVENT" + i), () => bridge.Get(key), true);
 			}
 
 			var hint = widget.Get<LabelWidget>("HINT");
 			hint.IsVisible = () => bridge.Get("hint").Length > 0;
 			hint.GetText = () => bridge.Get("hint");
 
-			// Only someone watching gets the controls: a player's game runs at one speed and cannot jump
+			// Pause and speed are for everyone: a local game belongs to whoever sits at it.
+			// Chapters and the automatic camera only make sense for someone watching.
 			var controls = widget.Get("CONTROLS");
-			controls.IsVisible = () => world.LocalPlayer == null && bridge.Get("mode") == "watch";
+			var watchControls = widget.Get("WATCH_CONTROLS");
+			var watching = world.LocalPlayer == null;
+			controls.IsVisible = () => bridge.Get("mode").Length > 0;
+			watchControls.IsVisible = () => watching && bridge.Get("mode") == "watch";
+			if (!watching)
+				controls.Bounds.X = (Game.Renderer.Resolution.Width - controls.Bounds.Width) / 2;
 
 			var pauseText = FluentProvider.GetMessage(Pause);
 			var resumeText = FluentProvider.GetMessage(Resume);
@@ -59,7 +68,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			pause.GetText = () => world.Paused ? resumeText : pauseText;
 			pause.OnClick = () => world.SetPauseState(!world.Paused);
 
-			foreach (var (id, timestep) in new[] { ("SPEED_SLOW", world.Timestep * 2), ("SPEED_NORMAL", 0), ("SPEED_FAST", world.Timestep / 2) })
+			foreach (var (id, timestep) in new[] { ("SPEED_SLOW", world.Timestep * 2), ("SPEED_NORMAL", 0), ("SPEED_FAST", world.Timestep / 2), ("SPEED_FASTEST", world.Timestep / 4) })
 			{
 				var button = controls.Get<ButtonWidget>(id);
 				button.IsHighlighted = () => world.TimestepOverride == timestep;
@@ -70,7 +79,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			for (var i = 1; i <= 5; i++)
 			{
 				var chapter = i.ToStringInvariant();
-				var button = controls.Get<ButtonWidget>("CHAPTER_" + chapter);
+				var button = watchControls.Get<ButtonWidget>("CHAPTER_" + chapter);
 				button.GetText = () => chapter;
 				button.IsHighlighted = () => bridge.Get("chapter") == chapter;
 				button.GetColor = () => bridge.Get("chapter") == chapter ? HistoriaMenuLogic.Selected : button.TextColor;
@@ -85,7 +94,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				};
 			}
 
-			var camera = controls.Get<ButtonWidget>("CAMERA_BUTTON");
+			var camera = watchControls.Get<ButtonWidget>("CAMERA_BUTTON");
 			camera.IsHighlighted = () => bridge.AutoCamera;
 			camera.GetColor = () => bridge.AutoCamera ? HistoriaMenuLogic.Selected : camera.TextColor;
 			camera.OnClick = () =>
@@ -99,19 +108,26 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 		static void Wrapped(LabelWidget label, System.Func<string> text)
 		{
+			Fitted(label, text, false);
+		}
+
+		static void Fitted(LabelWidget label, System.Func<string> text, bool oneLine)
+		{
 			var font = Game.Renderer.Fonts[label.Font];
 			string raw = null;
-			string wrapped = "";
+			var fitted = "";
 			label.GetText = () =>
 			{
 				var current = text();
 				if (current != raw)
 				{
 					raw = current;
-					wrapped = WidgetUtils.WrapText(current, label.Bounds.Width, font);
+					fitted = oneLine
+						? WidgetUtils.TruncateText(current, label.Bounds.Width, font)
+						: WidgetUtils.WrapText(current, label.Bounds.Width, font);
 				}
 
-				return wrapped;
+				return fitted;
 			};
 		}
 	}

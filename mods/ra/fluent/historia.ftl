@@ -19,4 +19,5 @@ button-historia-resume = Resume
 button-historia-speed-slow = ½×
 button-historia-speed-normal = 1×
 button-historia-speed-fast = 2×
+button-historia-speed-fastest = 4×
 button-historia-camera = Follow the battle

@@ -56,6 +56,9 @@ namespace OpenRA.Mods.Common.Scripting
 			bridge?.PanCamera(position, jump);
 		}
 
+		[Desc("True when the map is running behind the menu.")]
+		public bool Shellmap => Context.World.Type == WorldType.Shellmap;
+
 		[Desc("Writes a line to the debug log (the browser console in the web build).")]
 		public void Log(string text)
 		{

@@ -324,10 +324,11 @@ SpawnUnit = function(group, cell)
 	return actor
 end
 
+-- A unit made this tick joins the world at the end of the tick, so "in the world" is no test of being alive
 Alive = function(group)
 	local alive = { }
 	for _, a in ipairs(group.Actors) do
-		if not a.IsDead and a.IsInWorld then
+		if not a.IsDead then
 			alive[#alive + 1] = a
 		end
 	end
@@ -420,7 +421,7 @@ end
 ResetGroups = function()
 	for _, group in ipairs(Groups) do
 		for _, a in ipairs(group.Actors or { }) do
-			if not a.IsDead and a.IsInWorld then
+			if not a.IsDead then
 				a.Destroy()
 			end
 		end
@@ -501,7 +502,7 @@ RingClosed = function()
 		return Day >= 129
 	end
 	local held, total = Holds("USSR", "Ring")
-	return held == total and Day >= 100
+	return held == total and Day >= 60
 end
 
 -- Cut off from supply, German units in the pocket slowly starve; airfields that still work slow that down.
@@ -739,6 +740,9 @@ Tick = function()
 
 	if Day >= LastDay + 0.4 and Mode == "watch" then
 		Ended = true
+		Day = LastDay
+		SetLandmarks()
+		Panel(false)
 		Report("battle ends")
 		Historia.Set("caption", UserInterface.GetFluentMessage("ending-history"))
 	end
@@ -755,28 +759,40 @@ Judge = function()
 	local sovietBank = Holds("USSR", "Bank")
 	local closed = RingClosed()
 
-	local inPocket, escaped = 0, 0
-	for _, group in ipairs(Groups) do
-		if group.Owner == "Germany" and group.Id ~= "lvii" and group.Id ~= "chir" and group.Id ~= "48pz" then
-			for _, a in ipairs(group.Actors) do
-				if not a.IsDead and a.IsInWorld then
+	-- The moment the ring closes, the German units inside it are trapped. From then on the battle is about them.
+	if closed and Trapped == nil then
+		Trapped = { }
+		for _, group in ipairs(Groups) do
+			if group.Owner == "Germany" then
+				for _, a in ipairs(Alive(group)) do
 					if InPocket(a.Location) then
-						inPocket = inPocket + 1
-					elseif a.Location.X < 72 then
-						escaped = escaped + 1
+						Trapped[#Trapped + 1] = a
 					end
 				end
 			end
 		end
+		Report("ring closed, " .. #Trapped .. " trapped")
 	end
 
+	local inside, escaped = 0, 0
+	for _, a in ipairs(Trapped or { }) do
+		if not a.IsDead and a.IsInWorld then
+			if a.Location.X < Pocket[1] - 8 then
+				escaped = escaped + 1
+			else
+				inside = inside + 1
+			end
+		end
+	end
+
+	local breakout = Trapped ~= nil and math.max(4, math.floor(#Trapped * 0.3))
 	local germanWins, sovietWins = false, false
 	if Day < 125 and bank == bankTotal and sovietBank == 0 then
 		germanWins = true -- the whole river bank fell before the counter-offensive
-	elseif closed and inPocket == 0 and escaped < 10 then
-		sovietWins = true -- the pocket is destroyed
-	elseif closed and escaped >= 10 then
+	elseif Trapped ~= nil and #Trapped >= 5 and escaped >= breakout then
 		germanWins = true -- the army broke out
+	elseif Trapped ~= nil and #Trapped >= 5 and inside == 0 then
+		sovietWins = true -- the pocket is destroyed
 	elseif Day >= LastDay then
 		sovietWins = closed
 		germanWins = not closed
@@ -787,6 +803,7 @@ Judge = function()
 	end
 
 	Decided = true
+	Report(germanWins and "germany wins" or "ussr wins")
 	local humanWins = (Human == USSR and sovietWins) or (Human == Germany and germanWins)
 	Historia.Set("caption", UserInterface.GetFluentMessage(humanWins and "ending-won" or "ending-lost") .. "\n\n" .. UserInterface.GetFluentMessage("ending-history"))
 	if humanWins then
@@ -817,9 +834,12 @@ WorldLoaded = function()
 	Neutral = Player.GetPlayer("Neutral")
 	Owners = { USSR = USSR, Germany = Germany, Romania = Romania, con = Neutral }
 
-	-- The menu background has no lobby, so no options
-	Mode = Map.LobbyOptionOrDefault("mode", "shell")
+	-- Behind the menu there is no lobby, so the options hold their defaults
+	Mode = Map.LobbyOptionOrDefault("mode", "watch")
 	Difficulty = Map.LobbyOptionOrDefault("difficulty", "easy")
+	if Historia.Shellmap then
+		Mode = "shell"
+	end
 	Watching = Mode ~= "play"
 	Historia.Set("mode", Mode)
 
