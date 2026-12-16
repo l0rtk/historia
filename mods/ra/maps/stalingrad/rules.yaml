@@ -1,4 +1,7 @@
 Player:
+	# Leave the closing text on screen for a while before the end-of-game menu covers it
+	MissionObjectives:
+		GameOverDelay: 12000
 	DummyBot@scripted:
 		Name: bot-historia-scripted.name
 		Type: scripted
