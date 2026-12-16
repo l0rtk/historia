@@ -198,6 +198,20 @@ namespace OpenRA.Mods.Common.Traits
 				battles.RemoveRange(info.MaxBattles, battles.Count - info.MaxBattles);
 		}
 
+		/// <summary>The field at the centre of a half-square, blended from the four squares around it.</summary>
+		float Blend(int halfColumn, int halfRow)
+		{
+			var u = Math.Clamp(halfColumn / 2f - 0.25f, 0, columns - 1.001f);
+			var v = Math.Clamp(halfRow / 2f - 0.25f, 0, rows - 1.001f);
+			var i = (int)u;
+			var j = (int)v;
+			var fx = u - i;
+			var fy = v - j;
+			var upper = field[j * columns + i] * (1 - fx) + field[j * columns + i + 1] * fx;
+			var lower = field[(j + 1) * columns + i] * (1 - fx) + field[(j + 1) * columns + i + 1] * fx;
+			return upper * (1 - fy) + lower * fy;
+		}
+
 		void IRenderAboveWorld.RenderAboveWorld(Actor self, WorldRenderer wr)
 		{
 			if (!Visible || !hasField)
@@ -214,21 +228,25 @@ namespace OpenRA.Mods.Common.Traits
 			var bottom = Math.Min(rows - 1, bottomRight.Y / blockHeight + 1);
 			var renderer = Game.Renderer.WorldRgbaColorRenderer;
 
-			// The tint: one rectangle for each run of squares held by the same side
-			for (var j = top; j <= bottom; j++)
+			// The tint: drawn at half-square steps from the blended field so that its edge follows the line,
+			// one rectangle for each run held by the same side
+			var halfWidth = blockWidth / 2f;
+			var halfHeight = blockHeight / 2f;
+			for (var j = top * 2; j <= bottom * 2 + 1; j++)
 			{
-				var start = left;
-				while (start <= right)
+				var start = left * 2;
+				var last = right * 2 + 1;
+				while (start <= last)
 				{
-					var side = Math.Sign(field[j * columns + start]);
+					var side = Math.Sign(Blend(start, j));
 					var end = start;
-					while (end < right && Math.Sign(field[j * columns + end + 1]) == side)
+					while (end < last && Math.Sign(Blend(end + 1, j)) == side)
 						end++;
 
 					if (side != 0)
 						renderer.FillRect(
-							new Vector3(start * blockWidth, j * blockHeight, 0),
-							new Vector3((end + 1) * blockWidth, (j + 1) * blockHeight, 0),
+							new Vector3(start * halfWidth, j * halfHeight, 0),
+							new Vector3((end + 1) * halfWidth, (j + 1) * halfHeight, 0),
 							side > 0 ? info.EastColor : info.WestColor);
 
 					start = end + 1;
