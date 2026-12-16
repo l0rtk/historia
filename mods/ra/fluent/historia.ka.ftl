@@ -30,6 +30,7 @@ menu-ingame =
     .restart = თავიდან დაწყება
     .settings = პარამეტრები
     .resume = გაგრძელება
+    .return-to-map = რუკაზე დაბრუნება
 dialog-leave-mission =
     .title = ბრძოლის დატოვება
     .prompt = დატოვებ ამ ბრძოლას და დაბრუნდები მენიუში?

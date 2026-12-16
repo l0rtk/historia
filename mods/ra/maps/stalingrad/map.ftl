@@ -74,8 +74,8 @@ group-2g = 2nd Guards Army
 reinforcements-arrived = Reinforcements: { $group }
 
 ## Play
-objective-ussr = Hold the bank of the Volga until November. Then close the ring at Kalach and Sovetsky and destroy the surrounded army.
-objective-germany = Take the whole bank of the Volga before 19 November. If you are surrounded, break out to the west.
+objective-ussr = Hold the Volga bank, then close the ring at Kalach and Sovetsky.
+objective-germany = Take the whole Volga bank before 19 November, or break out if surrounded.
 hint-ussr-1 = Fall back to the city in good order. Do not lose your army in the open steppe.
 hint-ussr-2 = Hold the river bank. Every landmark you keep is a foothold.
 hint-ussr-3 = Stay close to the enemy in the ruins and hold the factories.
@@ -88,7 +88,7 @@ hint-germany-4 = Your flanks are breaking. Hold Kalach or pull back west.
 hint-germany-5 = Break out west while you still have fuel, or hold the airfields.
 tutorial-1 = Drag with the left mouse button to select units.
 tutorial-2 = Right-click on the ground to move them, or on an enemy to attack.
-tutorial-3 = Hold A and click to advance and fight anything on the way.
+tutorial-3 = Press A, then right-click: your units advance and fight anything on the way.
 tutorial-4 = Move the mouse to the edge of the screen, or click the small map, to look around.
 ending-won = You have won the battle.
 ending-lost = You have lost the battle.

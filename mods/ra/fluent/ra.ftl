@@ -3,7 +3,7 @@ mod-title = Historia
 mod-windowtitle = Historia
 
 ## LogoStripeLoadScreen
-loadscreen-loading = Filling Crates..., Charging Capacitors..., Reticulating Splines..., Planting Trees..., Building Bridges..., Aging Empires..., Compiling EVA..., Constructing Pylons..., Activating Skynet..., Splitting Atoms...
+loadscreen-loading = Unrolling the maps..., Checking the dates..., Reading the dispatches..., Marking the front line..., Winding the calendar...
 
 ## Tilesets
 tileset-desert = Desert
