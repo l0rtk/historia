@@ -186,8 +186,9 @@ def main():
         if not reserve(x, y, 2, 2, 0):
             return 0
         kind = rng.random()
-        if kind < 0.20:
-            add(rng.choice(["v02", "v03", "v04"]), x + 1, y + 1, name=f"C{len(actors)}")
+        if kind < 0.30:
+            # Now and then a church, a hospital or a works building instead of a house
+            add(rng.choice(["v02", "v03", "v04", "v02", "v03", "v04", "v01", "hosp", "bio"]), x + 1, y + 1, name=f"C{len(actors)}")
             return 1
         if kind < 0.85:
             for dx in (0, 1):

@@ -124,7 +124,7 @@ Actors:
 	C19: rushouse
 		Location: 140,48
 		Owner: Neutral
-	C20: v02
+	C20: v04
 		Location: 137,48
 		Owner: Neutral
 	C21: rushouse
@@ -139,155 +139,155 @@ Actors:
 	C24: rushouse
 		Location: 133,48
 		Owner: Neutral
-	C25: v04
+	C25: v03
 		Location: 130,48
 		Owner: Neutral
-	C26: v04
+	C26: rushouse
 		Location: 135,51
 		Owner: Neutral
 	C27: rushouse
-		Location: 132,51
+		Location: 136,51
 		Owner: Neutral
 	C28: rushouse
+		Location: 132,51
+		Owner: Neutral
+	C29: rushouse
 		Location: 133,51
 		Owner: Neutral
-	C29: v10
+	C30: v10
 		Location: 128,51
 		Owner: Neutral
-	C30: v10
+	C31: v10
 		Location: 128,52
 		Owner: Neutral
-	C31: v11
+	C32: v11
 		Location: 129,51
 		Owner: Neutral
-	C32: v11
+	C33: v11
 		Location: 129,52
 		Owner: Neutral
-	C33: v03
+	C34: v04
 		Location: 123,51
 		Owner: Neutral
-	C34: rushouse
+	C35: rushouse
 		Location: 135,54
 		Owner: Neutral
-	C35: rushouse
+	C36: rushouse
 		Location: 136,54
 		Owner: Neutral
-	C36: rushouse
+	C37: rushouse
 		Location: 125,54
 		Owner: Neutral
-	C37: rushouse
+	C38: rushouse
 		Location: 126,54
 		Owner: Neutral
-	C38: rushouse
+	C39: rushouse
 		Location: 123,54
 		Owner: Neutral
-	C39: rushouse
+	C40: rushouse
 		Location: 124,54
 		Owner: Neutral
-	C40: rushouse
+	C41: rushouse
 		Location: 121,54
 		Owner: Neutral
-	C41: rushouse
+	C42: rushouse
 		Location: 122,54
 		Owner: Neutral
-	C42: rushouse
+	C43: rushouse
 		Location: 118,54
 		Owner: Neutral
-	C43: rushouse
+	C44: rushouse
 		Location: 119,54
 		Owner: Neutral
-	C44: v10
+	C45: v10
 		Location: 116,54
 		Owner: Neutral
-	C45: v08
+	C46: v08
 		Location: 116,55
 		Owner: Neutral
-	C46: v08
+	C47: v08
 		Location: 117,54
 		Owner: Neutral
-	C47: v08
+	C48: v08
 		Location: 117,55
 		Owner: Neutral
-	C48: rushouse
+	C49: rushouse
 		Location: 114,54
 		Owner: Neutral
-	C49: rushouse
+	C50: rushouse
 		Location: 115,54
 		Owner: Neutral
-	C50: rushouse
+	C51: rushouse
 		Location: 111,54
 		Owner: Neutral
-	C51: rushouse
+	C52: rushouse
 		Location: 112,54
 		Owner: Neutral
-	C52: rushouse
+	C53: rushouse
 		Location: 109,54
 		Owner: Neutral
-	C53: rushouse
+	C54: rushouse
 		Location: 110,54
 		Owner: Neutral
-	C54: rushouse
+	C55: rushouse
 		Location: 132,57
 		Owner: Neutral
-	C55: rushouse
+	C56: rushouse
 		Location: 133,57
 		Owner: Neutral
-	C56: rushouse
+	C57: rushouse
 		Location: 130,57
 		Owner: Neutral
-	C57: rushouse
+	C58: rushouse
 		Location: 131,57
 		Owner: Neutral
-	C58: v09
+	C59: v09
 		Location: 123,57
 		Owner: Neutral
-	C59: v10
+	C60: v10
 		Location: 123,58
 		Owner: Neutral
-	C60: v11
+	C61: v11
 		Location: 124,57
 		Owner: Neutral
-	C61: v11
+	C62: v11
 		Location: 124,58
 		Owner: Neutral
-	C62: rushouse
+	C63: rushouse
 		Location: 121,57
 		Owner: Neutral
-	C63: rushouse
+	C64: rushouse
 		Location: 122,57
 		Owner: Neutral
-	C64: v03
+	C65: v04
 		Location: 118,57
 		Owner: Neutral
-	C65: rushouse
+	C66: rushouse
 		Location: 116,57
 		Owner: Neutral
-	C66: rushouse
+	C67: rushouse
 		Location: 117,57
 		Owner: Neutral
-	C67: rushouse
+	C68: rushouse
 		Location: 114,57
 		Owner: Neutral
-	C68: rushouse
+	C69: rushouse
 		Location: 115,57
 		Owner: Neutral
-	C69: rushouse
+	C70: rushouse
 		Location: 111,57
 		Owner: Neutral
-	C70: rushouse
+	C71: rushouse
 		Location: 112,57
 		Owner: Neutral
-	C71: v07
+	C72: v07
 		Location: 109,57
 		Owner: Neutral
-	C72: v06
+	C73: v06
 		Location: 109,58
 		Owner: Neutral
-	C73: rushouse
+	C74: v03
 		Location: 121,60
-		Owner: Neutral
-	C74: rushouse
-		Location: 122,60
 		Owner: Neutral
 	C75: rushouse
 		Location: 118,60
@@ -295,1343 +295,1247 @@ Actors:
 	C76: rushouse
 		Location: 119,60
 		Owner: Neutral
-	C77: rushouse
+	C77: v02
 		Location: 116,60
 		Owner: Neutral
-	C78: rushouse
-		Location: 117,60
-		Owner: Neutral
-	C79: rushouse
+	C78: v07
 		Location: 114,60
 		Owner: Neutral
-	C80: rushouse
-		Location: 115,60
+	C79: v06
+		Location: 114,61
 		Owner: Neutral
-	C81: v07
+	C80: v03
 		Location: 111,60
 		Owner: Neutral
-	C82: v06
-		Location: 111,61
-		Owner: Neutral
-	C83: v02
+	C81: bio
 		Location: 109,60
 		Owner: Neutral
-	C84: v07
+	C82: hosp
 		Location: 107,60
 		Owner: Neutral
-	C85: v07
-		Location: 107,61
-		Owner: Neutral
-	C86: rushouse
-		Location: 104,60
-		Owner: Neutral
-	C87: rushouse
-		Location: 105,60
-		Owner: Neutral
-	C88: rushouse
+	C83: rushouse
 		Location: 128,63
 		Owner: Neutral
-	C89: rushouse
+	C84: rushouse
 		Location: 129,63
 		Owner: Neutral
-	C90: v03
+	C85: v06
 		Location: 118,63
 		Owner: Neutral
-	C91: v06
+	C86: v05
+		Location: 118,64
+		Owner: Neutral
+	C87: rushouse
 		Location: 116,63
 		Owner: Neutral
-	C92: v05
-		Location: 116,64
+	C88: rushouse
+		Location: 117,63
 		Owner: Neutral
-	C93: rushouse
+	C89: v05
 		Location: 114,63
 		Owner: Neutral
-	C94: rushouse
-		Location: 115,63
+	C90: v05
+		Location: 114,64
 		Owner: Neutral
-	C95: v05
+	C91: rushouse
 		Location: 111,63
 		Owner: Neutral
-	C96: v05
-		Location: 111,64
+	C92: rushouse
+		Location: 112,63
 		Owner: Neutral
-	C97: rushouse
+	C93: bio
 		Location: 109,63
 		Owner: Neutral
-	C98: rushouse
-		Location: 110,63
-		Owner: Neutral
-	C99: v04
+	C94: v03
 		Location: 107,63
 		Owner: Neutral
-	C100: rushouse
+	C95: v07
 		Location: 123,66
 		Owner: Neutral
-	C101: rushouse
-		Location: 124,66
+	C96: v06
+		Location: 123,67
 		Owner: Neutral
-	C102: rushouse
+	C97: rushouse
 		Location: 118,66
 		Owner: Neutral
-	C103: rushouse
+	C98: rushouse
 		Location: 119,66
 		Owner: Neutral
-	C104: rushouse
+	C99: v02
 		Location: 116,66
 		Owner: Neutral
-	C105: rushouse
-		Location: 117,66
-		Owner: Neutral
-	C106: rushouse
+	C100: v03
 		Location: 114,66
 		Owner: Neutral
-	C107: rushouse
-		Location: 115,66
-		Owner: Neutral
-	C108: rushouse
+	C101: rushouse
 		Location: 111,66
 		Owner: Neutral
-	C109: rushouse
+	C102: rushouse
 		Location: 112,66
 		Owner: Neutral
-	C110: v04
+	C103: v06
 		Location: 109,66
 		Owner: Neutral
-	C111: rushouse
+	C104: v05
+		Location: 109,67
+		Owner: Neutral
+	C105: rushouse
 		Location: 107,66
 		Owner: Neutral
-	C112: rushouse
+	C106: rushouse
 		Location: 108,66
 		Owner: Neutral
-	C113: v11
+	C107: rushouse
 		Location: 104,66
 		Owner: Neutral
-	C114: v11
-		Location: 104,67
-		Owner: Neutral
-	C115: v08
+	C108: rushouse
 		Location: 105,66
 		Owner: Neutral
-	C116: v10
-		Location: 105,67
-		Owner: Neutral
-	C117: rushouse
-		Location: 100,66
-		Owner: Neutral
-	C118: rushouse
-		Location: 101,66
-		Owner: Neutral
-	C119: rushouse
+	C109: v05
 		Location: 125,69
 		Owner: Neutral
-	C120: rushouse
-		Location: 126,69
+	C110: v05
+		Location: 125,70
 		Owner: Neutral
-	C121: rushouse
+	C111: rushouse
 		Location: 118,69
 		Owner: Neutral
-	C122: rushouse
+	C112: rushouse
 		Location: 119,69
 		Owner: Neutral
-	C123: rushouse
+	C113: v03
 		Location: 116,69
 		Owner: Neutral
-	C124: rushouse
-		Location: 117,69
-		Owner: Neutral
-	C125: rushouse
-		Location: 114,69
-		Owner: Neutral
-	C126: rushouse
-		Location: 115,69
-		Owner: Neutral
-	C127: v11
+	C114: v03
 		Location: 111,69
 		Owner: Neutral
-	C128: v09
-		Location: 111,70
+	C115: rushouse
+		Location: 109,69
 		Owner: Neutral
-	C129: v09
-		Location: 112,69
+	C116: rushouse
+		Location: 110,69
 		Owner: Neutral
-	C130: v10
-		Location: 112,70
-		Owner: Neutral
-	C131: rushouse
-		Location: 97,69
-		Owner: Neutral
-	C132: rushouse
-		Location: 98,69
-		Owner: Neutral
-	C133: v06
+	C117: rushouse
 		Location: 118,72
 		Owner: Neutral
-	C134: v05
-		Location: 118,73
+	C118: rushouse
+		Location: 119,72
 		Owner: Neutral
-	C135: rushouse
+	C119: rushouse
 		Location: 116,72
 		Owner: Neutral
-	C136: rushouse
+	C120: rushouse
 		Location: 117,72
 		Owner: Neutral
-	C137: v06
+	C121: rushouse
 		Location: 114,72
 		Owner: Neutral
-	C138: v07
-		Location: 114,73
+	C122: rushouse
+		Location: 115,72
 		Owner: Neutral
-	C139: v06
+	C123: v02
 		Location: 111,72
 		Owner: Neutral
-	C140: v05
-		Location: 111,73
-		Owner: Neutral
-	C141: rushouse
+	C124: rushouse
 		Location: 109,72
 		Owner: Neutral
-	C142: rushouse
+	C125: rushouse
 		Location: 110,72
 		Owner: Neutral
-	C143: rushouse
+	C126: rushouse
 		Location: 107,72
 		Owner: Neutral
-	C144: rushouse
+	C127: rushouse
 		Location: 108,72
 		Owner: Neutral
-	C145: rushouse
+	C128: v10
 		Location: 104,72
 		Owner: Neutral
-	C146: rushouse
+	C129: v10
+		Location: 104,73
+		Owner: Neutral
+	C130: v11
 		Location: 105,72
 		Owner: Neutral
-	C147: rushouse
+	C131: v11
+		Location: 105,73
+		Owner: Neutral
+	C132: rushouse
+		Location: 102,72
+		Owner: Neutral
+	C133: rushouse
+		Location: 103,72
+		Owner: Neutral
+	C134: rushouse
 		Location: 100,72
 		Owner: Neutral
-	C148: rushouse
+	C135: rushouse
 		Location: 101,72
 		Owner: Neutral
-	C149: rushouse
+	C136: rushouse
 		Location: 123,75
 		Owner: Neutral
-	C150: rushouse
+	C137: rushouse
 		Location: 124,75
 		Owner: Neutral
-	C151: rushouse
+	C138: v04
 		Location: 121,75
 		Owner: Neutral
-	C152: rushouse
-		Location: 122,75
-		Owner: Neutral
-	C153: rushouse
+	C139: rushouse
 		Location: 118,78
 		Owner: Neutral
-	C154: rushouse
+	C140: rushouse
 		Location: 119,78
 		Owner: Neutral
-	C155: rushouse
+	C141: rushouse
 		Location: 111,78
 		Owner: Neutral
-	C156: rushouse
+	C142: rushouse
 		Location: 112,78
 		Owner: Neutral
-	C157: v11
+	C143: rushouse
 		Location: 109,78
 		Owner: Neutral
-	C158: v10
-		Location: 109,79
-		Owner: Neutral
-	C159: v11
+	C144: rushouse
 		Location: 110,78
 		Owner: Neutral
-	C160: v08
-		Location: 110,79
-		Owner: Neutral
-	C161: rushouse
+	C145: v05
 		Location: 107,78
 		Owner: Neutral
-	C162: rushouse
-		Location: 108,78
+	C146: v05
+		Location: 107,79
 		Owner: Neutral
-	C163: rushouse
+	C147: rushouse
 		Location: 104,78
 		Owner: Neutral
-	C164: rushouse
+	C148: rushouse
 		Location: 105,78
 		Owner: Neutral
-	C165: v05
+	C149: rushouse
 		Location: 102,78
 		Owner: Neutral
-	C166: v05
-		Location: 102,79
+	C150: rushouse
+		Location: 103,78
 		Owner: Neutral
-	C167: rushouse
+	C151: rushouse
 		Location: 100,78
 		Owner: Neutral
-	C168: rushouse
+	C152: rushouse
 		Location: 101,78
 		Owner: Neutral
-	C169: rushouse
+	C153: rushouse
 		Location: 118,81
 		Owner: Neutral
-	C170: rushouse
+	C154: rushouse
 		Location: 119,81
 		Owner: Neutral
-	C171: rushouse
+	C155: rushouse
+		Location: 114,81
+		Owner: Neutral
+	C156: rushouse
+		Location: 115,81
+		Owner: Neutral
+	C157: v02
 		Location: 107,81
 		Owner: Neutral
-	C172: rushouse
-		Location: 108,81
-		Owner: Neutral
-	C173: rushouse
+	C158: rushouse
 		Location: 104,81
 		Owner: Neutral
-	C174: rushouse
+	C159: rushouse
 		Location: 105,81
 		Owner: Neutral
-	C175: rushouse
+	C160: v04
 		Location: 102,81
 		Owner: Neutral
-	C176: rushouse
-		Location: 103,81
-		Owner: Neutral
-	C177: rushouse
+	C161: v03
 		Location: 100,81
 		Owner: Neutral
-	C178: rushouse
-		Location: 101,81
-		Owner: Neutral
-	C179: rushouse
+	C162: rushouse
 		Location: 116,84
 		Owner: Neutral
-	C180: rushouse
+	C163: rushouse
 		Location: 117,84
 		Owner: Neutral
-	C181: rushouse
+	C164: rushouse
 		Location: 114,84
 		Owner: Neutral
-	C182: rushouse
+	C165: rushouse
 		Location: 115,84
 		Owner: Neutral
-	C183: v08
+	C166: rushouse
 		Location: 102,84
 		Owner: Neutral
-	C184: v09
-		Location: 102,85
-		Owner: Neutral
-	C185: v11
+	C167: rushouse
 		Location: 103,84
 		Owner: Neutral
-	C186: v09
-		Location: 103,85
-		Owner: Neutral
-	C187: rushouse
+	C168: v03
 		Location: 100,84
 		Owner: Neutral
-	C188: rushouse
-		Location: 101,84
-		Owner: Neutral
-	C189: rushouse
+	C169: rushouse
 		Location: 97,84
 		Owner: Neutral
-	C190: rushouse
+	C170: rushouse
 		Location: 98,84
 		Owner: Neutral
-	C191: rushouse
+	C171: rushouse
 		Location: 95,84
 		Owner: Neutral
-	C192: rushouse
+	C172: rushouse
 		Location: 96,84
 		Owner: Neutral
-	C193: rushouse
-		Location: 88,84
+	C173: v03
+		Location: 93,84
 		Owner: Neutral
-	C194: rushouse
-		Location: 89,84
-		Owner: Neutral
-	C195: v02
+	C174: rushouse
 		Location: 107,87
 		Owner: Neutral
-	C196: v02
+	C175: rushouse
+		Location: 108,87
+		Owner: Neutral
+	C176: bio
 		Location: 100,87
 		Owner: Neutral
-	C197: v02
+	C177: v04
 		Location: 97,87
 		Owner: Neutral
-	C198: rushouse
+	C178: rushouse
 		Location: 95,87
 		Owner: Neutral
-	C199: rushouse
+	C179: rushouse
 		Location: 96,87
 		Owner: Neutral
-	C200: rushouse
+	C180: hosp
 		Location: 93,87
 		Owner: Neutral
-	C201: rushouse
-		Location: 94,87
-		Owner: Neutral
-	C202: rushouse
+	C181: v03
 		Location: 90,87
 		Owner: Neutral
-	C203: rushouse
-		Location: 91,87
+	C182: rushouse
+		Location: 88,87
 		Owner: Neutral
-	C204: v04
+	C183: rushouse
+		Location: 89,87
+		Owner: Neutral
+	C184: v01
 		Location: 86,87
 		Owner: Neutral
-	C205: rushouse
+	C185: bio
 		Location: 107,90
 		Owner: Neutral
-	C206: rushouse
-		Location: 108,90
-		Owner: Neutral
-	C207: rushouse
+	C186: rushouse
 		Location: 104,90
 		Owner: Neutral
-	C208: rushouse
+	C187: rushouse
 		Location: 105,90
 		Owner: Neutral
-	C209: rushouse
+	C188: hosp
 		Location: 97,90
 		Owner: Neutral
-	C210: rushouse
-		Location: 98,90
-		Owner: Neutral
-	C211: rushouse
+	C189: rushouse
 		Location: 95,90
 		Owner: Neutral
-	C212: rushouse
+	C190: rushouse
 		Location: 96,90
 		Owner: Neutral
-	C213: rushouse
+	C191: v11
 		Location: 93,90
 		Owner: Neutral
-	C214: rushouse
+	C192: v08
+		Location: 93,91
+		Owner: Neutral
+	C193: v10
 		Location: 94,90
 		Owner: Neutral
-	C215: rushouse
+	C194: v08
+		Location: 94,91
+		Owner: Neutral
+	C195: v03
 		Location: 90,90
 		Owner: Neutral
-	C216: rushouse
-		Location: 91,90
-		Owner: Neutral
-	C217: rushouse
+	C196: rushouse
 		Location: 88,90
 		Owner: Neutral
-	C218: rushouse
+	C197: rushouse
 		Location: 89,90
 		Owner: Neutral
-	C219: rushouse
+	C198: v02
 		Location: 86,90
 		Owner: Neutral
-	C220: rushouse
-		Location: 87,90
-		Owner: Neutral
-	C221: rushouse
+	C199: rushouse
 		Location: 83,90
 		Owner: Neutral
-	C222: rushouse
+	C200: rushouse
 		Location: 84,90
 		Owner: Neutral
-	C223: rushouse
+	C201: rushouse
 		Location: 104,93
 		Owner: Neutral
-	C224: rushouse
+	C202: rushouse
 		Location: 105,93
 		Owner: Neutral
-	C225: v08
+	C203: rushouse
 		Location: 102,93
 		Owner: Neutral
-	C226: v09
-		Location: 102,94
-		Owner: Neutral
-	C227: v10
+	C204: rushouse
 		Location: 103,93
 		Owner: Neutral
-	C228: v11
-		Location: 103,94
-		Owner: Neutral
-	C229: rushouse
+	C205: v05
 		Location: 97,93
 		Owner: Neutral
-	C230: rushouse
-		Location: 98,93
+	C206: v07
+		Location: 97,94
 		Owner: Neutral
-	C231: rushouse
+	C207: v09
 		Location: 95,93
 		Owner: Neutral
-	C232: rushouse
+	C208: v11
+		Location: 95,94
+		Owner: Neutral
+	C209: v09
 		Location: 96,93
 		Owner: Neutral
-	C233: rushouse
+	C210: v10
+		Location: 96,94
+		Owner: Neutral
+	C211: rushouse
 		Location: 93,93
 		Owner: Neutral
-	C234: rushouse
+	C212: rushouse
 		Location: 94,93
 		Owner: Neutral
-	C235: rushouse
+	C213: rushouse
 		Location: 90,93
 		Owner: Neutral
-	C236: rushouse
+	C214: rushouse
 		Location: 91,93
 		Owner: Neutral
-	C237: rushouse
+	C215: v04
 		Location: 88,93
 		Owner: Neutral
-	C238: rushouse
-		Location: 89,93
-		Owner: Neutral
-	C239: rushouse
+	C216: rushouse
 		Location: 86,93
 		Owner: Neutral
-	C240: rushouse
+	C217: rushouse
 		Location: 87,93
 		Owner: Neutral
-	C241: rushouse
+	C218: v04
 		Location: 83,93
 		Owner: Neutral
-	C242: rushouse
-		Location: 84,93
-		Owner: Neutral
-	C243: v09
+	C219: bio
 		Location: 104,96
 		Owner: Neutral
-	C244: v11
-		Location: 104,97
-		Owner: Neutral
-	C245: v09
-		Location: 105,96
-		Owner: Neutral
-	C246: v10
-		Location: 105,97
-		Owner: Neutral
-	C247: rushouse
+	C220: rushouse
 		Location: 102,96
 		Owner: Neutral
-	C248: rushouse
+	C221: rushouse
 		Location: 103,96
 		Owner: Neutral
-	C249: v02
+	C222: rushouse
 		Location: 95,96
 		Owner: Neutral
-	C250: rushouse
+	C223: rushouse
+		Location: 96,96
+		Owner: Neutral
+	C224: v02
 		Location: 90,96
 		Owner: Neutral
-	C251: rushouse
-		Location: 91,96
-		Owner: Neutral
-	C252: rushouse
+	C225: v01
 		Location: 104,99
 		Owner: Neutral
-	C253: rushouse
-		Location: 105,99
-		Owner: Neutral
-	C254: v04
+	C226: rushouse
 		Location: 102,99
 		Owner: Neutral
-	C255: rushouse
+	C227: rushouse
+		Location: 103,99
+		Owner: Neutral
+	C228: bio
 		Location: 100,99
 		Owner: Neutral
-	C256: rushouse
-		Location: 101,99
-		Owner: Neutral
-	C257: rushouse
+	C229: v07
 		Location: 93,99
 		Owner: Neutral
-	C258: rushouse
-		Location: 94,99
+	C230: v07
+		Location: 93,100
 		Owner: Neutral
-	C259: rushouse
+	C231: rushouse
 		Location: 90,99
 		Owner: Neutral
-	C260: rushouse
+	C232: rushouse
 		Location: 91,99
 		Owner: Neutral
-	C261: rushouse
+	C233: v04
 		Location: 104,102
 		Owner: Neutral
-	C262: rushouse
-		Location: 105,102
-		Owner: Neutral
-	C263: rushouse
+	C234: rushouse
 		Location: 102,102
 		Owner: Neutral
-	C264: rushouse
+	C235: rushouse
 		Location: 103,102
 		Owner: Neutral
-	C265: v05
+	C236: v04
 		Location: 100,102
 		Owner: Neutral
-	C266: v05
-		Location: 100,103
-		Owner: Neutral
-	C267: v06
+	C237: v01
 		Location: 97,102
 		Owner: Neutral
-	C268: v06
-		Location: 97,103
-		Owner: Neutral
-	C269: rushouse
-		Location: 90,102
-		Owner: Neutral
-	C270: rushouse
-		Location: 91,102
-		Owner: Neutral
-	C271: rushouse
+	C238: v03
 		Location: 104,105
 		Owner: Neutral
-	C272: rushouse
-		Location: 105,105
-		Owner: Neutral
-	C273: rushouse
-		Location: 102,105
-		Owner: Neutral
-	C274: rushouse
-		Location: 103,105
-		Owner: Neutral
-	C275: v02
+	C239: rushouse
 		Location: 100,105
 		Owner: Neutral
-	C276: rushouse
+	C240: rushouse
+		Location: 101,105
+		Owner: Neutral
+	C241: rushouse
 		Location: 95,105
 		Owner: Neutral
-	C277: rushouse
+	C242: rushouse
 		Location: 96,105
 		Owner: Neutral
-	C278: v03
+	C243: rushouse
+		Location: 90,105
+		Owner: Neutral
+	C244: rushouse
+		Location: 91,105
+		Owner: Neutral
+	C245: rushouse
 		Location: 104,108
 		Owner: Neutral
-	C279: rushouse
+	C246: rushouse
+		Location: 105,108
+		Owner: Neutral
+	C247: v04
 		Location: 102,108
 		Owner: Neutral
-	C280: rushouse
-		Location: 103,108
-		Owner: Neutral
-	C281: rushouse
+	C248: bio
 		Location: 100,108
 		Owner: Neutral
-	C282: rushouse
-		Location: 101,108
-		Owner: Neutral
-	C283: v07
+	C249: bio
 		Location: 97,108
 		Owner: Neutral
-	C284: v07
-		Location: 97,109
-		Owner: Neutral
-	C285: v03
+	C250: v07
 		Location: 95,108
 		Owner: Neutral
-	C286: rushouse
+	C251: v05
+		Location: 95,109
+		Owner: Neutral
+	C252: rushouse
 		Location: 93,108
 		Owner: Neutral
-	C287: rushouse
+	C253: rushouse
 		Location: 94,108
 		Owner: Neutral
-	C288: rushouse
-		Location: 90,108
+	C254: v02
+		Location: 88,108
 		Owner: Neutral
-	C289: rushouse
-		Location: 91,108
-		Owner: Neutral
-	C290: rushouse
+	C255: v09
 		Location: 102,111
 		Owner: Neutral
-	C291: rushouse
+	C256: v08
+		Location: 102,112
+		Owner: Neutral
+	C257: v11
 		Location: 103,111
 		Owner: Neutral
-	C292: v02
+	C258: v11
+		Location: 103,112
+		Owner: Neutral
+	C259: rushouse
 		Location: 100,111
 		Owner: Neutral
-	C293: v04
+	C260: rushouse
+		Location: 101,111
+		Owner: Neutral
+	C261: rushouse
 		Location: 97,111
 		Owner: Neutral
-	C294: rushouse
+	C262: rushouse
+		Location: 98,111
+		Owner: Neutral
+	C263: v04
 		Location: 95,111
 		Owner: Neutral
-	C295: rushouse
-		Location: 96,111
+	C264: rushouse
+		Location: 93,111
 		Owner: Neutral
-	C296: rushouse
+	C265: rushouse
+		Location: 94,111
+		Owner: Neutral
+	C266: rushouse
 		Location: 104,114
 		Owner: Neutral
-	C297: rushouse
+	C267: rushouse
 		Location: 105,114
 		Owner: Neutral
-	C298: v03
+	C268: rushouse
 		Location: 97,114
 		Owner: Neutral
-	C299: v09
-		Location: 90,114
+	C269: rushouse
+		Location: 98,114
 		Owner: Neutral
-	C300: v08
-		Location: 90,115
+	C270: rushouse
+		Location: 102,48
 		Owner: Neutral
-	C301: v11
-		Location: 91,114
+	C271: rushouse
+		Location: 66,113
 		Owner: Neutral
-	C302: v11
-		Location: 91,115
-		Owner: Neutral
-	C303: v07
-		Location: 81,76
-		Owner: Neutral
-	C304: v04
-		Location: 63,102
-		Owner: Neutral
-	C305: v03
-		Location: 97,59
-		Owner: Neutral
-	C306: v03
-		Location: 84,83
-		Owner: Neutral
-	C307: v05
-		Location: 60,106
-		Owner: Neutral
-	C308: rushouse
-		Location: 87,77
-		Owner: Neutral
-	C309: v09
-		Location: 104,47
-		Owner: Neutral
-	C310: v08
-		Location: 102,50
-		Owner: Neutral
-	C311: rushouse
+	C272: rushouse
 		Location: 101,53
 		Owner: Neutral
-	C312: rushouse
+	C273: rushouse
 		Location: 72,101
 		Owner: Neutral
-	C313: v07
+	C274: v07
 		Location: 56,101
 		Owner: Neutral
-	C314: v03
-		Location: 68,101
+	C275: rushouse
+		Location: 82,82
 		Owner: Neutral
-	C315: v09
-		Location: 60,95
+	C276: v09
+		Location: 64,106
 		Owner: Neutral
-	C316: rushouse
-		Location: 100,60
+	C277: v07
+		Location: 99,60
 		Owner: Neutral
-	C317: v07
-		Location: 65,97
+	C278: v08
+		Location: 69,98
 		Owner: Neutral
-	C318: v10
-		Location: 71,104
+	C279: v02
+		Location: 69,101
 		Owner: Neutral
-	C319: v04
-		Location: 73,114
+	C280: v08
+		Location: 106,48
 		Owner: Neutral
-	C320: v08
-		Location: 98,63
+	C281: v06
+		Location: 74,95
 		Owner: Neutral
-	C321: rushouse
-		Location: 71,90
+	C282: v08
+		Location: 80,77
 		Owner: Neutral
-	C322: v08
-		Location: 71,95
+	C283: v11
+		Location: 84,72
 		Owner: Neutral
-	C323: v03
-		Location: 68,113
+	C284: v10
+		Location: 58,108
 		Owner: Neutral
-	C324: v02
-		Location: 74,97
+	C285: v10
+		Location: 88,82
 		Owner: Neutral
-	C325: rushouse
-		Location: 83,86
-		Owner: Neutral
-	C326: v09
-		Location: 74,104
-		Owner: Neutral
-	C327: rushouse
+	C286: v06
 		Location: 90,76
 		Owner: Neutral
-	C328: rushouse
-		Location: 68,98
+	C287: rushouse
+		Location: 70,90
 		Owner: Neutral
-	C329: v07
-		Location: 62,98
-		Owner: Neutral
-	C330: v05
-		Location: 83,72
-		Owner: Neutral
-	C331: v08
-		Location: 66,104
-		Owner: Neutral
-	C332: v05
-		Location: 65,109
-		Owner: Neutral
-	C333: v02
-		Location: 71,98
-		Owner: Neutral
-	C334: v03
-		Location: 89,71
-		Owner: Neutral
-	C335: rushouse
-		Location: 67,90
-		Owner: Neutral
-	C336: v10
-		Location: 65,112
-		Owner: Neutral
-	C337: v02
-		Location: 59,102
-		Owner: Neutral
-	C338: rushouse
-		Location: 76,90
-		Owner: Neutral
-	C339: v09
-		Location: 87,56
-		Owner: Neutral
-	C340: v09
-		Location: 84,77
-		Owner: Neutral
-	C341: v11
-		Location: 68,110
-		Owner: Neutral
-	C342: v04
-		Location: 62,113
-		Owner: Neutral
-	C343: v06
+	C288: v10
 		Location: 57,105
 		Owner: Neutral
-	C344: v08
-		Location: 101,47
+	C289: rushouse
+		Location: 61,100
 		Owner: Neutral
-	C345: v02
-		Location: 79,72
+	C290: v09
+		Location: 74,114
 		Owner: Neutral
-	C346: v10
-		Location: 110,45
+	C291: rushouse
+		Location: 83,86
 		Owner: Neutral
-	C347: v04
-		Location: 54,107
+	C292: v07
+		Location: 64,100
 		Owner: Neutral
-	C348: v07
-		Location: 53,98
+	C293: rushouse
+		Location: 62,110
 		Owner: Neutral
-	C349: v08
+	C294: v03
+		Location: 105,45
+		Owner: Neutral
+	C295: rushouse
+		Location: 83,76
+		Owner: Neutral
+	C296: v06
+		Location: 66,90
+		Owner: Neutral
+	C297: v07
+		Location: 86,76
+		Owner: Neutral
+	C298: v06
+		Location: 75,75
+		Owner: Neutral
+	C299: v10
+		Location: 85,82
+		Owner: Neutral
+	C300: v09
+		Location: 73,104
+		Owner: Neutral
+	C301: v06
+		Location: 64,97
+		Owner: Neutral
+	C302: v07
+		Location: 60,105
+		Owner: Neutral
+	C303: v02
+		Location: 60,95
+		Owner: Neutral
+	C304: v04
+		Location: 80,72
+		Owner: Neutral
+	C305: v05
+		Location: 69,109
+		Owner: Neutral
+	C306: v06
+		Location: 90,72
+		Owner: Neutral
+	C307: v06
+		Location: 71,95
+		Owner: Neutral
+	C308: v11
+		Location: 67,104
+		Owner: Neutral
+	C309: v06
+		Location: 98,63
+		Owner: Neutral
+	C310: v02
+		Location: 62,113
+		Owner: Neutral
+	C311: v11
+		Location: 73,98
+		Owner: Neutral
+	C312: rushouse
+		Location: 70,104
+		Owner: Neutral
+	C313: rushouse
+		Location: 65,110
+		Owner: Neutral
+	C314: v06
 		Location: 65,94
 		Owner: Neutral
-	C350: v09
-		Location: 74,94
+	C315: v02
+		Location: 101,45
 		Owner: Neutral
-	C351: rushouse
-		Location: 61,110
+	C316: v07
+		Location: 51,109
 		Owner: Neutral
-	C352: v05
-		Location: 63,105
+	C317: rushouse
+		Location: 109,45
 		Owner: Neutral
-	C353: v10
+	C318: v07
+		Location: 76,90
+		Owner: Neutral
+	C319: v10
 		Location: 62,90
 		Owner: Neutral
-	C354: rushouse
-		Location: 57,108
+	C320: rushouse
+		Location: 55,109
 		Owner: Neutral
-	C355: rushouse
-		Location: 56,111
+	C321: v06
+		Location: 87,55
 		Owner: Neutral
-	C356: rushouse
-		Location: 92,45
+	C322: rushouse
+		Location: 63,103
 		Owner: Neutral
-	C357: v11
-		Location: 59,99
+	C323: v11
+		Location: 79,53
 		Owner: Neutral
-	C358: rushouse
-		Location: 52,110
+	C324: rushouse
+		Location: 87,58
 		Owner: Neutral
-	C359: rushouse
-		Location: 75,76
+	C325: v03
+		Location: 53,106
 		Owner: Neutral
-	C360: v02
+	C326: rushouse
 		Location: 84,55
 		Owner: Neutral
-	C361: rushouse
-		Location: 107,45
-		Owner: Neutral
-	C362: v11
+	C327: v04
 		Location: 53,113
 		Owner: Neutral
-	C363: v03
-		Location: 79,60
+	C328: v03
+		Location: 51,102
 		Owner: Neutral
-	C364: v10
-		Location: 81,53
+	C329: rushouse
+		Location: 53,98
 		Owner: Neutral
-	C365: v02
-		Location: 39,35
+	C330: rushouse
+		Location: 92,45
 		Owner: Neutral
-	C366: v03
-		Location: 36,34
+	C331: v04
+		Location: 33,35
 		Owner: Neutral
-	C367: v02
-		Location: 32,35
+	C332: v02
+		Location: 41,28
 		Owner: Neutral
-	C368: v07
-		Location: 33,168
+	C333: v04
+		Location: 36,35
 		Owner: Neutral
-	C369: v05
-		Location: 33,175
+	C334: v05
+		Location: 34,166
 		Owner: Neutral
-	C370: v03
-		Location: 39,174
+	C335: v04
+		Location: 43,170
 		Owner: Neutral
-	C371: v03
-		Location: 43,172
+	C336: v03
+		Location: 33,170
 		Owner: Neutral
-	C372: v07
-		Location: 44,169
+	C337: v02
+		Location: 34,173
 		Owner: Neutral
-	C373: v02
-		Location: 38,167
+	C338: v07
+		Location: 45,173
 		Owner: Neutral
-	C374: v05
-		Location: 44,175
+	C339: v07
+		Location: 41,174
 		Owner: Neutral
-	C375: v04
-		Location: 99,137
+	C340: v02
+		Location: 33,176
 		Owner: Neutral
-	C376: v06
-		Location: 103,137
+	C341: v07
+		Location: 39,166
 		Owner: Neutral
-	C377: v04
+	C342: v07
+		Location: 45,176
+		Owner: Neutral
+	C343: v04
+		Location: 37,176
+		Owner: Neutral
+	C344: v06
+		Location: 96,130
+		Owner: Neutral
+	C345: v02
 		Location: 100,132
 		Owner: Neutral
-	C378: v07
-		Location: 102,127
-		Owner: Neutral
-	C379: v07
+	C346: v03
 		Location: 91,134
 		Owner: Neutral
-	C380: v03
-		Location: 95,132
-		Owner: Neutral
-	C381: v02
+	C347: v02
 		Location: 91,130
 		Owner: Neutral
-	C382: v06
-		Location: 60,137
+	C348: v05
+		Location: 99,136
 		Owner: Neutral
-	C383: v02
-		Location: 55,138
+	C349: v03
+		Location: 100,127
 		Owner: Neutral
-	C384: v07
-		Location: 51,138
+	C350: v06
+		Location: 96,137
 		Owner: Neutral
-	C385: v06
-		Location: 63,139
+	C351: v06
+		Location: 63,136
 		Owner: Neutral
-	C386: v06
+	C352: v06
 		Location: 58,132
 		Owner: Neutral
-	C387: v07
+	C353: v02
+		Location: 60,138
+		Owner: Neutral
+	C354: v06
+		Location: 51,136
+		Owner: Neutral
+	C355: v07
+		Location: 57,138
+		Owner: Neutral
+	C356: v07
 		Location: 106,56
 		Owner: Neutral
-	C388: v06
-		Location: 142,88
-		Owner: Neutral
-	C389: v02
-		Location: 148,88
-		Owner: Neutral
-	C390: v05
-		Location: 142,81
-		Owner: Neutral
-	C391: v07
-		Location: 146,82
-		Owner: Neutral
-	C392: v02
-		Location: 148,78
-		Owner: Neutral
-	C393: v02
+	C357: v07
 		Location: 137,88
 		Owner: Neutral
-	C394: v02
-		Location: 137,83
+	C358: v04
+		Location: 144,79
 		Owner: Neutral
-	C395: v04
-		Location: 146,85
+	C359: v02
+		Location: 142,82
 		Owner: Neutral
-	C396: v02
-		Location: 141,78
+	C360: v02
+		Location: 145,87
 		Owner: Neutral
-	C397: v04
-		Location: 143,85
+	C361: v02
+		Location: 147,78
 		Owner: Neutral
-	C398: v02
-		Location: 90,84
+	C362: v06
+		Location: 137,82
 		Owner: Neutral
-	C399: v06
-		Location: 35,88
+	C363: v06
+		Location: 140,88
 		Owner: Neutral
-	C400: v07
-		Location: 26,84
+	C364: v02
+		Location: 139,85
 		Owner: Neutral
-	C401: v07
-		Location: 31,80
+	C365: v07
+		Location: 139,78
 		Owner: Neutral
-	C402: v07
-		Location: 29,83
+	C366: v07
+		Location: 147,84
 		Owner: Neutral
-	C403: v04
+	C367: v07
+		Location: 24,83
+		Owner: Neutral
+	C368: v03
+		Location: 29,84
+		Owner: Neutral
+	C369: v04
 		Location: 34,85
 		Owner: Neutral
-	C404: v02
+	C370: v05
+		Location: 35,90
+		Owner: Neutral
+	C371: v06
+		Location: 27,81
+		Owner: Neutral
+	C372: v02
+		Location: 32,82
+		Owner: Neutral
+	C373: v02
 		Location: 35,81
 		Owner: Neutral
-	C405: v04
-		Location: 9,36
-		Owner: Neutral
-	C406: v07
-		Location: 7,40
-		Owner: Neutral
-	C407: v02
-		Location: 12,45
-		Owner: Neutral
-	C408: v04
-		Location: 16,46
-		Owner: Neutral
-	C409: v05
-		Location: 8,46
-		Owner: Neutral
-	C410: v04
-		Location: 10,39
-		Owner: Neutral
-	C411: v05
+	C374: v05
 		Location: 6,37
 		Owner: Neutral
-	C412: v07
-		Location: 16,41
+	C375: v07
+		Location: 9,39
 		Owner: Neutral
-	C413: v04
+	C376: v04
 		Location: 17,38
 		Owner: Neutral
-	C414: v06
-		Location: 13,36
+	C377: v07
+		Location: 14,42
 		Owner: Neutral
-	C415: v03
-		Location: 46,37
+	C378: v07
+		Location: 5,45
 		Owner: Neutral
-	C416: v04
+	C379: v07
+		Location: 9,36
+		Owner: Neutral
+	C380: v02
+		Location: 17,41
+		Owner: Neutral
+	C381: v02
+		Location: 14,45
+		Owner: Neutral
+	C382: v04
+		Location: 5,41
+		Owner: Neutral
+	C383: v02
+		Location: 11,43
+		Owner: Neutral
+	C384: v04
+		Location: 47,41
+		Owner: Neutral
+	C385: v04
+		Location: 54,44
+		Owner: Neutral
+	C386: v06
+		Location: 51,45
+		Owner: Neutral
+	C387: v02
+		Location: 53,37
+		Owner: Neutral
+	C388: v04
+		Location: 56,36
+		Owner: Neutral
+	C389: v07
+		Location: 54,41
+		Owner: Neutral
+	C390: v06
 		Location: 50,38
 		Owner: Neutral
-	C417: v03
-		Location: 55,38
+	C391: v04
+		Location: 46,45
 		Owner: Neutral
-	C418: v02
-		Location: 50,46
+	C392: v04
+		Location: 57,42
 		Owner: Neutral
-	C419: v05
-		Location: 47,40
+	C393: v04
+		Location: 50,42
 		Owner: Neutral
-	C420: v07
-		Location: 53,46
+	C394: v06
+		Location: 60,66
 		Owner: Neutral
-	C421: v07
-		Location: 52,43
+	C395: v02
+		Location: 55,57
 		Owner: Neutral
-	C422: v03
-		Location: 57,46
-		Owner: Neutral
-	C423: v06
-		Location: 55,42
-		Owner: Neutral
-	C424: v02
-		Location: 47,44
-		Owner: Neutral
-	C425: v07
-		Location: 61,66
-		Owner: Neutral
-	C426: v04
-		Location: 61,60
-		Owner: Neutral
-	C427: v06
-		Location: 57,57
-		Owner: Neutral
-	C428: v04
-		Location: 56,64
-		Owner: Neutral
-	C429: v07
+	C396: v07
 		Location: 56,61
 		Owner: Neutral
-	C430: v02
-		Location: 28,66
+	C397: v02
+		Location: 57,64
 		Owner: Neutral
-	C431: v02
-		Location: 31,58
+	C398: v03
+		Location: 23,58
 		Owner: Neutral
-	C432: v07
-		Location: 25,66
+	C399: v03
+		Location: 28,59
 		Owner: Neutral
-	C433: v05
-		Location: 19,61
+	C400: v07
+		Location: 24,65
 		Owner: Neutral
-	C434: v03
-		Location: 19,66
+	C401: v02
+		Location: 27,63
 		Owner: Neutral
-	C435: v06
-		Location: 22,60
-		Owner: Neutral
-	C436: v02
-		Location: 25,63
-		Owner: Neutral
-	C437: v05
-		Location: 22,63
-		Owner: Neutral
-	C438: v03
+	C402: v03
 		Location: 31,68
 		Owner: Neutral
-	C439: v04
+	C403: v04
 		Location: 30,63
 		Owner: Neutral
-	C440: v02
-		Location: 44,73
+	C404: v06
+		Location: 25,68
 		Owner: Neutral
-	C441: v04
+	C405: v06
+		Location: 20,68
+		Owner: Neutral
+	C406: v05
+		Location: 21,61
+		Owner: Neutral
+	C407: v02
+		Location: 28,68
+		Owner: Neutral
+	C408: v04
 		Location: 40,73
 		Owner: Neutral
-	C442: v02
+	C409: v02
 		Location: 39,76
 		Owner: Neutral
-	C443: v07
-		Location: 78,101
+	C410: v03
+		Location: 44,73
 		Owner: Neutral
-	C444: v02
-		Location: 75,101
+	C411: v04
+		Location: 87,103
 		Owner: Neutral
-	C445: v04
-		Location: 85,104
+	C412: v05
+		Location: 77,97
 		Owner: Neutral
-	C446: v07
-		Location: 83,96
-		Owner: Neutral
-	C447: v02
-		Location: 87,99
-		Owner: Neutral
-	C448: v02
-		Location: 80,98
-		Owner: Neutral
-	C449: v04
-		Location: 82,105
-		Owner: Neutral
-	C450: v04
-		Location: 77,96
-		Owner: Neutral
-	C451: v06
+	C413: v07
 		Location: 84,101
 		Owner: Neutral
-	C452: v04
-		Location: 86,96
+	C414: v07
+		Location: 82,106
 		Owner: Neutral
-	C453: v06
-		Location: 66,117
+	C415: v06
+		Location: 80,99
 		Owner: Neutral
-	C454: v02
+	C416: v06
+		Location: 76,103
+		Owner: Neutral
+	C417: v04
+		Location: 87,97
+		Owner: Neutral
+	C418: v02
+		Location: 87,100
+		Owner: Neutral
+	C419: v06
+		Location: 83,97
+		Owner: Neutral
+	C420: v07
+		Location: 67,116
+		Owner: Neutral
+	C421: v02
 		Location: 63,116
 		Owner: Neutral
-	C455: v03
+	C422: v03
 		Location: 72,118
 		Owner: Neutral
-	C456: v04
-		Location: 27,107
-		Owner: Neutral
-	C457: v02
-		Location: 80,138
-		Owner: Neutral
-	C458: v07
-		Location: 83,136
-		Owner: Neutral
-	C459: v03
-		Location: 86,139
-		Owner: Neutral
-	C460: v07
+	C423: v07
 		Location: 87,142
 		Owner: Neutral
-	C461: v07
+	C424: v05
+		Location: 84,141
+		Owner: Neutral
+	C425: v04
+		Location: 85,136
+		Owner: Neutral
+	C426: v07
+		Location: 80,137
+		Owner: Neutral
+	C427: v07
 		Location: 89,138
 		Owner: Neutral
-	C462: v02
+	C428: v02
 		Location: 81,142
 		Owner: Neutral
-	C463: v03
-		Location: 86,136
+	C429: v06
+		Location: 58,161
 		Owner: Neutral
-	C464: v05
-		Location: 60,166
+	C430: v06
+		Location: 57,165
 		Owner: Neutral
-	C465: v04
-		Location: 60,158
+	C431: v07
+		Location: 66,156
 		Owner: Neutral
-	C466: v04
+	C432: v05
+		Location: 62,158
+		Owner: Neutral
+	C433: v05
+		Location: 59,156
+		Owner: Neutral
+	C434: v05
+		Location: 62,164
+		Owner: Neutral
+	C435: v06
 		Location: 67,159
 		Owner: Neutral
-	C467: v03
-		Location: 56,160
+	C436: v04
+		Location: 55,158
 		Owner: Neutral
-	C468: v06
-		Location: 62,162
-		Owner: Neutral
-	C469: v02
-		Location: 55,163
-		Owner: Neutral
-	C470: v04
-		Location: 64,157
-		Owner: Neutral
-	C471: v05
+	C437: v03
 		Location: 67,163
 		Owner: Neutral
-	C472: v03
-		Location: 57,166
+	C438: v02
+		Location: 55,161
 		Owner: Neutral
-	C473: v03
-		Location: 57,156
+	C439: v03
+		Location: 101,153
 		Owner: Neutral
-	C474: v02
-		Location: 105,156
+	C440: v02
+		Location: 104,155
 		Owner: Neutral
-	C475: v05
-		Location: 98,153
-		Owner: Neutral
-	C476: v07
-		Location: 102,154
-		Owner: Neutral
-	C477: v03
-		Location: 95,153
-		Owner: Neutral
-	C478: v04
+	C441: v04
 		Location: 97,156
 		Owner: Neutral
-	C479: v07
-		Location: 139,155
+	C442: v04
+		Location: 98,152
 		Owner: Neutral
-	C480: v05
-		Location: 133,147
+	C443: v02
+		Location: 101,156
 		Owner: Neutral
-	C481: v02
-		Location: 133,156
+	C444: v04
+		Location: 95,153
 		Owner: Neutral
-	C482: v06
-		Location: 135,153
-		Owner: Neutral
-	C483: v04
-		Location: 128,147
-		Owner: Neutral
-	C484: v07
-		Location: 132,153
-		Owner: Neutral
-	C485: v03
+	C445: v03
 		Location: 138,147
 		Owner: Neutral
-	C486: v06
+	C446: v03
+		Location: 133,155
+		Owner: Neutral
+	C447: v06
 		Location: 134,150
 		Owner: Neutral
-	C487: v04
+	C448: v07
+		Location: 137,154
+		Owner: Neutral
+	C449: v06
+		Location: 133,146
+		Owner: Neutral
+	C450: v07
+		Location: 130,147
+		Owner: Neutral
+	C451: v04
 		Location: 131,150
 		Owner: Neutral
-	C488: v04
-		Location: 139,152
+	C452: v04
+		Location: 127,146
 		Owner: Neutral
-	C489: v05
-		Location: 145,110
+	C453: v07
+		Location: 147,107
 		Owner: Neutral
-	C490: v03
-		Location: 150,109
+	C454: v02
+		Location: 141,106
 		Owner: Neutral
-	C491: v05
-		Location: 142,106
-		Owner: Neutral
-	C492: v02
+	C455: v02
 		Location: 144,113
 		Owner: Neutral
-	C493: v04
-		Location: 143,116
+	C456: v03
+		Location: 144,110
 		Owner: Neutral
-	C494: v06
+	C457: v06
 		Location: 148,114
 		Owner: Neutral
-	C495: v04
+	C458: v04
 		Location: 153,109
 		Owner: Neutral
-	C496: v02
+	C459: v02
 		Location: 141,112
 		Owner: Neutral
-	C497: v02
-		Location: 150,66
+	C460: v04
+		Location: 147,110
 		Owner: Neutral
-	C498: v03
-		Location: 154,69
+	C461: v04
+		Location: 144,107
 		Owner: Neutral
-	C499: v03
-		Location: 148,69
+	C462: v03
+		Location: 150,109
 		Owner: Neutral
-	C500: v05
-		Location: 146,75
+	C463: v05
+		Location: 147,75
 		Owner: Neutral
-	C501: v03
-		Location: 145,72
+	C464: v05
+		Location: 152,67
 		Owner: Neutral
-	C502: v04
+	C465: v04
 		Location: 146,66
 		Owner: Neutral
-	C503: v02
+	C466: v02
 		Location: 157,66
 		Owner: Neutral
-	C504: v04
-		Location: 143,37
+	C467: v04
+		Location: 149,69
 		Owner: Neutral
-	C505: v04
-		Location: 145,32
+	C468: v02
+		Location: 146,69
 		Owner: Neutral
-	C506: v04
-		Location: 107,33
+	C469: v07
+		Location: 154,76
 		Owner: Neutral
-	C507: v03
-		Location: 108,27
+	C470: v04
+		Location: 143,38
 		Owner: Neutral
-	C508: v05
-		Location: 117,29
+	C471: v06
+		Location: 145,34
 		Owner: Neutral
-	C509: v06
-		Location: 116,26
-		Owner: Neutral
-	C510: v02
-		Location: 110,34
-		Owner: Neutral
-	C511: v03
-		Location: 114,31
-		Owner: Neutral
-	C512: v07
+	C472: v07
 		Location: 118,34
 		Owner: Neutral
-	C513: v05
+	C473: v05
 		Location: 112,27
 		Owner: Neutral
-	C514: v05
+	C474: v03
+		Location: 114,33
+		Owner: Neutral
+	C475: v03
+		Location: 117,30
+		Owner: Neutral
+	C476: v06
+		Location: 108,25
+		Owner: Neutral
+	C477: v04
+		Location: 111,34
+		Owner: Neutral
+	C478: v05
 		Location: 119,24
 		Owner: Neutral
-	C515: v05
-		Location: 108,24
+	C479: v06
+		Location: 107,33
 		Owner: Neutral
-	C516: v07
-		Location: 89,34
+	C480: v07
+		Location: 111,24
 		Owner: Neutral
-	C517: v02
-		Location: 86,29
+	C481: v05
+		Location: 113,30
 		Owner: Neutral
-	C518: v05
-		Location: 90,26
+	C482: v07
+		Location: 86,32
 		Owner: Neutral
-	C519: v05
+	C483: v04
+		Location: 90,35
+		Owner: Neutral
+	C484: v05
 		Location: 85,26
 		Owner: Neutral
-	C520: v02
+	C485: v07
+		Location: 85,29
+		Owner: Neutral
+	C486: v05
+		Location: 91,27
+		Owner: Neutral
+	C487: v02
 		Location: 82,27
 		Owner: Neutral
-	C521: v04
+	C488: v04
 		Location: 91,30
 		Owner: Neutral
-	C522: v02
-		Location: 121,101
+	C489: v04
+		Location: 88,27
+		Owner: Neutral
+	C490: v02
+		Location: 121,102
 		Owner: Neutral
 	T0: t06
 		Owner: Neutral

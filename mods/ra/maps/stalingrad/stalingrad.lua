@@ -25,6 +25,9 @@ Chapters =
 
 LastDay = 200
 
+-- Days Germany must hold the whole river bank to win before the counter-offensive
+BankHoldDays = 21
+
 -- Every group's unit numbers below are multiplied by this. 1.8 puts about 380 units on the map on 19 November.
 ArmyScale = 1.8
 PlayStretch = 2.3 -- Play runs this many times slower than Watch
@@ -808,9 +811,16 @@ Judge = function()
 
 	local breakout = Trapped ~= nil and math.max(4, math.floor(#Trapped * 0.3))
 	local germanWins, sovietWins = false, false
+	-- The whole river bank must stay German for three weeks, after the Soviet reinforcements of mid-September
+	-- have landed and before the counter-offensive: taking it in a rush is not enough, it has to be held
+	-- against the replacements that keep crossing the Volga
 	if Day >= 62 and Day < 125 and bank == bankTotal and sovietBank == 0 then
-		-- The whole river bank is German after the Soviet reinforcements of mid-September have landed,
-		-- and before the counter-offensive
+		BankHeldSince = BankHeldSince or Day
+	else
+		BankHeldSince = nil
+	end
+
+	if BankHeldSince ~= nil and Day - BankHeldSince >= BankHoldDays then
 		germanWins = true
 	elseif Trapped ~= nil and #Trapped >= 5 and escaped >= breakout then
 		germanWins = true -- the army broke out
