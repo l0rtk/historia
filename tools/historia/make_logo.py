@@ -128,3 +128,25 @@ def packaging():
 
 
 packaging()
+
+
+def macos_background(scale):
+    """The disk image window on macOS: two light panels on a dark field of faint compass roses."""
+    s = scale * 4
+    im = Image.new("RGBA", (640 * s, 480 * s), (10, 12, 14, 255))
+    faint = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(faint)
+    for row in range(3):
+        for col in range(4):
+            rose(d, (95 + col * 152 + (row % 2) * 40) * s, (85 + row * 158) * s, 44 * s)
+    faint.putalpha(faint.getchannel("A").point(lambda a: a // 9))
+    im.alpha_composite(faint)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([73 * s, 58 * s, 567 * s, 188 * s], radius=20 * s, fill=(168, 170, 166, 255), outline=BRASS_DARK, width=2 * s)
+    d.polygon([(297 * s, 197 * s), (343 * s, 197 * s), (320 * s, 236 * s)], fill=BRASS_DARK)
+    d.rounded_rectangle([251 * s, 247 * s, 388 * s, 376 * s], radius=20 * s, fill=(168, 170, 166, 255), outline=BRASS_DARK, width=2 * s)
+    return im.resize((640 * scale, 480 * scale), Image.LANCZOS)
+
+
+macos_background(1).save("packaging/artwork/macos-background.png")
+macos_background(2).save("packaging/artwork/macos-background-2x.png")
