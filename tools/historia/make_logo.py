@@ -67,3 +67,41 @@ for name, size in (("loadscreen.png", (512, 256)), ("loadscreen-2x.png", (1024, 
     big.resize(size, Image.LANCZOS).save("mods/ra/uibits/" + name)
 for name, size in (("mods/ra/icon.png", 32), ("mods/ra/icon-2x.png", 64), ("mods/ra/icon-3x.png", 96), ("OpenRA.Web/wwwroot/icon.png", 96)):
     icon(size).save(name)
+
+
+def slate(r, g, b):
+    """Red Alert's red panels and buttons become dark slate; greys stay as they are."""
+    if r - max(g, b) < 18:
+        return r, g, b
+    lum = 0.5 * r + 0.3 * g + 0.2 * b
+    return int(lum * 0.42 + 14), int(lum * 0.50 + 18), int(lum * 0.58 + 22)
+
+
+def reskin():
+    # dialog.png is a palette image: recolour the palette. Running this twice changes nothing.
+    im = Image.open("mods/ra/uibits/dialog.png")
+    pal = im.getpalette()
+    for i in range(0, len(pal), 3):
+        pal[i:i + 3] = slate(*pal[i:i + 3])
+    im.putpalette(pal)
+    im.save("mods/ra/uibits/dialog.png")
+
+    # sidebar.png: the two "radar offline" faction emblems (Allied eagle, hammer and sickle) become the compass rose,
+    # and the red and blue strips become slate
+    im = Image.open("mods/ra/uibits/sidebar.png").convert("RGBA")
+    px = im.load()
+    for y in range(im.height):
+        for x in range(290):
+            r, g, b, a = px[x, y]
+            px[x, y] = (*slate(r, g, b), a)
+    d = ImageDraw.Draw(im)
+    for top in (67, 290):
+        d.rectangle([290, top, 511, top + 221], fill=(12, 15, 17, 255))
+        for k in range(1, 6):
+            d.line([290 + k * 37, top, 290 + k * 37, top + 221], fill=(30, 36, 40, 255))
+            d.line([290, top + k * 37, 511, top + k * 37], fill=(30, 36, 40, 255))
+        rose(d, 401, top + 111, 62)
+    im.save("mods/ra/uibits/sidebar.png")
+
+
+reskin()
