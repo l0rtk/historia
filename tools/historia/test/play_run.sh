@@ -1,5 +1,5 @@
 #!/bin/bash
-# One Play game in headless Chrome at 4x speed, driven by a fixed list of orders. Usage: play_run.sh <scenario> [outDir]
+# One Play game in headless Chrome at 4x speed, driven by a fixed list of orders. Usage: [NORMAL=1] play_run.sh <scenario> [outDir]
 #   ussr-idle      play the USSR and give no orders (expected: Germany wins)
 #   germany-idle   play Germany and give no orders (expected: the USSR wins)
 #   ussr-win       play the USSR: from 19 November send everything to Kalach, then Sovetsky, and hold
@@ -25,5 +25,6 @@ case "$NAME" in
 	*) echo "unknown scenario"; exit 1 ;;
 esac
 
+[ "${NORMAL:-}" = 1 ] && LEVEL="957,679"
 STEPS="w:10;c:800,505;w:1;c:$LEVEL;w:0.5;c:$SIDE;w:10;s:start;c:923,865;w:1;$ORDERS;s:late;u:wins|1100;w:3;s:end"
 LOGS=4000 node drive.js "${URL:-http://127.0.0.1:8123/}?Debug.PerfText=True" "$OUT" "$STEPS" 2>&1 | grep -E "historia|shot|reached|TIMEOUT|xception|rror" | grep -v "options-time-limit\|enumerated-bot\|selected-units" | tee "$OUT/log.txt"

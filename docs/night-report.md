@@ -34,7 +34,7 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
 
 - **Play is too easy for a German player who rushes.** On Easy, sending the whole army along the bank wins by early October. I added steady Soviet replacements across the Volga and a rule that the bank must be held after mid-September, but the difficulty of both sides needs a person to play and tune it.
 - **Your Chrome was used for spot checks, not for the long runs.** The Claude extension lost its connection whenever a step waited more than about half a minute while the game was loading. In your Chrome I checked: menu, battle page, Watch start, chapter jumps, in-game menu, leaving a battle, Play as the USSR and as Germany, the frame rate during Uranus, and the live site. The timed runs and scripted games used headless Chrome on the same build (`tools/historia/test/`).
-- **Desktop game was launched but not driven.** It ran in a window for 45 seconds with the Stalingrad menu background playing: no exception log, no script errors. I did not click through it.
+- **Desktop game was driven on a hidden virtual screen, not on your monitor.** I clicked from the battle list to the battle page, started Watch, jumped to chapter 4 and opened the in-game menu: it behaves as in the browser (105 FPS, 3.2 ms per tick with software rendering), no exception log, no script errors. Screenshots: `screens/desktop-*.jpg`. It also ran once in a real window for 45 seconds.
 - **Play has not been played by a person from start to finish.** The scripted games give one order to the whole army at a time.
 - **Sound was checked only by counting.** In a Watch battle on the live site the game started 247 sounds in under a minute with audio running. Nobody listened to it.
 - **Things the spec lists that are not in the game:**
