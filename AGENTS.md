@@ -93,4 +93,7 @@ It is done when it prints `Live at`: by then it has checked that the site serves
 
 ## Not done yet
 
-- Sound and saved games are untested in the browser.
+- Nobody has played a full game by hand: difficulty of both sides is untuned (`docs/night-report.md` lists what was and was not tested).
+- Sound and saved games are untested in the browser. Online multiplayer does not work there.
+- Both armies share Red Alert's sprites; German and Soviet art, period flags and voice narration are later steps.
+- Open facts from the research (Volga freeze date, Soviet markings, per-division tank counts) are not shown in the game.

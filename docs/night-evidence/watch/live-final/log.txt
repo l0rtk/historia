@@ -1,0 +1,17 @@
+34.4 [debug] historia chapter 1 begins: 17 ივლისი 1942, tick 0, axis 38, ussr 42, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+42.6 shot c1-start
+122.7 shot c1-end
+124.8 [debug] historia chapter 2 begins: 23 აგვისტო 1942, tick 2250, axis 54, ussr 51, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=Germany Sovetsky=Germany
+132.9 shot c2-start
+183.1 shot c2-end
+184.8 [debug] historia chapter 3 begins: 13 სექტემბერი 1942, tick 3750, axis 67, ussr 58, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=con PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
+193.2 shot c3-start
+363.5 shot c3-end
+364.8 [debug] historia chapter 4 begins: 19 ნოემბერი 1942, tick 8250, axis 89, ussr 123, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=con MamayevKurgan=con PavlovsHouse=USSR CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=Germany Sovetsky=Germany
+373.6 shot c4-start
+483.9 shot c4-end
+484.8 [debug] historia chapter 5 begins: 24 ნოემბერი 1942, tick 11250, axis 64, ussr 125, Rynok=USSR TractorFactory=Germany Barrikady=Germany RedOctober=con MamayevKurgan=con PavlovsHouse=USSR CityCentre=Germany GrainElevator=Germany Beketovka=USSR Pitomnik=Germany Gumrak=Germany Kalach=USSR Sovetsky=USSR
+494.0 shot c5-start
+634.3 shot c5-end
+635.7 [debug] historia battle ends: 2 თებერვალი 1943, tick 15022, axis 10, ussr 145, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+659.4 shot end

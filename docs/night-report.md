@@ -13,7 +13,7 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
 | 1. Menu and branding | done | Battle list, battle page, four-tab Settings, four-button in-game menu. New logo, load screen, icons, slate skin. |
 | 2. Map, landmarks, forces | done | 160 × 176 map generated from a layout file: Volga, Don with its bend, Chir, Aksay, Myshkova, lakes, six bridges, roads, 13 named landmarks with labels, about 60 city houses. |
 | 3. Timeline and Watch | done | Five chapters on the real calendar, captions, 22 dated events, automatic camera, pause, four speeds, instant jump to any chapter, snow from 19 November. |
-| 4. Play, both sides | mostly done | Both sides start and are playable, with arrivals on their dates, supply rules, win and loss rules, Easy and Normal, a tutorial. A loss was reached for each side; a win by a human player was not reached in testing (see below). |
+| 4. Play, both sides | done, balance untested | Both sides start and are playable, with arrivals on their dates, supply rules, win and loss rules, Easy and Normal, a tutorial, pause and speed. A win and a loss were reached for each side by scripted test games. Nobody has played it by hand from start to finish. |
 | 5. Georgian and English | done | Georgian by default, switch on the battle list. Our own screens, the in-game menu and the end-of-game panel are translated. |
 | 6. Deploy | done | Deployed to `/play/` and a full Watch run checked there. |
 
@@ -24,19 +24,18 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
 | 1 | `make check` and `./utility.sh ra --check-yaml` pass; desktop build has no warnings | PASS | `make check`: 0 warnings, 0 errors. `./utility.sh ra --check-yaml`: no output (clean). `make test` (all four mods): clean. `make tests`: 509 passed, 2 skipped. `make`: 0 warnings. |
 | 2 | Browser build starts at the battle list, in Georgian, no Red Alert menu items | PASS | `docs/night-evidence/screens/menu-ka.jpg`, `battle-ka.jpg` |
 | 3 | Watch, three full runs, ends with the German surrender on 2 February, five chapters in order with correct dates, 9 to 11 minutes | PASS | Each run: 15,022 ticks = 10 min 1 s. Chapters began 17 Jul, 23 Aug, 13 Sep, 19 Nov, 24 Nov; ended 2 Feb 1943 with every landmark Soviet. Logs and 11 screenshots per run in `docs/night-evidence/watch/run2`, `run3`, and `live` (the deployed site). |
-| 4 | Play as USSR and as Germany each start, can be won and can be lost; both results reached in a test | PARTLY | Both start. USSR loss and German loss reached (`docs/night-evidence/play/ussr-idle`, `germany-idle`). See "Not finished". |
-| 5 | No more than about 300 units; 25 FPS or more in the largest fight | PASS on units, FPS measured only partly | Peak 213 units (89 Axis, 124 Soviet) on 19 November. Chrome on the dev laptop, earlier build with more units: 99 to 109 FPS, 4.6 to 9.1 ms per tick. Headless Chrome with software rendering: 30 to 35 FPS, 4 to 7 ms per tick, and the battle kept real time (10:01 for 10:00). |
+| 4 | Play as USSR and as Germany each start, can be won and can be lost; both results reached in a test | PASS | Four scripted games, logs and end screenshots in `docs/night-evidence/play/`. `ussr-idle` (Normal, no orders): Germany wins on 2 Feb. `germany-idle` (Easy, no orders): USSR wins on 2 Feb. `ussr-win` (Easy): everything sent to Kalach and Sovetsky from 19 Nov, ring closed that day with 35 German units trapped, USSR wins on 2 Feb. `germany-win` (Easy): whole army sent along the river bank, Germany wins on 24 Sep with every landmark German. |
+| 5 | No more than about 300 units; 25 FPS or more in the largest fight | PASS | Peak 213 units (89 Axis, 124 Soviet) on 19 November. Your Chrome on the dev laptop, during Operation Uranus: 76 to 78 FPS, 5.3 to 5.6 ms per tick (`screens/chrome-uranus-fps.jpg`). Headless Chrome with software rendering: 30 to 35 FPS, and the battle kept real time (10:01 for 10:00). Not measured on a weak school laptop. |
 | 6 | No unit is named or behaves as post-1942 equipment | PASS by rules | Only the unit types in `mods/ra/maps/stalingrad/rules.yaml` are ever created: rifle, guards and storm infantry, pioneers, T-34, KV-1, T-70, Panzer III/IV, Panzer 38(t), R-2, half-tracks, artillery, Katyusha, flak, cavalry (as jeeps). No production exists, so nothing else can appear. Air raids use the game's bomber. |
 | 7 | Strict branding check | PASS with two notes | Screens in `docs/night-evidence/screens/`. Every image listed in spec 7a was opened and looked at. Notes below. |
-| 8 | Deployed to `/play/` and a full Watch run checked there | PASS | `docs/night-evidence/watch/live/log.txt` |
+| 8 | Deployed to `/play/` and a full Watch run checked there | PASS | `docs/night-evidence/watch/live/log.txt` (and `live-final` for the last build). Menu and Play as Germany opened on the live site in your Chrome: `screens/chrome-live-menu.jpg`, `chrome-live-play-germany.jpg`. |
 
 ## Not finished, or not as the spec says
 
-- **A human win was not reached in testing.** The scripted test games proved the losses (each side loses when it does nothing) and that the win rules fire for the bot side. The scripted "win" games were first broken by a wrong hotkey in my test driver (attack-move is A then right-click); results of the corrected runs are in `docs/night-evidence/play/` if they finished, and are described at the end of this file.
-- **Your Chrome was used only for part of the testing.** The Claude extension lost its connection every time the game loaded while other tests were running. Menu, Watch start, chapter jump, in-game menu, leaving a battle and Play as the USSR were checked there early in the night. All timed runs and later checks used headless Chrome on the same build (`tools/historia/test/`).
-- **Desktop game was not launched.** It builds and passes the checkers; I did not open a window on your screen during the night.
-- **FPS in real Chrome during Uranus was not re-measured** after the last changes. The earlier measurement had more units on the map, so it should be no worse.
-- **Play has not been played by a person from start to finish.** Balance (how hard each side is) is untested.
+- **Play is too easy for a German player who rushes.** On Easy, sending the whole army along the bank wins by 24 September. I added steady Soviet replacements across the Volga and a rule that the bank must be held after mid-September, but the difficulty of both sides needs a person to play and tune it.
+- **Your Chrome was used for spot checks, not for the long runs.** The Claude extension lost its connection whenever a step waited more than about half a minute while the game was loading. In your Chrome I checked: menu, battle page, Watch start, chapter jumps, in-game menu, leaving a battle, Play as the USSR and as Germany, the frame rate during Uranus, and the live site. The timed runs and scripted games used headless Chrome on the same build (`tools/historia/test/`).
+- **Desktop game was launched but not driven.** It ran in a window for 45 seconds with the Stalingrad menu background playing: no exception log, no script errors. I did not click through it.
+- **Play has not been played by a person from start to finish.** The scripted games give one order to the whole army at a time.
 - **Sound was not checked.**
 - **Open facts from the research are still open:** the date the Volga froze, Soviet markings of 1942, per-division tank counts, exact front lines. None is shown in the game as a fact.
 
@@ -56,6 +55,8 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
 - The whole battle is data: each army group has dated keyframes (place, strength). Watch tracks them exactly: losses are replaced from the rear, and a group history says shrank is worn down. Play uses them as arrival dates and as the bot's plan.
 - Play also has pause and speed buttons (half, 1, 2, 4 times). A lesson should be pausable, and it let the tests run faster.
 - Landmarks change colour with their holder. In Play, whoever alone has units next to a landmark holds it.
+- Germany wins by holding every river-bank landmark at any moment between 17 September and 18 November, with none in Soviet hands. Before mid-September it does not count, so that the Soviet reinforcements of 14 to 15 September get to land.
+- In Play the 62nd Army receives one replacement unit every two and a half days from early September to 18 November, as it did by ferry.
 - The ring counts as closed when the USSR holds both Kalach and Sovetsky. The German units inside the pocket at that moment are "trapped": Germany wins if about a third of them get out to the west, the USSR wins if none are left.
 - Settings has four tabs (Display, Audio, Input, Hotkeys). The Gameplay tab (profile, forum login) and the Advanced tab are gone.
 - Original Red Alert screens are kept but parked under other names, because the rules checker fails on text nothing references. The Red Alert menu battle moved to `mods/ra/unused-maps/`.
@@ -71,6 +72,7 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
 - The final date stopped at 1 February and the last event was missing.
 - The tutorial told players to left-click for attack-move; it is A then right-click.
 - Reinforcements announced every single unit; now once per group.
+- The Settings screen had a tab with an "OpenRA Forum Account" login.
 - Two style errors, one of them from the earlier browser port.
 
 ## How it was tested
