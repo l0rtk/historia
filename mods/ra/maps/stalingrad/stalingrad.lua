@@ -24,6 +24,9 @@ Chapters =
 }
 
 LastDay = 200
+
+-- Every group's unit numbers below are multiplied by this. 1.8 puts about 380 units on the map on 19 November.
+ArmyScale = 1.8
 PlayStretch = 2.3 -- Play runs this many times slower than Watch
 
 -- Days in each month from July 1942, to turn a day number into a date
@@ -870,6 +873,7 @@ WorldLoaded = function()
 		-- Mix the unit kinds evenly, so a half-strength group still has some of each
 		local kinds = { }
 		for kind, count in pairs(group.Units) do
+			count = math.floor(count * ArmyScale + 0.5)
 			kinds[#kinds + 1] = { Kind = kind, Count = count, Given = 0 }
 			group.Count = group.Count + count
 		end

@@ -36,7 +36,9 @@ LANDMARKS = [
 HOUSES = ["v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "rushouse", "rushouse", "rushouse", "rushouse"]
 
 # Serafimovich, Kletskaya, Kotelnikovo, Abganerovo, Verkhne-Kumsky, Kotluban, Vertyachy, Krasnaya Sloboda, Karpovka, Surovikino
-VILLAGES = [(18, 9), (37, 30), (38, 170), (96, 131), (56, 136), (102, 57), (88, 60), (142, 82), (88, 82), (28, 84)]
+VILLAGES = [(18, 9), (37, 30), (38, 170), (96, 131), (56, 136), (102, 57), (88, 60), (142, 82), (88, 82), (28, 84),
+            (10, 40), (50, 40), (60, 60), (24, 62), (44, 76), (80, 100), (66, 112), (30, 110), (84, 140), (60, 160),
+            (100, 150), (132, 150), (146, 110), (150, 70), (148, 36), (112, 28), (84, 30), (116, 96), (74, 86)]
 
 HEADER = f"""MapFormat: 12
 
@@ -178,12 +180,13 @@ def main():
     # The city: houses in a strip behind the river bank from Rynok to Beketovka, thinning out to the west
     rng = random.Random(1942)
     houses = 0
-    for _ in range(30000):
-        if houses >= 75:
+    for _ in range(60000):
+        if houses >= 280:
             break
         y = round(rng.uniform(44, 113))
-        x = round(bank(y) - 2 - abs(rng.gauss(0, 7)))
-        if reserve(x, y, 2, 2):
+        x = round(bank(y) - 2 - abs(rng.gauss(0, 10)))
+        # Each house keeps a free cell to its right and below, so the streets stay open to units
+        if (x, y) not in taken and reserve(x, y, 3, 3, 0):
             add(rng.choice(HOUSES), x + 1, y + 1, name=f"C{len(actors)}")
             houses += 1
 
@@ -191,8 +194,8 @@ def main():
     for vx, vy in VILLAGES:
         placed = 0
         for _ in range(60):
-            x, y = vx + rng.randint(-4, 4), vy + rng.randint(-4, 4)
-            if placed < 4 and reserve(x, y, 2, 2):
+            x, y = vx + rng.randint(-6, 6), vy + rng.randint(-5, 5)
+            if placed < 10 and reserve(x, y, 3, 3, 0):
                 placed += 1
                 add(rng.choice(HOUSES[:6]), x + 1, y + 1, name=f"C{len(actors)}")
 

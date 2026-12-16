@@ -21,3 +21,5 @@ button-historia-speed-normal = 1×
 button-historia-speed-fast = 2×
 button-historia-speed-fastest = 4×
 button-historia-camera = Follow the battle
+button-historia-front = Front line
+label-historia-lead = Ground: USSR { $east }% · Axis { $west }%   Units: { $eastUnits } · { $westUnits }   Battles: { $battles }

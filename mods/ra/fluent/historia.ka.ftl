@@ -20,6 +20,8 @@ historia-stalingrad-intro = გერმანიის მე-6 არმია
 button-historia-pause = პაუზა
 button-historia-resume = გაგრძელება
 button-historia-camera = კამერა მიჰყვეს ბრძოლას
+button-historia-front = ფრონტის ხაზი
+label-historia-lead = ტერიტორია: სსრკ { $east }% · ღერძი { $west }%   ჯარები: { $eastUnits } · { $westUnits }   ბრძოლები: { $battles }
 
 ## ძრავის ეკრანები, რომლებსაც ბრძოლაში ვიყენებთ
 label-menu-buttons-title = მენიუ

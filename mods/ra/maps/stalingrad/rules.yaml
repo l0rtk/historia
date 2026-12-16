@@ -14,6 +14,7 @@ World:
 	LuaScript:
 		Scripts: stalingrad.lua
 	HistoriaBridge:
+	HistoriaTerritory:
 	ScriptLobbyDropdown@mode:
 		ID: mode
 		Label: dropdown-historia-mode.label

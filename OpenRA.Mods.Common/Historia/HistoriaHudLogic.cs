@@ -23,6 +23,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		[FluentReference]
 		const string Resume = "button-historia-resume";
 
+		[FluentReference("east", "west", "eastUnits", "westUnits", "battles")]
+		const string Lead = "label-historia-lead";
+
 		[ObjectCreator.UseCtor]
 		public HistoriaHudLogic(Widget widget, World world)
 		{
@@ -82,6 +85,43 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				button.IsHighlighted = () => world.TimestepOverride == timestep;
 				button.GetColor = () => world.TimestepOverride == timestep ? HistoriaMenuLogic.Selected : button.TextColor;
 				button.OnClick = () => world.TimestepOverride = timestep;
+			}
+
+			// The territory tint and front line can be switched off
+			var front = controls.Get<ButtonWidget>("FRONT_BUTTON");
+			var territory = world.WorldActor.TraitOrDefault<HistoriaTerritory>();
+
+			// Who leads: the share of the ground each side holds, its units, and how many battles are going on
+			var lead = panel.Get<LabelWidget>("LEAD");
+			var barEast = panel.Get("BAR_EAST");
+			var barWest = panel.Get("BAR_WEST");
+			lead.IsVisible = barEast.IsVisible = barWest.IsVisible = () => territory != null && territory.Visible;
+			if (territory != null)
+			{
+				var shown = (-1, -1, -1, -1);
+				var text = "";
+				lead.GetText = () =>
+				{
+					var now = (territory.EastShare, territory.EastUnits, territory.WestUnits, territory.Battles);
+					if (now != shown)
+					{
+						shown = now;
+						barEast.Bounds.Width = barWest.Bounds.Width * territory.EastShare / 100;
+						text = FluentProvider.GetMessage(Lead,
+							"east", territory.EastShare, "west", 100 - territory.EastShare,
+							"eastUnits", territory.EastUnits, "westUnits", territory.WestUnits, "battles", territory.Battles);
+					}
+
+					return text;
+				};
+			}
+
+			front.IsVisible = () => territory != null;
+			if (territory != null)
+			{
+				front.IsHighlighted = () => territory.Visible;
+				front.GetColor = () => territory.Visible ? HistoriaMenuLogic.Selected : front.TextColor;
+				front.OnClick = () => territory.Visible = !territory.Visible;
 			}
 
 			for (var i = 1; i <= 5; i++)

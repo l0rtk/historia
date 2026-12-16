@@ -5,7 +5,7 @@ Container@HISTORIA_HUD:
 			X: 12
 			Y: 12
 			Width: 450
-			Height: 290
+			Height: 326
 			Children:
 				ColorBlock@SHADE:
 					Width: PARENT_WIDTH
@@ -24,16 +24,34 @@ Container@HISTORIA_HUD:
 					Height: 24
 					Font: MediumBold
 					TextColor: C9A45C
+				Label@LEAD:
+					X: 14
+					Y: 68
+					Width: PARENT_WIDTH - 28
+					Height: 20
+					Font: Bold
+				ColorBlock@BAR_WEST:
+					X: 14
+					Y: 91
+					Width: PARENT_WIDTH - 28
+					Height: 7
+					Color: 8E97A2
+				ColorBlock@BAR_EAST:
+					X: 14
+					Y: 91
+					Width: 10
+					Height: 7
+					Color: D9483B
 				Label@CAPTION:
 					X: 14
-					Y: 72
+					Y: 108
 					Width: PARENT_WIDTH - 28
 					Height: 100
 					VAlign: Top
 					Font: Regular
 				Label@EVENT1:
 					X: 14
-					Y: 178
+					Y: 214
 					Width: PARENT_WIDTH - 28
 					Height: 40
 					VAlign: Top
@@ -41,21 +59,21 @@ Container@HISTORIA_HUD:
 					TextColor: F1EAD2
 				Label@EVENT2:
 					X: 14
-					Y: 220
+					Y: 256
 					Width: PARENT_WIDTH - 28
 					Height: 20
 					Font: Small
 					TextColor: B9BDB8
 				Label@EVENT3:
 					X: 14
-					Y: 240
+					Y: 276
 					Width: PARENT_WIDTH - 28
 					Height: 20
 					Font: Small
 					TextColor: B9BDB8
 				Label@EVENT4:
 					X: 14
-					Y: 260
+					Y: 296
 					Width: PARENT_WIDTH - 28
 					Height: 20
 					Font: Small
@@ -70,9 +88,9 @@ Container@HISTORIA_HUD:
 			Contrast: true
 			TextColor: F1EAD2
 		Container@CONTROLS:
-			X: (WINDOW_WIDTH - 700) / 2
+			X: (WINDOW_WIDTH - 820) / 2
 			Y: WINDOW_HEIGHT - 58
-			Width: 302
+			Width: 422
 			Height: 46
 			Children:
 				ColorBlock@SHADE:
@@ -109,8 +127,14 @@ Container@HISTORIA_HUD:
 					Width: 40
 					Height: 30
 					Text: button-historia-speed-fastest
+				Button@FRONT_BUTTON:
+					X: 304
+					Y: 8
+					Width: 110
+					Height: 30
+					Text: button-historia-front
 		Container@WATCH_CONTROLS:
-			X: (WINDOW_WIDTH - 700) / 2 + 302
+			X: (WINDOW_WIDTH - 820) / 2 + 422
 			Y: WINDOW_HEIGHT - 58
 			Width: 398
 			Height: 46
