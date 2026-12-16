@@ -6,37 +6,37 @@ Terrain comes from the --historia-terrain utility command (map.bin, terrain-acto
 """
 import os
 import random
+import re
 import shutil
 import struct
+
+import terrain_view
 
 OUT = "mods/ra/maps/stalingrad"
 SHELL = "mods/ra/maps/historia-shellmap"
 W, H = 162, 178  # one-cell border around the 160 x 176 playable area
 
-# name the script uses, actor, top-left cell (layout coordinates), footprint size
+# name the script uses, actor, row of its top edge, cells between it and the river bank (None: fixed x), footprint size
 LANDMARKS = [
-    ("Rynok", "lm.rynok", 141, 45, 2, 2),
-    ("TractorFactory", "lm.tractor", 134, 53, 3, 3),
-    ("Barrikady", "lm.barrikady", 129, 58, 3, 4),
-    ("RedOctober", "lm.redoctober", 126, 63, 3, 4),
-    ("MamayevKurgan", "lm.mamayev", 122, 69, 2, 3),
-    ("PavlovsHouse", "lm.pavlov", 121, 76, 1, 2),
-    ("CityCentre", "lm.centre", 117, 79, 2, 2),
-    ("GrainElevator", "lm.elevator", 112, 84, 3, 3),
-    ("Beketovka", "lm.beketovka", 103, 110, 2, 2),
-    ("Pitomnik", "lm.pitomnik", 97, 77, 3, 2),
-    ("Gumrak", "lm.gumrak", 103, 67, 3, 2),
-    ("Kalach", "lm.kalach", 65, 80, 2, 2),
-    ("Sovetsky", "lm.sovetsky", 69, 87, 2, 2),
+    ("Rynok", "lm.rynok", 45, 2, 2, 2),
+    ("TractorFactory", "lm.tractor", 53, 2, 3, 3),
+    ("Barrikady", "lm.barrikady", 58, 2, 3, 4),
+    ("RedOctober", "lm.redoctober", 63, 2, 3, 4),
+    ("MamayevKurgan", "lm.mamayev", 69, 3, 2, 3),
+    ("PavlovsHouse", "lm.pavlov", 76, 2, 1, 2),
+    ("CityCentre", "lm.centre", 79, 4, 2, 2),
+    ("GrainElevator", "lm.elevator", 84, 4, 3, 3),
+    ("Beketovka", "lm.beketovka", 110, 3, 2, 2),
+    ("Pitomnik", "lm.pitomnik", 77, None, 3, 2, 96),
+    ("Gumrak", "lm.gumrak", 67, None, 3, 2, 104),
+    ("Kalach", "lm.kalach", 89, None, 2, 2, 57),
+    ("Sovetsky", "lm.sovetsky", 87, None, 2, 2, 71),
 ]
-
-# The west bank of the Volga from Rynok to Beketovka (layout cells), which the city follows
-BANK = [(147, 46), (140, 56), (135, 61), (133, 66), (129, 71), (126, 78), (123, 83), (119, 86), (109, 95), (110, 111)]
 
 HOUSES = ["v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "rushouse", "rushouse", "rushouse", "rushouse"]
 
 # Serafimovich, Kletskaya, Kotelnikovo, Abganerovo, Verkhne-Kumsky, Kotluban, Vertyachy, Krasnaya Sloboda, Karpovka, Surovikino
-VILLAGES = [(18, 9), (37, 30), (38, 170), (96, 131), (56, 136), (102, 57), (83, 64), (136, 82), (88, 82), (20, 86)]
+VILLAGES = [(18, 9), (37, 30), (38, 170), (96, 131), (56, 136), (102, 57), (88, 60), (142, 82), (88, 82), (28, 84)]
 
 HEADER = f"""MapFormat: 12
 
@@ -142,43 +142,64 @@ def main():
     add("mpspawn", 140, 80)
     add("mpspawn", 60, 80)
 
-    taken = set()
+    # Cells nothing may be built on: water, shores, roads, bridges and trees (layout coordinates)
+    _, _, grid = terrain_view.terrain(OUT)
+    taken = {(x - 1, y - 1) for x in range(W) for y in range(H) if grid[x][y] not in ("Clear", "Rough")}
+    if os.path.exists(f"{OUT}/terrain-actors.yaml"):
+        for m in re.finditer(r"Location: (\d+),(\d+)", open(f"{OUT}/terrain-actors.yaml").read()):
+            tx, ty = int(m.group(1)) - 1, int(m.group(2)) - 1
+            taken.update({(tx + dx, ty + dy) for dx in (0, 1) for dy in (0, 1)})
 
-    def reserve(x, y, w, h, margin=1):
+    def reserve(x, y, w, h, margin=1, must=False):
         cells = {(cx, cy) for cx in range(x - margin, x + w + margin) for cy in range(y - margin, y + h + margin)}
         if cells & taken:
-            return False
+            if must:
+                print(f"warning: landmark at {x},{y} overlaps water, a road, a tree or another building")
+            else:
+                return False
         taken.update(cells)
         return True
 
-    # Landmarks: the script finds them by name. x, y is the top-left cell in layout coordinates.
-    for name, kind, x, y, w, h in LANDMARKS:
-        reserve(x, y, w, h, 2)
-        add(kind, x + 1, y + 1, name=name)
+    def bank(y):
+        """The first shore or water cell of the Volga going east in a row (layout coordinates)."""
+        for x in range(98, 160):
+            if grid[x + 1][int(y) + 1] in ("Water", "Beach"):
+                return x
+        return 160
 
-    # The city: houses in a strip behind the river bank, thinning out to the west
+    # Landmarks: the script finds them by name. Those on the river are placed from the real bank, then moved west until they fit.
+    for name, kind, y, gap, w, h, *fixed in LANDMARKS:
+        x = fixed[0] if gap is None else bank(y + h / 2) - gap - w
+        # The nearest free spot, preferring to stay in the same row
+        spots = sorted(((dx, dy) for dx in range(-12, 13) for dy in range(-6, 7)), key=lambda o: abs(o[0]) + 2.5 * abs(o[1]))
+        dx, dy = next(o for o in spots if reserve(x + o[0], y + o[1], w, h, 0))
+        add(kind, x + dx + 1, y + dy + 1, name=name)
+
+    # The city: houses in a strip behind the river bank from Rynok to Beketovka, thinning out to the west
     rng = random.Random(1942)
-    for _ in range(4000):
-        if sum(1 for a in actors if "\tC" in a.split("\n")[0]) >= 70:
+    houses = 0
+    for _ in range(30000):
+        if houses >= 75:
             break
-        f = rng.random() * (len(BANK) - 1)
-        i = int(f)
-        bx = BANK[i][0] + (BANK[i + 1][0] - BANK[i][0]) * (f - i)
-        by = BANK[i][1] + (BANK[i + 1][1] - BANK[i][1]) * (f - i)
-        x, y = round(bx - 3 - abs(rng.gauss(0, 4))), round(by + rng.uniform(-1, 1))
+        y = round(rng.uniform(44, 113))
+        x = round(bank(y) - 2 - abs(rng.gauss(0, 7)))
         if reserve(x, y, 2, 2):
             add(rng.choice(HOUSES), x + 1, y + 1, name=f"C{len(actors)}")
+            houses += 1
 
     # Villages elsewhere
     for vx, vy in VILLAGES:
-        for _ in range(3):
-            x, y = vx + rng.randint(-3, 3), vy + rng.randint(-3, 3)
-            if reserve(x, y, 2, 2):
+        placed = 0
+        for _ in range(60):
+            x, y = vx + rng.randint(-4, 4), vy + rng.randint(-4, 4)
+            if placed < 4 and reserve(x, y, 2, 2):
+                placed += 1
                 add(rng.choice(HOUSES[:6]), x + 1, y + 1, name=f"C{len(actors)}")
 
     terrain = ""
     if os.path.exists(f"{OUT}/terrain-actors.yaml"):
-        terrain = open(f"{OUT}/terrain-actors.yaml").read().rstrip() + "\n"
+        lines = open(f"{OUT}/terrain-actors.yaml").read().rstrip().split("\n")
+        terrain = "\n".join("\t" + line for line in lines) + "\n"
 
     body = "Actors:\n" + "\n".join(actors) + "\n" + terrain
     with open(f"{OUT}/map.yaml", "w") as f:
