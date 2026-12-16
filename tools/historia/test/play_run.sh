@@ -4,15 +4,15 @@
 #   germany-idle   play Germany and give no orders (expected: the USSR wins)
 #   ussr-win       play the USSR: from 19 November send everything to Kalach, then Sovetsky, and hold
 #   germany-win    play Germany: send everything along the river bank, landmark by landmark
-# Orders are "select all units (Q), attack-move (A), click on the small map".
 set -euo pipefail
 cd "$(dirname "$0")"
 NAME="${1:?scenario}"
 OUT="${2:-/tmp/historia-test}/$NAME"
 mkdir -p "$OUT"
 
+# An order: select every unit (Q twice), look at the cell through the small map, then attack-move to the middle of the screen.
 # The small map at 1600x900: cell (x, y) is at 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25
-at() { echo "k:q;w:0.3;k:a;w:0.3;c:$(python3 -c "print(round(1369+($1-1)*1.25), round(51+($2-1)*1.25), sep=',')");w:${3:-20}"; }
+at() { echo "k:q;w:0.2;k:q;w:0.3;c:$(python3 -c "print(round(1369+($1-1)*1.25), round(51+($2-1)*1.25), sep=',')");w:0.7;k:a;w:0.3;c:800,450;w:${3:-20}"; }
 
 SIDE="695,637"; LEVEL="957,679" # USSR, Normal
 BANK="$(at 139 46 16);$(at 133 54 12);$(at 128 59 10);$(at 125 64 10);$(at 122 70 10);$(at 116 80 14)"

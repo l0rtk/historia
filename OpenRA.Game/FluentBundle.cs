@@ -187,7 +187,7 @@ namespace OpenRA
 			}
 			catch (Exception e)
 			{
-				Log.Write("debug", $"FluentBundle of {key}: threw exception: {e.GetType().Name}: {e.Message}");
+				Log.Write("debug", $"FluentBundle of {key}: threw exception: {e}");
 
 				value = null;
 				return false;

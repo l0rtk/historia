@@ -36,7 +36,7 @@ The terrain command reshapes rivers to fit its bridges, so re-run the checker an
 **Gotchas**
 
 - The rules checker (`./utility.sh ra --check-yaml`) fails on text keys nothing references. That is why the original main menu and sidebars stay loaded under other names (`mods/ra/chrome/classic-*.yaml`, `common|chrome/mainmenu.yaml`): nothing opens them. A key used only from code needs a default `Text:` in the layout or a `[FluentReference]` constant.
-- In the browser build, a text message given a number argument throws. Pass numbers from Lua as strings (`tostring(n)`).
+- The browser build ships full culture data (`InvariantGlobalization` is off in `OpenRA.Web`): with it on, every text message that takes a number throws and shows its raw key.
 - Watch controls call the script directly (`HistoriaBridge.SendCommand`), not through game orders: fine for a local game, wrong for replays or multiplayer.
 - Maps not used by Historia live in `mods/ra/unused-maps/`.
 
@@ -94,4 +94,3 @@ It is done when it prints `Live at`: by then it has checked that the site serves
 ## Not done yet
 
 - Sound and saved games are untested in the browser.
-- The lobby's time limit option logs `Unknown variable: $minutes` in the browser.

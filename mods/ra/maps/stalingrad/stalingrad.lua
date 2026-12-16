@@ -390,8 +390,9 @@ UpdateGroup = function(group, placeAtSlots)
 				local cell = (placeAtSlots or group.Delivered == 0 and Day < 1) and Slot(group, s, index) or LandCell(group.Entry[1], group.Entry[2], s.X, s.Y)
 				SpawnUnit(group, cell)
 			end
-			if group.Delivered > 0 or Day >= 1 then
-				Arrived(group, arriving)
+			-- Say so once, when a group first appears; later top-ups come quietly
+			if group.Delivered == 0 and Day >= 1 then
+				Arrived(group)
 			end
 			group.Delivered = want
 		end
@@ -434,12 +435,12 @@ ResetGroups = function()
 	end
 end
 
-Arrived = function(group, count)
+Arrived = function(group)
 	if not group.Player.IsLocalPlayer then
 		return
 	end
 	local name = UserInterface.GetFluentMessage("group-" .. group.Id)
-	Media.DisplayMessage(UserInterface.GetFluentMessage("reinforcements-arrived", { ["group"] = name, ["count"] = tostring(count) }), DateText(Day, true))
+	Media.DisplayMessage(UserInterface.GetFluentMessage("reinforcements-arrived", { ["group"] = name }), DateText(Day, true))
 	Media.PlaySpeechNotification(group.Player, "ReinforcementsArrived")
 end
 

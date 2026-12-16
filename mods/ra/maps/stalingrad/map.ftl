@@ -71,7 +71,7 @@ group-5ta = 5th Tank Army
 group-21 = 21st Army
 group-51 = 51st and 57th Armies
 group-2g = 2nd Guards Army
-reinforcements-arrived = { $group }: { $count } units have arrived
+reinforcements-arrived = Reinforcements: { $group }
 
 ## Play
 objective-ussr = Hold the bank of the Volga until November. Then close the ring at Kalach and Sovetsky and destroy the surrounded army.

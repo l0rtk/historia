@@ -9,7 +9,7 @@
 		<EnableDefaultItems>true</EnableDefaultItems>
 		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
 		<DefaultItemExcludes>$(DefaultItemExcludes);Lua/**</DefaultItemExcludes>
-		<InvariantGlobalization>true</InvariantGlobalization>
+		<InvariantGlobalization>false</InvariantGlobalization>
 		<PredefinedCulturesOnly>false</PredefinedCulturesOnly>
 		<CompressionEnabled>false</CompressionEnabled>
 		<WasmNativeStrip>false</WasmNativeStrip>
