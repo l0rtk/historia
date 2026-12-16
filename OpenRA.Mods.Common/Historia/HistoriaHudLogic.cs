@@ -63,6 +63,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			{
 				var button = controls.Get<ButtonWidget>(id);
 				button.IsHighlighted = () => world.TimestepOverride == timestep;
+				button.GetColor = () => world.TimestepOverride == timestep ? HistoriaMenuLogic.Selected : button.TextColor;
 				button.OnClick = () => world.TimestepOverride = timestep;
 			}
 
@@ -72,6 +73,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				var button = controls.Get<ButtonWidget>("CHAPTER_" + chapter);
 				button.GetText = () => chapter;
 				button.IsHighlighted = () => bridge.Get("chapter") == chapter;
+				button.GetColor = () => bridge.Get("chapter") == chapter ? HistoriaMenuLogic.Selected : button.TextColor;
 				button.OnClick = () =>
 				{
 					bridge.SendCommand("chapter " + chapter);
@@ -85,6 +87,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			var camera = controls.Get<ButtonWidget>("CAMERA_BUTTON");
 			camera.IsHighlighted = () => bridge.AutoCamera;
+			camera.GetColor = () => bridge.AutoCamera ? HistoriaMenuLogic.Selected : camera.TextColor;
 			camera.OnClick = () =>
 			{
 				if (bridge.AutoCamera)

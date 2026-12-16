@@ -209,7 +209,7 @@ notification-map-bots-disabled = Bots have been disabled on this map.
 ## IngameMenuLogic
 menu-ingame =
     .leave = Leave
-    .abort = Abort Mission
+    .abort = Leave Battle
     .restart = Restart
     .surrender = Surrender
     .load-game = Load Game
@@ -222,7 +222,7 @@ menu-ingame =
     .exit-map = Exit Map Editor
 
 dialog-leave-mission =
-    .title = Leave Mission
+    .title = Leave Battle
     .prompt = Leave this game and return to the menu?
     .confirm = Leave
     .cancel = Stay
@@ -258,7 +258,7 @@ dialog-play-map-warning =
     .cancel = Okay
 
 dialog-exit-to-map-editor =
-    .title = Leave Mission
+    .title = Leave Battle
     .prompt = Leave this game and return to the editor?
     .confirm = Back To Editor
     .cancel = Stay

@@ -438,7 +438,7 @@ Arrived = function(group, count)
 		return
 	end
 	local name = UserInterface.GetFluentMessage("group-" .. group.Id)
-	Media.DisplayMessage(UserInterface.GetFluentMessage("reinforcements-arrived", { ["group"] = name, ["count"] = count }), DateText(Day, true))
+	Media.DisplayMessage(UserInterface.GetFluentMessage("reinforcements-arrived", { ["group"] = name, ["count"] = tostring(count) }), DateText(Day, true))
 	Media.PlaySpeechNotification(group.Player, "ReinforcementsArrived")
 end
 
@@ -584,6 +584,7 @@ Panel = function(force)
 	local chapter = ChapterOf(Day)
 	if chapter ~= ShownChapter or force then
 		ShownChapter = chapter
+		Report("chapter " .. chapter .. " begins")
 		Historia.Set("chapter", tostring(chapter))
 		Historia.Set("title", chapter .. " / " .. #Chapters .. "  " .. UserInterface.GetFluentMessage("chapter-" .. chapter .. "-title"))
 		Historia.Set("caption", UserInterface.GetFluentMessage("chapter-" .. chapter .. "-text"))
@@ -609,6 +610,25 @@ Panel = function(force)
 			Historia.Set("event" .. line, text)
 		end
 	end
+end
+
+-- One line in the log for each chapter: the date, the tick, how many units each side has and who holds what.
+-- The test runs read these lines to compare a battle with history.
+Report = function(what)
+	local axis, soviet = 0, 0
+	for _, group in ipairs(Groups) do
+		local n = #Alive(group)
+		if group.Owner == "USSR" then
+			soviet = soviet + n
+		else
+			axis = axis + n
+		end
+	end
+	local held = { }
+	for _, l in ipairs(Landmarks) do
+		held[#held + 1] = l.Actor .. "=" .. tostring(l.Holder)
+	end
+	Historia.Log(what .. ": " .. DateText(Day) .. ", tick " .. Ticked .. ", axis " .. axis .. ", ussr " .. soviet .. ", " .. table.concat(held, " "))
 end
 
 MoveCamera = function(jump)
@@ -719,6 +739,7 @@ Tick = function()
 
 	if Day >= LastDay + 0.4 and Mode == "watch" then
 		Ended = true
+		Report("battle ends")
 		Historia.Set("caption", UserInterface.GetFluentMessage("ending-history"))
 	end
 end

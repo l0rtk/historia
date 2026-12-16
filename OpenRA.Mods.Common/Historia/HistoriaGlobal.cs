@@ -56,6 +56,12 @@ namespace OpenRA.Mods.Common.Scripting
 			bridge?.PanCamera(position, jump);
 		}
 
+		[Desc("Writes a line to the debug log (the browser console in the web build).")]
+		public void Log(string text)
+		{
+			OpenRA.Log.Write("debug", "historia " + text);
+		}
+
 		[Desc("Milliseconds per game tick while the battle runs. 0 restores the normal speed.")]
 		public int Timestep
 		{

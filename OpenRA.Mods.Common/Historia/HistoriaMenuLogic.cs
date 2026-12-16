@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using OpenRA.Network;
+using OpenRA.Primitives;
 using OpenRA.Widgets;
 
 namespace OpenRA.Mods.Common.Widgets.Logic
@@ -43,6 +44,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 		[FluentReference]
 		const string OtherLanguage = "button-historia-other-language";
+
+		/// <summary>Text colour of the chosen option: the skin's highlighted buttons look too much like the others.</summary>
+		public static readonly Color Selected = Color.FromArgb(0xC9, 0xA4, 0x5C);
 
 		// Remembered across games, so leaving a battle returns to its page
 		static string lastBattle;
@@ -122,6 +126,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			{
 				var button = battlePanel.Get<ButtonWidget>(id);
 				button.IsHighlighted = () => difficulty == value;
+				button.GetColor = () => difficulty == value ? Selected : button.TextColor;
 				button.OnClick = () => difficulty = value;
 			}
 

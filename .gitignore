@@ -54,3 +54,4 @@ update.log
 # Browser build output
 /.web/
 !/OpenRA.Web/wwwroot/index.html
+/tools/historia/test/node_modules
