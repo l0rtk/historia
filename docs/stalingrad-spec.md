@@ -24,6 +24,8 @@ Historia is a history lesson you watch and play. A student opens it in a browser
 
 Both modes share one map and one timeline of real events.
 
+Both modes show the **territory overlay** (added 16 December at the owner's request): each side's ground is softly tinted, a front line runs between them as on a history map, rings mark where the fighting is, and the panel says who leads (share of ground, units, number of battles). A button turns it off. A player sees it built only from the enemy units they can see.
+
 ### Watch
 
 - History always wins. Scripted events fire on the timeline; the bots only improvise the fighting in between, so each run is accurate but not identical.
@@ -67,7 +69,7 @@ One map of 200 × 220 km (160 × 176 cells at 1.25 km per cell): from 150 km wes
 
 Named landmarks, built from existing Red Alert buildings and terrain, each with a label: Mamayev Kurgan (a hill), the Tractor Factory, Barrikady and Red October factories, Pavlov's House, the grain elevator, the central railway station, the Volga crossings, Kalach bridge.
 
-Target size: under about 300 units alive at once, so weak school laptops stay smooth in the browser.
+Target size: about 400 units alive at once at the peak, and a dense city (about 300 houses on the map). Raised from 300 on 16 December at the owner's request ("more buildings, more people, to look real"); weak school laptops must be checked.
 
 ## 5. Sides and forces
 
@@ -146,7 +148,7 @@ One commit per finished change.
 - The browser build starts at the battle list, in Georgian, with no Red Alert menu items visible.
 - Watch, run three times from start to finish in the browser, ends each time with the German surrender on 2 February, all five chapters shown in order with correct dates, and finishes in 9 to 11 minutes at normal speed.
 - Play as USSR and Play as Germany each start, can be won and can be lost; both results were reached in a test.
-- No more than about 300 units at once; the browser holds 25 FPS or more during the largest fight on the test machine.
+- No more than about 400 units at once; the browser holds 25 FPS or more during the largest fight on the test machine.
 - No unit is named or behaves as post-1942 equipment; accepted stand-ins are those in the report's mapping table.
 - **Strict branding check:** a screenshot of every reachable screen (load screen, battle list, battle page, settings tabs, in-game, in-game menu, end screen) and the browser tab shows no Red Alert, OpenRA or Soviet logo and no hidden menu item. Every image file listed in section 7a was opened and looked at, and a text search of the mod's chrome and fluent files for "Red Alert" and "OpenRA" finds nothing a player can see.
 - Deployed to `/play/` and a full Watch run checked there.
