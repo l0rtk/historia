@@ -177,18 +177,57 @@ def main():
         dx, dy = next(o for o in spots if reserve(x + o[0], y + o[1], w, h, 0))
         add(kind, x + dx + 1, y + dy + 1, name=name)
 
-    # The city: houses in a strip behind the river bank from Rynok to Beketovka, thinning out to the west
+    # The city: blocks of buildings on a street grid behind the river bank from Rynok to Beketovka.
+    # A block is 2 x 2 cells with a one-cell street on every side, so units can always get through.
     rng = random.Random(1942)
+
+    def block(x, y):
+        """Fill one 2 x 2 block with buildings, if it is free."""
+        if not reserve(x, y, 2, 2, 0):
+            return 0
+        kind = rng.random()
+        if kind < 0.20:
+            add(rng.choice(["v02", "v03", "v04"]), x + 1, y + 1, name=f"C{len(actors)}")
+            return 1
+        if kind < 0.85:
+            for dx in (0, 1):
+                add("rushouse", x + dx + 1, y + 1, name=f"C{len(actors)}")
+            return 2
+        if kind < 0.95:
+            for dy in (0, 1):
+                add(rng.choice(["v05", "v06", "v07"]), x + 1, y + dy + 1, name=f"C{len(actors)}")
+            return 2
+        for dx in (0, 1):
+            for dy in (0, 1):
+                add(rng.choice(["v08", "v09", "v10", "v11"]), x + dx + 1, y + dy + 1, name=f"C{len(actors)}")
+        return 4
+
+    # Rows of buildings two cells deep with a street between rows, and a cross street every seventh column
     houses = 0
-    for _ in range(60000):
-        if houses >= 280:
+    for y in range(44, 114, 3):
+        depth = 30 if 52 <= y <= 92 else 18
+        east = bank(y) - 2
+        for x in range(east - 1, east - depth, -1):
+            # Three plots, then a cross street
+            if x % 7 not in (1, 3, 5):
+                continue
+            # The western edge is ragged, and a plot is left open here and there
+            if (east - x > depth - 7 and rng.random() < 0.4) or rng.random() < 0.04:
+                continue
+            houses += block(x, y)
+
+    # Scattered houses on the outskirts
+    outskirts = 0
+    for _ in range(20000):
+        if outskirts >= 70:
             break
         y = round(rng.uniform(44, 113))
-        x = round(bank(y) - 2 - abs(rng.gauss(0, 10)))
-        # Each house keeps a free cell to its right and below, so the streets stay open to units
+        x = round(bank(y) - 34 - abs(rng.gauss(0, 8)))
         if (x, y) not in taken and reserve(x, y, 3, 3, 0):
             add(rng.choice(HOUSES), x + 1, y + 1, name=f"C{len(actors)}")
-            houses += 1
+            outskirts += 1
+
+    print(f"city buildings: {houses}, outskirts: {outskirts}")
 
     # Villages elsewhere
     for vx, vy in VILLAGES:
