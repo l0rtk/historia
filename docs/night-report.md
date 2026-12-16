@@ -37,6 +37,16 @@ Live: https://3-79-156-27.sslip.io/play/ (no login).
 - **Desktop game was launched but not driven.** It ran in a window for 45 seconds with the Stalingrad menu background playing: no exception log, no script errors. I did not click through it.
 - **Play has not been played by a person from start to finish.** The scripted games give one order to the whole army at a time.
 - **Sound was not checked.**
+- **Things the spec lists that are not in the game:**
+  - No aircraft units, no airlift flights and no ferries or gunboats. German air power is the scripted raids; Soviet replacements appear at the landing stage on the west bank.
+  - No central railway station and no Volga crossing as landmarks. Mamayev Kurgan is a labelled building, not a hill, and gives no height advantage.
+  - The tutorial runs at the start of every Easy game (not only the first) and not at all on Normal.
+  - "Easy" makes the enemy shoot weaker (60%) rather than move slower.
+  - Peak size is 213 units, below the report's suggested 285, to keep school laptops safe.
+- **Checks the spec asks for that were done only partly:**
+  - Map against a real map: I compared the generated terrain with the layout built from the report's coordinates, not with a period map image.
+  - Language: both languages were looked at on the menu, battle page, Watch and the in-game menu. Play was looked at in Georgian only. Settings is English.
+  - Accuracy: all 22 event dates and the chapter dates were checked against the report. Unit names and landmark names follow it. Nothing the report marks as disputed is stated as fact (raid deaths have no number, Pavlov's House is a label and not an objective, the encircled are "more than a quarter of a million").
 - **Open facts from the research are still open:** the date the Volga froze, Soviet markings of 1942, per-division tank counts, exact front lines. None is shown in the game as a fact.
 
 ## Branding notes
