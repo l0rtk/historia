@@ -6,9 +6,11 @@ Terrain comes from the --historia-terrain utility command (map.bin, terrain-acto
 """
 import os
 import random
+import shutil
 import struct
 
 OUT = "mods/ra/maps/stalingrad"
+SHELL = "mods/ra/maps/historia-shellmap"
 W, H = 162, 178  # one-cell border around the 160 x 176 playable area
 
 # name the script uses, actor, top-left cell (layout coordinates), footprint size
@@ -110,6 +112,13 @@ FluentMessages: ra|fluent/lua.ftl, ra|fluent/campaign.ftl, map.ftl
 """
 
 
+SHELL_FOOTER = """
+Rules: ra|rules/campaign-rules.yaml, ra|maps/stalingrad/rules.yaml, rules.yaml
+
+FluentMessages: ra|fluent/lua.ftl, ra|fluent/campaign.ftl, ra|maps/stalingrad/map.ftl
+"""
+
+
 def blank_bin(path):
     """All clear ground. Format: see OpenRA.Game/Map/Map.cs."""
     with open(path, "wb") as f:
@@ -171,8 +180,18 @@ def main():
     if os.path.exists(f"{OUT}/terrain-actors.yaml"):
         terrain = open(f"{OUT}/terrain-actors.yaml").read().rstrip() + "\n"
 
+    body = "Actors:\n" + "\n".join(actors) + "\n" + terrain
     with open(f"{OUT}/map.yaml", "w") as f:
-        f.write(HEADER + "Actors:\n" + "\n".join(actors) + "\n" + terrain + FOOTER)
+        f.write(HEADER + body + FOOTER)
+
+    # The same battlefield behind the menu: nobody plays, the script loops the city fight
+    os.makedirs(SHELL, exist_ok=True)
+    shutil.copyfile(f"{OUT}/map.bin", f"{SHELL}/map.bin")
+    header = HEADER.replace("Title: Battle of Stalingrad", "Title: Historia menu").replace("Visibility: MissionSelector", "Visibility: Shellmap")
+    for line in ("\t\tPlayable: True\n", "\t\tAllowBots: True\n", "\t\tBot: scripted\n", "\t\tLockSpawn: True\n", "\t\tSpawn: 1\n", "\t\tSpawn: 2\n"):
+        header = header.replace(line, "")
+    with open(f"{SHELL}/map.yaml", "w") as f:
+        f.write(header + body.replace(actors[0] + "\n" + actors[1] + "\n", "") + SHELL_FOOTER)
 
 
 main()

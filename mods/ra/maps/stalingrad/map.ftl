@@ -5,7 +5,6 @@ dropdown-historia-mode =
 options-historia-mode =
     .watch = Watch
     .play = Play
-    .bench = Benchmark
 
 ## Calendar
 month-1 = January
@@ -127,3 +126,7 @@ actor-lm-pitomnik-name = Pitomnik airfield
 actor-lm-gumrak-name = Gumrak airfield
 actor-lm-kalach-name = Kalach
 actor-lm-sovetsky-name = Sovetsky
+
+## Script players
+bot-historia-scripted =
+    .name = History

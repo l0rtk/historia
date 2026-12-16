@@ -22,6 +22,7 @@ namespace OpenRA.Mods.Common.Traits
 	[Desc("Carries state between a battle's Lua script and the Historia interface, and moves the camera for Watch mode.")]
 	public class HistoriaBridgeInfo : TraitInfo
 	{
+		[GrantedConditionReference]
 		[Desc("Condition granted to the world actor while the script asks for winter weather.")]
 		public readonly string WinterCondition = "winter";
 

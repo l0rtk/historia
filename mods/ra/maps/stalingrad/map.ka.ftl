@@ -118,3 +118,7 @@ actor-lm-pitomnik-name = პიტომნიკის აეროდრომ
 actor-lm-gumrak-name = გუმრაკის აეროდრომი
 actor-lm-kalach-name = კალაჩი
 actor-lm-sovetsky-name = სოვეტსკი
+
+## სკრიპტის მოთამაშეები
+bot-historia-scripted =
+    .name = ისტორია

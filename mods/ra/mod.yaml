@@ -125,11 +125,14 @@ ChromeLayout:
 	ra|chrome/historia-ingame-menu.yaml
 	ra|chrome/ingame-observer.yaml
 	ra|chrome/ingame-player.yaml
+	ra|chrome/classic-ingame-observer.yaml
+	ra|chrome/classic-ingame-player.yaml
 	common|chrome/ingame-perf.yaml
 	ra|chrome/ingame-debug.yaml
 	common|chrome/ingame-debug-hpf.yaml
 	common|chrome/ingame-debuginfo.yaml
 	common|chrome/ingame-infochat.yaml
+	common|chrome/mainmenu.yaml
 	ra|chrome/historia-menu.yaml
 	ra|chrome/historia-hud.yaml
 	common|chrome/mainmenu-prompts.yaml

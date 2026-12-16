@@ -17,7 +17,6 @@ World:
 		Values:
 			watch: options-historia-mode.watch
 			play: options-historia-mode.play
-			bench: options-historia-mode.bench
 		Default: watch
 	ScriptLobbyDropdown@difficulty:
 		ID: difficulty

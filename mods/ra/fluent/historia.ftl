@@ -13,10 +13,6 @@ historia-stalingrad-title = Battle of Stalingrad
 historia-stalingrad-dates = 17 July 1942 – 2 February 1943 · Second World War
 historia-stalingrad-intro = The German 6th Army drives for the Volga. The fight for the city lasted six and a half months and turned the war. Watch it unfold on the real calendar, or take command of one side.
 
-## Historia: bots
-bot-historia-scripted =
-    .name = History
-
 ## Historia: in a battle
 button-historia-pause = Pause
 button-historia-resume = Resume

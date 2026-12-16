@@ -1,4 +1,4 @@
-Container@MAINMENU:
+Container@HISTORIA_MENU:
 	Logic: HistoriaMenuLogic
 	Children:
 		LogicKeyListener@GLOBAL_KEYHANDLER:
@@ -88,12 +88,14 @@ Container@MAINMENU:
 			Height: 330
 			Children:
 				Label@BATTLE_TITLE:
+					Text: historia-stalingrad-title
 					Y: 16
 					Width: PARENT_WIDTH
 					Height: 30
 					Align: Center
 					Font: BigBold
 				Label@BATTLE_DATES:
+					Text: historia-stalingrad-dates
 					Y: 46
 					Width: PARENT_WIDTH
 					Height: 20
@@ -101,6 +103,7 @@ Container@MAINMENU:
 					Font: Regular
 					TextColor: B9BDB8
 				Label@BATTLE_INTRO:
+					Text: historia-stalingrad-intro
 					X: 30
 					Y: 74
 					Width: PARENT_WIDTH - 60
@@ -115,12 +118,14 @@ Container@MAINMENU:
 					Text: button-historia-watch
 					Font: MediumBold
 				Button@PLAY_A_BUTTON:
+					Text: button-historia-play-ussr
 					X: 30
 					Y: 200
 					Width: (PARENT_WIDTH - 70) / 2
 					Height: 35
 					Font: Bold
 				Button@PLAY_B_BUTTON:
+					Text: button-historia-play-germany
 					X: 40 + (PARENT_WIDTH - 70) / 2
 					Y: 200
 					Width: (PARENT_WIDTH - 70) / 2

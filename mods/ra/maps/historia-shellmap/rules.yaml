@@ -1,0 +1,13 @@
+# The menu background: the Stalingrad map with nobody playing. Generated map.yaml and map.bin: tools/historia/build_map.py
+World:
+	LuaScript:
+		Scripts: ra|maps/stalingrad/stalingrad.lua
+	-StartGameNotification:
+	-AutoSave:
+	MusicPlaylist:
+		BackgroundMusic: intro
+		AllowMuteBackgroundMusic: true
+		DisableWorldSounds: true
+
+^Palettes:
+	-MenuPostProcessEffect:

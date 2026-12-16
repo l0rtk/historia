@@ -340,7 +340,7 @@ SpawnUnit = function(group, cell)
 	local actor = Actor.Create(kind, true, { Owner = group.Player, Location = cell })
 	group.Actors[#group.Actors + 1] = actor
 
-	if group.Player.IsBot or Mode == "watch" then
+	if group.Player.IsBot or Watching then
 		actor.Stance = "Defend"
 	end
 	if group.Player.IsBot and Mode == "play" and Difficulty == "easy" then
@@ -363,7 +363,7 @@ end
 
 -- Scripted: this group is moved by the script (always in Watch, the bot's side in Play)
 Scripted = function(group)
-	return Mode == "watch" or group.Player.IsBot
+	return Watching or group.Player.IsBot
 end
 
 SendToSlots = function(group, s, onlyIdle)
@@ -388,7 +388,7 @@ UpdateGroup = function(group, placeAtSlots)
 	local want = math.floor(group.Count * s.Strength + 0.5)
 	local scripted = Scripted(group)
 
-	if Mode == "watch" then
+	if Watching then
 		-- Track history: bring losses back up, and wear a group down when history says it shrank
 		if #alive < want then
 			local add = math.min(want - #alive, placeAtSlots and 99 or 2)
@@ -473,7 +473,7 @@ end
 SetLandmarks = function()
 	for _, l in ipairs(Landmarks) do
 		local owner
-		if Mode == "watch" then
+		if Watching then
 			owner = OwnerAt(l, Day)
 		else
 			owner = Presence(l)
@@ -523,7 +523,7 @@ Holds = function(side, flag)
 end
 
 RingClosed = function()
-	if Mode == "watch" then
+	if Watching then
 		return Day >= 129
 	end
 	local held, total = Holds("USSR", "Ring")
@@ -597,6 +597,10 @@ ShownEvent = 0
 ShownDate = ""
 
 Panel = function(force)
+	if Mode == "shell" then
+		return
+	end
+
 	local date = DateText(Day)
 	if date ~= ShownDate or force then
 		ShownDate = date
@@ -682,10 +686,6 @@ end
 
 Ticked = 0
 Tick = function()
-	if Mode == "bench" then
-		return
-	end
-
 	Ticked = Ticked + 1
 
 	if Mode == "watch" then
@@ -720,6 +720,16 @@ Tick = function()
 
 	if Ticked % 5 == 0 and Mode == "watch" then
 		MoveCamera(false)
+	end
+
+	if Mode == "shell" then
+		-- Behind the menu: the city fight, over and over, with the camera drifting along the river bank
+		local f = (math.sin(Ticked / 900) + 1) / 2
+		Camera.Position = Map.CenterOfCell(C(Lerp(132, 118, f), Lerp(60, 82, f)))
+		if Day > 112 then
+			JumpTo(62)
+		end
+		return
 	end
 
 	if Ticked % 25 == 0 then
@@ -812,14 +822,11 @@ WorldLoaded = function()
 	Neutral = Player.GetPlayer("Neutral")
 	Owners = { USSR = USSR, Germany = Germany, Romania = Romania, con = Neutral }
 
-	Mode = Map.LobbyOption("mode")
-	Difficulty = Map.LobbyOption("difficulty")
+	-- The menu background has no lobby, so no options
+	Mode = Map.LobbyOptionOrDefault("mode", "shell")
+	Difficulty = Map.LobbyOptionOrDefault("difficulty", "easy")
+	Watching = Mode ~= "play"
 	Historia.Set("mode", Mode)
-
-	if Mode == "bench" then
-		Benchmark()
-		return
-	end
 
 	for _, group in ipairs(Groups) do
 		group.Player = Owners[group.Owner]
@@ -854,7 +861,7 @@ WorldLoaded = function()
 		Objective = Human.AddPrimaryObjective(UserInterface.GetFluentMessage("objective-" .. string.lower(Human.InternalName)))
 	end
 
-	JumpTo(0)
+	JumpTo(Mode == "shell" and 62 or 0)
 
 	if Mode == "play" then
 		Camera.Position = Map.CenterOfCell(Human == USSR and C(30, 76) or C(10, 72))
@@ -862,18 +869,4 @@ WorldLoaded = function()
 			Tutorial()
 		end
 	end
-end
-
--- 150 units a side in one fight, to measure the frame rate
-Benchmark = function()
-	local mix = { "sov.rifle", "sov.rifle", "sov.rifle", "sov.t34", "sov.rifle", "sov.gun", "sov.t34", "sov.rifle", "sov.t70", "sov.rifle" }
-	local centre = C(80, 40)
-	for i = 0, 149 do
-		local a = Actor.Create(mix[i % #mix + 1], true, { Owner = USSR, Location = C(96 + (i % 15) * 2, 30 + math.floor(i / 15) * 2) })
-		a.AttackMove(centre, 2)
-		local b = Actor.Create(mix[i % #mix + 1], true, { Owner = Germany, Location = C(34 + (i % 15) * 2, 30 + math.floor(i / 15) * 2) })
-		b.AttackMove(centre, 2)
-	end
-	Historia.Set("date", "Benchmark: 300 units")
-	Camera.Position = Map.CenterOfCell(centre)
 end

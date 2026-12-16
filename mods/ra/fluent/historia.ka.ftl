@@ -16,10 +16,6 @@ historia-stalingrad-title = სტალინგრადის ბრძოლ
 historia-stalingrad-dates = 17 ივლისი 1942 – 2 თებერვალი 1943 · მეორე მსოფლიო ომი
 historia-stalingrad-intro = გერმანიის მე-6 არმია ვოლგისკენ მიიწევს. ქალაქისთვის ბრძოლა ექვს თვენახევარს გაგრძელდა და ომის მსვლელობა შეცვალა. უყურე, როგორ ვითარდება ბრძოლა ნამდვილი კალენდრით, ან თავად უმეთაურე ერთ-ერთ მხარეს.
 
-## Historia: ბოტები
-bot-historia-scripted =
-    .name = ისტორია
-
 ## Historia: ბრძოლაში
 button-historia-pause = პაუზა
 button-historia-resume = გაგრძელება
