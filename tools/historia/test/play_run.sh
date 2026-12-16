@@ -15,13 +15,15 @@ mkdir -p "$OUT"
 at() { echo "k:q;w:0.3;k:a;w:0.3;c:$(python3 -c "print(round(1369+($1-1)*1.25), round(51+($2-1)*1.25), sep=',')");w:${3:-20}"; }
 
 SIDE="695,637"; LEVEL="957,679" # USSR, Normal
+BANK="$(at 139 46 16);$(at 133 54 12);$(at 128 59 10);$(at 125 64 10);$(at 122 70 10);$(at 116 80 14)"
+RING="$(at 60 90 40);$(at 73 88 40)"
 case "$NAME" in
-	ussr-idle) ORDERS="w:345" ;;
-	germany-idle) SIDE="907,637"; LEVEL="842,679"; ORDERS="w:345" ;;
-	ussr-win) LEVEL="842,679"; ORDERS="w:192;$(at 60 90 25);$(at 60 90 25);$(at 73 88 25);$(at 60 90 20);$(at 73 88 20);$(at 66 90 45)" ;;
-	germany-win) SIDE="907,637"; LEVEL="842,679"; ORDERS="w:8;$(at 126 50 34);$(at 139 46 14);$(at 133 54 10);$(at 128 59 8);$(at 125 64 8);$(at 122 70 8);$(at 116 80 12);$(at 139 46 12);$(at 128 59 10);$(at 122 70 10);$(at 116 80 30)" ;;
+	ussr-idle) ORDERS="" ;;
+	germany-idle) SIDE="907,637"; LEVEL="842,679"; ORDERS="" ;;
+	ussr-win) LEVEL="842,679"; ORDERS="u:chapter 4 begins|900;$RING;$RING;$RING;$(at 66 89 5)" ;;
+	germany-win) SIDE="907,637"; LEVEL="842,679"; ORDERS="w:6;$(at 126 50 50);$BANK;$BANK;$BANK;$BANK;$BANK" ;;
 	*) echo "unknown scenario"; exit 1 ;;
 esac
 
-STEPS="w:10;c:800,505;w:1;c:$LEVEL;w:0.5;c:$SIDE;w:10;s:start;c:923,865;w:1;$ORDERS;s:late;w:30;s:end"
-LOGS=4000 node drive.js "http://127.0.0.1:8123/?Debug.PerfText=True" "$OUT" "$STEPS" 2>&1 | grep -E "historia|shot|xception|rror" | grep -v "options-time-limit\|enumerated-bot" | tee "$OUT/log.txt"
+STEPS="w:10;c:800,505;w:1;c:$LEVEL;w:0.5;c:$SIDE;w:10;s:start;c:923,865;w:1;$ORDERS;s:late;u:wins|1100;w:3;s:end"
+LOGS=4000 node drive.js "http://127.0.0.1:8123/?Debug.PerfText=True" "$OUT" "$STEPS" 2>&1 | grep -E "historia|shot|reached|TIMEOUT|xception|rror" | grep -v "options-time-limit\|enumerated-bot\|selected-units" | tee "$OUT/log.txt"

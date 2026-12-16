@@ -584,8 +584,11 @@ Panel = function(force)
 
 	local chapter = ChapterOf(Day)
 	if chapter ~= ShownChapter or force then
+		if chapter ~= ReportedChapter or force then
+			ReportedChapter = chapter
+			Report("chapter " .. chapter .. " begins")
+		end
 		ShownChapter = chapter
-		Report("chapter " .. chapter .. " begins")
 		Historia.Set("chapter", tostring(chapter))
 		Historia.Set("title", chapter .. " / " .. #Chapters .. "  " .. UserInterface.GetFluentMessage("chapter-" .. chapter .. "-title"))
 		Historia.Set("caption", UserInterface.GetFluentMessage("chapter-" .. chapter .. "-text"))
@@ -879,7 +882,7 @@ WorldLoaded = function()
 	JumpTo(Mode == "shell" and 62 or 0)
 
 	if Mode == "play" then
-		Camera.Position = Map.CenterOfCell(Human == USSR and C(30, 76) or C(10, 72))
+		Camera.Position = Map.CenterOfCell(Human == USSR and C(34, 72) or C(22, 70))
 		if Difficulty == "easy" then
 			Tutorial()
 		end

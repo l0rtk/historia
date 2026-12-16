@@ -6,5 +6,19 @@ They need `playwright-core` (`npm i playwright-core` in this folder) and Chrome 
 - `drive.js <url> <outDir> '<steps>'`: clicks, keys and screenshots; prints the page console. Step syntax is at the top of the file.
 - `watch_run.sh <name>`: one full Watch run at normal speed with a screenshot at the start and end of each chapter. Prints the script's own `historia ...` log lines (date, tick, unit counts, landmark holders).
 
+- `play_run.sh <scenario>`: one Play game at 4x speed driven by scripted orders (two idle games and one planned win per side). Prints who won.
+
 At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
-battle list item 800,505; Watch 800,590; Play USSR 695,640; Play Germany 905,640; chapter N button 763+36*(N-1),865; pause 543,865; in-game menu 1565,31.
+
+| Control | x, y |
+| --- | --- |
+| Battle list item | 800, 505 |
+| Watch | 800, 590 |
+| Play as the USSR / Germany | 695, 637 / 907, 637 |
+| Easy / Normal | 842, 679 / 957, 679 |
+| Watch: pause, half, 1x, 2x, 4x | 513 / 598 / 640 / 682 / 724, 865 |
+| Watch: chapter N | 781 + 36 * (N - 1), 865 |
+| Watch: follow the battle | 1049, 865 |
+| Play: pause, half, 1x, 2x, 4x | 712 / 797 / 839 / 881 / 923, 865 |
+| In-game menu (gear) | 1565, 31 |
+| Small map: cell (x, y) | 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25 |
