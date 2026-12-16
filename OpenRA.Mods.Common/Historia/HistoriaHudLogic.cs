@@ -68,7 +68,15 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			pause.GetText = () => world.Paused ? resumeText : pauseText;
 			pause.OnClick = () => world.SetPauseState(!world.Paused);
 
-			foreach (var (id, timestep) in new[] { ("SPEED_SLOW", world.Timestep * 2), ("SPEED_NORMAL", 0), ("SPEED_FAST", world.Timestep / 2), ("SPEED_FASTEST", world.Timestep / 4) })
+			var speeds = new[]
+			{
+				("SPEED_SLOW", world.Timestep * 2),
+				("SPEED_NORMAL", 0),
+				("SPEED_FAST", world.Timestep / 2),
+				("SPEED_FASTEST", world.Timestep / 4)
+			};
+
+			foreach (var (id, timestep) in speeds)
 			{
 				var button = controls.Get<ButtonWidget>(id);
 				button.IsHighlighted = () => world.TimestepOverride == timestep;

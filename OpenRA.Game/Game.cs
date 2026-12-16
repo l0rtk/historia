@@ -935,7 +935,6 @@ namespace OpenRA
 					renderBeforeNextTick = false;
 				}
 			}
-
 			else
 				return nextUpdate - now;
 
