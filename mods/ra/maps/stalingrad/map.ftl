@@ -92,7 +92,7 @@ tutorial-3 = Press A, then right-click: your units advance and fight anything on
 tutorial-4 = Move the mouse to the edge of the screen, or click the small map, to look around.
 ending-won = You have won the battle.
 ending-lost = You have lost the battle.
-ending-history = In history the German 6th Army was destroyed at Stalingrad. The Soviet Union lost more than a million soldiers killed, wounded and captured, and the Axis about as many. After 2 February 1943 Germany never regained the initiative on the Eastern Front.
+ending-history = In history the German 6th Army was destroyed at Stalingrad. The Soviet Union lost more than a million soldiers killed, wounded and captured, and the Axis between 800,000 and a million. After 2 February 1943 Germany never regained the initiative on the Eastern Front.
 
 ## Units and places
 actor-sov-rifle-name = Rifle division

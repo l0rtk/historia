@@ -531,7 +531,10 @@ Supply = function()
 					local inside = closed and InPocket(a.Location)
 					Toggle(a, t, "nofuel", inside)
 					Toggle(a, t, "noammo", inside and Day >= 180)
-					Toggle(a, t, "unsupplied", inside and Mode == "play" and (airfields == 0 or Day >= 150))
+					-- With no airfield left the army loses strength half as fast again: the airlift covered
+					-- about a third of the bare minimum
+					Toggle(a, t, "unsupplied", inside and Mode == "play")
+					Toggle(a, t, "starving", inside and Mode == "play" and airfields == 0)
 				end
 			end
 		end

@@ -5,8 +5,9 @@ Player:
 	DummyBot@scripted:
 		Name: bot-historia-scripted.name
 		Type: scripted
+	# A player sees the ground but not the enemy beyond their units' sight. Someone watching sees everything.
 	Shroud:
-		FogCheckboxEnabled: False
+		FogCheckboxEnabled: True
 		ExploredMapCheckboxEnabled: True
 
 World:
@@ -78,6 +79,14 @@ powerproxy.parabombs:
 		PercentageStep: -1
 		Delay: 100
 		StartIfBelow: 101
+	ExternalCondition@STARVING:
+		Condition: starving
+	ChangesHealth@STARVING:
+		RequiresCondition: starving
+		Step: 0
+		PercentageStep: -1
+		Delay: 200
+		StartIfBelow: 101
 	ExternalCondition@NOFUEL:
 		Condition: nofuel
 	SpeedMultiplier@NOFUEL:
@@ -115,6 +124,14 @@ powerproxy.parabombs:
 		PercentageStep: -1
 		Delay: 100
 		StartIfBelow: 101
+	ExternalCondition@STARVING:
+		Condition: starving
+	ChangesHealth@STARVING:
+		RequiresCondition: starving
+		Step: 0
+		PercentageStep: -1
+		Delay: 200
+		StartIfBelow: 101
 	ExternalCondition@NOFUEL:
 		Condition: nofuel
 	SpeedMultiplier@NOFUEL:
@@ -128,6 +145,9 @@ powerproxy.parabombs:
 
 ^Landmark:
 	Inherits: ^TechBuilding
+	# Landmarks and their names stay in view through the fog: they are how a player finds their way
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
 	WithNameLabel:
 		Position: Top
 		ValidRelationships: Ally, Neutral, Enemy
@@ -383,6 +403,8 @@ lm.pavlov:
 
 lm.rynok:
 	Inherits: V03
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
 	WithNameLabel:
 		Position: Top
 		ValidRelationships: Ally, Neutral, Enemy
@@ -396,6 +418,8 @@ lm.rynok:
 
 lm.beketovka:
 	Inherits: V05
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
 	WithNameLabel:
 		Position: Top
 		ValidRelationships: Ally, Neutral, Enemy
@@ -429,6 +453,8 @@ lm.gumrak:
 
 lm.kalach:
 	Inherits: V07
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
 	WithNameLabel:
 		Position: Top
 		ValidRelationships: Ally, Neutral, Enemy
@@ -442,6 +468,8 @@ lm.kalach:
 
 lm.sovetsky:
 	Inherits: V04
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
 	WithNameLabel:
 		Position: Top
 		ValidRelationships: Ally, Neutral, Enemy
