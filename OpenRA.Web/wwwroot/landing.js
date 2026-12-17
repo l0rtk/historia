@@ -6,17 +6,18 @@ import { Scene, still } from './landing-scene.js';
 const TEXT = {
 	ka: {
 		other: 'English', otherShort: 'EN', play: 'თამაში', book: 'წიგნი', starting: 'ირთვება', failed: 'ვერ ჩაირთო', reload: 'სცადე თავიდან',
-		names: { stalingrad: 'სტალინგრადი', alamein: 'ელ-ალამეინი', kursk: 'კურსკი', bulge: 'არდენები' },
+		soon: 'მალე', names: { normandy: 'ნორმანდია', alamein: 'ელ-ალამეინი', bulge: 'არდენები' },
 		months: ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'],
 	},
 	en: {
 		other: 'ქართული', otherShort: 'ქარ', play: 'Play', book: 'Book', starting: 'Starting', failed: 'It did not start', reload: 'Try again',
-		names: { stalingrad: 'Stalingrad', alamein: 'El Alamein', kursk: 'Kursk', bulge: 'The Bulge' },
+		soon: 'Coming soon', names: { normandy: 'Normandy', alamein: 'El Alamein', bulge: 'Ardennes' },
 		months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 	},
 };
-const ORDER = ['stalingrad', 'alamein', 'kursk', 'bulge'];
-const SECONDS = 28; // how long a battle plays before the next one
+const ORDER = ['normandy', 'alamein', 'bulge'];
+const BUILT = new Set(['alamein', 'bulge']); // Normandy is shown, but cannot be played yet
+const SECONDS = 40; // how long a battle plays before the next one
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -24,7 +25,7 @@ const ease = k => k < .5 ? 4 * k * k * k : 1 - (2 - 2 * k) ** 3 / 2;
 const store = { get: k => { try { return localStorage.getItem('historia-' + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('historia-' + k, v); } catch { } } };
 
 let root, t, refs, scene, frame, clock, lang = store.get('language') === 'en' ? 'en' : 'ka', chosenLanguage = !!store.get('language');
-let now = 0, next = null, way = 1, turn = 0, played = .12, held = 0, progress = 0, leaving = 0, started;
+let now = 0, next = null, way = 1, turn = 0, played = .02, held = 0, progress = 0, leaving = 0, started;
 
 function el(tag, cls, text, act) {
 	const e = document.createElement(tag);
@@ -76,6 +77,9 @@ function tick(time) {
 	});
 	const text = date();
 	if (refs.date.textContent !== text) refs.date.textContent = text;
+	const built = BUILT.has(ORDER[next ?? now]);
+	refs.soon.style.opacity = built ? 0 : 1;
+	refs.book.classList.toggle('none', !built);
 	root.style.background = scene.draw({ from: ORDER[now], to: next === null ? null : ORDER[next], k, way, played, leaving: ease(leaving), dt, time: time / 1000 });
 }
 
@@ -141,7 +145,9 @@ function draw() {
 
 	const bottom = el('div', 'ld-bottom'), line = el('div', 'ld-line'), buttons = el('div', 'ld-go'), bars = el('div', 'ld-bars');
 	buttons.append(play, book);
-	line.append(refs.date, buttons, el('div'));
+	refs.book = book;
+	refs.soon = el('div', 'ld-soon', t.soon);
+	line.append(refs.date, buttons, refs.soon);
 	refs.bars = ORDER.map((k, i) => { const b = el('button', '', undefined, () => go(i)), fill = el('i'); b.ariaLabel = b.title = t.names[k]; b.append(fill); bars.append(b); return fill; });
 	bottom.append(line, bars);
 	root.replaceChildren(...refs.names, canvas, logo, other, bottom);
@@ -158,7 +164,7 @@ function launch() {
 	leaving = .001;
 	root.classList.add('leaving');
 	showProgress();
-	const args = [`Historia.Open=${ORDER[next ?? now]}`];
+	const here = ORDER[next ?? now], args = BUILT.has(here) ? [`Historia.Open=${here}`] : []; // otherwise the whole list
 	if (chosenLanguage) args.push(`Game.Language=${lang}`);
 	started(args);
 }

@@ -28,7 +28,9 @@
 #overlay .ld-play:hover { transform: scale(1.05); }
 .ld-play i { position: absolute; inset: 0 auto 0 0; width: 0; background: #e3b45a; transition: width .3s linear; }
 .ld-play b { position: relative; font-weight: 600; font-variant-numeric: tabular-nums; }
-#overlay .ld-book { width: 68px; height: 68px; border-radius: 50%; background: rgb(255 255 255 / .22); backdrop-filter: blur(14px); display: grid; place-items: center; transition: background .2s; }
+#overlay .ld-book { width: 68px; height: 68px; border-radius: 50%; background: rgb(255 255 255 / .22); backdrop-filter: blur(14px); display: grid; place-items: center; transition: background .2s, opacity .4s, margin .5s, transform .4s, visibility .4s; }
+#overlay .ld-book.none { opacity: 0; pointer-events: none; visibility: hidden; margin-right: -78px; transform: scale(.6); }
+.ld-soon { justify-self: end; font-size: 20px; transition: opacity .5s; }
 #overlay .ld-book:hover { background: rgb(255 255 255 / .38); }
 .ld-book svg { width: 26px; height: 26px; }
 .ld-bars { display: flex; gap: 8px; }
@@ -38,7 +40,7 @@
 .ld-bars button:hover::before { opacity: .6; }
 .ld-bars i { width: 0; }
 
-#overlay.leaving .ld-logo, #overlay.leaving .ld-lang, #overlay.leaving .ld-bars, #overlay.leaving .ld-date, #overlay.leaving .ld-book { opacity: 0; transition: opacity .4s; pointer-events: none; }
+#overlay.leaving .ld-logo, #overlay.leaving .ld-lang, #overlay.leaving .ld-bars, #overlay.leaving .ld-date, #overlay.leaving .ld-soon, #overlay.leaving .ld-book { opacity: 0; transition: opacity .4s; pointer-events: none; }
 #status:not(:empty) { position: absolute; left: 0; right: 0; bottom: 130px; text-align: center; padding: 0 24px; }
 #overlay #reload { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); background: #fff; color: #17121f; border-radius: 30px; padding: 16px 30px; }
 
@@ -46,6 +48,6 @@
 	.ld-name { height: 38vh; }
 	.ld-name.bulge { height: 34vh; }
 	.ld-line { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
-	.ld-line > :last-child { display: none; }
+	.ld-soon { order: -1; justify-self: center; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { #overlay *, #overlay { transition: none !important; } }

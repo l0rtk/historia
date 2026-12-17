@@ -7,13 +7,13 @@ export { still };
 const rgb = v => [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16) / 255);
 // The air of each battle: sky from top to horizon, the land low and high, what stands on it, and its light
 const AIR = {
-	stalingrad: { top: '#43255c', mid: '#c4506f', low: '#ff9f75', fog: '#f48f7a', ground: '#a9587a', high: '#f0a08e', water: '#6d3f83', road: '#d98c92', tree: '#6b3560', house: '#ffe3cf', house2: '#f0a59a', sun: '#ffcf9c', shade: '#6b4a94', ours: '#fffaf2', theirs: '#2b1638', dust: .9 },
-	alamein: { top: '#d8502f', mid: '#f48a58', low: '#ffd7a2', fog: '#fcc795', ground: '#e79a5f', high: '#ffd29c', water: '#17919f', road: '#ffdfb4', tree: '#8a7a3c', house: '#fff2de', house2: '#f3c08d', sun: '#fff0cc', shade: '#b0607a', ours: '#ffffff', theirs: '#4a2030', dust: .5 },
-	kursk: { top: '#2477d8', mid: '#6fb3f0', low: '#fdeeb4', fog: '#eee6ac', ground: '#7fa63f', high: '#e2cf5e', water: '#3b93dc', road: '#eedca4', tree: '#3a7a44', house: '#fff6e2', house2: '#eeb083', sun: '#fff2c4', shade: '#5f86bc', ours: '#ffffff', theirs: '#24323f', dust: .35 },
-	bulge: { top: '#4f58c0', mid: '#979de8', low: '#efe0f4', fog: '#dcd9f5', ground: '#dfe3fa', high: '#ffffff', water: '#7488d8', road: '#b4b9e2', tree: '#3c4a8c', house: '#ffffff', house2: '#d79aa8', sun: '#fff0dc', shade: '#8792e0', ours: '#3f6b4a', theirs: '#23203c', dust: 1 },
+	normandy: { top: '#2f6fae', mid: '#86b9d3', low: '#ffe2bd', fog: '#f2dcc0', ground: '#6e9f55', high: '#cfcf78', water: '#3d87a8', road: '#e9d9ad', tree: '#35684a', house: '#fff4e2', house2: '#e3a787', sun: '#fff0cf', shade: '#6486a8', ours: '#ffffff', theirs: '#4a4560', dust: .3 },
+	alamein: { top: '#d8502f', mid: '#f48a58', low: '#ffd7a2', fog: '#fcc795', ground: '#e79a5f', high: '#ffd29c', water: '#17919f', road: '#ffdfb4', tree: '#8a7a3c', house: '#fff2de', house2: '#f3c08d', sun: '#fff0cc', shade: '#b0607a', ours: '#ffffff', theirs: '#6a3140', dust: .5 },
+	bulge: { top: '#4f58c0', mid: '#979de8', low: '#efe0f4', fog: '#dcd9f5', ground: '#dfe3fa', high: '#ffffff', water: '#7488d8', road: '#b4b9e2', tree: '#3c4a8c', house: '#ffffff', house2: '#d79aa8', sun: '#fff0dc', shade: '#8792e0', ours: '#5b8a5e', theirs: '#45406a', dust: 1 },
 };
 for (const a of Object.values(AIR)) for (const k in a) if (typeof a[k] === 'string') a[k] = rgb(a[k]);
 
+const APART = 6, SPEED = 7; // cells between two tanks, and the most they drive in a second
 const HALF = 90, FIELD = 76; // cells from the sword to the edge of the land; samples across the front line's grid
 
 const LAND = `
@@ -80,20 +80,22 @@ void main() {
 }`;
 // Everything that stands on the land: many copies of one shape, each with a place, a size and a turn
 const VS_THING = `#version 300 es
-precision highp float; in vec3 aP, aN; in vec4 aAt; in vec2 aHow; uniform mat4 uVP; uniform int uWho; out vec3 vW, vN; out float vMix; ${LAND}
+precision highp float; in vec3 aP, aN; in vec4 aAt; in vec2 aHow; uniform mat4 uVP; uniform int uWho; uniform sampler2D uField; uniform float uYield; out vec3 vW, vN; out float vMix, vDark; ${LAND}
 void main() {
 	float k = turned(aAt.xy), s = uWho == 0 ? 1. - k : uWho == 1 ? k : 1., c = cos(aHow.x), d = sin(aHow.x);
-	s = s * s * (3. - 2. * s) ;
+	s = s * s * (3. - 2. * s);
+	s *= 1. - uYield * smoothstep(.25, .6, texture(uField, aAt.xy / 180. + .5).b);
 	vec3 q = aP * vec3(aAt.z, aAt.w, aAt.z) * s; q = vec3(c * q.x + d * q.z, q.y, c * q.z - d * q.x);
+	vDark = length(aN);
 	vN = vec3(c * aN.x + d * aN.z, aN.y, c * aN.z - d * aN.x); vMix = aHow.y;
 	if (uWho == 2) { q.xy = mat2(.9925, .1219, -.1219, .9925) * q.xy; vN.xy = mat2(.9925, .1219, -.1219, .9925) * vN.xy; }
 	vW = vec3(aAt.x, uWho == 2 ? 0. : land(aAt.xy).r, aAt.y) + q;
 	gl_Position = s < .02 ? vec4(2, 2, 2, 1) : uVP * vec4(vW, 1.);
 }`;
 const FS_THING = `#version 300 es
-precision highp float; in vec3 vW, vN; in float vMix; out vec4 o; uniform vec3 uA, uB, uTop; uniform float uGold; ${LIGHT}
+precision highp float; in vec3 vW, vN; in float vMix, vDark; out vec4 o; uniform vec3 uA, uB, uTop; uniform float uGold; ${LIGHT}
 void main() {
-	vec3 n = normalize(vN), c = mix(uA, uB, vMix), eye = normalize(uEye - vW); float l = lit(vW, n);
+	vec3 n = normalize(vN), c = mix(uA, uB, vMix) * vDark, eye = normalize(uEye - vW); float l = lit(vW, n);
 	if (uGold < .5) { o = mist(shine(c, n, l), vW); return; }
 	c *= 1.12;
 	vec3 r = reflect(-eye, n), sky = mix(uTop * .55, uFog, smoothstep(-.5, .25, r.y)) * (.62 + .75 * smoothstep(-.1, .75, r.x));
@@ -115,7 +117,7 @@ precision highp float; in float vA; out vec4 o; uniform float uA; void main() { 
 const shape = () => ({ v: [], tri(a, b, c) {
 	const u = b.map((x, i) => x - a[i]), w = c.map((x, i) => x - a[i]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n) || 1;
 	for (const p of [a, b, c]) this.v.push(...p, ...n.map(x => x / l));
-}, quad(a, b, c, d) { this.tri(a, b, c); this.tri(a, c, d); return this; } });
+}, dark(from, by) { for (let i = from; i < this.v.length; i += 6) for (let k = 3; k < 6; k++) this.v[i + k] *= by; }, quad(a, b, c, d) { this.tri(a, b, c); this.tri(a, c, d); return this; } });
 
 // A bar through rings of corners, closed at both ends
 function tube(s, rings) {
@@ -132,8 +134,25 @@ const SHAPES = {
 	block: () => box(shape(), 0, -1, 0, 1.15, 2, 1.15),
 	house: () => { const s = box(shape(), 0, -.5, 0, 1.2, 1.1, .95); return tube(s, [ring(.6, .72, .6), [[-.72, 1.15, -.01], [-.72, 1.15, .01], [.72, 1.15, .01], [.72, 1.15, -.01]]]); },
 	tree: () => { const s = shape(); tube(s, [round(-.2, .12, 5), round(.5, .12, 5)]); tube(s, [round(.35, .78, 7), round(2.5, .02, 7)]); return s; },
-	tank: () => { const s = shape(); box(s, 0, .12, 0, 1.25, .42, 2.1); box(s, 0, .54, .05, 1.0, .18, 1.7, .9); box(s, 0, .72, -.1, .8, .38, .95, .82); box(s, 0, .84, 1.05, .12, .12, 1.4); return s; },
-	men: () => { const s = shape(); for (const [x, z] of [[-.5, -.2], [.1, .4], [.55, -.35]]) { box(s, x, 0, z, .3, .72, .24, .8); tube(s, [round(.74, .1, 6), round(.86, .15, 6), round(1, .08, 6)].map(r => r.map(p => [p[0] + x, p[1], p[2] + z]))); } return s; },
+	// A tank that reads from far away: dark tracks, a sloped hull, a round turret and one long gun
+	tank: () => {
+		const s = shape(), side = (x, w) => { const at = (y, z) => [[x - w, y, z], [x + w, y, z]], p = [[0, -.95], [.18, -1.3], [.46, -1.3], [.6, -1.05], [.6, 1.1], [.44, 1.36], [.2, 1.3], [0, .95]].map(q => at(...q)); tube(s, [p.map(q => q[0]), p.map(q => q[1])]); };
+		side(-.66, .2); side(.66, .2);
+		s.dark(0, .5);
+		const hull = (y, w, back, front) => [[-w, y, back], [-w, y, front], [w, y, front], [w, y, back]], from = s.v.length;
+		tube(s, [hull(.26, .5, -1.15, 1.1), hull(.5, .84, -1.22, 1.22), hull(.8, .74, -1.02, .72)]);
+		const ringAt = (y, r, z = -.18) => round(y, r, 12, 1.12).map(q => [q[0], q[1], q[2] + z]);
+		tube(s, [ringAt(.8, .5), ringAt(.88, .58), ringAt(1.1, .52), ringAt(1.22, .34)]);
+		const gun = (z, r) => Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return [Math.cos(a) * r, .99 + Math.sin(a) * r, z]; });
+		tube(s, [gun(.3, .13), gun(.5, .075), gun(1.85, .06), gun(1.86, .1), gun(2.05, .1)]);
+		return s;
+	},
+	ship: () => {
+		const s = shape(), deck = (y, w, l) => [[-w, y, -l], [-w, y, l * .45], [0, y, l], [w, y, l * .45], [w, y, -l]];
+		tube(s, [deck(-.5, .5, 2.500), deck(.62, .78, 3)]);
+		box(s, 0, .62, -.5, .95, .6, 1.700); box(s, 0, 1.2, -.1, .7, .5, .7); box(s, 0, 1.2, -.95, .34, .8, .34);
+		return s;
+	},
 	// The sword of the logo, 31 cells tall, its point in the ground: a blade with a ridge, a guard with pointed ends
 	sword: () => {
 		const s = shape(), blade = (y, w, d) => [[-w, y, 0], [0, y, d], [w, y, 0], [0, y, -d]];
@@ -202,7 +221,7 @@ export class Scene {
 		gl.drawBuffers([gl.NONE]);
 		gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
-		this.fieldMap = this.texture(gl.RG16F, gl.RG, FIELD, new Float32Array(FIELD * FIELD * 2));
+		this.fieldMap = this.texture(gl.RGBA16F, gl.RGBA, FIELD, new Float32Array(FIELD * FIELD * 4));
 		gl.enable(gl.DEPTH_TEST);
 		this.size();
 	}
@@ -246,42 +265,86 @@ export class Scene {
 	battle(key) { return this.battles[key]?.book; }
 
 	async load(key) {
-		const [bin, scene, book] = await Promise.all([fetch(`scene/${key}.bin`).then(r => r.arrayBuffer()), fetch(`scene/${key}.json`).then(r => r.json()), fetch(`book/${key}.json`).then(r => r.json())]);
+		const [bin, scene, written] = await Promise.all([fetch(`scene/${key}.bin`).then(r => r.arrayBuffer()), fetch(`scene/${key}.json`).then(r => r.json()), key === 'normandy' ? null : fetch(`book/${key}.json`).then(r => r.json())]);
 		if (this.closed) return;
-		const { gl } = this, n = scene.size, tall = new Uint16Array(bin, 0, n * n), rest = new Uint8Array(bin, n * n * 2), land = new Float32Array(n * n * 4);
+		const { gl } = this, book = written || scene.book, n = scene.size, tall = new Uint16Array(bin, 0, n * n), rest = new Uint8Array(bin, n * n * 2), land = new Float32Array(n * n * 4);
 		for (let i = 0; i < n * n; i++) { land[i * 4] = tall[i] / 65535 * scene.top - scene.top / 4; land[i * 4 + 1] = rest[i] / 255; land[i * 4 + 2] = rest[n * n + i] / 255; }
-		const pick = (kind, make) => this.copies(kind, new Float32Array(scene.things.filter(x => x[3] === ['block', 'house', 'tree'].indexOf(kind)).flatMap(make)));
+		const pick = (kind, make) => this.copies(kind, new Float32Array(scene.things.filter(x => x[3] === ['block', 'house', 'tree', 'ship'].indexOf(kind)).flatMap(make)));
 		const chance = x => { const s = Math.sin(x[0] * 12.9 + x[1] * 78.2) * 43758; return s - Math.floor(s); };
 		this.battles[key] = {
 			book, focus: scene.focus, air: AIR[key], land: this.texture(gl.RGBA16F, gl.RGBA, n, land),
 			armies: new BattleMap({ book, colours: [] }, 'en'),
 			blocks: pick('block', x => [x[0], x[1], x[2] > 4 ? 1.7 : 1.1, x[2] > 4 ? 2.1 : x[2] * .78, 0, chance(x) * .7]),
 			houses: pick('house', x => [x[0], x[1], x[2] * 1.15, x[2], Math.round(chance(x) * 4) * Math.PI / 2, chance(x)]),
-			trees: pick('tree', x => [x[0], x[1], x[2] * .62, x[2] * .66, chance(x) * 6, chance(x) * .25]),
-			tanks: this.copies('tank', new Float32Array(6)), men: this.copies('men', new Float32Array(6)),
+			trees: pick('tree', x => key === 'alamein' ? [x[0], x[1], x[2] * .75, x[2] * .26, chance(x) * 6, chance(x) * .3] : [x[0], x[1], x[2] * .62, x[2] * .66, chance(x) * 6, chance(x) * .25]),
+			ships: pick('ship', x => [x[0], x[1], x[2], x[2], Math.PI * (.94 + chance(x) * .12), 0]),
+			tanks: this.copies('tank', new Float32Array(6)), figures: new Map(), homes: scene.things.filter(x => x[3] < 2),
+			room: this.free(scene.things.filter(x => x[3] < 2), (x, z) => { const at = v => Math.max(0, Math.min(n - 1, Math.round((v + HALF) / (2 * HALF) * n))); return land[(at(z) * n + at(x)) * 4 + 1] > .3; }),
 		};
 	}
 
-	// The armies on a day, every unit turned towards the front
-	march(b, part) {
-		const { book, focus, armies } = b, from = Math.max(0, book.chapters[0].from), tanks = [], men = [];
-		b.units = armies.unitsOn(from + part * (book.last - from));
-		b.units.forEach((u, i) => {
-			const x = u[0] - focus[0], z = u[1] - focus[1];
-			if (Math.abs(x) > HALF || Math.abs(z) > HALF || Math.hypot(x, z) < 2.4) return;
-			const g = this.slope(x, z), turn = Math.atan2(g[0], g[1]) + (u[2] ? 0 : Math.PI);
-			const size = i % 3 ? .85 : .9;
-			(i % 3 ? men : tanks).push(x, z, size, size, turn, u[2]);
+	// Where a tank may stand: not in a house, in water or at the sword. For every cell, the nearest free one.
+	free(homes, wet) {
+		const n = HALF * 2, shut = new Uint8Array(n * n), near = new Int32Array(n * n), at = (x, z) => z * n + x;
+		for (let z = 0; z < n; z++) for (let x = 0; x < n; x++) if (wet(x - HALF + .5, z - HALF + .5) || Math.hypot(x - HALF, z - HALF) < 5) shut[at(x, z)] = 1;
+		for (const h of homes) for (let z = -3; z <= 3; z++) for (let x = -3; x <= 3; x++) {
+			const X = Math.floor(h[0] + HALF) + x, Z = Math.floor(h[1] + HALF) + z;
+			if (X >= 0 && Z >= 0 && X < n && Z < n && Math.hypot(X + .5 - HALF - h[0], Z + .5 - HALF - h[1]) < 2.500) shut[at(X, Z)] = 1;
+		}
+		for (let z = 0; z < n; z++) for (let x = 0; x < n; x++) {
+			let best = shut[at(x, z)] ? 1e9 : 0;
+			near[at(x, z)] = best ? -1 : at(x, z);
+			for (let r = 1; best && r < 14 && r * r < best; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i += Math.abs(j) === r ? 1 : 2 * r) {
+				const X = x + i, Z = z + j, d = i * i + j * j;
+				if (d < best && X >= 0 && Z >= 0 && X < n && Z < n && !shut[at(X, Z)]) { best = d; near[at(x, z)] = at(X, Z); }
+			}
+		}
+		const cell = (x, z) => at(Math.max(0, Math.min(n - 1, Math.floor(x + HALF))), Math.max(0, Math.min(n - 1, Math.floor(z + HALF))));
+		return { shut: (x, z) => shut[cell(x, z)] === 1, spot: (x, z) => { const c = near[cell(x, z)]; return c === cell(x, z) ? [x, z] : c < 0 ? null : [c % n - HALF + .5, Math.floor(c / n) - HALF + .5]; } };
+	}
+
+	// The armies on a day. The front line is worked out from all units; what is drawn is one to three tanks for each
+	// army group, standing in line. Each drives to the nearest free spot at a limited speed. Where two would meet, or
+	// one would cross a house, it fades out and comes back when there is room.
+	march(b, part, dt) {
+		const { book, focus, armies, figures, room } = b, from = Math.max(0, book.chapters[0].from), day = from + part * (book.last - from), soft = 1 - Math.exp(-dt * 3);
+		b.units = armies.unitsOn(day);
+		for (const f of figures.values()) f.here = false;
+		book.groups.forEach((g, i) => {
+			const p = !g.ships && armies.where(g.keys, day), strong = p ? g.count * p[4] : 0;
+			if (strong < 1.500) return;
+			const long = Math.hypot(p[2] - p[0], p[3] - p[1]), many = Math.max(1, Math.min(3, Math.round(strong / 5), 1 + Math.floor(long / APART)));
+			for (let k = 0; k < many; k++) {
+				const at = many > 1 ? k / (many - 1) : .5, spot = room.spot(p[0] + (p[2] - p[0]) * at + 1 - focus[0], p[1] + (p[3] - p[1]) * at + 1 - focus[1]), id = i * 4 + k;
+				if (!spot || Math.hypot(...spot) > 78) continue;
+				let f = figures.get(id);
+				if (!f) figures.set(id, f = { x: spot[0], z: spot[1], speed: 0, size: 0, turn: null, side: g.side, seen: false });
+				Object.assign(f, { here: true, to: spot });
+			}
 		});
-		this.refill(b.tanks, new Float32Array(tanks));
-		this.refill(b.men, new Float32Array(men));
+		const list = [], shown = [];
+		for (const [id, f] of figures) {
+			if (!f.here && f.size < .02) { figures.delete(id); continue; }
+			const dx = f.to[0] - f.x, dz = f.to[1] - f.z, d = Math.hypot(dx, dz);
+			f.speed += (Math.min(SPEED, d * 1.2) - f.speed) * soft;
+			const step = Math.min(d, f.speed * dt);
+			if (d > .01) { f.x += dx / d * step; f.z += dz / d * step; }
+			f.seen = f.here && !room.shut(f.x, f.z) && !shown.some(o => Math.hypot(o.x - f.x, o.z - f.z) < (f.seen ? APART * .8 : APART));
+			if (f.seen) shown.push(f);
+			f.size += ((f.seen ? 1 : 0) - f.size) * (1 - Math.exp(-dt * (f.seen ? 3 : 7)));
+			const g = this.slope(f.x, f.z), to = Math.atan2(g[0], g[1]) + (f.side ? 0 : Math.PI);
+			const by = f.turn === null ? 0 : Math.atan2(Math.sin(to - f.turn), Math.cos(to - f.turn));
+			f.turn = f.turn === null ? to : f.turn + Math.max(-.8 * dt, Math.min(.8 * dt, by * dt));
+			if (f.size > .02) list.push(f.x, f.z, 1.35 * f.size, 1.35 * f.size, f.turn, f.side);
+		}
+		this.refill(b.tanks, new Float32Array(list));
 	}
 
 	slope(x, z) {
 		const f = this.shown;
 		if (!f) return [0, 1];
 		const at = (i, j) => f[(Math.max(0, Math.min(FIELD - 1, j)) * FIELD + Math.max(0, Math.min(FIELD - 1, i))) * 2], i = Math.round((x / 180 + .5) * FIELD - .5), j = Math.round((z / 180 + .5) * FIELD - .5);
-		return [at(i + 2, j) - at(i - 2, j), at(i, j + 2) - at(i, j - 2) + 1e-6];
+		return [at(i + 5, j) - at(i - 5, j), at(i, j + 5) - at(i, j - 5) + 1e-6];
 	}
 
 	// Who holds the ground, a few rows each frame; what is shown glides from one finished grid to the next
@@ -301,7 +364,13 @@ export class Scene {
 		this.shown = this.before.map((v, i) => v + (this.after[i] - v) * this.glide);
 		const { gl } = this;
 		gl.bindTexture(gl.TEXTURE_2D, this.fieldMap);
-		gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, FIELD, FIELD, gl.RG, gl.FLOAT, this.shown);
+		const map = this.map ||= new Float32Array(FIELD * FIELD * 4);
+		for (let i = 0; i < FIELD * FIELD; i++) { map[i * 4] = this.shown[i * 2]; map[i * 4 + 1] = this.shown[i * 2 + 1]; map[i * 4 + 2] = 0; }
+		for (const f of b.figures.values()) {
+			const x = (f.x / 180 + .5) * FIELD - .5, z = (f.z / 180 + .5) * FIELD - .5;
+			for (let j = Math.floor(z) - 1; j <= z + 2; j++) for (let i = Math.floor(x) - 1; i <= x + 2; i++) if (i >= 0 && j >= 0 && i < FIELD && j < FIELD) { const at = (j * FIELD + i) * 4 + 2; map[at] = Math.max(map[at], f.size * Math.max(0, 1 - Math.hypot(i - x, j - z) * .42)); }
+		}
+		gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, FIELD, FIELD, gl.RGBA, gl.FLOAT, map);
 	}
 
 	lean(x, y) { this.toX = x; this.toY = y; }
@@ -328,7 +397,7 @@ export class Scene {
 	draw({ from, to, k, way, played, leaving, dt, time }) {
 		const { gl } = this, a = this.battles[from], b = this.battles[to] || a, swing = Math.sin(Math.PI * k), air = {};
 		for (const c of ['top', 'mid', 'low', 'fog', 'sun', 'shade']) air[c] = mix(a.air[c], b.air[c], k);
-		if (!still.matches || this.drawnKey !== from) { this.march(a, played); if (b !== a) this.march(b, 0); this.ground4(k > .5 ? b : a); this.drawnKey = from; }
+		if (!still.matches || this.drawnKey !== from) { this.march(a, played, dt); if (b !== a) this.march(b, 0, dt); this.ground4(k > .5 ? b : a); this.drawnKey = from; }
 		if (dt) this.pace(dt);
 
 		// The camera breathes a little, leans with the pointer, and steps back while one land turns into another
@@ -393,9 +462,10 @@ export class Scene {
 		gl.drawElements(gl.TRIANGLES, this.ground.count, gl.UNSIGNED_INT, 0);
 
 		at = use('thing');
+		gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.fieldMap); gl.uniform1i(at.uField, 2);
 		const put = (c, who, one, other, gold = 0) => {
 			if (!c.count) return;
-			gl.uniform1i(at.uWho, who);
+			gl.uniform1i(at.uWho, who); gl.uniform1f(at.uYield, c.shape === this.shapes.tree ? 1 : 0);
 			if (shared) { gl.uniform3fv(at.uA, one); gl.uniform3fv(at.uB, other); gl.uniform1f(at.uGold, gold); }
 			gl.bindVertexArray(c.vao);
 			gl.drawArraysInstanced(gl.TRIANGLES, 0, c.shape.count, c.count);
@@ -405,7 +475,7 @@ export class Scene {
 			put(x.houses, who, x.air.house, x.air.house2);
 			put(x.trees, who, x.air.tree, x.air.high);
 			put(x.tanks, who, x.air.ours, x.air.theirs);
-			put(x.men, who, x.air.ours, x.air.theirs);
+			put(x.ships, who, x.air.house, x.air.house);
 		}
 		put(this.sword, 2, [1, .75, .32], [1, .75, .32], 1);
 		gl.bindVertexArray(null);
