@@ -43,6 +43,10 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("How far a unit's hold on the ground reaches, in cells. Larger gives a smoother line.")]
 		public readonly float Reach = 5f;
 
+		[Desc("How fast a unit's hold fades beyond its reach: 1 fades slowly, so that a much larger army",
+			"claims the ground behind a smaller one; 2 keeps the ground with whoever stands nearest.")]
+		public readonly int Sharpness = 1;
+
 		[Desc("How strongly both sides must press on the same ground for it to be marked as a battle.")]
 		public readonly float BattleThreshold = 1.6f;
 
@@ -141,7 +145,8 @@ namespace OpenRA.Mods.Common.Traits
 					{
 						var dx = unitX - x;
 						var dy = unitY - y;
-						var pull = 1 / (1 + (dx * dx + dy * dy) / reach);
+						var far = (dx * dx + dy * dy) / reach;
+						var pull = 1 / (1 + (info.Sharpness > 1 ? far * far : far));
 						if (side > 0)
 							eastSum += pull;
 						else
