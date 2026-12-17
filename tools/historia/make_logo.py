@@ -189,3 +189,87 @@ def soviet_flag():
 
 
 soviet_flag()
+
+
+def modern_skin():
+    """A flat skin over Red Alert's bevelled one: dark glass panels with a thin line, flat buttons that light up
+    in brass. Every panel and button the layouts name is found in chrome.yaml and repainted where it sits."""
+    import re
+
+    glass, line, brass = (20, 27, 35, 232), (62, 75, 89, 255), (201, 164, 92, 255)
+    states = {
+        "normal": ((38, 48, 59, 255), line),
+        "hover": ((48, 60, 73, 255), brass),
+        "pressed": ((24, 31, 39, 255), (78, 90, 104, 255)),
+        "disabled": ((28, 35, 43, 255), (40, 50, 60, 255)),
+        "highlighted": ((54, 64, 70, 255), brass),
+        "highlighted-pressed": ((34, 42, 48, 255), brass),
+        "input-hover": ((24, 31, 39, 255), brass),
+        "panel": (glass, line),
+    }
+
+    def state_of(name):
+        if name in ("dialog4", "dialog5"):
+            return "panel"
+        if name.startswith("checkbox") or name.startswith("textfield"):
+            return "disabled" if "disabled" in name else "input-hover"
+        if "disabled" in name:
+            return "disabled"
+        if "highlighted" in name:
+            return "highlighted-pressed" if "pressed" in name else "highlighted"
+        if "pressed" in name:
+            return "pressed"
+        return "hover" if "hover" in name else "normal"
+
+    images = {n: Image.open("mods/ra/uibits/" + n).convert("RGBA") for n in ("dialog.png", "sidebar.png")}
+    parent = {"^Dialog": "dialog.png", "^Sidebar": "sidebar.png"}
+
+    def box(im, x, y, w, h, fill, edge):
+        d = ImageDraw.Draw(im)
+        im.paste((0, 0, 0, 0), (x, y, x + w, y + h))
+        d.rectangle([x, y, x + w - 1, y + h - 1], fill=fill, outline=edge)
+
+    for block in re.split(r"\n(?=\S)", open("mods/ra/chrome.yaml").read()):
+        name = block.split(":", 1)[0]
+        inherits = re.search(r"Inherits: (\S+)", block)
+        region = re.search(r"PanelRegion: (.*)", block)
+        if not inherits or inherits.group(1) not in parent or not region or name == "loadscreen-stripe":
+            continue
+        im = images[parent[inherits.group(1)]]
+        x, y, l, t, w, h, r, b = (int(v) for v in region.group(1).split(","))
+        if name == "mainmenu-border":
+            im.paste((0, 0, 0, 0), (x, y, x + l + w + r, y + t + h + b))
+            continue
+        fill, edge = states[state_of(name)]
+        box(im, x, y, l + w + r, t + h + b, fill, edge)
+
+    # Dialog windows: glass with a line round the outside
+    im = images["dialog.png"]
+    d = ImageDraw.Draw(im)
+    for x, y, w, h in ((1, 1, 480, 480), (483, 1, 18, 190), (1, 483, 189, 18), (192, 483, 18, 18)):
+        im.paste(glass, (x, y, x + w, y + h))
+    d.line([483, 1, 483, 190], fill=line)                      # left border, outer edge
+    d.line([500, 1, 500, 190], fill=line)                      # right
+    d.line([1, 483, 189, 483], fill=line)                      # top
+    d.line([1, 500, 189, 500], fill=line)                      # bottom
+    d.line([192, 483, 209, 483], fill=line)                    # corners: top edges
+    d.line([192, 500, 209, 500], fill=line)                    # bottom edges
+    d.line([192, 483, 192, 500], fill=line)                    # left edges
+    d.line([209, 483, 209, 500], fill=line)                    # right edges
+
+    # In a battle: the minimap panel and the command bar lose their metal frames
+    im = images["sidebar.png"]
+    d = ImageDraw.Draw(im)
+    for x, y, w, h in ((0, 185, 238, 287), (0, 472, 238, 40), (0, 176, 238, 8), (0, 0, 434, 44)):
+        im.paste((0, 0, 0, 0), (x, y, x + w, y + h))
+    d.rectangle([0, 185, 237, 471], fill=glass, outline=line)   # minimap panel
+    d.rectangle([0, 472, 237, 511], fill=glass, outline=line)   # its lower part while watching a replay
+    d.rectangle([0, 176, 237, 183], fill=glass)
+    d.line([0, 183, 237, 183], fill=line)
+    d.rectangle([0, 0, 433, 43], fill=glass, outline=line)      # command bar
+
+    for n, im in images.items():
+        im.save("mods/ra/uibits/" + n)
+
+
+modern_skin()
