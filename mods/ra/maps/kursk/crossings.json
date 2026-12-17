@@ -1,0 +1,407 @@
+{
+  "comment": "Map cell coordinates (the one-cell border is included). Ground units cross from north over centre to south; north and south are the land cells at the two ends of the bridge, centre and bridge_cells are on the bridge.",
+  "crossings": [
+    {
+      "name": "Psel bend",
+      "river": "Psel",
+      "type": "long bridge",
+      "north": [
+        74,
+        128
+      ],
+      "centre": [
+        71,
+        131
+      ],
+      "south": [
+        67,
+        136
+      ],
+      "bridge_cells": [
+        [
+          73,
+          129
+        ],
+        [
+          72,
+          130
+        ],
+        [
+          73,
+          130
+        ],
+        [
+          71,
+          131
+        ],
+        [
+          72,
+          131
+        ],
+        [
+          70,
+          132
+        ],
+        [
+          71,
+          132
+        ],
+        [
+          69,
+          133
+        ],
+        [
+          70,
+          133
+        ],
+        [
+          68,
+          134
+        ],
+        [
+          69,
+          134
+        ],
+        [
+          68,
+          135
+        ]
+      ]
+    },
+    {
+      "name": "Rzhavets",
+      "river": "Northern Donets",
+      "type": "long bridge",
+      "north": [
+        104,
+        144
+      ],
+      "centre": [
+        101,
+        147
+      ],
+      "south": [
+        97,
+        152
+      ],
+      "bridge_cells": [
+        [
+          103,
+          145
+        ],
+        [
+          102,
+          146
+        ],
+        [
+          103,
+          146
+        ],
+        [
+          101,
+          147
+        ],
+        [
+          102,
+          147
+        ],
+        [
+          100,
+          148
+        ],
+        [
+          101,
+          148
+        ],
+        [
+          99,
+          149
+        ],
+        [
+          100,
+          149
+        ],
+        [
+          98,
+          150
+        ],
+        [
+          99,
+          150
+        ],
+        [
+          98,
+          151
+        ]
+      ]
+    },
+    {
+      "name": "Mikhailovka",
+      "river": "Northern Donets",
+      "type": "long bridge",
+      "north": [
+        86,
+        162
+      ],
+      "centre": [
+        83,
+        165
+      ],
+      "south": [
+        79,
+        170
+      ],
+      "bridge_cells": [
+        [
+          85,
+          163
+        ],
+        [
+          84,
+          164
+        ],
+        [
+          85,
+          164
+        ],
+        [
+          83,
+          165
+        ],
+        [
+          84,
+          165
+        ],
+        [
+          82,
+          166
+        ],
+        [
+          83,
+          166
+        ],
+        [
+          81,
+          167
+        ],
+        [
+          82,
+          167
+        ],
+        [
+          80,
+          168
+        ],
+        [
+          81,
+          168
+        ],
+        [
+          80,
+          169
+        ]
+      ]
+    },
+    {
+      "name": "Orel bridge",
+      "river": "Oka",
+      "type": "long bridge",
+      "north": [
+        54,
+        10
+      ],
+      "centre": [
+        51,
+        13
+      ],
+      "south": [
+        47,
+        18
+      ],
+      "bridge_cells": [
+        [
+          53,
+          11
+        ],
+        [
+          52,
+          12
+        ],
+        [
+          53,
+          12
+        ],
+        [
+          51,
+          13
+        ],
+        [
+          52,
+          13
+        ],
+        [
+          50,
+          14
+        ],
+        [
+          51,
+          14
+        ],
+        [
+          49,
+          15
+        ],
+        [
+          50,
+          15
+        ],
+        [
+          48,
+          16
+        ],
+        [
+          49,
+          16
+        ],
+        [
+          48,
+          17
+        ]
+      ]
+    },
+    {
+      "name": "Vorskla crossing at Grayvoron",
+      "river": "Vorskla",
+      "type": "long bridge",
+      "north": [
+        36,
+        170
+      ],
+      "centre": [
+        33,
+        173
+      ],
+      "south": [
+        29,
+        178
+      ],
+      "bridge_cells": [
+        [
+          35,
+          171
+        ],
+        [
+          34,
+          172
+        ],
+        [
+          35,
+          172
+        ],
+        [
+          33,
+          173
+        ],
+        [
+          34,
+          173
+        ],
+        [
+          32,
+          174
+        ],
+        [
+          33,
+          174
+        ],
+        [
+          31,
+          175
+        ],
+        [
+          32,
+          175
+        ],
+        [
+          30,
+          176
+        ],
+        [
+          31,
+          176
+        ],
+        [
+          30,
+          177
+        ]
+      ]
+    },
+    {
+      "name": "Vorskla crossing at Akhtyrka",
+      "river": "Vorskla",
+      "type": "long bridge",
+      "north": [
+        13,
+        176
+      ],
+      "centre": [
+        10,
+        179
+      ],
+      "south": [
+        6,
+        184
+      ],
+      "bridge_cells": [
+        [
+          12,
+          177
+        ],
+        [
+          11,
+          178
+        ],
+        [
+          12,
+          178
+        ],
+        [
+          10,
+          179
+        ],
+        [
+          11,
+          179
+        ],
+        [
+          9,
+          180
+        ],
+        [
+          10,
+          180
+        ],
+        [
+          8,
+          181
+        ],
+        [
+          9,
+          181
+        ],
+        [
+          7,
+          182
+        ],
+        [
+          8,
+          182
+        ],
+        [
+          7,
+          183
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+/* The landing page (landing.js): one screen, a battlefield in mist with the battle's name standing behind it. */
+@font-face { font-family: 'Historia Sans'; src: url('fonts/sans-ka-600.woff2'); font-weight: 600; unicode-range: U+10A0-10FF, U+1C90-1CBF; }
+@font-face { font-family: 'Historia Sans'; src: url('fonts/sans-en-600.woff2'); font-weight: 600; unicode-range: U+0-FF, U+2010-2192; }
+@font-face { font-family: 'Historia Poster'; src: url('fonts/poster-ka.woff2'); unicode-range: U+10D0-10FF, U+1C90-1CBF; }
+@font-face { font-family: 'Historia Poster'; src: url('fonts/poster-en.woff2'); unicode-range: U+0-FF, U+2010-2015; }
+
+#overlay { position: fixed; inset: 0; overflow: hidden; color: #fff; background: #c2506a; font: 600 18px/1.3 'Historia Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; user-select: none; touch-action: none; transition: opacity .7s; }
+#overlay.gone { opacity: 0; }
+#overlay button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+#overlay :focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 12px; }
+#overlay canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: none; opacity: 0; transition: opacity 1.4s; cursor: grab; }
+#overlay canvas.on { opacity: 1; }
+#overlay canvas:active { cursor: grabbing; }
+
+.ld-name { position: absolute; left: 0; right: 0; top: 0; height: 46vh; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; will-change: transform, opacity; }
+.ld-name.bulge { height: 41vh; }
+.ld-name span { font: 400 100px/.8 'Historia Poster', system-ui, sans-serif; text-transform: uppercase; white-space: nowrap; transform-origin: 50% 100%; }
+
+.ld-logo { position: absolute; left: clamp(18px, 2.6vw, 44px); top: clamp(16px, 2.4vh, 28px); width: clamp(128px, 11vw, 176px); pointer-events: none; }
+#overlay .ld-lang { position: absolute; right: clamp(18px, 2.6vw, 44px); top: clamp(22px, 3.4vh, 40px); padding: 8px 4px; }
+
+#overlay::after { content: ''; position: absolute; inset: auto 0 0; height: 30vh; background: linear-gradient(transparent, rgb(23 14 34 / .5)); pointer-events: none; }
+.ld-bottom { z-index: 1; position: absolute; left: clamp(18px, 2.6vw, 44px); right: clamp(18px, 2.6vw, 44px); bottom: clamp(10px, 2vh, 22px); transition: opacity .5s, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.ld-line { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 14px; }
+.ld-date { font-size: 20px; font-variant-numeric: tabular-nums; }
+.ld-go { display: flex; gap: 10px; }
+#overlay .ld-play { position: relative; overflow: hidden; min-width: 210px; height: 68px; padding: 0 40px; border-radius: 34px; background: #fff; color: #17121f; font-size: 22px; transition: transform .35s cubic-bezier(.2, 1.6, .4, 1); }
+#overlay .ld-play:hover { transform: scale(1.05); }
+.ld-play b { position: relative; font-weight: 600; font-variant-numeric: tabular-nums; }
+#overlay .ld-book { width: 68px; height: 68px; border-radius: 50%; background: rgb(255 255 255 / .22); backdrop-filter: blur(14px); display: grid; place-items: center; transition: background .2s, opacity .4s, margin .5s, transform .4s, visibility .4s; }
+#overlay .ld-book.none { opacity: 0; pointer-events: none; visibility: hidden; margin-right: -78px; transform: scale(.6); }
+.ld-soon { justify-self: end; font-size: 20px; transition: opacity .5s; }
+#overlay .ld-book:hover { background: rgb(255 255 255 / .38); }
+.ld-book svg { width: 26px; height: 26px; }
+.ld-bars { display: flex; gap: 8px; }
+#overlay .ld-bars button { flex: 1; height: 34px; position: relative; }
+.ld-bars button::before, .ld-bars i { content: ''; position: absolute; left: 0; top: 15px; height: 4px; border-radius: 2px; background: #fff; }
+.ld-bars button::before { right: 0; opacity: .32; transition: opacity .2s; }
+.ld-bars button:hover::before { opacity: .6; }
+.ld-bars i { width: 0; }
+
+#overlay.leaving .ld-lang, #overlay.leaving .ld-bars, #overlay.leaving .ld-line { opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; pointer-events: none; }
+
+/* While the game loads: what is happening, how far, and a light that keeps moving along the bar. It is moved by the
+   browser's compositor, so it does not stop when starting the game blocks the page. */
+.ld-load { position: absolute; left: 0; right: 0; bottom: 14px; opacity: 0; visibility: hidden; transform: translateY(12px); font-size: 22px; }
+#overlay.leaving .ld-load { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .2s, transform .6s .2s cubic-bezier(.2, .7, .2, 1); }
+.ld-load > div:not(.ld-turn, .ld-bar) { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; text-shadow: 0 1px 12px rgb(23 14 34 / .5); }
+.ld-bar { position: relative; height: 6px; margin-top: 12px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / .3); }
+.ld-bar i { position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s linear; }
+.ld-bar::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 30%; background: linear-gradient(90deg, transparent, #e3b45a, transparent); transform: translateX(-100%); will-change: transform; animation: ld-run 1.5s linear infinite; }
+/* The dots after the words blink in turn: opacity, so that they too go on while the page is busy */
+.ld-dots i { font-style: normal; will-change: opacity; animation: ld-blink 1.2s infinite; }
+.ld-dots i:nth-child(2) { animation-delay: .2s; }
+.ld-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes ld-blink { 0%, 100% { opacity: .15; } 40% { opacity: 1; } }
+@keyframes ld-run { to { transform: translateX(334%); } }
+.ld-turn { display: none; margin-bottom: 22px; }
+.ld-turn::before, #turn::before { content: ''; display: inline-block; width: 14px; height: 24px; border: 2.5px solid currentColor; border-radius: 5px; margin-right: 16px; vertical-align: middle; will-change: transform; animation: ld-tilt 2.4s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes ld-tilt { 0%, 25% { transform: none; } 60%, 90% { transform: rotate(-90deg); } 100% { transform: none; } }
+
+/* The game on a phone held upright (the text comes from landing.js); a tap puts it away */
+#turn { display: none; }
+@media (orientation: portrait) and (pointer: coarse) {
+	.ld-turn { display: block; }
+	body[data-turn] #turn:not(.off) { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgb(16 20 24 / .92); color: #fff; font: 600 20px/1.3 'Historia Sans', system-ui, sans-serif; }
+	body[data-turn] #turn::after { content: attr(data-text); }
+}
+
+#status:not(:empty) { position: absolute; left: 0; right: 0; bottom: 130px; text-align: center; padding: 0 24px; }
+#overlay #reload { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); background: #fff; color: #17121f; border-radius: 30px; padding: 16px 30px; }
+
+@media (max-width: 700px) {
+	.ld-name { height: 38vh; }
+	.ld-name.bulge { height: 34vh; }
+	.ld-line { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
+	.ld-soon { order: -1; justify-self: center; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { #overlay *, #overlay { transition: none !important; } .ld-turn::before, #turn::before { animation: none; } }

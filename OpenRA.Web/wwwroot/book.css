@@ -1,0 +1,148 @@
+/* The reading book (book.js) and the quiz (quiz.js), which is set as two of its pages. */
+@font-face { font-family: 'Historia Serif'; src: url('fonts/NotoSerifGeorgian-Regular.ttf'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Historia Serif'; src: url('fonts/NotoSerifGeorgian-Bold.ttf'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Historia Title'; src: url('fonts/NotoSerifGeorgian-CondensedBlack.ttf'); font-display: swap; }
+
+.historia-book.historia-book { --paper: #e9ede3; --paper-edge: #cfd5c8; --ink: #1f2a2f; --soft: #5b686b; --line: #b9c2b6; --brass: #8a6420; --size: 18px;
+	position: fixed; inset: 0; z-index: 9; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 12px max(16px, calc((100vw - 1440px) / 2)) 14px;
+	background: #0d1318; color: var(--ink); font: 400 var(--size)/1.62 'Historia Serif', 'Noto Serif', Georgia, serif; }
+.historia-book.historia-book.night { --paper: #1b242b; --paper-edge: #10171c; --ink: #dfe3d8; --soft: #95a2a3; --line: #3a474f; --brass: #d0a85c; }
+.historia-book.historia-book button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+.historia-book.historia-book button:focus-visible, .historia-book.historia-book .bk-cal:focus-visible { outline: 2px solid #d0a85c; outline-offset: 2px; }
+.historia-book.historia-book button:disabled { opacity: .3; cursor: default; }
+
+.bk-top { display: flex; align-items: center; gap: 8px; color: #cfd6cd; font: 15px/1 system-ui, 'Noto Sans Georgian', sans-serif; }
+.bk-top .bk-name { flex: 1; }
+.historia-book.historia-book .bk-tool { min-width: 38px; height: 34px; padding: 0 12px; color: #cfd6cd; border: 1px solid #33414b; }
+.historia-book.historia-book .bk-tool:hover { border-color: #d0a85c; }
+
+.bk-spread { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; perspective: 2400px; }
+.bk-page { background: var(--paper); min-height: 0; min-width: 0; position: relative; }
+.bk-left { box-shadow: inset -34px 0 34px -30px rgba(0, 0, 0, .38), -3px 0 0 var(--paper-edge), -6px 0 0 #8f988f33; }
+.bk-right { box-shadow: inset 34px 0 34px -30px rgba(0, 0, 0, .38), 3px 0 0 var(--paper-edge), 6px 0 0 #8f988f33; }
+.bk-text { position: absolute; inset: 0; overflow: auto; padding: 44px 58px 34px 62px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.bk-left .bk-text { padding: 44px 62px 34px 58px; }
+.bk-sheet { position: absolute; top: 0; bottom: 0; right: 0; width: 50%; background: var(--paper); transform-origin: left center; overflow: hidden; pointer-events: none;
+	backface-visibility: visible; animation: bk-turn .62s cubic-bezier(.45, .05, .35, 1) forwards; }
+.bk-sheet.back { right: auto; left: 0; transform-origin: right center; animation-name: bk-turn-back; }
+@keyframes bk-turn { 60% { opacity: 1; } to { transform: rotateY(-172deg); opacity: 0; } }
+@keyframes bk-turn-back { 60% { opacity: 1; } to { transform: rotateY(172deg); opacity: 0; } }
+
+.bk-when { color: var(--brass); font-weight: 700; font-size: .86em; }
+.historia-book.historia-book h1, .historia-book.historia-book h2 { font-family: 'Historia Title', 'Noto Serif', Georgia, serif; font-weight: 900; letter-spacing: 0; margin: 0; text-wrap: balance; }
+.historia-book.historia-book[lang=ka] h1, .historia-book.historia-book[lang=ka] h2:not(.qz-q) { text-transform: uppercase; }
+.historia-book.historia-book h1 { font-size: 2.7em; line-height: 1.12; margin: .1em 0 .5em; }
+.historia-book.historia-book h2 { font-size: 1.9em; line-height: 1.18; margin: .15em 0 .55em; }
+.historia-book.historia-book h3 { font-size: 1em; font-weight: 700; margin: 0; }
+.historia-book.historia-book p { margin: 0 0 .85em; hyphens: manual; }
+.historia-book.historia-book .bk-lead { border-left: 3px solid var(--brass); padding-left: 16px; color: var(--soft); font-size: .94em; line-height: 1.55; }
+.historia-book.historia-book .bk-link { display: inline; font-weight: 700; border-bottom: 2px solid var(--brass); line-height: 1.2; text-align: left; }
+.historia-book.historia-book .bk-link:hover { background: color-mix(in srgb, var(--brass) 22%, transparent); }
+.bk-contents { list-style: none; margin: 1.3em 0 0; padding: 0; border-top: 1px solid var(--line); }
+.bk-contents li { border-bottom: 1px solid var(--line); }
+.historia-book.historia-book .bk-contents button { width: 100%; display: flex; justify-content: space-between; gap: 16px; padding: .42em 0; text-align: left; }
+.historia-book.historia-book .bk-contents button:hover { color: var(--brass); }
+.bk-contents span:last-child { color: var(--soft); font-size: .84em; white-space: nowrap; }
+
+.bk-map { position: absolute; inset: 18px 22px 92px 18px; overflow: hidden; border: 1px solid var(--line); background: #e9ede3; }
+.bk-map canvas { width: 100%; height: 100%; object-fit: fill; display: block; cursor: grab; touch-action: none; }
+.bk-key { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 14px; padding: 5px 10px; background: rgba(233, 237, 227, .88); color: #1f2a2f; font-size: 13px; line-height: 1.3; }
+.bk-key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+.bk-caption { position: absolute; left: 18px; right: 22px; bottom: 12px; height: 70px; display: flex; align-items: center; gap: 8px; }
+.bk-caption div { flex: 1; line-height: 1.35; font-size: 15px; min-width: 0; }
+.bk-caption b { display: block; color: var(--brass); font-size: 14px; }
+.historia-book.historia-book .bk-step { width: 38px; height: 38px; border: 1px solid var(--line); font: 18px/1 system-ui, sans-serif; flex: none; }
+.historia-book.historia-book .bk-step:hover:not(:disabled) { border-color: var(--brass); }
+
+.bk-person { border-top: 1px solid var(--line); padding: .8em 0 .2em 18px; position: relative; }
+.bk-person::before { content: ''; position: absolute; left: 0; top: 1.15em; width: 7px; height: calc(100% - 1.9em); background: var(--side); }
+.bk-role { color: var(--soft); font-size: .85em; }
+.bk-person p { font-size: .94em; margin-top: .25em !important; }
+.bk-count { margin: 0 0 1.7em; }
+.bk-count h3 { margin-bottom: .6em !important; }
+.bk-row { display: grid; grid-template-columns: 8.6em 1fr; gap: 4px 14px; align-items: center; font-size: .9em; margin-bottom: .55em; }
+.bk-bar { height: 22px; position: relative; display: flex; }
+.bk-bar i { background: var(--side); }
+.bk-bar i + i { opacity: .38; }
+.bk-value { grid-column: 2; line-height: 1.2; }
+.bk-myth { border-top: 1px solid var(--line); padding: .9em 0; }
+.bk-myth summary { cursor: pointer; font-weight: 700; list-style: none; }
+.bk-myth summary::-webkit-details-marker { display: none; }
+.bk-myth summary span { display: block; color: var(--brass); font-weight: 400; font-size: .86em; margin-top: .25em; }
+.bk-myth[open] summary span { display: none; }
+.bk-myth p { margin: .5em 0 0 !important; }
+.historia-book.historia-book .bk-main { display: inline-block; margin: .5em 12px 0 0; padding: .6em 1.3em; border: 2px solid var(--brass); font-weight: 700; }
+.historia-book.historia-book .bk-main:hover { background: color-mix(in srgb, var(--brass) 18%, transparent); }
+
+/* The quiz */
+#quiz { grid-template-rows: auto 1fr; padding-bottom: 16px; }
+.qz-steps { display: flex; gap: 6px; margin-right: 14px; }
+.qz-step { width: 34px; height: 6px; background: #33414b; }
+.qz-step.now { background: #cfd6cd; }
+.qz-step.good { background: #d0a85c; }
+.qz-step.helped { background: linear-gradient(90deg, #d0a85c 50%, #33414b 50%); }
+.bk-text.qz { display: flex; flex-direction: column; }
+.historia-book.historia-book .qz-q.qz-q { font-family: 'Historia Serif', 'Noto Serif', Georgia, serif; font-weight: 700; font-size: 1.42em; line-height: 1.34; text-transform: none; margin: .25em 0 .85em; }
+.qz-options { display: grid; gap: 9px; }
+.historia-book.historia-book .qz-option { display: grid; grid-template-columns: 46px 1fr; align-items: center; min-height: 50px; text-align: left; border: 1px solid var(--line); line-height: 1.35; }
+.qz-option span:last-child { padding: 8px 14px 8px 0; }
+.qz-letter { font-weight: 700; color: var(--brass); text-align: center; }
+.historia-book.historia-book .qz-option:hover:not(:disabled) { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 10%, transparent); }
+.historia-book.historia-book .qz-option.wrong { opacity: .5; text-decoration: line-through; }
+.historia-book.historia-book .qz-option.rest { opacity: .42; }
+.historia-book.historia-book .qz-option.right { opacity: 1; font-weight: 700; border: 2px solid var(--brass); background: color-mix(in srgb, var(--brass) 16%, transparent); }
+.qz-why { margin: 1.3em 0 .6em; }
+.qz-why b { color: var(--brass); }
+.qz-why p { margin-top: .2em !important; font-size: 1.04em; }
+.qz > .bk-main { align-self: flex-start; }
+.qz-ends { display: flex; flex-wrap: wrap; }
+.qz-helper { margin-top: auto; padding-top: 18px; display: flex; flex-direction: column; min-height: 0; }
+.qz-wrong { font-weight: 700; margin-bottom: .6em; }
+.qz-log { border-top: 1px solid var(--line); padding: 12px 0; max-height: 230px; min-height: 60px; overflow: auto; display: flex; flex-direction: column; gap: 10px; font-size: .92em; line-height: 1.5; scrollbar-width: thin; }
+.qz-msg { color: var(--soft); white-space: pre-wrap; }
+.qz-msg.tutor { color: var(--ink); border-left: 3px solid var(--brass); padding-left: 14px; }
+.qz-msg.student { color: var(--ink); align-self: flex-end; background: color-mix(in srgb, var(--ink) 9%, transparent); padding: 5px 12px; max-width: 85%; }
+.qz-msg.waiting { animation: qz-wait 1.4s ease-in-out infinite alternate; }
+@keyframes qz-wait { to { opacity: .35; } }
+.qz-form { display: flex; gap: 8px; font-size: .9em; }
+.historia-book.historia-book .qz-hint { border: 2px solid var(--brass); font-weight: 700; padding: 0 16px; min-height: 46px; line-height: 1.2; }
+.historia-book.historia-book .qz-hint:hover:not(:disabled) { background: color-mix(in srgb, var(--brass) 18%, transparent); }
+.historia-book.historia-book .qz-send { border: 1px solid var(--line); padding: 0 16px; }
+.qz-input { flex: 1; min-width: 0; font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 0; padding: 0 12px; }
+.qz-input::placeholder { color: var(--soft); }
+.qz-input:focus-visible { outline: 2px solid var(--brass); outline-offset: -1px; }
+.qz-score { display: flex; align-items: center; gap: 18px; margin-bottom: .6em; }
+.qz-score strong { font: 900 4.6em/1 'Historia Title', 'Noto Serif', Georgia, serif; color: var(--brass); }
+.qz-score span { font-size: 1.2em; font-weight: 700; line-height: 1.3; }
+.qz-review { list-style: none; margin: .4em 0 1em; padding: 0; font-size: .9em; line-height: 1.4; }
+.qz-review li { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-top: 1px solid var(--line); padding: .6em 0; }
+.qz-review li div { display: grid; }
+.qz-review li .bk-link, .qz-try { flex: none; }
+.qz-try { color: var(--soft); }
+
+.bk-foot { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; color: #cfd6cd; font: 14px/1.2 system-ui, 'Noto Sans Georgian', sans-serif; }
+.historia-book.historia-book .bk-turn { height: 48px; padding: 0 18px; border: 1px solid #33414b; white-space: nowrap; }
+.historia-book.historia-book .bk-turn:hover:not(:disabled) { border-color: #d0a85c; }
+.bk-cal { position: relative; height: 48px; cursor: pointer; touch-action: none; }
+.bk-seg { position: absolute; top: 0; height: 26px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 5px 8px; background: #1d2830; border-right: 2px solid #0d1318; color: #98a5a6; box-sizing: border-box; }
+.bk-seg.now { background: #33434d; color: #f0eee2; }
+.bk-tick { position: absolute; top: 30px; width: 2px; height: 8px; background: #56656d; }
+.bk-hand { position: absolute; top: -3px; width: 2px; height: 46px; background: #d0a85c; }
+.bk-hand span { position: absolute; top: 33px; left: 7px; white-space: nowrap; color: #d0a85c; font-weight: 600; font-size: 13px; background: #0d1318; padding: 0 4px; }
+.bk-hand.end span { left: auto; right: 7px; }
+
+@media (max-width: 900px) {
+	.historia-book.historia-book { overflow: auto; display: block; padding: 10px; }
+	.bk-spread { display: block; margin: 10px 0; }
+	.bk-page { box-shadow: none; }
+	.bk-left.has-map { height: 62vh; }
+	.bk-text, .bk-left .bk-text { position: static; padding: 24px 20px; }
+	.bk-foot { grid-template-columns: 1fr 1fr; }
+	.bk-cal { grid-column: 1 / -1; grid-row: 1; }
+	.bk-seg { font-size: 0; }
+	.bk-sheet { display: none; }
+	.qz-form { flex-wrap: wrap; }
+	.qz-input { min-height: 46px; flex-basis: 60%; }
+	.qz-step { width: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .bk-sheet { display: none; } }

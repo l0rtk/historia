@@ -1,0 +1,17 @@
+17.8 [debug] historia chapter 1 begins: 4 ივლისი 1943, tick 0, germany 176, ussr 210, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+25.5 shot c1-start
+75.7 shot c1-end
+78.2 [debug] historia chapter 2 begins: 5 ივლისი 1943, tick 1500, germany 176, ussr 210, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+85.8 shot c2-start
+256.0 shot c2-end
+258.3 [debug] historia chapter 3 begins: 12 ივლისი 1943, tick 6000, germany 143, ussr 219, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=con Olkhovatka=USSR Teploye=con Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=Germany Cherkasskoye=Germany Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+266.1 shot c3-start
+406.3 shot c3-end
+408.3 [debug] historia chapter 4 begins: 18 ივლისი 1943, tick 9750, germany 126, ussr 242, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=Germany Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+416.5 shot c4-start
+496.6 shot c4-end
+498.3 [debug] historia chapter 5 begins: 3 აგვისტო 1943, tick 12000, germany 82, ussr 310, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+506.8 shot c5-start
+616.9 shot c5-end
+620.7 [debug] historia battle ends: 23 აგვისტო 1943, tick 15060, germany 72, ussr 227, Orel=USSR Karachev=USSR Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=USSR Tomarovka=USSR Bogodukhov=USSR Akhtyrka=con Kharkov=USSR
+642.0 shot end

@@ -1,0 +1,13 @@
+#!/bin/bash
+# Starts the game, and starts it again if the player quits.
+SUPPORT=/config/historia
+mkdir -p "$SUPPORT"
+ln -sfn /opt/historia-content "$SUPPORT/Content"
+
+cd /opt/historia || exit 1
+while true; do
+	dotnet bin/OpenRA.dll Engine.EngineDir=".." Engine.SupportDir="$SUPPORT" \
+		Game.Mod=ra Graphics.Mode=PseudoFullscreen Graphics.CapFramerate=True Graphics.MaxFramerate=30 \
+		Debug.CheckVersion=False Debug.SendSystemInformation=False Debug.SystemInformationVersionPrompt=6 >> "$SUPPORT/game.log" 2>&1
+	sleep 2
+done

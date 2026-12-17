@@ -1,0 +1,306 @@
+{
+ "comment": "What build_map.py puts on the Bulge terrain: players, landmarks, towns and villages. Positions are layout cells (x east, y south); 'frame' is how a real position becomes a cell (tools/historia/place.py).",
+ "title": "Battle of the Bulge",
+ "inside": true,
+ "frame": {
+  "comment": "Bastogne is the centre (0 km, 0 km). Cells are 1 km; the bands that end at these unstretched cells are drawn larger by these factors.",
+  "km_per_cell": 1,
+  "west_km": 70,
+  "north_km": 75,
+  "x_bands": [
+   [10, 1],
+   [26, 2.5],
+   [61, 1],
+   [87, 2],
+   [98, 1],
+   [120, 1.5],
+   [135, 1]
+  ],
+  "y_bands": [
+   [23, 1],
+   [37, 2],
+   [67, 1],
+   [85, 2],
+   [125, 1]
+  ]
+ },
+ "spawns": [
+  [74, 47],
+  [186, 79]
+ ],
+ "players": {
+  "USA": ["Playable: True", "AllowBots: True", "LockFaction: True", "Faction: usa", "LockColor: True", "Color: 5C8A3C", "LockSpawn: True", "Spawn: 1", "LockTeam: True", "Team: 1", "Allies: Britain", "Enemies: Germany"],
+  "Germany": ["Playable: True", "AllowBots: True", "LockFaction: True", "Faction: germany", "LockColor: True", "Color: 56626E", "LockSpawn: True", "Spawn: 2", "LockTeam: True", "Team: 2", "Enemies: USA, Britain"],
+  "Britain": ["Bot: scripted", "Faction: england", "Color: C9A24B", "Allies: USA", "Enemies: Germany"]
+ },
+ "houses": {
+  "comment": "Ardennes houses, not Russian ones",
+  "row": ["v08", "v09", "v10", "v11"],
+  "village": ["v05", "v06", "v07", "v08", "v09", "v10"]
+ },
+ "landmarks": [
+  {
+   "name": "Bastogne",
+   "actor": "lm.bastogne",
+   "x": 102,
+   "y": 96,
+   "size": [3, 3]
+  },
+  {
+   "name": "Noville",
+   "actor": "lm.noville",
+   "x": 108,
+   "y": 82,
+   "size": [2, 2]
+  },
+  {
+   "name": "StVith",
+   "actor": "lm.stvith",
+   "x": 145,
+   "y": 59,
+   "size": [2, 3]
+  },
+  {
+   "name": "SchneeEifel",
+   "actor": "lm.schneeeifel",
+   "x": 175,
+   "y": 62,
+   "size": [1, 1]
+  },
+  {
+   "name": "Elsenborn",
+   "actor": "lm.elsenborn",
+   "x": 159,
+   "y": 26,
+   "size": [2, 2]
+  },
+  {
+   "name": "Krinkelt",
+   "actor": "lm.krinkelt",
+   "x": 167,
+   "y": 30,
+   "size": [2, 2]
+  },
+  {
+   "name": "Monschau",
+   "actor": "lm.monschau",
+   "x": 162,
+   "y": 12,
+   "size": [2, 2]
+  },
+  {
+   "name": "Malmedy",
+   "actor": "lm.malmedy",
+   "x": 141,
+   "y": 32,
+   "size": [2, 2]
+  },
+  {
+   "name": "Stavelot",
+   "actor": "lm.stavelot",
+   "x": 134,
+   "y": 36,
+   "size": [2, 2]
+  },
+  {
+   "name": "TroisPonts",
+   "actor": "lm.troisponts",
+   "x": 112,
+   "y": 52,
+   "size": [2, 2]
+  },
+  {
+   "name": "LaGleize",
+   "actor": "lm.lagleize",
+   "x": 120,
+   "y": 34,
+   "size": [2, 2]
+  },
+  {
+   "name": "Stoumont",
+   "actor": "lm.stoumont",
+   "x": 114,
+   "y": 33,
+   "size": [2, 2]
+  },
+  {
+   "name": "FuelDump",
+   "actor": "lm.fueldump",
+   "x": 133,
+   "y": 30,
+   "size": [1, 1]
+  },
+  {
+   "name": "Houffalize",
+   "actor": "lm.houffalize",
+   "x": 113,
+   "y": 75,
+   "size": [2, 2]
+  },
+  {
+   "name": "Hotton",
+   "actor": "lm.hotton",
+   "x": 73,
+   "y": 66,
+   "size": [2, 2]
+  },
+  {
+   "name": "Marche",
+   "actor": "lm.marche",
+   "x": 60,
+   "y": 64,
+   "size": [2, 2]
+  },
+  {
+   "name": "Celles",
+   "actor": "lm.celles",
+   "x": 31,
+   "y": 63,
+   "size": [2, 2]
+  },
+  {
+   "name": "Dinant",
+   "actor": "lm.dinant",
+   "x": 10,
+   "y": 66,
+   "size": [2, 2]
+  },
+  {
+   "name": "Namur",
+   "actor": "lm.namur",
+   "x": 26,
+   "y": 14,
+   "size": [2, 2]
+  },
+  {
+   "name": "Huy",
+   "actor": "lm.huy",
+   "x": 54,
+   "y": 25,
+   "size": [2, 2]
+  },
+  {
+   "name": "Liege",
+   "actor": "lm.liege",
+   "x": 90,
+   "y": 5,
+   "size": [2, 2]
+  },
+  {
+   "name": "Arlon",
+   "actor": "lm.arlon",
+   "x": 116,
+   "y": 142,
+   "size": [2, 2]
+  },
+  {
+   "name": "Luxembourg",
+   "actor": "lm.luxembourg",
+   "x": 149,
+   "y": 150,
+   "size": [2, 2]
+  }
+ ],
+ "towns": {
+  "comment": "name, centre x, y, width, height of the street grid",
+  "seed": 1944,
+  "at": [
+   ["Bastogne", 103, 97, 14, 10],
+   ["St. Vith", 146, 60, 12, 10],
+   ["Liege", 91, 6, 16, 8],
+   ["Namur", 26, 14, 12, 8],
+   ["Dinant", 11, 69, 8, 5],
+   ["Huy", 56, 24, 8, 5],
+   ["Luxembourg", 150, 151, 16, 8],
+   ["Arlon", 117, 143, 10, 8],
+   ["Malmedy", 142, 33, 10, 8],
+   ["Spa", 123, 21, 8, 5],
+   ["Verviers", 121, 11, 10, 5],
+   ["Eupen", 142, 5, 8, 5],
+   ["Marche", 61, 65, 8, 8],
+   ["Houffalize", 114, 76, 8, 5],
+   ["Clervaux", 142, 87, 8, 5],
+   ["Wiltz", 133, 105, 8, 5],
+   ["Neufchateau", 73, 126, 8, 5],
+   ["Monschau", 163, 13, 8, 5],
+   ["Rochefort", 56, 73, 8, 5],
+   ["Ciney", 50, 56, 8, 5],
+   ["Vielsalm", 131, 58, 8, 5],
+   ["Bitburg", 189, 105, 10, 8],
+   ["Prum", 181, 66, 8, 5],
+   ["Libramont", 70, 117, 8, 5],
+   ["Saint-Hubert", 69, 93, 8, 5],
+   ["Krinkelt-Rocherath", 168, 31, 8, 5],
+   ["Stavelot", 130, 37, 8, 5],
+   ["Echternach", 180, 143, 8, 5],
+   ["Diekirch", 152, 139, 8, 5],
+   ["La Roche", 80, 70, 8, 5]
+  ]
+ },
+ "villages": {
+  "comment": "One cluster of houses at each named village",
+  "houses": 5,
+  "spread": [4, 3],
+  "at": [
+   [163, 16],
+   [163, 39],
+   [157, 31],
+   [167, 44],
+   [172, 50],
+   [176, 47],
+   [148, 35],
+   [143, 50],
+   [136, 24],
+   [99, 43],
+   [90, 32],
+   [47, 26],
+   [168, 52],
+   [162, 51],
+   [166, 63],
+   [141, 55],
+   [143, 52],
+   [154, 51],
+   [133, 69],
+   [105, 62],
+   [95, 56],
+   [82, 56],
+   [91, 66],
+   [76, 89],
+   [68, 61],
+   [62, 71],
+   [53, 69],
+   [50, 64],
+   [42, 62],
+   [30, 62],
+   [9, 77],
+   [107, 89],
+   [119, 93],
+   [113, 95],
+   [113, 101],
+   [94, 96],
+   [90, 92],
+   [87, 85],
+   [115, 85],
+   [97, 105],
+   [90, 105],
+   [97, 115],
+   [107, 113],
+   [114, 113],
+   [100, 135],
+   [147, 76],
+   [146, 79],
+   [145, 87],
+   [147, 95],
+   [168, 82],
+   [140, 76],
+   [168, 113],
+   [164, 125],
+   [172, 126],
+   [134, 141],
+   [128, 116],
+   [188, 150],
+   [189, 49],
+   [74, 46]
+  ]
+ }
+}

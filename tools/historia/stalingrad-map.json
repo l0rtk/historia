@@ -1,0 +1,36 @@
+{
+  "comment": "What build_map.py puts on the Stalingrad terrain: players, landmarks, the city and the villages. Positions are layout cells (x east, y south).",
+  "title": "Battle of Stalingrad",
+  "shell": "historia-shellmap",
+  "spawns": [[140,80],[60,80]],
+  "players": {
+    "USSR": ["Playable: True", "AllowBots: True", "LockFaction: True", "Faction: russia", "LockColor: True", "Color: D9483B", "LockSpawn: True", "Spawn: 1", "LockTeam: True", "Team: 1", "Enemies: Germany, Romania"],
+    "Germany": ["Playable: True", "AllowBots: True", "LockFaction: True", "Faction: germany", "LockColor: True", "Color: 8E97A2", "LockSpawn: True", "Spawn: 2", "LockTeam: True", "Team: 2", "Allies: Romania", "Enemies: USSR"],
+    "Romania": ["Bot: scripted", "Faction: france", "Color: DCB53E", "Allies: Germany", "Enemies: USSR"]
+  },
+  "bank": {"comment": "Landmarks with a 'gap' and the city are placed from the west bank of the river found between these columns", "columns": [98,160]},
+  "landmarks": [
+    {"name": "Rynok", "actor": "lm.rynok", "y": 45, "gap": 2, "size": [2,2]},
+    {"name": "TractorFactory", "actor": "lm.tractor", "y": 53, "gap": 2, "size": [3,3]},
+    {"name": "Barrikady", "actor": "lm.barrikady", "y": 58, "gap": 2, "size": [3,4]},
+    {"name": "RedOctober", "actor": "lm.redoctober", "y": 63, "gap": 2, "size": [3,4]},
+    {"name": "MamayevKurgan", "actor": "lm.mamayev", "y": 69, "gap": 3, "size": [2,3]},
+    {"name": "PavlovsHouse", "actor": "lm.pavlov", "y": 76, "gap": 2, "size": [1,2]},
+    {"name": "CityCentre", "actor": "lm.centre", "y": 79, "gap": 4, "size": [2,2]},
+    {"name": "GrainElevator", "actor": "lm.elevator", "y": 84, "gap": 4, "size": [3,3]},
+    {"name": "Beketovka", "actor": "lm.beketovka", "y": 110, "gap": 3, "size": [2,2]},
+    {"name": "Pitomnik", "actor": "lm.pitomnik", "y": 77, "x": 96, "size": [3,2]},
+    {"name": "Gumrak", "actor": "lm.gumrak", "y": 67, "x": 104, "size": [3,2]},
+    {"name": "Kalach", "actor": "lm.kalach", "y": 89, "x": 57, "size": [2,2]},
+    {"name": "Sovetsky", "actor": "lm.sovetsky", "y": 87, "x": 71, "size": [2,2]}
+  ],
+  "strip": {
+    "comment": "The city: rows of blocks behind the river bank. rows: first, last (exclusive), step. deep: rows from..to are 'depth' cells deep, the rest 'shallow'. outskirts: scattered houses behind it.",
+    "seed": 1942, "rows": [44,114,3], "deep": [52,92], "depth": 30, "shallow": 18, "outskirts": 70, "outskirts_rows": [44,113]
+  },
+  "villages": {
+    "comment": "Serafimovich, Kletskaya, Kotelnikovo, Abganerovo, Verkhne-Kumsky, Kotluban, Vertyachy, Krasnaya Sloboda, Karpovka, Surovikino and others",
+    "houses": 10, "spread": [6,5],
+    "at": [[18,9],[37,30],[38,170],[96,131],[56,136],[102,57],[88,60],[142,82],[88,82],[28,84],[10,40],[50,40],[60,60],[24,62],[44,76],[80,100],[66,112],[30,110],[84,140],[60,160],[100,150],[132,150],[146,110],[150,70],[148,36],[112,28],[84,30],[116,96],[74,86]]
+  }
+}

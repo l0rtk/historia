@@ -1,0 +1,67 @@
+# The story shown in the menu: its chapters in order. A chapter with a Map can be watched and played;
+# one without is shown as coming. Text keys are in story.ftl (and story.ka.ftl), next to this file.
+# Sides: lobby slot of the map -> text of its Play button. The first is the slot a joining player gets.
+france:
+	Title: france-title
+	Dates: france-dates
+	Intro: france-text
+britain:
+	Title: britain-title
+	Dates: britain-dates
+	Intro: britain-text
+moscow:
+	Title: moscow-title
+	Dates: moscow-dates
+	Intro: moscow-text
+alamein:
+	Map: alamein
+	Title: alamein-title
+	Dates: alamein-dates
+	Intro: alamein-text
+	Sides:
+		Britain: button-historia-play-britain
+		Germany: button-historia-play-germany
+stalingrad:
+	Map: stalingrad
+	Title: stalingrad-title
+	Dates: stalingrad-dates
+	Intro: stalingrad-text
+	Sides:
+		USSR: button-historia-play-ussr
+		Germany: button-historia-play-germany
+kursk:
+	Map: kursk
+	Title: kursk-title
+	Dates: kursk-dates
+	Intro: kursk-text
+	Sides:
+		USSR: button-historia-play-ussr
+		Germany: button-historia-play-germany
+italy:
+	Title: italy-title
+	Dates: italy-dates
+	Intro: italy-text
+normandy:
+	Title: normandy-title
+	Dates: normandy-dates
+	Intro: normandy-text
+bagration:
+	Title: bagration-title
+	Dates: bagration-dates
+	Intro: bagration-text
+arnhem:
+	Title: arnhem-title
+	Dates: arnhem-dates
+	Intro: arnhem-text
+bulge:
+	Map: bulge
+	Title: bulge-title
+	Dates: bulge-dates
+	Intro: bulge-text
+	Sides:
+		USA: button-historia-play-usa
+		Germany: button-historia-play-germany
+berlin:
+	Title: berlin-title
+	Dates: berlin-dates
+	Intro: berlin-text

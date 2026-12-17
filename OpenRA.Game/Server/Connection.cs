@@ -58,6 +58,66 @@ namespace OpenRA.Server
 			}.Start((server, socket));
 		}
 
+		readonly Network.LoopbackLink loopback;
+		readonly Stopwatch loopbackLastPing = Stopwatch.StartNew();
+		bool loopbackDisconnected;
+
+		public Connection(Server server, Network.LoopbackLink loopback, string authToken)
+		{
+			PlayerIndex = server.ChooseFreePlayerIndex();
+			AuthToken = authToken;
+			EndPoint = new IPEndPoint(IPAddress.Loopback, 0);
+			this.loopback = loopback;
+		}
+
+		/// <summary>Browser equivalent of SendReceiveLoop. Must be called regularly from the game loop.</summary>
+		internal void PumpLoopback(Server server)
+		{
+			if (loopbackDisconnected)
+				return;
+
+			// Each message holds one or more complete packets
+			while (loopback.ToServer.TryDequeue(out var message))
+			{
+				lastReceivedTime = Game.RunTime;
+				TimeoutMessageShown = false;
+
+				var position = 0;
+				while (position < message.Length)
+				{
+					var length = BitConverter.ToInt32(message, position) - 4;
+					var frame = BitConverter.ToInt32(message, position + 4);
+					var data = message.AsSpan(position + 8, length).ToArray();
+					position += 8 + length;
+
+					if (length == 10 && data[0] == (byte)OrderType.Ping)
+					{
+						var latency = Game.RunTime - BitConverter.ToInt64(data, 1);
+						if (pingHistory.Count == MaxPingSamples)
+							pingHistory.Dequeue();
+
+						pingHistory.Enqueue((int)latency);
+						server.OnConnectionPing(this, pingHistory.ToArray(), data[9]);
+					}
+					else
+						server.OnConnectionPacket(this, frame, data);
+				}
+			}
+
+			if (loopback.Closed)
+			{
+				loopbackDisconnected = true;
+				server.OnConnectionDisconnect(this);
+				return;
+			}
+
+			if (loopbackLastPing.ElapsedMilliseconds > 1000)
+			{
+				TrySendData(CreatePingFrame(Game.RunTime));
+				loopbackLastPing.Restart();
+			}
+		}
+
 		static byte[] CreatePingFrame(long timestamp)
 		{
 			var ms = new MemoryStream(21);
@@ -216,6 +276,15 @@ namespace OpenRA.Server
 
 		public bool TrySendData(byte[] data)
 		{
+			if (loopback != null)
+			{
+				if (loopback.Closed)
+					return false;
+
+				loopback.ToClient.Enqueue(data);
+				return true;
+			}
+
 			if (sendQueue.IsAddingCompleted)
 				return false;
 
@@ -233,6 +302,9 @@ namespace OpenRA.Server
 
 		public void Dispose()
 		{
+			if (loopback != null)
+				loopback.Closed = true;
+
 			// Tell the sendReceiveThread that the socket should be closed
 			sendQueue.CompleteAdding();
 		}

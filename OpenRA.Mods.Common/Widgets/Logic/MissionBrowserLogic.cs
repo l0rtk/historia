@@ -208,11 +208,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			// Preload map preview to reduce jank
-			new Thread(() =>
+			RunInBackground(() =>
 			{
 				foreach (var p in allPreviews)
 					p.GetMinimap();
-			}).Start();
+			});
 
 			var startButton = widget.Get<ButtonWidget>("STARTGAME_BUTTON");
 			startButton.OnClick = () => StartMissionClicked(onExit);
@@ -235,6 +235,15 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var missionTab = tabContainer.Get<ButtonWidget>("MISSIONINFO_TAB");
 			missionTab.IsHighlighted = () => panel == PanelType.MissionInfo;
 			missionTab.OnClick = () => panel = PanelType.MissionInfo;
+		}
+
+		static void RunInBackground(ThreadStart action)
+		{
+			// Browsers don't support threads
+			if (OperatingSystem.IsBrowser())
+				Game.RunAfterTick(() => action());
+			else
+				new Thread(action).Start();
 		}
 
 		void OnGameStart()
@@ -288,7 +297,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var infoVideo = "";
 			var infoVideoVisible = false;
 
-			new Thread(() =>
+			RunInBackground(() =>
 			{
 				var missionData = preview.WorldActorInfo.TraitInfoOrDefault<MissionDataInfo>();
 				if (missionData != null)
@@ -313,7 +322,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 						}
 					});
 				}
-			}).Start();
+			});
 
 			startBriefingVideoButton.IsVisible = () => briefingVideoVisible && playingVideo != PlayingVideo.Briefing;
 			startBriefingVideoButton.OnClick = () => PlayVideo(videoPlayer, briefingVideo, PlayingVideo.Briefing);

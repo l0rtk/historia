@@ -234,6 +234,11 @@ namespace OpenRA
 
 		string ResolvePlayerName()
 		{
+			// A map may name its sides: "player-name-<internal name in lower case>" in its messages.
+			// Historia's battles use it so that a side reads as its country whoever, or whatever, commands it.
+			if (FluentProvider.TryGetMessage("player-name-" + InternalName.ToLowerInvariant(), out var named))
+				return named;
+
 			if (IsBot)
 			{
 				var botInfo = botInfos.First(b => b.Type == BotType);

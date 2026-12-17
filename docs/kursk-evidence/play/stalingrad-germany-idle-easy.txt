@@ -1,0 +1,10 @@
+18.7 [debug] historia chapter 1 begins: 17 ივლისი 1942, tick 0, germany 67, ussr 78, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+27.5 shot start
+29.0 shot late
+77.7 [debug] historia chapter 2 begins: 23 აგვისტო 1942, tick 5200, germany 96, ussr 100, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+112.0 [debug] historia chapter 3 begins: 13 სექტემბერი 1942, tick 8625, germany 121, ussr 120, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+115.2 [debug] historia ring closed, 25 trapped: 15 სექტემბერი 1942, tick 8950, germany 121, ussr 127, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+215.5 [debug] historia chapter 4 begins: 19 ნოემბერი 1942, tick 18975, germany 169, ussr 245, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+263.5 [debug] historia ussr wins: 22 ნოემბერი 1942, tick 23775, germany 119, ussr 245, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+263.5 reached wins
+266.7 shot end

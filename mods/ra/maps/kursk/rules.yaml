@@ -1,0 +1,465 @@
+World:
+	LuaScript:
+		Scripts: historia-battle.lua, kursk.lua
+	# A summer battle: no snow
+	HistoriaBridge:
+		WinterCondition:
+	# One side outnumbers the other four to one by August: the ground goes to whoever stands nearest
+	HistoriaTerritory:
+		West: Germany
+		Sharpness: 2
+		Reach: 6
+	HistoriaPlaceNames:
+		Places:
+			place-kromy: 37,27
+			place-trosna: 37,43
+			place-fatezh: 39,71
+			place-glazunovka: 62,40
+			place-zmiyovka: 64,31
+			place-gnilets: 46,51
+			place-samodurovka: 46,57
+			place-novosil: 105,14
+			place-khotynets: 24,7
+			place-dmitrovsk: 17,39
+			place-butovo: 55,158
+			place-bykovka: 67,155
+			place-yakovlevo: 70,150
+			place-pokrovka: 66,146
+			place-verkhopenye: 60,141
+			place-syrtsevo: 58,147
+			place-kochetovka: 64,138
+			place-oktyabrsky: 86,134
+			place-belenikhino: 81,142
+			place-rzhavets: 96,154
+			place-shakhovo: 88,148
+			place-gostishchevo: 85,156
+			place-melikhovo: 99,162
+			place-korocha: 111,151
+			place-borisovka: 44,165
+			place-grayvoron: 35,170
+			place-zolochev: 43,185
+			place-volchansk: 105,182
+			place-lyubotin: 42,207
+			place-krasnokutsk: 15,198
+			place-sudzha: 19,123
+			place-lgov: 19,97
+			place-sumy: 5,142
+			place-shchigry: 101,86
+			place-staryoskol: 131,115
+			place-bolkhov: 45,2
+			place-mtsensk: 67,2
+		Waters:
+			water-psel: 37,128
+			water-psel2: 9,142
+			water-donets: 93,158
+			water-donets2: 88,180
+			water-oka: 44,23
+			water-vorskla: 21,178
+
+# Seven weeks in twenty minutes: units die more slowly than at Stalingrad, so that an army lasts the battle.
+# The deepest field defences of the war: a dug-in unit is harder to shift, and its guns are ranged in.
+# An infantry unit is a division or a regiment: tanks do not run it over.
+^Infantry:
+	Crushable:
+		CrushClasses: none
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	DamageMultiplier@ENTRENCHED:
+		Modifier: 40
+	FirepowerMultiplier@ENTRENCHED:
+		RequiresCondition: entrenched
+		Modifier: 150
+
+^Vehicle:
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	DamageMultiplier@ENTRENCHED:
+		Modifier: 40
+	FirepowerMultiplier@ENTRENCHED:
+		RequiresCondition: entrenched
+		Modifier: 150
+
+# ---- Units and landmarks ----
+
+sov.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-sov-rifle-name
+
+sov.guards:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-sov-guards-name
+	Health:
+		HP: 7000
+
+sov.atgun:
+	Inherits: E3
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e3
+	Tooltip:
+		Name: actor-sov-atgun-name
+	Health:
+		HP: 6000
+	FirepowerMultiplier@GUN:
+		Modifier: 150
+
+sov.gun:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-sov-gun-name
+
+sov.katyusha:
+	Inherits: V2RL
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: v2rl
+	Tooltip:
+		Name: actor-sov-katyusha-name
+
+sov.t34:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-sov-t34-name
+
+sov.t70:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-sov-t70-name
+
+sov.kv1:
+	Inherits: 3TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 3tnk
+	Tooltip:
+		Name: actor-sov-kv1-name
+
+sov.su152:
+	Inherits: 3TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 3tnk
+	Tooltip:
+		Name: actor-sov-su152-name
+	FirepowerMultiplier@GUN:
+		Modifier: 140
+	Mobile:
+		Speed: 54
+
+sov.churchill:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-sov-churchill-name
+	Health:
+		HP: 60000
+	Mobile:
+		Speed: 50
+
+ger.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ger-rifle-name
+
+ger.grenadier:
+	Inherits: APC
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: apc
+	Tooltip:
+		Name: actor-ger-grenadier-name
+
+ger.panzer:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-ger-panzer-name
+
+ger.tiger:
+	Inherits: 3TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 3tnk
+	Tooltip:
+		Name: actor-ger-tiger-name
+	Health:
+		HP: 75000
+	FirepowerMultiplier@GUN:
+		Modifier: 130
+
+ger.panther:
+	Inherits: 3TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 3tnk
+	Tooltip:
+		Name: actor-ger-panther-name
+	FirepowerMultiplier@GUN:
+		Modifier: 120
+
+ger.marder:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-ger-marder-name
+	Health:
+		HP: 16000
+	Armament:
+		Weapon: 90mm
+
+ger.gun:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ger-gun-name
+
+# An assault gun: a tank's gun and armour on a hull without a turret
+ger.stug:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ger-stug-name
+	Health:
+		HP: 40000
+	Armor:
+		Type: Heavy
+	Armament:
+		Weapon: 90mm
+	AttackFrontal:
+		FacingTolerance: 8
+	-FireWarheadsOnDeath:
+
+# The heaviest vehicle on the field: slow, with one long gun and no machine gun
+ger.ferdinand:
+	Inherits: 4TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 4tnk
+	Tooltip:
+		Name: actor-ger-ferdinand-name
+		-GenericName:
+	-Armament@SECONDARY:
+	-ChangesHealth:
+	Mobile:
+		Speed: 36
+
+# Soviet anti-tank mines: the side that laid them drives over them unharmed
+sov.mine:
+	Inherits: MINV
+	Mine:
+		AvoidFriendly: true
+	Tooltip:
+		Name: actor-sov-mine-name
+
+lm.orel:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: hosp
+	Tooltip:
+		Name: actor-lm-orel-name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithBuildingBib:
+
+lm.kursk:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: miss
+	Tooltip:
+		Name: actor-lm-kursk-name
+	Building:
+		Footprint: xxx xxx ===
+		Dimensions: 3,3
+	WithBuildingBib:
+
+lm.kharkov:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: fcom
+	Tooltip:
+		Name: actor-lm-kharkov-name
+	Building:
+		Footprint: xx xx ==
+		Dimensions: 2,3
+	WithBuildingBib:
+
+lm.belgorod:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-belgorod-name
+
+lm.karachev:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-karachev-name
+
+lm.maloarkhangelsk:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-maloarkhangelsk-name
+
+lm.ponyri:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-ponyri-name
+
+lm.olkhovatka:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-olkhovatka-name
+
+lm.teploye:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-teploye-name
+
+lm.oboyan:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-oboyan-name
+
+lm.prokhorovka:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-prokhorovka-name
+
+lm.cherkasskoye:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-cherkasskoye-name
+
+lm.tomarovka:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-tomarovka-name
+
+lm.bogodukhov:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-bogodukhov-name
+
+lm.akhtyrka:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-akhtyrka-name
+
+lm.hill252:
+	Inherits: WINDMILL
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: windmill
+	Tooltip:
+		Name: actor-lm-hill252-name
+

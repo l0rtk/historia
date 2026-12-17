@@ -1,0 +1,222 @@
+{
+ "opening": [
+  {
+   "en": "After Stalingrad the Red Army drove west, until Manstein struck back and retook Kharkov and Belgorod in March 1943. Then the spring mud stopped everyone. The line that was left had a great bulge in it, around the city of [Kursk](place:kursk).",
+   "ka": "სტალინგრადის შემდეგ წითელი არმია დასავლეთისკენ მიიწევდა, სანამ 1943 წლის მარტში მანშტაინმა არ უპასუხა და ხარკოვი და ბელგოროდი არ დაიბრუნა. შემდეგ გაზაფხულის ტალახმა ყველა გააჩერა. ფრონტის ხაზზე დიდი შვერილი დარჩა ქალაქ [კურსკის](place:kursk) გარშემო."
+  },
+  {
+   "en": "A bulge invites an attack: strike at both ends, meet in the middle, and everyone inside is trapped. Both sides could see that on the map. That is why this battle was no surprise to anyone.",
+   "ka": "შვერილი შეტევას თავად იწვევს: ორივე ბოლოში დაარტყი, შუაში შეხვდი და შიგნით მყოფი ყველა ხაფანგშია. ეს რუკაზე ორივე მხარეს კარგად ჩანდა. ამიტომ ეს ბრძოლა არავისთვის ყოფილა მოულოდნელი."
+  }
+ ],
+ "chapters": [
+  [
+   {
+    "en": "Warnings reached Moscow from several sources, among them spies in Switzerland and Britain. Zhukov advised something unusual for the stronger side: let the enemy attack first.",
+    "ka": "გაფრთხილებები მოსკოვში რამდენიმე წყაროდან მოვიდა, მათ შორის შვეიცარიასა და ბრიტანეთში მყოფი აგენტებისგან. ჟუკოვმა ძლიერი მხარისთვის უჩვეულო რამ შესთავაზა: ჯერ მოწინააღმდეგემ შეუტიოს."
+   },
+   {
+    "en": "So they dug. More than 300,000 civilians worked beside the soldiers on three belts of defences, about 40 km deep. In front of them lay about 504,000 anti-tank and 439,000 anti-personnel mines. Behind the bulge waited another whole army group, the Steppe Front.",
+    "ka": "ამიტომ თხრიდნენ. თავდაცვის სამ ზოლზე, რომელთა საერთო სიღრმე დაახლოებით 40 კილომეტრი იყო, ჯარისკაცებთან ერთად 300 ათასზე მეტი მშვიდობიანი მოსახლე მუშაობდა. მათ წინ დაახლოებით 504 000 ტანკსაწინააღმდეგო და 439 000 ქვეითსაწინააღმდეგო ნაღმი იდო. შვერილის უკან კი კიდევ ერთი მთელი ფრონტი, სტეპის ფრონტი, ელოდა."
+   }
+  ],
+  [
+   {
+    "en": "In the north, at [Ponyri](place:ponyri), the two sides fought from house to house, and the attack stopped after about 10 km. In the south it went deeper: past [Cherkasskoye](place:cherkasskoye) and as far as the [Psel](place:psel).",
+    "ka": "ჩრდილოეთში, [პონირთან](place:ponyri), ორივე მხარე სახლიდან სახლში იბრძოდა და შეტევა დაახლოებით 10 კილომეტრის შემდეგ შეჩერდა. სამხრეთში უფრო შორს წავიდნენ: გასცდნენ [ჩერკასკოეს](place:cherkasskoye) და [ფსიოლამდე](place:psel) მივიდნენ."
+   },
+   {
+    "en": "Hitler had postponed the attack to wait for a new tank, the Panther. On the first morning 184 of them were ready, and 36 were stuck in a minefield. Five days later only 38 were running. Most German tanks in this battle were older types.",
+    "ka": "ჰიტლერმა შეტევა ახალი ტანკის, „პანტერის“, მოლოდინში გადადო. პირველ დილას მზად 184 იყო და მათგან 36 ნაღმების ველში გაიჭედა. ხუთი დღის შემდეგ მხოლოდ 38 მოძრაობდა. ამ ბრძოლაში გერმანული ტანკების უმეტესობა ძველი ტიპის იყო."
+   }
+  ],
+  [
+   {
+    "en": "On [12 July](day:7), at 08:30, Soviet tanks charged across open ground near [Prokhorovka](place:prokhorovka) at a line of mostly standing German tanks and guns. Some drove into an anti-tank ditch dug earlier by their own side.",
+    "ka": "[12 ივლისს](day:7), 08:30-ზე, საბჭოთა ტანკებმა [პროხოროვკასთან](place:prokhorovka) ღია ველზე იერიში მიიტანეს გერმანული ტანკებისა და ქვემეხების ხაზზე, რომელიც უმეტესად ადგილზე იდგა. ზოგი ტანკი იმ ტანკსაწინააღმდეგო თხრილში ჩავარდა, რომელიც ადრე თავიანთებმა გათხარეს."
+   },
+   {
+    "en": "By evening the Red Army had lost far more. Yet the German attack went no further. And look north on the map: that same morning the Red Army attacked at [Orel](place:orel), behind the German force that had tried to reach Kursk.",
+    "ka": "საღამოსთვის წითელ არმიას გაცილებით მეტი ჰქონდა დაკარგული. თუმცა გერმანელთა შეტევა წინ აღარ წასულა. რუკაზე ჩრდილოეთითაც გაიხედე: იმავე დილას წითელმა არმიამ [ორიოლთან](place:orel) შეუტია, იმ გერმანული ჯარის ზურგში, რომელიც კურსკამდე მისვლას ცდილობდა."
+   }
+  ],
+  [
+   {
+    "en": "Now the roles changed. Around [Orel](place:orel) the Germans held a bulge of their own, and the Red Army pressed on it from three sides.",
+    "ka": "ახლა როლები შეიცვალა. [ორიოლთან](place:orel) შვერილი უკვე გერმანელებს ეჭირათ და წითელი არმია მას სამი მხრიდან აწვებოდა."
+   },
+   {
+    "en": "Attacking cost more than defending. In the defence the Red Army had lost about 178,000 men killed, wounded and missing; freeing the Orel bulge cost about 430,000. The Germans left it step by step from [26 July](day:21), and by 18 August it was gone.",
+    "ka": "შეტევა თავდაცვაზე ძვირი დაჯდა. თავდაცვაში წითელმა არმიამ დაახლოებით 178 ათასი დაღუპული, დაჭრილი და დაკარგული ჯარისკაცი დათვალა; ორიოლის შვერილის გათავისუფლება კი დაახლოებით 430 ათასი დაუჯდა. გერმანელები [26 ივლისიდან](day:21) ნაბიჯ-ნაბიჯ იხევდნენ და 18 აგვისტოსთვის შვერილი აღარ არსებობდა."
+   }
+  ],
+  [
+   {
+    "en": "On [3 August](day:29) the attack in the south began. Two days later [Orel](place:orel) and [Belgorod](place:belgorod) were free on the same day, and at midnight guns fired in Moscow not at an enemy but in celebration, for the first time in the war.",
+    "ka": "[3 აგვისტოს](day:29) შეტევა სამხრეთში დაიწყო. ორი დღის შემდეგ, ერთსა და იმავე დღეს, [ორიოლიც](place:orel) გათავისუფლდა და [ბელგოროდიც](place:belgorod). შუაღამისას კი მოსკოვში ქვემეხებმა მტრის წინააღმდეგ კი არა, ზეიმის ნიშნად გაისროლეს — ომის დაწყებიდან პირველად."
+   },
+   {
+    "en": "German tank divisions hit back at [Bogodukhov](place:bogodukhov) and [Akhtyrka](place:akhtyrka). They slowed the advance but could not close the gap. On [23 August](day:49) [Kharkov](place:kharkov) was free. The front would keep moving west from here.",
+    "ka": "გერმანულმა სატანკო დივიზიებმა [ბოგოდუხოვთან](place:bogodukhov) და [ახტირკასთან](place:akhtyrka) უპასუხეს. მათ წინსვლა შეანელეს, მაგრამ გარღვევა ვერ ამოავსეს. [23 აგვისტოს](day:49) [ხარკოვი](place:kharkov) გათავისუფლდა. აქედან ფრონტი დასავლეთისკენ განაგრძობს სვლას."
+   }
+  ]
+ ],
+ "people": [
+  {
+   "side": 0,
+   "name": {
+    "en": "Konstantin Rokossovsky",
+    "ka": "კონსტანტინე როკოსოვსკი"
+   },
+   "role": {
+    "en": "Commander, Central Front",
+    "ka": "ცენტრალური ფრონტის მეთაური"
+   },
+   "text": {
+    "en": "Held the northern side of the bulge with about 710,000 men. The attack there was stopped within a week.",
+    "ka": "შვერილის ჩრდილოეთ მხარეს დაახლოებით 710 000 კაცით იცავდა. იქ შეტევა ერთ კვირაში შეჩერდა."
+   }
+  },
+  {
+   "side": 0,
+   "name": {
+    "en": "Nikolai Vatutin",
+    "ka": "ნიკოლაი ვატუტინი"
+   },
+   "role": {
+    "en": "Commander, Voronezh Front",
+    "ka": "ვორონეჟის ფრონტის მეთაური"
+   },
+   "text": {
+    "en": "Held the southern side, where the German attack was strongest, and then led the advance on Kharkov.",
+    "ka": "სამხრეთ მხარეს იცავდა, სადაც გერმანელთა შეტევა ყველაზე ძლიერი იყო, შემდეგ კი ხარკოვისკენ შეტევას ხელმძღვანელობდა."
+   }
+  },
+  {
+   "side": 1,
+   "name": {
+    "en": "Walter Model",
+    "ka": "ვალტერ მოდელი"
+   },
+   "role": {
+    "en": "Commander, German 9th Army",
+    "ka": "გერმანიის მე-9 არმიის მეთაური"
+   },
+   "text": {
+    "en": "Attacked from the north with 335,000 men. A week later his army was needed to defend Orel behind him.",
+    "ka": "ჩრდილოეთიდან 335 000 კაცით უტევდა. ერთი კვირის შემდეგ მისი არმია ზურგში, ორიოლის დასაცავად გახდა საჭირო."
+   }
+  },
+  {
+   "side": 1,
+   "name": {
+    "en": "Erich von Manstein",
+    "ka": "ერიხ ფონ მანშტაინი"
+   },
+   "role": {
+    "en": "Commander, Army Group South",
+    "ka": "არმიათა ჯგუფ „სამხრეთის“ მეთაური"
+   },
+   "text": {
+    "en": "Wanted to go on attacking after 13 July. In August he agreed to give up Kharkov to save his army.",
+    "ka": "13 ივლისის შემდეგაც შეტევის გაგრძელება უნდოდა. აგვისტოში დათანხმდა, რომ ხარკოვი დაეთმო და არმია გადაერჩინა."
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "label": {
+    "en": "Soldiers killed, wounded and missing",
+    "ka": "დაღუპული, დაჭრილი და დაკარგული ჯარისკაცები"
+   },
+   "rows": [
+    {
+     "side": 0,
+     "name": {
+      "en": "Soviet Union",
+      "ka": "საბჭოთა კავშირი"
+     },
+     "lo": 863000,
+     "hi": 1200000
+    },
+    {
+     "side": 1,
+     "name": {
+      "en": "Germany",
+      "ka": "გერმანია"
+     },
+     "lo": 165000,
+     "hi": 203000
+    }
+   ]
+  },
+  {
+   "label": {
+    "en": "Tanks and self-propelled guns lost for good",
+    "ka": "სამუდამოდ დაკარგული ტანკები და თვითმავალი ქვემეხები"
+   },
+   "rows": [
+    {
+     "side": 0,
+     "name": {
+      "en": "Soviet Union",
+      "ka": "საბჭოთა კავშირი"
+     },
+     "lo": 6064,
+     "hi": 7000
+    },
+    {
+     "side": 1,
+     "name": {
+      "en": "Germany",
+      "ka": "გერმანია"
+     },
+     "lo": 760,
+     "hi": 1200
+    }
+   ]
+  }
+ ],
+ "myths": [
+  {
+   "claim": {
+    "en": "Prokhorovka was the largest tank battle in history.",
+    "ka": "პროხოროვკა ისტორიაში უდიდესი სატანკო ბრძოლა იყო."
+   },
+   "fact": {
+    "en": "About 500–600 Soviet tanks attacked about 300 German ones. It was one of the largest of the war. At Brody in June 1941 more than 2,000 took part.",
+    "ka": "დაახლოებით 500–600 საბჭოთა ტანკმა შეუტია დაახლოებით 300 გერმანულს. ეს ომის ერთ-ერთი უდიდესი სატანკო ბრძოლა იყო. ბროდისთან, 1941 წლის ივნისში, 2 000-ზე მეტი მონაწილეობდა."
+   }
+  },
+  {
+   "claim": {
+    "en": "The Germans lost 400 tanks there in one day.",
+    "ka": "გერმანელებმა იქ ერთ დღეში 400 ტანკი დაკარგეს."
+   },
+   "fact": {
+    "en": "That was a Soviet general's claim. Most counts give a handful destroyed and perhaps 40–80 damaged. The Red Army lost 300–400.",
+    "ka": "ეს ერთი საბჭოთა გენერლის მტკიცება იყო. გამოთვლების უმეტესობით, რამდენიმე განადგურდა და შესაძლოა 40–80 დაზიანდა. წითელმა არმიამ 300–400 ტანკი დაკარგა."
+   }
+  },
+  {
+   "claim": {
+    "en": "Hitler stopped the attack because of the landing in Sicily.",
+    "ka": "ჰიტლერმა შეტევა სიცილიაში გადასხმის გამო შეაჩერა."
+   },
+   "fact": {
+    "en": "He began moving troops away on 13 July, three days after the landing. By then the attack in the north had already failed. Historians disagree about how much Sicily mattered.",
+    "ka": "ჯარების გაყვანა 13 ივლისს, გადასხმიდან სამი დღის შემდეგ დაიწყო. იმ დროისთვის ჩრდილოეთში შეტევა უკვე ჩაშლილი იყო. ისტორიკოსები კამათობენ, რამდენად მნიშვნელოვანი იყო სიცილია."
+   }
+  },
+  {
+   "claim": {
+    "en": "Kursk was the turning point of the war.",
+    "ka": "კურსკი ომის გარდამტეხი მომენტი იყო."
+   },
+   "fact": {
+    "en": "Many say so, and many disagree. What is certain: it was Germany's last big attack in the east.",
+    "ka": "ბევრი ასე ფიქრობს, ბევრი კი არ ეთანხმება. უეჭველია ერთი: ეს გერმანიის ბოლო დიდი შეტევა იყო აღმოსავლეთში."
+   }
+  }
+ ]
+}

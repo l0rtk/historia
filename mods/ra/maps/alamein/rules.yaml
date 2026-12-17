@@ -1,0 +1,542 @@
+World:
+	LuaScript:
+		Scripts: historia-battle.lua, alamein.lua
+	# The desert in autumn: no snow
+	HistoriaBridge:
+		WinterCondition:
+	# Blue for the Eighth Army, as on British maps of the battle; the Axis ground stays dark
+	HistoriaTerritory:
+		East: Britain
+		West: Germany, Italy
+		EastName: player-name-britain
+		WestName: side-name-axis
+		EastColor: 3F78C650
+		Sharpness: 2
+		Reach: 6
+	HistoriaPlaceNames:
+		Places:
+			place-trig33: 160,44
+			place-snipe: 137,73
+			place-woodcock: 137,65
+			place-wishka: 144,76
+			place-makhkhad: 164,66
+			place-dhib: 155,91
+			place-shein: 159,97
+			place-mreir: 140,103
+			place-babqattara: 139,112
+			place-muhafid: 189,120
+			place-ragil: 197,127
+			place-kalakh: 127,124
+			place-taqa: 122,133
+			place-abudweis: 106,132
+			place-gaballa: 204,135
+			place-imayid: 217,83
+			place-ghazal: 109,30
+			place-rahmantrack: 123,39
+			place-january: 188,132
+			place-february: 176,132
+			place-alexandria: 216,90
+			place-matruh: 9,10
+			place-depression: 110,146
+		Waters:
+			water-sea: 181,22
+			water-sea2: 61,6
+	# Only vehicles set off the anti-tank mines of the Axis belts: of 445,000 mines some 14,000 were laid against men
+	Locomotor@WHEELED:
+		Crushes: mine, crate, atmine
+	Locomotor@HEAVYWHEELED:
+		Crushes: wall, mine, crate, infantry, atmine
+	Locomotor@LIGHTTRACKED:
+		Crushes: wall, mine, crate, atmine
+	Locomotor@TRACKED:
+		Crushes: wall, infantry, mine, crate, atmine
+	Locomotor@HEAVYTRACKED:
+		Crushes: wall, infantry, mine, crate, heavywall, atmine
+
+# Twenty days in twenty minutes: units die more slowly than at Stalingrad, so that an army lasts the battle.
+# Both armies had been digging since July. A unit that stands still is dug in (the script grants "entrenched"):
+# harder to shift, and its guns are ranged in. A unit that moves is in the open.
+# An infantry unit is a battalion or more: tanks do not run it over.
+^Infantry:
+	Crushable:
+		CrushClasses: none
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	DamageMultiplier@ENTRENCHED:
+		Modifier: 55
+	FirepowerMultiplier@ENTRENCHED:
+		RequiresCondition: entrenched
+		Modifier: 125
+
+^Vehicle:
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	DamageMultiplier@ENTRENCHED:
+		Modifier: 55
+	FirepowerMultiplier@ENTRENCHED:
+		RequiresCondition: entrenched
+		Modifier: 125
+	# Rain on 6 and 7 November: off the road, wheels and tracks sink
+	ExternalCondition@MUD:
+		Condition: mud
+	SpeedMultiplier@MUD:
+		RequiresCondition: mud
+		Modifier: 35
+
+# ---- Units and landmarks ----
+
+brit.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-brit-rifle-name
+
+aus.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-aus-rifle-name
+
+hld.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-hld-rifle-name
+
+nz.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-nz-rifle-name
+
+sa.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-sa-rifle-name
+
+ind.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ind-rifle-name
+
+grk.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-grk-rifle-name
+
+ffr.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ffr-rifle-name
+
+brit.motor:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-brit-motor-name
+	SpeedMultiplier@MOTOR:
+		Modifier: 140
+
+brit.6pdr:
+	Inherits: E3
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e3
+	Tooltip:
+		Name: actor-brit-6pdr-name
+	Health:
+		HP: 6000
+	FirepowerMultiplier@GUN:
+		Modifier: 150
+
+brit.25pdr:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-brit-25pdr-name
+
+brit.priest:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-brit-priest-name
+	Health:
+		HP: 20000
+	Mobile:
+		Speed: 90
+
+brit.sherman:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-brit-sherman-name
+
+brit.grant:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-brit-grant-name
+	Mobile:
+		Speed: 60
+	Turreted:
+		TurnSpeed: 12
+
+brit.crusader:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-brit-crusader-name
+
+brit.stuart:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-brit-stuart-name
+	Health:
+		HP: 18000
+	Mobile:
+		Speed: 128
+
+brit.valentine:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-brit-valentine-name
+	Health:
+		HP: 36000
+	Armor:
+		Type: Heavy
+	Mobile:
+		Speed: 54
+
+brit.churchill:
+	Inherits: 3TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 3tnk
+	Tooltip:
+		Name: actor-brit-churchill-name
+	Health:
+		HP: 75000
+	Mobile:
+		Speed: 46
+
+ger.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ger-rifle-name
+
+ger.para:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ger-para-name
+	Health:
+		HP: 7000
+
+ger.pak:
+	Inherits: E3
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e3
+	Tooltip:
+		Name: actor-ger-pak-name
+	Health:
+		HP: 6000
+	FirepowerMultiplier@GUN:
+		Modifier: 150
+
+ger.gun:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ger-gun-name
+
+ger.pz3:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-ger-pz3-name
+	FirepowerMultiplier@GUN:
+		Modifier: 70
+
+ger.pz3l:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-ger-pz3l-name
+
+ger.pz4:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-ger-pz4-name
+	Health:
+		HP: 52000
+	FirepowerMultiplier@GUN:
+		Modifier: 125
+
+ita.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ita-rifle-name
+
+ita.para:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ita-para-name
+	Health:
+		HP: 7000
+
+ita.at:
+	Inherits: E3
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e3
+	Tooltip:
+		Name: actor-ita-at-name
+	Health:
+		HP: 6000
+
+ita.gun:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ita-gun-name
+
+ita.m13:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-ita-m13-name
+	Health:
+		HP: 26000
+	Mobile:
+		Speed: 72
+
+# The 88 mm anti-aircraft gun used against tanks: it outranges every tank on the field, and is slow to move
+ger.88:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ger-88-name
+	Health:
+		HP: 20000
+	Mobile:
+		Speed: 46
+	Armament:
+		Weapon: TurretGun
+	AttackFrontal:
+		FacingTolerance: 8
+	-FireWarheadsOnDeath:
+
+# A self-propelled gun: a tank's gun and armour on a hull without a turret
+ita.semovente:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ita-semovente-name
+	Health:
+		HP: 34000
+	Armor:
+		Type: Heavy
+	Armament:
+		Weapon: 90mm
+	AttackFrontal:
+		FacingTolerance: 8
+	-FireWarheadsOnDeath:
+
+# Axis anti-tank mines. Everybody sees the belt; the side that laid it drives over it unharmed.
+axis.mine:
+	Inherits: MINV
+	Mine:
+		CrushClasses: atmine
+		DetonateClasses: atmine
+		AvoidFriendly: true
+	-Cloak:
+	Targetable:
+		TargetTypes: Mine
+	Tooltip:
+		Name: actor-axis-mine-name
+
+# A landmark in the open desert is a flag in the colour of whoever holds it
+^DesertFlag:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: ctflag
+	Building:
+		Footprint: x
+		Dimensions: 1,1
+	WithBuildingBib:
+		HasMinibib: true
+
+lm.alamein:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-alamein-name
+
+lm.teleisa:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-teleisa-name
+
+lm.ruweisat:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-ruweisat-name
+
+lm.alamhalfa:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-alamhalfa-name
+
+lm.miteirya:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-miteirya-name
+
+lm.kidney:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-kidney-name
+
+lm.point29:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-point29-name
+
+lm.thompson:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-thompson-name
+
+lm.aqqaqir:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-aqqaqir-name
+
+lm.munassib:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-munassib-name
+
+lm.himeimat:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-himeimat-name
+
+lm.rahman:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-rahman-name
+
+lm.daba:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-daba-name
+
+lm.galal:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-galal-name
+
+lm.fuka:
+	Inherits: ^DesertFlag
+	Tooltip:
+		Name: actor-lm-fuka-name
+

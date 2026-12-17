@@ -389,8 +389,10 @@ flags:
 		england: 226, 49, 30, 15
 		germany: 226, 65, 30, 15
 		france: 226, 81, 30, 15
+		italy: 226, 97, 30, 15
 		spain: 226, 97, 30, 15
 		turkey: 226, 113, 30, 15
+		usa: 226, 113, 30, 15
 		greece: 226, 129, 30, 15
 		ukraine: 226, 145, 30, 15
 		russia: 226, 161, 30, 15
@@ -671,3 +673,33 @@ editor:
 		paste: 84, 187, 16, 16
 		undo: 101, 187, 16, 16
 		redo: 118, 187, 16, 16
+
+# story-art: written by tools/historia/make_story_art.py
+story-art:
+	Image: story.png
+	Regions:
+		banner-france: 0, 0, 430, 270
+		thumb-france: 0, 816, 80, 46
+		banner-britain: 432, 0, 430, 270
+		thumb-britain: 82, 816, 80, 46
+		banner-moscow: 864, 0, 430, 270
+		thumb-moscow: 164, 816, 80, 46
+		banner-alamein: 1296, 0, 430, 270
+		thumb-alamein: 246, 816, 80, 46
+		banner-stalingrad: 0, 272, 430, 270
+		thumb-stalingrad: 328, 816, 80, 46
+		banner-kursk: 432, 272, 430, 270
+		thumb-kursk: 410, 816, 80, 46
+		banner-italy: 864, 272, 430, 270
+		thumb-italy: 492, 816, 80, 46
+		banner-normandy: 1296, 272, 430, 270
+		thumb-normandy: 574, 816, 80, 46
+		banner-bagration: 0, 544, 430, 270
+		thumb-bagration: 656, 816, 80, 46
+		banner-arnhem: 432, 544, 430, 270
+		thumb-arnhem: 738, 816, 80, 46
+		banner-bulge: 864, 544, 430, 270
+		thumb-bulge: 820, 816, 80, 46
+		banner-berlin: 1296, 544, 430, 270
+		thumb-berlin: 902, 816, 80, 46
+# story-art end

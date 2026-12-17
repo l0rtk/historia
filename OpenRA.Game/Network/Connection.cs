@@ -106,6 +106,8 @@ namespace OpenRA.Network
 		readonly Queue<(int Frame, OrderPacket Orders)> sentOrders = [];
 		readonly Queue<OrderPacket> sentImmediateOrders = [];
 		readonly ConcurrentQueue<(int FromClient, byte[] Data)> receivedPackets = [];
+		readonly LoopbackLink loopback;
+		bool loopbackHandshakeReceived;
 		TcpClient tcp;
 		volatile ConnectionState connectionState = ConnectionState.Connecting;
 		volatile int clientId;
@@ -114,6 +116,21 @@ namespace OpenRA.Network
 		public NetworkConnection(ConnectionTarget target)
 		{
 			Target = target;
+
+			// Browsers don't support sockets or threads: talk to the local server in this process.
+			if (OperatingSystem.IsBrowser())
+			{
+				EndPoint = new IPEndPoint(IPAddress.Loopback, 0);
+				loopback = LoopbackLink.ConnectToLocalServer();
+				if (loopback == null)
+				{
+					ErrorMessage = "Failed to connect";
+					connectionState = ConnectionState.NotConnected;
+				}
+
+				return;
+			}
+
 			new Thread(NetworkConnectionConnect)
 			{
 				Name = $"{GetType().Name} (connect to {target})",
@@ -227,6 +244,43 @@ namespace OpenRA.Network
 			}
 		}
 
+		/// <summary>Browser equivalent of NetworkConnectionReceive. Must be called regularly from the game loop.</summary>
+		internal void PumpLoopback()
+		{
+			if (loopback == null || disposed)
+				return;
+
+			while (loopback.ToClient.TryDequeue(out var data))
+			{
+				var stream = new MemoryStream(data);
+				while (stream.Position < stream.Length)
+				{
+					if (!loopbackHandshakeReceived)
+					{
+						var handshakeProtocol = stream.ReadInt32();
+						if (handshakeProtocol != ProtocolVersion.Handshake)
+							throw new InvalidOperationException(
+								$"Handshake protocol version mismatch. Server={handshakeProtocol} Client={ProtocolVersion.Handshake}");
+
+						clientId = stream.ReadInt32();
+						connectionState = ConnectionState.Connected;
+						loopbackHandshakeReceived = true;
+						continue;
+					}
+
+					var len = stream.ReadInt32();
+					var client = stream.ReadInt32();
+					receivedPackets.Enqueue((client, stream.ReadBytes(len)));
+				}
+			}
+
+			if (loopback.Closed && connectionState != ConnectionState.NotConnected)
+			{
+				ErrorMessage = "Connection failed";
+				connectionState = ConnectionState.NotConnected;
+			}
+		}
+
 		int IConnection.LocalClientId => clientId;
 
 		void IConnection.StartGame() { }
@@ -274,7 +328,10 @@ namespace OpenRA.Network
 				}
 
 				queuedSyncPackets.Clear();
-				ms.WriteTo(tcp.GetStream());
+				if (loopback != null)
+					loopback.ToServer.Enqueue(ms.ToArray());
+				else
+					ms.WriteTo(tcp.GetStream());
 			}
 			catch (SocketException) { /* drop this on the floor; we'll pick up the disconnect from the reader thread */ }
 			catch (ObjectDisposedException) { /* ditto */ }
@@ -380,6 +437,8 @@ namespace OpenRA.Network
 			// Closing the stream will cause any reads on the receiving thread to throw.
 			// This will mark the connection as no longer connected and the thread will terminate cleanly.
 			tcp?.Close();
+			if (loopback != null)
+				loopback.Closed = true;
 
 			Recorder?.Dispose();
 		}

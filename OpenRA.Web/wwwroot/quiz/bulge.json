@@ -1,0 +1,212 @@
+[
+ {
+  "q": {
+   "en": "Which city was the final goal of the German attack?",
+   "ka": "რომელი ქალაქი იყო გერმანიის შეტევის საბოლოო მიზანი?"
+  },
+  "options": [
+   {
+    "en": "Paris",
+    "ka": "პარიზი"
+   },
+   {
+    "en": "Antwerp",
+    "ka": "ანტვერპენი"
+   },
+   {
+    "en": "Luxembourg",
+    "ka": "ლუქსემბურგი"
+   },
+   {
+    "en": "Bastogne",
+    "ka": "ბასტონი"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "Antwerp, a great port. Taking it would also have split the British from the Americans.",
+   "ka": "ანტვერპენი, დიდი საპორტო ქალაქი. მისი აღება ბრიტანელებს ამერიკელებსაც მოსწყვეტდა."
+  },
+  "context": "The goal lay beyond the river Meuse, to the north-west, and mattered for supplies arriving by sea. Bastogne was only a road junction on the way. Luxembourg city was south of the attack. Paris was not a goal of this offensive.",
+  "show": {
+   "day": 0,
+   "place": "antwerp"
+  },
+  "read": 1
+ },
+ {
+  "q": {
+   "en": "Why could Allied aircraft not stop the attack in its first week?",
+   "ka": "რატომ ვერ შეაჩერა მოკავშირეთა ავიაციამ შეტევა პირველ კვირაში?"
+  },
+  "options": [
+   {
+    "en": "They had no fuel",
+    "ka": "საწვავი არ ჰქონდა"
+   },
+   {
+    "en": "They had been sent to the Pacific",
+    "ka": "წყნარ ოკეანეზე იყო გადაყვანილი"
+   },
+   {
+    "en": "Fog and low cloud kept them on the ground",
+    "ka": "ნისლისა და დაბალი ღრუბლების გამო ვერ ფრინავდა"
+   },
+   {
+    "en": "German aircraft had destroyed them",
+    "ka": "გერმანულმა ავიაციამ გაანადგურა"
+   }
+  ],
+  "answer": 2,
+  "explain": {
+   "en": "Fog and low cloud. Hitler had counted on bad weather, and it lasted until 23 December.",
+   "ka": "ნისლისა და დაბალი ღრუბლების გამო. ჰიტლერს ცუდი ამინდის იმედი ჰქონდა და ის 23 დეკემბრამდე გაგრძელდა."
+  },
+  "context": "Hitler deliberately chose a time of year for this reason. Things changed on 23 December, when hard frost and sunshine came. The German raid on airfields happened only on 1 January. The Allies were not short of aircraft or fuel.",
+  "show": {
+   "day": 0.6,
+   "place": "lanzerath"
+  },
+  "read": 1
+ },
+ {
+  "q": {
+   "en": "Why were Bastogne and St. Vith so important?",
+   "ka": "რატომ იყო ბასტონი და სენ-ვიტი ასეთი მნიშვნელოვანი?"
+  },
+  "options": [
+   {
+    "en": "The roads of the Ardennes met there",
+    "ka": "არდენების გზები იქ იყრიდა თავს"
+   },
+   {
+    "en": "They had large factories",
+    "ka": "იქ დიდი ქარხნები იყო"
+   },
+   {
+    "en": "They stood on the Meuse",
+    "ka": "მაასის ნაპირზე იდგა"
+   },
+   {
+    "en": "Eisenhower's headquarters was there",
+    "ka": "იქ ეიზენჰაუერის შტაბი იყო"
+   }
+  ],
+  "answer": 0,
+  "explain": {
+   "en": "Roads met there. In hills with few roads, whoever holds the junctions decides who moves.",
+   "ka": "იქ გზები იყრიდა თავს. მაღლობებში, სადაც გზა ცოტაა, მოძრაობას ის წყვეტს, ვისაც გზაჯვარედინები უჭირავს."
+  },
+  "context": "The Ardennes is hilly and wooded with small deep rivers. Tanks and supply trucks need something to travel on. Both towns are small and are far from the river Meuse. Look at the map: what lines meet at these towns?",
+  "show": {
+   "day": 5,
+   "place": "stvith"
+  },
+  "read": 2
+ },
+ {
+  "q": {
+   "en": "What did General McAuliffe answer when the Germans told Bastogne to surrender?",
+   "ka": "რა უპასუხა გენერალმა მაკოლიფმა, როცა გერმანელებმა ბასტონს დანებება მოსთხოვეს?"
+  },
+  "options": [
+   {
+    "en": "“Give us two days”",
+    "ka": "„ორი დღე მოგვეცით“"
+   },
+   {
+    "en": "“Not one step back!”",
+    "ka": "„არც ერთი ნაბიჯი უკან!“"
+   },
+   {
+    "en": "“We agree”",
+    "ka": "„თანახმა ვართ“"
+   },
+   {
+    "en": "“Nuts!”",
+    "ka": "„Nuts!“ („სისულელეა!“)"
+   }
+  ],
+  "answer": 3,
+  "explain": {
+   "en": "“Nuts!” One word, on 22 December. The town held, and four days later the siege was broken.",
+   "ka": "„Nuts!“ — ერთი სიტყვა, 22 დეკემბერს. ქალაქმა გაძლო და ოთხი დღის შემდეგ ალყა გაირღვა."
+  },
+  "context": "The reply was very short and informal and refused the demand. 'Not one step back' is a Soviet order from 1942, from the Stalingrad chapter. The Germans had given a two-hour deadline.",
+  "show": {
+   "day": 6.5,
+   "place": "bastogne"
+  },
+  "read": 3
+ },
+ {
+  "q": {
+   "en": "What stopped the German tanks just short of the Meuse?",
+   "ka": "რამ გააჩერა გერმანული ტანკები მაასთან ახლოს?"
+  },
+  "options": [
+   {
+    "en": "The river flooded",
+    "ka": "მდინარე ადიდდა"
+   },
+   {
+    "en": "They ran out of fuel",
+    "ka": "საწვავი გაუთავდათ"
+   },
+   {
+    "en": "They received an order to go home",
+    "ka": "სახლში დაბრუნების ბრძანება მიიღეს"
+   },
+   {
+    "en": "They lost their way in the fog",
+    "ka": "ნისლში გზა აერიათ"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "Fuel. They stood at Celles, about 6–9 km from the river, and were destroyed there.",
+   "ka": "საწვავის უქონლობამ. ისინი სელთან, მდინარემდე დაახლოებით 6–9 კილომეტრში იდგნენ და იქვე განადგურდნენ."
+  },
+  "context": "The plan depended on capturing Allied supplies on the way, and that mostly failed. By 24 December the weather was clear, so fog is not the reason. Hitler refused advice to halt. Think about what a tank cannot move without.",
+  "show": {
+   "day": 8,
+   "place": "celles"
+  },
+  "read": 3
+ },
+ {
+  "q": {
+   "en": "Both sides lost many men and tanks. Why was it worse for Germany?",
+   "ka": "ორივე მხარემ ბევრი ჯარისკაცი და ტანკი დაკარგა. რატომ იყო ეს გერმანიისთვის უარესი?"
+  },
+  "options": [
+   {
+    "en": "It could not replace them",
+    "ka": "დანაკარგს ვეღარ ავსებდა"
+   },
+   {
+    "en": "It lost Berlin in this battle",
+    "ka": "ამ ბრძოლაში ბერლინი დაკარგა"
+   },
+   {
+    "en": "Its whole army surrendered at Bastogne",
+    "ka": "მთელი მისი არმია ბასტონთან დანებდა"
+   },
+   {
+    "en": "It lost ten times as many men",
+    "ka": "ათჯერ მეტი ჯარისკაცი დაკარგა"
+   }
+  ],
+  "answer": 0,
+  "explain": {
+   "en": "Germany could not replace its losses. Its tanks fell from 557 to 287 by 2 January, while Allied tanks grew from 483 to 2,409.",
+   "ka": "გერმანია დანაკარგს ვეღარ ავსებდა. 2 იანვრისთვის მისი ტანკები 557-დან 287-მდე შემცირდა, მოკავშირეებისა კი 483-დან 2409-მდე გაიზარდა."
+  },
+  "context": "Losses in men were roughly similar on both sides. Berlin fell months later, to the Red Army. Compare how the number of tanks on each side changed between December and January.",
+  "show": {
+   "day": 31,
+   "place": "houffalize"
+  },
+  "read": 4
+ }
+]

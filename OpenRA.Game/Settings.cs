@@ -320,6 +320,9 @@ namespace OpenRA
 	{
 		public string Platform = "Default";
 
+		[Desc("Interface language. \"x.ftl\" messages are overlaid by \"x.<language>.ftl\" where that file exists.")]
+		public string Language = "ka";
+
 		public bool ViewportEdgeScroll = true;
 		public int ViewportEdgeScrollMargin = 5;
 

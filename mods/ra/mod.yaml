@@ -122,17 +122,21 @@ ChromeLayout:
 	common|chrome/ingame-infoobjectives.yaml
 	common|chrome/ingame-infostats.yaml
 	common|chrome/ingame-info-lobby-options.yaml
-	common|chrome/ingame-menu.yaml
+	ra|chrome/historia-ingame-menu.yaml
 	ra|chrome/ingame-observer.yaml
 	ra|chrome/ingame-player.yaml
+	ra|chrome/classic-ingame-observer.yaml
+	ra|chrome/classic-ingame-player.yaml
 	common|chrome/ingame-perf.yaml
 	ra|chrome/ingame-debug.yaml
 	common|chrome/ingame-debug-hpf.yaml
 	common|chrome/ingame-debuginfo.yaml
 	common|chrome/ingame-infochat.yaml
 	common|chrome/mainmenu.yaml
+	ra|chrome/historia-menu.yaml
+	ra|chrome/historia-hud.yaml
 	common|chrome/mainmenu-prompts.yaml
-	common|chrome/settings.yaml
+	ra|chrome/historia-settings.yaml
 	common|chrome/settings-display.yaml
 	common|chrome/settings-audio.yaml
 	common|chrome/settings-input.yaml
@@ -178,6 +182,7 @@ FluentMessages:
 	ra|fluent/chrome.ftl
 	ra|fluent/hotkeys.ftl
 	ra|fluent/rules.ftl
+	ra|fluent/historia.ftl
 
 AllowUnusedFluentMessagesInExternalPackages: false
 
@@ -241,6 +246,10 @@ Fonts:
 		Font: common|FreeSans.ttf
 		Size: 14
 		Ascender: 11
+	Medium:
+		Font: common|FreeSans.ttf
+		Size: 18
+		Ascender: 14
 	Bold:
 		Font: common|FreeSansBold.ttf
 		Size: 14

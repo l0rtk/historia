@@ -390,6 +390,12 @@ namespace OpenRA.Mods.Common.Widgets
 				var br = CellToMinimapPixel(world.Map.CellContaining(worldRenderer.ProjectedPosition(worldRenderer.Viewport.BottomRight)));
 
 				Game.Renderer.EnableScissor(mapRect);
+
+				// Historia: territory, front line and battles, under the pings and the view rectangle
+				world.WorldActor.TraitOrDefault<HistoriaTerritory>()?.DrawOnRadar((x, y) => new Vector3(
+					mapRect.X + previewScale * cellWidth * (x - world.Map.Bounds.Left),
+					mapRect.Y + previewScale * (y - world.Map.Bounds.Top), 0));
+
 				DrawRadarPings();
 				Game.Renderer.RgbaColorRenderer.DrawRect(tl.ToVector3(), br.ToVector3(), 1, Color.White);
 				Game.Renderer.DisableScissor();

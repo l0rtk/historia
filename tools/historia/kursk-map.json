@@ -1,0 +1,68 @@
+{
+ "comment": "What build_map.py puts on the Kursk terrain: players, landmarks, towns, villages and minefields. Positions are layout cells (x east, y south); 'frame' is how a real position becomes a cell (tools/historia/place.py).",
+ "title": "Battle of Kursk",
+ "inside": true,
+ "frame": {
+  "comment": "Kursk is the centre. Cells are 2 km; the bands that end at these unstretched cells are drawn larger by these factors.",
+  "km_per_cell": 2,
+  "west_km": 100,
+  "north_km": 165,
+  "x_bands": [[43, 1], [62, 1.5], [72, 2.5], [110, 1]],
+  "y_bands": [[44, 1], [55, 2], [118, 1], [136, 1.6], [172, 1], [183, 1.6]]
+ },
+ "spawns": [[54, 80], [60, 170]],
+ "players": {
+  "USSR": ["Playable: True", "AllowBots: True", "LockFaction: True", "Faction: russia", "LockColor: True", "Color: D9483B", "LockSpawn: True", "Spawn: 1", "LockTeam: True", "Team: 1", "Enemies: Germany"],
+  "Germany": ["Playable: True", "AllowBots: True", "LockFaction: True", "Faction: germany", "LockColor: True", "Color: 8E97A2", "LockSpawn: True", "Spawn: 2", "LockTeam: True", "Team: 2", "Enemies: USSR"]
+ },
+ "landmarks": [
+  {"name": "Orel", "actor": "lm.orel", "x": 52, "y": 18, "size": [2, 2]},
+  {"name": "Karachev", "actor": "lm.karachev", "x": 7, "y": 5, "size": [2, 2]},
+  {"name": "Maloarkhangelsk", "actor": "lm.maloarkhangelsk", "x": 69, "y": 44, "size": [2, 2]},
+  {"name": "Ponyri", "actor": "lm.ponyri", "x": 59, "y": 53, "size": [2, 2]},
+  {"name": "Olkhovatka", "actor": "lm.olkhovatka", "x": 49, "y": 60, "size": [2, 2]},
+  {"name": "Teploye", "actor": "lm.teploye", "x": 43, "y": 58, "size": [2, 2]},
+  {"name": "Kursk", "actor": "lm.kursk", "x": 53, "y": 93, "size": [3, 3]},
+  {"name": "Oboyan", "actor": "lm.oboyan", "x": 57, "y": 118, "size": [2, 2]},
+  {"name": "Prokhorovka", "actor": "lm.prokhorovka", "x": 89, "y": 131, "size": [2, 2]},
+  {"name": "Hill252", "actor": "lm.hill252", "x": 85, "y": 136, "size": [1, 1]},
+  {"name": "Cherkasskoye", "actor": "lm.cherkasskoye", "x": 51, "y": 152, "size": [2, 2]},
+  {"name": "Belgorod", "actor": "lm.belgorod", "x": 76, "y": 158, "size": [2, 2]},
+  {"name": "Tomarovka", "actor": "lm.tomarovka", "x": 55, "y": 161, "size": [2, 2]},
+  {"name": "Bogodukhov", "actor": "lm.bogodukhov", "x": 26, "y": 190, "size": [2, 2]},
+  {"name": "Akhtyrka", "actor": "lm.akhtyrka", "x": 4, "y": 184, "size": [2, 2]},
+  {"name": "Kharkov", "actor": "lm.kharkov", "x": 55, "y": 202, "size": [2, 3]}
+ ],
+ "towns": {
+  "comment": "name, centre x, y, width, height of the street grid",
+  "seed": 1943,
+  "at": [
+   ["Kharkov", 56, 203, 32, 16],
+   ["Kursk", 54, 95, 27, 17],
+   ["Orel, east bank", 56, 23, 19, 13],
+   ["Orel, west bank", 47, 7, 14, 9],
+   ["Belgorod", 76, 157, 19, 10],
+   ["Prokhorovka", 90, 132, 10, 8],
+   ["Ponyri", 60, 54, 10, 8],
+   ["Oboyan", 58, 118, 10, 8],
+   ["Olkhovatka", 50, 61, 8, 5],
+   ["Teploye", 44, 59, 8, 5],
+   ["Maloarkhangelsk", 70, 45, 8, 5],
+   ["Karachev", 8, 7, 10, 8],
+   ["Cherkasskoye", 52, 153, 8, 5],
+   ["Tomarovka", 56, 161, 8, 5],
+   ["Bogodukhov", 27, 191, 10, 8],
+   ["Akhtyrka", 6, 186, 10, 8],
+   ["Kromy", 36, 28, 8, 5],
+   ["Korocha", 110, 152, 8, 5],
+   ["Stary Oskol", 129, 117, 8, 8],
+   ["Volchansk", 104, 183, 8, 5],
+   ["Fatezh", 38, 72, 8, 5]
+  ]
+ },
+ "villages": {"comment": "One cluster of houses at each named village", "houses": 6, "spread": [5, 3], "at": [[36, 42], [61, 39], [63, 30], [45, 50], [45, 56], [104, 13], [23, 6], [16, 38], [54, 157], [66, 154], [69, 149], [65, 145], [59, 140], [57, 146], [63, 137], [80, 141], [95, 153], [87, 147], [84, 155], [98, 161], [43, 164], [34, 169], [42, 184], [41, 206], [14, 197], [18, 122], [18, 96], [4, 141], [100, 85]]},
+ "minefields": [
+  {"name": "Central Front, first belt", "actor": "sov.mine", "owner": "USSR", "from": [36, 43], "to": [78, 42], "rows": 3},
+  {"name": "Voronezh Front, first belt", "actor": "sov.mine", "owner": "USSR", "from": [44, 155], "to": [76, 156], "rows": 3}
+ ]
+}

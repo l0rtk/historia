@@ -350,6 +350,30 @@ namespace OpenRA
 			return uid;
 		}
 
+		// Browsers don't support threads: load one minimap per tick on the main thread instead.
+		void LoadNextMinimapInBrowser()
+		{
+			if (!generateMinimap.TryDequeue(out var p))
+			{
+				previewLoaderThreadShutDown = true;
+				sheetBuilder.Current?.ReleaseBuffer();
+				return;
+			}
+
+			try
+			{
+				if (p.GetMinimap() == null && p.Preview != null)
+					p.SetMinimap(sheetBuilder.Add(p.Preview));
+			}
+			catch (Exception e)
+			{
+				Log.Write("debug", "Failed to load minimap with exception:");
+				Log.Write("debug", e);
+			}
+
+			Game.RunAfterTick(LoadNextMinimapInBrowser);
+		}
+
 		public void CacheMinimap(MapPreview preview)
 		{
 			bool launchPreviewLoaderThread;
@@ -360,7 +384,9 @@ namespace OpenRA
 				previewLoaderThreadShutDown = false;
 			}
 
-			if (launchPreviewLoaderThread)
+			if (launchPreviewLoaderThread && OperatingSystem.IsBrowser())
+				Game.RunAfterTick(LoadNextMinimapInBrowser);
+			else if (launchPreviewLoaderThread)
 				Game.RunAfterTick(() =>
 				{
 					// Wait for any existing thread to exit before starting a new one.

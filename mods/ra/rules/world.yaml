@@ -275,6 +275,7 @@ World:
 	ObjectivesPanel:
 		PanelName: SKIRMISH_STATS
 	LoadWidgetAtGameStart:
+		ShellmapRoot: HISTORIA_MENU
 	ScriptTriggers:
 	CellTriggerOverlay:
 	AutoSave:

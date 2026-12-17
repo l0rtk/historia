@@ -241,7 +241,7 @@ namespace OpenRA.Server
 			Log.AddChannel("server", "server.log", true);
 
 			SocketException lastException = null;
-			foreach (var endpoint in endpoints)
+			foreach (var endpoint in OperatingSystem.IsBrowser() ? [] : endpoints)
 			{
 				var listener = new TcpListener(endpoint);
 				try
@@ -292,7 +292,7 @@ namespace OpenRA.Server
 				}
 			}
 
-			if (listeners.Count == 0)
+			if (listeners.Count == 0 && !OperatingSystem.IsBrowser())
 				throw lastException;
 
 			Type = type;
@@ -345,61 +345,133 @@ namespace OpenRA.Server
 				RecordFakeHandshake();
 			}
 
+			// Browsers don't support threads: the game loop calls PumpBrowserServers instead.
+			if (OperatingSystem.IsBrowser())
+			{
+				BrowserServers.Add(this);
+				return;
+			}
+
 			new Thread(_ =>
 			{
-				// Note: at least one of these is required to set the initial LobbyInfo.Map and MapStatus
-				foreach (var t in serverTraits.WithInterface<INotifyServerStart>())
-					t.ServerStarted(this);
+				OnStarted();
 
-				Log.Write("server", $"Initial mod: {ModData.Manifest.Id}");
-				Log.Write("server", $"Initial map: {LobbyInfo.GlobalSettings.Map}");
-
-				while (true)
+				while (State != ServerState.ShuttingDown)
 				{
-					if (State != ServerState.ShuttingDown)
-					{
-						if (events.TryTake(out var e, 1000))
-							e.Invoke(this);
+					if (events.TryTake(out var e, 1000))
+						e.Invoke(this);
 
-						// PERF: Dedicated servers need to drain the action queue to remove references blocking the GC from cleaning up disposed objects.
-						if (Type == ServerType.Dedicated)
-							Game.PerformDelayedActions();
-
-						foreach (var t in serverTraits.WithInterface<ITick>())
-							t.Tick(this);
-
-						if (State == ServerState.GameStarted)
-						{
-							foreach (var (playerIndex, scale) in orderBuffer.GetTickScales())
-							{
-								var frame = CreateTickScaleFrame(scale);
-								var con = Conns.SingleOrDefault(c => c.PlayerIndex == playerIndex);
-
-								if (con != null && con.Validated)
-									DispatchFrameToClient(con, playerIndex, frame);
-							}
-						}
-					}
-
-					if (State == ServerState.ShuttingDown)
-					{
-						EndGame();
-						if (IsMultiplayer)
-							Nat.TryRemovePortForward();
-						break;
-					}
+					TickServer();
 				}
 
-				foreach (var t in serverTraits.WithInterface<INotifyServerShutdown>())
-					t.ServerShutdown(this);
-
-				// Make sure to immediately close connections after the server is shutdown, we don't want to keep clients waiting
-				foreach (var c in Conns)
-					c.Dispose();
-
-				Conns.Clear();
+				OnShutdown();
 			})
 			{ IsBackground = true, Name = "ServerThread" }.Start();
+		}
+
+		void OnStarted()
+		{
+			// Note: at least one of these is required to set the initial LobbyInfo.Map and MapStatus
+			foreach (var t in serverTraits.WithInterface<INotifyServerStart>())
+				t.ServerStarted(this);
+
+			Log.Write("server", $"Initial mod: {ModData.Manifest.Id}");
+			Log.Write("server", $"Initial map: {LobbyInfo.GlobalSettings.Map}");
+		}
+
+		void TickServer()
+		{
+			// PERF: Dedicated servers need to drain the action queue to remove references blocking the GC from cleaning up disposed objects.
+			if (Type == ServerType.Dedicated)
+				Game.PerformDelayedActions();
+
+			foreach (var t in serverTraits.WithInterface<ITick>())
+				t.Tick(this);
+
+			if (State == ServerState.GameStarted)
+			{
+				foreach (var (playerIndex, scale) in orderBuffer.GetTickScales())
+				{
+					var frame = CreateTickScaleFrame(scale);
+					var con = Conns.SingleOrDefault(c => c.PlayerIndex == playerIndex);
+
+					if (con != null && con.Validated)
+						DispatchFrameToClient(con, playerIndex, frame);
+				}
+			}
+		}
+
+		void OnShutdown()
+		{
+			EndGame();
+			if (IsMultiplayer)
+				Nat.TryRemovePortForward();
+
+			foreach (var t in serverTraits.WithInterface<INotifyServerShutdown>())
+				t.ServerShutdown(this);
+
+			// Make sure to immediately close connections after the server is shutdown, we don't want to keep clients waiting
+			foreach (var c in Conns)
+				c.Dispose();
+
+			Conns.Clear();
+		}
+
+		static readonly List<Server> BrowserServers = [];
+		readonly Stopwatch browserLastTick = Stopwatch.StartNew();
+		bool browserStarted;
+
+		/// <summary>Connects the local client to the most recently created server.</summary>
+		internal static LoopbackLink AcceptLoopback()
+		{
+			var server = BrowserServers.LastOrDefault(s => s.State == ServerState.WaitingPlayers);
+			if (server == null)
+				return null;
+
+			var link = new LoopbackLink();
+			server.events.Add(new CallbackEvent(() => server.AcceptConnection(token => new Connection(server, link, token))));
+			return link;
+		}
+
+		internal static void PumpBrowserServers()
+		{
+			foreach (var server in BrowserServers.ToArray())
+			{
+				if (server.State != ServerState.ShuttingDown)
+					server.PumpBrowser();
+
+				if (server.State == ServerState.ShuttingDown)
+				{
+					BrowserServers.Remove(server);
+					server.OnShutdown();
+				}
+			}
+		}
+
+		void PumpBrowser()
+		{
+			if (!browserStarted)
+			{
+				browserStarted = true;
+				OnStarted();
+			}
+
+			foreach (var c in Conns.ToArray())
+				c.PumpLoopback(this);
+
+			// Match the threaded loop: tick after every event, and at least once a second.
+			while (State != ServerState.ShuttingDown && events.TryTake(out var e))
+			{
+				e.Invoke(this);
+				TickServer();
+				browserLastTick.Restart();
+			}
+
+			if (State != ServerState.ShuttingDown && browserLastTick.ElapsedMilliseconds > 1000)
+			{
+				TickServer();
+				browserLastTick.Restart();
+			}
 		}
 
 		int nextPlayerIndex;
@@ -423,7 +495,7 @@ namespace OpenRA.Server
 			events.Add(new ConnectionDisconnectEvent(conn));
 		}
 
-		void AcceptConnection(Socket socket)
+		void AcceptConnection(Func<string, Connection> createConnection)
 		{
 			if (State != ServerState.WaitingPlayers)
 				return;
@@ -432,7 +504,7 @@ namespace OpenRA.Server
 			// which we can then verify against the player public key database
 			var token = Convert.ToBase64String(OpenRA.Exts.MakeArray(256, _ => (byte)Random.Next()));
 
-			var newConn = new Connection(this, socket, token);
+			var newConn = createConnection(token);
 			try
 			{
 				// Send handshake and client index.
@@ -1483,6 +1555,11 @@ namespace OpenRA.Server
 		public ConnectionTarget GetEndpointForLocalConnection()
 		{
 			var endpoints = new List<DnsEndPoint>();
+
+			// The address is not used, see LoopbackLink
+			if (OperatingSystem.IsBrowser())
+				endpoints.Add(new DnsEndPoint(IPAddress.Loopback.ToString(), Settings.ListenPort));
+
 			foreach (var listener in listeners)
 			{
 				var endpoint = (IPEndPoint)listener.LocalEndpoint;
@@ -1530,7 +1607,7 @@ namespace OpenRA.Server
 
 			void IServerEvent.Invoke(Server server)
 			{
-				server.AcceptConnection(socket);
+				server.AcceptConnection(token => new Connection(server, socket, token));
 			}
 		}
 

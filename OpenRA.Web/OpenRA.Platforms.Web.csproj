@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<OutputType>Exe</OutputType>
+		<AssemblyName>OpenRA.Platforms.Web</AssemblyName>
+		<RootNamespace>OpenRA.Platforms.Web</RootNamespace>
+		<OutputPath>../.web/bin/</OutputPath>
+		<PublishDir>../.web/publish/</PublishDir>
+		<EnableDefaultItems>true</EnableDefaultItems>
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+		<DefaultItemExcludes>$(DefaultItemExcludes);Lua/**</DefaultItemExcludes>
+		<InvariantGlobalization>false</InvariantGlobalization>
+		<PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+		<CompressionEnabled>false</CompressionEnabled>
+		<WasmNativeStrip>false</WasmNativeStrip>
+
+		<!-- The game finds its classes by name at runtime, so only the .NET framework itself may be trimmed. -->
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>partial</TrimMode>
+		<UseSystemResourceKeys>false</UseSystemResourceKeys>
+		<SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Aot)' == 'true'">
+		<RunAOTCompilation>true</RunAOTCompilation>
+	</PropertyGroup>
+
+	<!-- Directory.Build.props removes all analyzers, but here they generate the C# to JavaScript bindings -->
+	<Target Name="DisableAnalyzers" />
+
+	<ItemGroup>
+		<Compile Remove="Lua/**" />
+
+		<ProjectReference Include="../OpenRA.Game/OpenRA.Game.csproj" />
+		<ProjectReference Include="../OpenRA.Mods.Common/OpenRA.Mods.Common.csproj" />
+		<ProjectReference Include="../OpenRA.Mods.Cnc/OpenRA.Mods.Cnc.csproj" />
+
+		<!-- Replaces the native library of the same name -->
+		<PackageReference Include="OpenRA-Eluant" Version="1.0.23" ExcludeAssets="all" />
+		<ProjectReference Include="Lua/Eluant.csproj" />
+
+		<PackageReference Include="NuGet.CommandLine" Version="6.12.5" ExcludeAssets="all" />
+	</ItemGroup>
+</Project>

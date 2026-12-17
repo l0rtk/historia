@@ -45,6 +45,9 @@ namespace OpenRA
 
 		public int ReplayTimestep;
 
+		/// <summary>Milliseconds per tick chosen while the game runs (0 keeps the lobby's game speed). Only for local games.</summary>
+		public int TimestepOverride;
+
 		internal readonly OrderManager OrderManager;
 		public Session LobbyInfo => OrderManager.LobbyInfo;
 

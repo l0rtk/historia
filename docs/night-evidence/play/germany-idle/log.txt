@@ -1,0 +1,11 @@
+18.1 [debug] historia chapter 1 begins: 17 ივლისი 1942, tick 0, axis 67, ussr 78, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+27.1 shot start
+28.6 shot late
+226.5 [debug] historia chapter 2 begins: 23 აგვისტო 1942, tick 5200, axis 96, ussr 100, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+363.5 [debug] historia chapter 3 begins: 13 სექტემბერი 1942, tick 8625, axis 121, ussr 120, Rynok=USSR TractorFactory=USSR Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=Germany Gumrak=USSR Kalach=Germany Sovetsky=Germany
+777.5 [debug] historia chapter 4 begins: 19 ნოემბერი 1942, tick 18975, axis 169, ussr 245, Rynok=USSR TractorFactory=Germany Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=Germany Gumrak=USSR Kalach=Germany Sovetsky=Germany
+1015.6 [debug] historia ring closed, 0 trapped: 23 ნოემბერი 1942, tick 24925, axis 118, ussr 243, Rynok=USSR TractorFactory=Germany Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=Germany Gumrak=USSR Kalach=USSR Sovetsky=USSR
+1053.5 [debug] historia chapter 5 begins: 24 ნოემბერი 1942, tick 25875, axis 118, ussr 243, Rynok=USSR TractorFactory=Germany Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=Germany Gumrak=USSR Kalach=USSR Sovetsky=USSR
+1398.5 [debug] historia ussr wins: 2 თებერვალი 1943, tick 34500, axis 148, ussr 260, Rynok=USSR TractorFactory=Germany Barrikady=USSR RedOctober=USSR MamayevKurgan=USSR PavlovsHouse=USSR CityCentre=USSR GrainElevator=USSR Beketovka=USSR Pitomnik=USSR Gumrak=USSR Kalach=USSR Sovetsky=USSR
+1398.6 reached wins
+1401.7 shot end

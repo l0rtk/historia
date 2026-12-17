@@ -1,0 +1,63 @@
+{
+  "comment": "Terrain layout for the El Alamein map. Coordinates are cells inside the playable bounds, x to the right (east), y down (south). The frame is 140 x 91 km around El Alamein station at 0.75 km per cell, with the northern box (22 to 5.5 km west, 3 km south to 12 km north of the station) drawn 2.5 times larger: get a cell with tools/historia/place.py alamein <km east> <km north>. The coast, the lip of the depression and the ridges' length and direction are drawn by inference between sourced points. See docs/alamein-spec.md and reports/El Alamein battle game accuracy.md.",
+  "title": "El Alamein",
+  "tileset": "DESERT",
+  "size": [220,151],
+  "land": {
+    "joined": [
+      {"name": "El Alamein station", "at": [186,78]},
+      {"name": "Tel el Aqqaqir", "at": [128,56]},
+      {"name": "El Daba", "at": [88,23]},
+      {"name": "Fuka", "at": [21,17]},
+      {"name": "Qaret el Himeimat", "at": [173,134]},
+      {"name": "Alam el Halfa", "at": [210,102]}
+    ],
+    "apart": [
+      {"name": "Floor of the Qattara Depression", "at": [103,146]}
+    ]
+  },
+  "water": [],
+  "lakes": [],
+  "crossings": [],
+  "sea": [
+    {"name": "Mediterranean Sea", "outline": [[-12,0],[0,1],[4,2],[8,2],[12,3],[16,3],[20,4],[24,5],[28,5],[32,6],[36,7],[40,8],[44,9],[48,10],[52,11],[56,11],[60,12],[64,12],[68,12],[72,12],[76,13],[80,13],[84,13],[88,13],[92,15],[96,17],[100,19],[104,20],[108,22],[112,23],[116,25],[120,26],[124,28],[134,30],[144,32],[154,35],[164,39],[174,45],[181,51],[185,58],[189,62],[193,64],[197,66],[201,68],[205,70],[209,72],[213,73],[217,75],[220,76],[232,78],[232,-12],[-12,-12]]}
+  ],
+  "cliffs": [
+    {"name": "Qattara Depression", "outline": [[78,163],[84,151],[88,150],[92,148],[96,146],[100,143],[102,139],[104,135],[108,135],[112,136],[116,138],[120,139],[124,140],[134,140],[144,141],[154,142],[164,142],[174,143],[181,144],[185,146],[189,147],[193,148],[197,149],[201,150],[204,151],[212,163]]}
+  ],
+  "rocks": [
+    {"name": "Miteirya Ridge", "path": [[151,77],[159,85],[168,88]], "band": 1.8, "density": 0.3},
+    {"name": "Ruweisat Ridge", "path": [[162,97],[174,98],[181,99],[186,99],[190,100]], "band": 1.8, "density": 0.3},
+    {"name": "Alam el Halfa", "path": [[206,105],[210,104],[215,103]], "band": 1.8, "density": 0.3},
+    {"name": "Tell el Makh Khad", "path": [[160,65],[165,68]], "band": 1.4, "density": 0.25},
+    {"name": "Qaret el Himeimat", "path": [[170,138],[177,138]], "band": 1.6, "density": 0.22},
+    {"name": "Jebel Kalakh", "path": [[123,124],[129,125]], "band": 1.5, "density": 0.18},
+    {"name": "El Taqa plateau", "path": [[119,133],[123,134]], "band": 1.6, "density": 0.18},
+    {"name": "Fuka escarpment", "path": [[14,11],[14,16],[14,20],[14,24],[14,29],[19,29],[24,30],[29,30]], "band": 1.4, "density": 0.2},
+    {"name": "Floor of the Qattara Depression", "outline": [[88,163],[99,147],[101,143],[104,139],[107,137],[111,138],[115,140],[119,141],[123,142],[131,143],[141,143],[151,144],[161,144],[171,145],[180,146],[184,148],[188,149],[192,150],[193,151],[196,163]], "density": 0.2}
+  ],
+  "roads": [
+    {"name": "Railway and coast road, Alexandria to Mersa Matruh", "path": [[220,86],[212,85],[204,82],[196,78],[188,75],[180,64],[161,52],[141,35],[123,29],[115,28],[107,26],[99,24],[91,21],[83,20],[75,20],[67,20],[59,20],[51,19],[43,18],[35,17],[27,15],[19,14],[11,13],[3,11],[0,11]]},
+    {"name": "Coast road between the railway and the sea", "path": [[184,65],[177,53],[164,45],[151,37],[139,33]]},
+    {"name": "Rahman track", "path": [[128,32],[128,45],[128,64],[128,82]]}
+  ],
+  "trees": [
+    {"name": "Desert scrub", "area": [[0,0],[220,151]], "density": 0.004}
+  ],
+  "keep_clear": [
+    {"name": "El Alamein station", "area": [[182,70],[190,78]]},
+    {"name": "Tel el Eisa station", "area": [[157,47],[165,55]]},
+    {"name": "Sidi Abd el Rahman", "area": [[123,25],[131,33]]},
+    {"name": "Ghazal station", "area": [[104,23],[112,31]]},
+    {"name": "El Daba", "area": [[84,17],[92,25]]},
+    {"name": "Galal station", "area": [[51,15],[59,23]]},
+    {"name": "Fuka", "area": [[17,11],[25,19]]},
+    {"name": "El Imayid station", "area": [[213,82],[220,90]]},
+    {"name": "Point 29", "area": [[143,47],[151,55]]},
+    {"name": "Kidney", "area": [[137,64],[145,72]]},
+    {"name": "Snipe", "area": [[132,68],[140,76]]},
+    {"name": "Woodcock", "area": [[132,60],[140,68]]},
+    {"name": "Tel el Aqqaqir", "area": [[124,52],[132,60]]},
+    {"name": "Thompson's Post", "area": [[148,42],[156,50]]}
+  ]
+}
