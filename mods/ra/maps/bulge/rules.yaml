@@ -6,6 +6,10 @@ World:
 		East: USA, Britain
 		West: Germany
 		EastColor: 5C8A3C40
+		# The panel's ground-and-units line names the sides through these once the El Alamein branch is merged
+		# (its optional EastName and WestName fields); until then the line reads "USSR" and "Axis".
+		# EastName: Allies
+		# WestName: Germany
 		Sharpness: 2
 		Reach: 6
 	HistoriaPlaceNames:

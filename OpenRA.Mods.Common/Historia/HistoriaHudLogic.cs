@@ -25,7 +25,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 		[FluentReference("east", "west", "eastUnits", "westUnits", "battles")]
 		const string Lead = "label-historia-lead";
-		const string LeadOfBattle = "label-historia-lead-battle";
 
 		[ObjectCreator.UseCtor]
 		public HistoriaHudLogic(Widget widget, World world)
@@ -108,16 +107,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					{
 						shown = now;
 						barEast.Bounds.Width = barWest.Bounds.Width * territory.EastShare / 100;
-
-						// A battle between other sides words this line itself: "label-historia-lead-battle" in its messages
-						object[] numbers =
-						[
+						text = FluentProvider.GetMessage(Lead,
 							"east", territory.EastShare, "west", 100 - territory.EastShare,
-							"eastUnits", territory.EastUnits, "westUnits", territory.WestUnits, "battles", territory.Battles
-						];
-
-						if (!FluentProvider.TryGetMessage(LeadOfBattle, out text, numbers))
-							text = FluentProvider.GetMessage(Lead, numbers);
+							"eastUnits", territory.EastUnits, "westUnits", territory.WestUnits, "battles", territory.Battles);
 					}
 
 					return text;

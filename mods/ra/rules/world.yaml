@@ -128,11 +128,6 @@
 		InternalName: ukraine
 		Side: Soviet
 		Description: faction-ukraine.description
-	Faction@usa:
-		Name: faction-usa.name
-		InternalName: usa
-		Side: Allies
-		Selectable: False
 	Faction@random:
 		Name: faction-random.name
 		InternalName: Random

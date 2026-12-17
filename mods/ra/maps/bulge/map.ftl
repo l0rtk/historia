@@ -140,7 +140,6 @@ hint-germany-3 = The sky has cleared: by day every vehicle is slowed. Reach a Me
 hint-germany-4 = No more tanks will come. Hold what you have taken.
 hint-germany-5 = The Americans attack from the north and the south. Hold Bastogne, St. Vith or Houffalize until 25 January.
 ending-history = In history the attack stopped about 6–9 km short of the Meuse. Bastogne and Elsenborn Ridge never fell, and by 25 January 1945 the front was back where it began. About 80,000 American casualties, at least 8,400 of them killed, and 63,000–104,000 German; about 3,000 civilians died. Germany could replace none of what it lost.
-label-historia-lead-battle = Ground: Allies { $east }% · Germany { $west }%   Units: { $eastUnits } · { $westUnits }   Battles: { $battles }
 
 ## Sides
 player-name-britain = Britain

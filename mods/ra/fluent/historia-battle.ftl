@@ -39,3 +39,5 @@ bot-historia-scripted =
 player-name-ussr = USSR
 player-name-germany = Germany
 player-name-usa = USA
+faction-usa =
+    .name = United States

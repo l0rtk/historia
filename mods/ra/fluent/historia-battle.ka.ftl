@@ -29,3 +29,5 @@ bot-historia-scripted =
 player-name-ussr = სსრკ
 player-name-germany = გერმანია
 player-name-usa = აშშ
+faction-usa =
+    .name = ამერიკის შეერთებული შტატები
