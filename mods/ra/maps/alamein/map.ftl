@@ -105,18 +105,18 @@ group-21pz = 21st Panzer Division
 group-ariete = Ariete Armoured Division
 
 ## Play
-objective-britain = Break through the Axis line and take both El Daba and Fuka before 11 November ends.
-objective-germany = Keep El Daba or Fuka until 11 November ends. Or take El Alamein station and hold it for two days.
-hint-britain-1 = Send infantry across the mine belts first: mines stop tanks, not men. Attack in the north, where most of your guns and tanks are.
-hint-britain-2 = Wear the enemy down. Let his tanks attack your guns at Point 29 and Kidney. Your lost tanks are replaced; his are not.
+objective-britain = Take El Daba and Fuka before 11 November ends.
+objective-germany = Keep El Daba or Fuka until 11 November ends.
+hint-britain-1 = Send infantry through the mines first: mines stop tanks, not men. Units that stand still are dug in.
+hint-britain-2 = Let his tanks attack your guns at Point 29 and Kidney. Your lost tanks are replaced; his are not.
 hint-britain-3 = Attack along the coast to draw the German tanks north. Then strike south of them.
-hint-britain-4 = Break the gun line on the Rahman track and take Tel el Aqqaqir. The enemy will not retreat before you hold it.
-hint-britain-5 = Drive west: El Daba, then Fuka. From 6 November rain slows every vehicle that is not on the road.
-hint-germany-1 = The attack comes tonight, in the north. You command the Italian divisions too. Keep your tanks behind the mine belts.
-hint-germany-2 = From 26 October your vehicles are short of fuel and move slowly. Move your tanks once, to where they are needed most.
-hint-germany-3 = The Australians attack along the coast. The next blow will fall elsewhere: do not send everything north.
-hint-germany-4 = The main attack comes west from Point 29. Hold the Rahman track with your guns, or fall back in time.
-hint-germany-5 = Hold El Daba or Fuka until 11 November ends. From 6 November rain slows every vehicle that is not on the road.
+hint-britain-4 = Take Tel el Aqqaqir on the Rahman track. The enemy will not retreat before you hold it.
+hint-britain-5 = Drive west: El Daba, then Fuka. From 6 November rain slows vehicles off the road.
+hint-germany-1 = The attack comes tonight, in the north. The Italian divisions are yours too. Stand still to stay dug in.
+hint-germany-2 = From 26 October your vehicles are short of fuel and slow. Move your tanks once, where they matter.
+hint-germany-3 = The Australians attack on the coast. The next blow will fall elsewhere: keep a reserve.
+hint-germany-4 = The main attack comes west from Point 29. Hold the Rahman track, or fall back in time.
+hint-germany-5 = Hold El Daba or Fuka until 11 November ends. From 6 November rain slows vehicles off the road.
 ending-history = In history the Eighth Army broke through on 4 November, and by 11 November no Axis soldier was left in Egypt. It lost about 13,500 men; the Axis lost between 30,000 and 60,000, most of them prisoners. Egypt, the Suez Canal and the oil of the Middle East were safe: it was the turning point in the desert.
 
 ## Units and places

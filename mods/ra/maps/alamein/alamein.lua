@@ -59,9 +59,28 @@ CatchUp = 9
 AlameinHoldDays = 2
 
 -- Play against the Axis bot: it follows history up to this day (the night before the break-out) and no further
--- until the British hold Tel el Aqqaqir. The retreat then runs as late as the break-through came.
+-- until the British hold Tel el Aqqaqir. The retreat then runs from that moment, early or late.
 HoldUntil = 12.2
 BreakOutDay = 12.26
+
+-- A unit that has stood on one spot this many ticks is dug in: harder to hit, and its guns are ranged in.
+-- Both armies had been digging since July, so every unit starts dug in; one that moves has to dig again.
+DigInTicks = 375
+
+-- Play against a bot: enemy troops this close (cells) to the place it must not lose bring its reserves there.
+-- The British bot guards El Alamein station with its armour; the Axis bot guards Tel el Aqqaqir with the
+-- panzer and motorised divisions, which is where Rommel sent them all in the end.
+Alarms =
+{
+	{
+		Place = "Alamein", Side = "Britain", Range = 14, Offset = { -2, 2 },
+		Reserves = { ["1arm"] = true, ["10arm"] = true, ["9arm"] = true, ["7arm"] = true, nz = true, sc = true, hld = true, sa = true }
+	},
+	{
+		Place = "Aqqaqir", Side = "Germany", Range = 10, Offset = { -2, 0 },
+		Reserves = { ["15pz"] = true, littorio = true, ["21pz"] = true, ariete = true, ["90"] = true, trieste = true }
+	}
+}
 
 -- The day the tanker Proserpina was sunk. From then on Axis vehicles are short of fuel (Play only: in Watch
 -- the armies are where history had them).
@@ -76,7 +95,7 @@ PlayStretch = 2.3 -- Play runs this many times slower than Watch
 
 -- Keyframe: { day, x, y, strength [, x2, y2] }. With x2, y2 the group stands in a line from x, y to x2, y2.
 -- Entry: where reinforcements come from. Radius: how far units spread around their place.
--- Entrenched: the day from which its units are dug in. Feed: { from day, to day, days per unit } of steady
+-- Feed: { from day, to day, days per unit } of steady
 -- replacements in Play (British tanks were towed back and repaired; Axis wrecks were lost with the ground).
 -- Leaves: the day from which a shrinking group is leaving the map or being taken prisoner, not dying.
 --
@@ -170,7 +189,7 @@ Groups =
 		}
 	},
 	{
-		Id = "ind", Owner = "Britain", Radius = 2, Entry = { 218, 87 }, Entrenched = 0,
+		Id = "ind", Owner = "Britain", Radius = 2, Entry = { 218, 87 },
 		Units = { ["ind.rifle"] = 8, ["brit.valentine"] = 4, ["brit.25pdr"] = 2, ["brit.6pdr"] = 1 },
 		Keys =
 		{
@@ -187,7 +206,7 @@ Groups =
 		}
 	},
 	{
-		Id = "50", Owner = "Britain", Radius = 2, Entry = { 218, 87 }, Entrenched = 0,
+		Id = "50", Owner = "Britain", Radius = 2, Entry = { 218, 87 },
 		Units = { ["brit.rifle"] = 9, ["grk.rifle"] = 3, ["brit.25pdr"] = 3, ["brit.6pdr"] = 2 },
 		Keys =
 		{
@@ -224,7 +243,7 @@ Groups =
 		}
 	},
 	{
-		Id = "164", Owner = "Germany", Radius = 2, Entry = { 3, 12 }, Entrenched = 0, Leaves = 12.7,
+		Id = "164", Owner = "Germany", Radius = 2, Entry = { 3, 12 }, Leaves = 12.7,
 		Units = { ["ger.rifle"] = 8, ["ger.pak"] = 2, ["ger.gun"] = 2 },
 		Keys =
 		{
@@ -235,7 +254,7 @@ Groups =
 		}
 	},
 	{
-		Id = "trento", Owner = "Italy", Radius = 2, Entry = { 3, 12 }, Entrenched = 0, Leaves = 12.7,
+		Id = "trento", Owner = "Italy", Radius = 2, Entry = { 3, 12 }, Leaves = 12.7,
 		Units = { ["ita.rifle"] = 8, ["ita.at"] = 2, ["ita.gun"] = 2 },
 		Keys =
 		{
@@ -245,7 +264,7 @@ Groups =
 		}
 	},
 	{
-		Id = "bologna", Owner = "Italy", Radius = 2, Entry = { 3, 12 }, Entrenched = 0, Leaves = 12.7,
+		Id = "bologna", Owner = "Italy", Radius = 2, Entry = { 3, 12 }, Leaves = 12.7,
 		Units = { ["ita.rifle"] = 8, ["ita.at"] = 2, ["ita.gun"] = 2 },
 		Keys =
 		{
@@ -296,7 +315,7 @@ Groups =
 		}
 	},
 	{
-		Id = "flak", Owner = "Germany", Radius = 2, Entry = { 3, 12 }, Entrenched = 0, Leaves = 12.7,
+		Id = "flak", Owner = "Germany", Radius = 2, Entry = { 3, 12 }, Leaves = 12.7,
 		Units = { ["ger.88"] = 2, ["ger.gun"] = 2, ["ger.pak"] = 1 },
 		Keys =
 		{
@@ -305,7 +324,7 @@ Groups =
 		}
 	},
 	{
-		Id = "brescia", Owner = "Italy", Radius = 2, Entry = { 3, 12 }, Entrenched = 0, Leaves = 11,
+		Id = "brescia", Owner = "Italy", Radius = 2, Entry = { 3, 12 }, Leaves = 11,
 		Units = { ["ita.rifle"] = 9, ["ita.at"] = 2, ["ita.gun"] = 2 },
 		Keys =
 		{
@@ -314,7 +333,7 @@ Groups =
 		}
 	},
 	{
-		Id = "ramcke", Owner = "Germany", Radius = 2, Entry = { 3, 12 }, Entrenched = 0, Leaves = 11,
+		Id = "ramcke", Owner = "Germany", Radius = 2, Entry = { 3, 12 }, Leaves = 11,
 		Units = { ["ger.para"] = 4, ["ger.pak"] = 1 },
 		Keys =
 		{
@@ -323,7 +342,7 @@ Groups =
 		}
 	},
 	{
-		Id = "folgore", Owner = "Italy", Radius = 2, Entry = { 3, 12 }, Entrenched = 0, Leaves = 11,
+		Id = "folgore", Owner = "Italy", Radius = 2, Entry = { 3, 12 }, Leaves = 11,
 		Units = { ["ita.para"] = 8, ["ita.at"] = 2 },
 		Keys =
 		{
@@ -464,7 +483,8 @@ Weather = function()
 
 	local rain = 0
 	if Day > RainFrom and Day < RainTo then
-		rain = Clamp(math.min((Day - RainFrom) / 0.1, (RainTo - Day) / 0.2))
+		-- A rainy night is not much darker than a dry one
+		rain = Clamp(math.min((Day - RainFrom) / 0.1, (RainTo - Day) / 0.2)) * (1 - 0.6 * night)
 	end
 
 	Lighting.Red = 1 - 0.4 * night + 0.05 * dust - 0.2 * rain
@@ -473,24 +493,38 @@ Weather = function()
 	Lighting.Ambient = 1 - 0.22 * night - 0.06 * dust - 0.12 * rain
 end
 
--- Fuel and mud. Both are conditions on vehicles (see rules.yaml).
+-- The engine places every group afresh on a jump: remember when, so that those units count as dug in
+local jumpTo = JumpTo
+JumpTo = function(day)
+	LastJump = Ticked
+	jumpTo(day)
+end
+
+-- Digging in, fuel and mud. All three are conditions on units (see rules.yaml and the shared battle rules).
 Supply = function()
 	local short = Mode == "play" and Day >= FuelShortFrom
 	local raining = Day >= RainFrom and Day < RainTo
-	if not short and not raining and not WasRaining then
-		return
-	end
-	WasRaining = raining
+	local placed = Ticked - (LastJump or 0) <= 60
 
 	for _, group in ipairs(Groups) do
 		group.Tokens = group.Tokens or { }
 		local axis = Sides[group.Owner] == "Germany"
 		for _, a in ipairs(group.Actors) do
-			if not a.IsDead and a.IsInWorld and Vehicles[a.Type] then
-				local t = group.Tokens[a] or { }
-				group.Tokens[a] = t
-				Toggle(a, t, "nofuel", short and axis)
-				Toggle(a, t, "mud", raining and Map.TerrainType(a.Location) ~= "Road")
+			if not a.IsDead and a.IsInWorld then
+				local t = group.Tokens[a]
+				local at = a.Location
+				if t == nil then
+					t = { X = at.X, Y = at.Y, Since = placed and Ticked - DigInTicks or Ticked }
+					group.Tokens[a] = t
+				elseif at.X ~= t.X or at.Y ~= t.Y then
+					t.X, t.Y, t.Since = at.X, at.Y, Ticked
+				end
+
+				Toggle(a, t, "entrenched", Ticked - t.Since >= DigInTicks)
+				if Vehicles[a.Type] then
+					Toggle(a, t, "nofuel", short and axis)
+					Toggle(a, t, "mud", raining and Map.TerrainType(at) ~= "Road")
+				end
 			end
 		end
 	end
@@ -504,7 +538,44 @@ PlanDay = function(group)
 	if BrokenThrough == nil then
 		return math.min(Day, HoldUntil)
 	end
-	return math.max(HoldUntil, Day - RetreatDelay)
+	return math.max(HoldUntil, BreakOutDay + Day - BrokenThrough)
+end
+
+-- Play against a bot: a drive on the place it guards brings its reserves there (see Alarms).
+-- When the place is safe again the reserves go back to the plan.
+Defend = function(alarm)
+	if not Owners[alarm.Side].IsBot or (alarm.Side == "Germany" and BrokenThrough ~= nil) then
+		return
+	end
+
+	local place = Find(alarm.Place).Ref
+	local threat = false
+	for _, a in ipairs(Map.ActorsInCircle(place.CenterPosition, WDist.FromCells(alarm.Range))) do
+		-- Troops on the ground are a threat; an aircraft flying over is not
+		local side = Sides[a.Owner.InternalName]
+		if side ~= nil and side ~= alarm.Side and a.HasProperty("Move") and not a.HasProperty("ReturnToBase") and not a.IsDead then
+			threat = true
+			break
+		end
+	end
+
+	if threat and not alarm.On then
+		Report(string.lower(alarm.Place) .. " in danger")
+	end
+	alarm.On = threat
+
+	for _, group in ipairs(Groups) do
+		if alarm.Reserves[group.Id] then
+			group.Recalled = threat
+			if threat then
+				for _, a in ipairs(Alive(group)) do
+					if a.IsIdle then
+						a.AttackMove(place.Location + CVec.New(alarm.Offset[1], alarm.Offset[2]), 3)
+					end
+				end
+			end
+		end
+	end
 end
 
 Judge = function()
@@ -512,9 +583,12 @@ Judge = function()
 		return
 	end
 
+	for _, alarm in ipairs(Alarms) do
+		Defend(alarm)
+	end
+
 	if BrokenThrough == nil and Find("Aqqaqir").Holder == "Britain" then
 		BrokenThrough = Day
-		RetreatDelay = math.max(0, Day - BreakOutDay)
 		Report("british break through")
 	end
 

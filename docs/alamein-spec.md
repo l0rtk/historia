@@ -27,9 +27,9 @@ The frame and the scale are the report's. The box where the battle was decided i
 - **Ridges** as lines of boulders that armies walk over: Miteirya, Ruweisat, Alam el Halfa, Tell el Makh Khad, the heights of Himeimat, Jebel Kalakh and El Taqa, and the Fuka escarpment. Their length and direction are not sourced **(choice)**. Kidney and Point 29 get no hill: a flag and a name, as the report asks.
 - **The railway and the coast road** from the east edge to the west edge, drawn as one line because they lie closer together than the road tiles can show; in the stretched box the coast road is its own line between the railway and the sea. The **Rahman track** from Sidi Abd el Rahman south past Tel el Aqqaqir. All are drawn as roads.
 - **Settlements:** a few desert houses at each station (El Imayid, El Alamein, Tel el Eisa, Sidi Abd el Rahman, Ghazal, El Daba, Galal, Fuka). There were no towns.
-- **Minefields:** the Axis "Devil's gardens" as two belts from the sea to the depression, the southern pair being the captured belts January and February. They are anti-tank mines that everybody can see; a tank that drives onto one is damaged, and units shoot their way through. One mine on the map stands for about 1,500. The belts' exact lines are estimates, as in the report.
+- **Minefields:** the Axis "Devil's gardens" as two belts from the sea to the depression, the southern pair being the captured belts January and February: 185 anti-tank mines that everybody can see. A vehicle that drives onto one is damaged (a gun is destroyed) and the mine is gone; men walk over them, and the side that laid them drives over them unharmed. The belts' exact lines are estimates, as in the report. The engine could show a belt that damages; one that only slows was not tried.
 
-Three positions are moved inside the report's own margins so that the picture is consistent **(choice)**: Thompson's Post stands 2 km west-south-west of the estimate, on the inland side of the railway and west of the British line, as its description requires; the coast road is drawn only where the report places it; the mine belts follow the British line 2 km and 4–5 km to the west.
+Where the report's estimates do not fit each other, the picture was made consistent inside their margins **(choice)**: Thompson's Post stands 2 km west-south-west of the estimate, on the inland side of the railway and west of the British line, as its description requires; the coast road is its own line only where the report places it; the mine belts follow the British line 2 km and 4–5 km to the west.
 
 ## 2. Calendar and chapters
 
@@ -69,7 +69,7 @@ Place names without an owner: Trig 33, Snipe, Woodcock, El Wishka, Tell el Makh 
 
 Three players: **Britain** against **Germany** and **Italy**. Britain and Germany are playable. Someone who plays Germany commands the Italian divisions too, as Rommel did **(choice)**; in Watch the Italians keep their own colour.
 
-About 395 units on 23 October, in the report's proportions (its "game units" column): one tank unit for about 12 tanks (14 for Italian mediums), twelve infantry units for a division, one gun unit for 30–35 guns.
+386 units on 23 October (232 British, 154 Axis), in the report's proportions (its "game units" column): one tank unit for about 12 tanks (14 for Italian mediums), twelve infantry units for a division, one gun unit for 30–35 guns.
 
 | Side | Groups, north to south |
 |---|---|
@@ -85,24 +85,37 @@ Units are Red Alert art under period names. British: Sherman, Grant, Crusader, S
 
 Rules that carry the report's lessons:
 
-- **Fuel.** From 26 October, when the tanker Proserpina is sunk, every Axis vehicle drives at a little over half speed. 21st Panzer goes north that day and cannot go back.
+- **Fuel.** In Play, from 26 October, when the tanker Proserpina is sunk, every Axis vehicle drives at a little over half speed: an armoured division can cross the map once. In Watch the armies are where history had them, and the sinkings are told as events.
 - **Repairs.** British tank groups are replaced in Play up to their strength in history; Axis ones are not. In Watch the British tank line stays near four fifths while the German one collapses.
 - **Night.** The calendar has hours: the screen darkens from dusk to dawn, less under the full moon of the first nights than at Supercharge. Every big attack starts in the dark, as it did. The moon's phase after 23 October is computed, not sourced **(choice)**.
 - **Dust** hangs over the barrage and the mine lanes on the first night; **rain** greys the screen from midday on 6 November through 7 November and slows every vehicle that is not on the road.
 - **Mines** damage tanks in the belts.
+- **Digging in.** A unit that has stood on one spot for 375 ticks (a few hours of the calendar) is dug in: it takes 55% of the damage and deals 125%. A unit that moves is in the open. Every unit starts dug in. This is why Rommel's counter-attacks on Point 29 and Snipe cost him his tanks, and why an attack has to be prepared **(choice of the numbers)**.
 - **Hitler's order.** In Watch the Axis line stands still from 13:30 on 3 November to 17:30 on 4 November, then breaks.
 - **Italian infantry** without vehicles stays where it is after 4 November and is taken prisoner (its units leave the map).
 
-Rules that make it playable **(choice)**: a dug-in unit takes less and deals more (the whole Axis line and the British line from the start); units die more slowly than in Red Alert; tanks do not run infantry over; in Play the Axis bot does not start its retreat before the British hold Tel el Aqqaqir.
+Rules that make it playable **(choice)**: units die more slowly than in Red Alert; tanks do not run infantry over. In Play the Axis bot does not start its retreat before the British hold Tel el Aqqaqir, and then starts it at once; when British troops come within 10 cells of Tel el Aqqaqir it sends its panzer and motorised divisions there, and the British bot sends its armour to El Alamein station when Axis troops come within 14 cells of it.
 
 Left out **(choice)**: aircraft as units (air power is scripted raids, nearly all British), armoured cars, Panzer II and L6 light tanks, the Bishop, mine-clearing flail tanks, mine detectors and cleared lanes as objects, the named tracks (Sun, Moon, Star and the others), the Springbok track (its course was not recovered), a fuel gauge on screen (the fuel rule is told by events and felt in speed), salt marsh and dunes on the coast, the 94 British tanks the report's own table leaves out.
 
 ## 5. Winning and losing in Play
 
 - **Britain wins** when it holds El Daba and Fuka at once: the Panzerarmee has lost its supply point and the line it meant to stop on.
-- **Germany wins** if Britain has not done that when 11 November ends, or at once by holding El Alamein station for two days.
+- **Germany wins** if Britain has not done that when 11 November ends, or at once by holding El Alamein station for two days (the objective on screen names only the first; it has no room for both).
 
 Easy and Normal work as at Stalingrad. The end text says what was achieved and what really happened.
+
+What scripted games gave on the final rules (`tools/historia/test/play_run.sh`, `BATTLE=alamein`, 4x speed):
+
+| Game | Easy | Normal |
+|---|---|---|
+| Britain, no orders (`britain-idle`) | Germany wins on 11 November | not run |
+| Germany, no orders (`germany-idle`) | the British break through on 4 November; Britain wins on 6 November | not run |
+| Britain, everything to Tel el Aqqaqir, then El Daba and Fuka (`britain-win`) | break-through on 24 October with 111 of 232 units left; Britain wins on 27 October | break-through on 24 October with 64 units left; Britain wins on 25 October |
+| Germany, everything back to El Daba at once, and hold it (`germany-win`) | Germany wins on 11 November | Germany wins on 11 November |
+| Germany, everything to El Alamein station (`germany-attack`) | the Panzerarmee is destroyed by 2 November; Britain wins on 6 November | not run |
+
+Nobody has played it by hand, and the difficulty is not tuned. A British player who throws the whole army at one point on the first night wins about ten days earlier than history did, at the price of half the army or more. Thicker mine belts (535 mines) with stronger digging-in were tried once: the British bot then needed until 8 November and lost two thirds of its units against an Axis player who gave no orders, so the first numbers were kept.
 
 ## 6. Wording
 

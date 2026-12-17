@@ -54,7 +54,8 @@ World:
 		Crushes: wall, infantry, mine, crate, heavywall, atmine
 
 # Twenty days in twenty minutes: units die more slowly than at Stalingrad, so that an army lasts the battle.
-# Both armies had been digging since July: a dug-in unit is harder to shift, and its guns are ranged in.
+# Both armies had been digging since July. A unit that stands still is dug in (the script grants "entrenched"):
+# harder to shift, and its guns are ranged in. A unit that moves is in the open.
 # An infantry unit is a battalion or more: tanks do not run it over.
 ^Infantry:
 	Crushable:
@@ -62,19 +63,19 @@ World:
 	DamageMultiplier@HISTORIA:
 		Modifier: 30
 	DamageMultiplier@ENTRENCHED:
-		Modifier: 45
+		Modifier: 55
 	FirepowerMultiplier@ENTRENCHED:
 		RequiresCondition: entrenched
-		Modifier: 140
+		Modifier: 125
 
 ^Vehicle:
 	DamageMultiplier@HISTORIA:
 		Modifier: 30
 	DamageMultiplier@ENTRENCHED:
-		Modifier: 45
+		Modifier: 55
 	FirepowerMultiplier@ENTRENCHED:
 		RequiresCondition: entrenched
-		Modifier: 140
+		Modifier: 125
 	# Rain on 6 and 7 November: off the road, wheels and tracks sink
 	ExternalCondition@MUD:
 		Condition: mud
