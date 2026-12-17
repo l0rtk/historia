@@ -2414,6 +2414,6 @@ Actors:
 		Owner: Neutral
 		Location: 109,9
 
-Rules: ra|rules/campaign-rules.yaml, rules.yaml
+Rules: ra|rules/campaign-rules.yaml, ra|rules/historia-battle.yaml, rules.yaml
 
-FluentMessages: ra|fluent/lua.ftl, ra|fluent/campaign.ftl, map.ftl
+FluentMessages: ra|fluent/lua.ftl, ra|fluent/campaign.ftl, ra|fluent/historia-battle.ftl, map.ftl

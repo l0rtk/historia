@@ -2,6 +2,16 @@
   "comment": "Terrain layout for the Stalingrad map. Coordinates are cells inside the playable bounds, x to the right (east), y down (south). 1 cell is about 1.25 km in the steppe; the city on the Volga is drawn about 3 times larger. See docs/stalingrad-spec.md and reports/Stalingrad battle game accuracy.md.",
   "tileset": "TEMPERAT",
   "size": [160, 176],
+  "land": {
+    "joined": [
+      {"name": "west of the Don", "at": [20,60]},
+      {"name": "between Don and Volga", "at": [100,90]},
+      {"name": "south of the Aksay", "at": [60,160]}
+    ],
+    "apart": [
+      {"name": "east of the Volga", "at": [150,90]}
+    ]
+  },
   "water": [
     {"name": "Volga", "width": 8, "navigable": true,
      "path": [[160,12],[155,30],[151,46],[144,56],[139,62],[137,67],[133,72],[130,79],[127,84],[122,89],[113,96],[113,104],[114,112],[122,124],[136,134],[160,146]]},

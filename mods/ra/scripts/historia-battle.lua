@@ -5,6 +5,7 @@
    Start, Chapters, LastDay, ArmyScale, PlayStretch, Sides, SideNames, Humans, StartCamera, ShellLoop,
    Groups, Landmarks, Events, CameraTrack, Raids and RaidOwner. It may also define Setup, Weather, Ruins,
    Supply and Judge (who has won), which are called from here when they exist.
+   The battle begins on the first chapter's first day, which may be before day 0.
 
    Watch: the script moves both sides along their keyframes, feeds in reinforcements and wears units
    down so that every chapter ends the way it did in history.
@@ -21,14 +22,25 @@ ShownEvent = 0
 ShownDate = ""
 Ticked = 0
 
--- Start = { day, month, year } is day 0 of the battle
+MonthLength = function(m, y)
+	if m == 2 and y % 4 == 0 then
+		return 29
+	end
+	return MonthDays[m]
+end
+
+-- Start = { day, month, year } is day 0 of the battle. Days before it are negative.
 DateOf = function(day)
 	local d, m, y = math.floor(math.min(day, LastDay)) + Start[1], Start[2], Start[3]
-	while true do
-		local length = MonthDays[m]
-		if m == 2 and y % 4 == 0 then
-			length = 29
+	while d < 1 do
+		m = m - 1
+		if m < 1 then
+			m, y = 12, y - 1
 		end
+		d = d + MonthLength(m, y)
+	end
+	while true do
+		local length = MonthLength(m, y)
 		if d <= length then
 			return d, m, y
 		end
@@ -211,7 +223,12 @@ UpdateGroup = function(group, placeAtSlots)
 					weakest = a
 				end
 			end
-			weakest.Kill()
+			-- A group that history sent to another front leaves the map; any other loss is a loss in battle
+			if group.Leaves ~= nil and Day >= group.Leaves then
+				weakest.Destroy()
+			else
+				weakest.Kill()
+			end
 		end
 	else
 		-- Play: units arrive when history brought them, and are not replaced
@@ -219,11 +236,11 @@ UpdateGroup = function(group, placeAtSlots)
 			local arriving = want - group.Delivered
 			for _ = 1, arriving do
 				local index = #group.Actors + 1
-				local cell = (placeAtSlots or group.Delivered == 0 and Day < 1) and Slot(group, s, index) or LandCell(group.Entry[1], group.Entry[2], s.X, s.Y)
+				local cell = (placeAtSlots or group.Delivered == 0 and Day < FirstDay + 1) and Slot(group, s, index) or LandCell(group.Entry[1], group.Entry[2], s.X, s.Y)
 				SpawnUnit(group, cell)
 			end
 			-- Say so once, when a group first appears; later top-ups come quietly
-			if group.Delivered == 0 and Day >= 1 then
+			if group.Delivered == 0 and Day >= FirstDay + 1 then
 				Arrived(group)
 			end
 			group.Delivered = want
@@ -322,7 +339,7 @@ Presence = function(l)
 	elseif axis > 0 then
 		return SideNames[2]
 	end
-	return l.Holder or OwnerAt(l, 0)
+	return l.Holder or OwnerAt(l, FirstDay)
 end
 
 Holds = function(side, flag)
@@ -347,8 +364,8 @@ Toggle = function(actor, tokens, condition, on)
 	end
 end
 
-Raid = function(x, y)
-	local proxy = Actor.Create("powerproxy.parabombs", false, { Owner = Owners[RaidOwner] })
+Raid = function(x, y, owner)
+	local proxy = Actor.Create("powerproxy.parabombs", false, { Owner = Owners[owner or RaidOwner] })
 	proxy.TargetAirstrike(Map.CenterOfCell(C(x, y)), Angle.East)
 	proxy.Destroy()
 end
@@ -497,7 +514,7 @@ Tick = function()
 	for _, r in ipairs(Raids) do
 		if not r.Done and Day >= r[1] then
 			r.Done = true
-			Raid(r[2], r[3])
+			Raid(r[2], r[3], r[4])
 		end
 	end
 
@@ -558,6 +575,7 @@ Tutorial = function()
 end
 
 WorldLoaded = function()
+	FirstDay = Chapters[1].From
 	Neutral = Player.GetPlayer("Neutral")
 	Owners = { con = Neutral }
 	for name, _ in pairs(Sides) do
@@ -618,7 +636,7 @@ WorldLoaded = function()
 		Objective = Human.AddPrimaryObjective(UserInterface.GetFluentMessage("objective-" .. string.lower(Human.InternalName)))
 	end
 
-	JumpTo(Mode == "shell" and ShellLoop.From or 0)
+	JumpTo(Mode == "shell" and ShellLoop.From or FirstDay)
 
 	if Mode == "play" then
 		local start = StartCamera[Human.InternalName]

@@ -31,7 +31,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 	{
 		// "--map refresh" drops comments, so the placeholder is recognised by its title.
 		const string PlaceholderMarker = "# PLACEHOLDER written by --historia-terrain for testing. The real map.yaml is written by another script.";
-		const string PlaceholderTitle = "Stalingrad terrain test (placeholder)";
+		const string PlaceholderTitle = "Historia terrain test (placeholder)";
 
 		string IUtilityCommand.Name => "--historia-terrain";
 
@@ -151,6 +151,11 @@ namespace OpenRA.Mods.Common.UtilityCommands
 			public readonly List<TreeArea> Trees = [];
 			public readonly List<Rectangle> KeepClear = [];
 
+			/// <summary>Places that must be reachable from each other on foot, and places that must not be.</summary>
+			public readonly List<(string Name, Vector2 At)> Joined = [];
+			public readonly List<(string Name, Vector2 At)> Apart = [];
+			public string Title;
+
 			// Layout coordinates are cells inside the playable bounds; the map has a one-cell border.
 			static Vector2 Point(JsonElement e) => new(e[0].GetSingle() + Border, e[1].GetSingle() + Border);
 			static List<Vector2> Points(JsonElement e) => e.EnumerateArray().Select(Point).ToList();
@@ -169,7 +174,15 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				{
 					Tileset = root.GetProperty("tileset").GetString(),
 					Size = new Size(root.GetProperty("size")[0].GetInt32(), root.GetProperty("size")[1].GetInt32()),
+					Title = root.TryGetProperty("title", out var title) ? title.GetString() : "Stalingrad",
 				};
+
+				var land = root.GetProperty("land");
+				foreach (var e in land.GetProperty("joined").EnumerateArray())
+					layout.Joined.Add((e.GetProperty("name").GetString(), Point(e.GetProperty("at"))));
+
+				foreach (var e in land.GetProperty("apart").EnumerateArray())
+					layout.Apart.Add((e.GetProperty("name").GetString(), Point(e.GetProperty("at"))));
 
 				foreach (var e in root.GetProperty("water").EnumerateArray())
 					layout.Water.Add(new WaterBody
@@ -284,7 +297,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				{
 					Tileset = layout.Tileset,
 					Size = new Size(width, height),
-					Title = "Stalingrad",
+					Title = layout.Title,
 					Author = "Historia",
 				};
 
@@ -1451,23 +1464,17 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				foreach (var (size, id) in big)
 					Console.WriteLine($"  region {id}: {size} cells");
 
-				var references = new (string Name, Vector2 At)[]
-				{
-					("west of the Don", new Vector2(20 + Border, 60 + Border)),
-					("between Don and Volga", new Vector2(100 + Border, 90 + Border)),
-					("south of the Aksay", new Vector2(60 + Border, 160 + Border)),
-					("east of the Volga", new Vector2(150 + Border, 90 + Border)),
-				};
-
+				// The layout names places that armies must be able to walk between, and places cut off from them
+				var references = layout.Joined.Concat(layout.Apart).ToArray();
 				var referenceRegions = references.Select(r => NearestRegion(labels, r.At)).ToArray();
 				for (var i = 0; i < references.Length; i++)
 					Console.WriteLine($"  {references[i].Name}: region {referenceRegions[i]}");
 
-				var westIsOne = referenceRegions[0] == referenceRegions[1] && referenceRegions[1] == referenceRegions[2];
-				var eastIsSeparate = referenceRegions[3] != referenceRegions[0];
-				Console.WriteLine($"Land west of the Volga is one region: {YesNo(westIsOne)}");
-				Console.WriteLine($"Land east of the Volga is a separate region: {YesNo(eastIsSeparate)}");
-				ok &= westIsOne && eastIsSeparate;
+				var joined = referenceRegions.Take(layout.Joined.Count).All(r => r == referenceRegions[0]);
+				var apart = referenceRegions.Skip(layout.Joined.Count).All(r => r != referenceRegions[0]);
+				Console.WriteLine($"Places that must be joined by land are in one region: {YesNo(joined)}");
+				Console.WriteLine($"Places that must be cut off from them are in other regions: {YesNo(apart)}");
+				ok &= joined && apart;
 
 				var (dryLabels, _) = Regions(GroundNoBridges, Spread8);
 				Console.WriteLine("Crossings:");
@@ -1489,7 +1496,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 					var sameRegion = labels[c.NorthEnd.X, c.NorthEnd.Y] == referenceRegions[0] && labels[c.SouthEnd.X, c.SouthEnd.Y] == referenceRegions[0];
 					var separated = dryLabels[c.NorthEnd.X, c.NorthEnd.Y] != dryLabels[c.SouthEnd.X, c.SouthEnd.Y];
 					Console.WriteLine($"  {c.Name} ({c.River}): long bridge, {c.Spans} middle spans, north end {c.NorthEnd}, centre {c.Centre}, south end {c.SouthEnd}");
-					Console.WriteLine($"    bridge connects its two ends: {YesNo(connects)}; both ends in the western land region: {YesNo(sameRegion)}; " +
+					Console.WriteLine($"    bridge connects its two ends: {YesNo(connects)}; both ends in the main land region: {YesNo(sameRegion)}; " +
 						$"banks separated when the bridge is ignored: {(separated ? "yes" : "no (see Rivers below)")}");
 					ok &= connects && sameRegion;
 

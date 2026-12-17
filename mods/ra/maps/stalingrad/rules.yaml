@@ -1,20 +1,6 @@
-Player:
-	# Leave the closing text on screen for a while before the end-of-game menu covers it
-	MissionObjectives:
-		GameOverDelay: 12000
-	DummyBot@scripted:
-		Name: bot-historia-scripted.name
-		Type: scripted
-	# A player sees the ground but not the enemy beyond their units' sight. Someone watching sees everything.
-	Shroud:
-		FogCheckboxEnabled: True
-		ExploredMapCheckboxEnabled: True
-
 World:
 	LuaScript:
 		Scripts: historia-battle.lua, stalingrad.lua
-	HistoriaBridge:
-	HistoriaTerritory:
 	HistoriaPlaceNames:
 		Places:
 			place-spartakovka: 144,49
@@ -43,23 +29,6 @@ World:
 			water-sarpa: 122,140
 			water-tsatsa: 124,153
 			water-barmantsak: 125,165
-	ScriptLobbyDropdown@mode:
-		ID: mode
-		Label: dropdown-historia-mode.label
-		Description: dropdown-historia-mode.description
-		Values:
-			watch: options-historia-mode.watch
-			play: options-historia-mode.play
-		Default: watch
-	ScriptLobbyDropdown@difficulty:
-		ID: difficulty
-		Label: dropdown-difficulty.label
-		Description: dropdown-difficulty.description
-		Values:
-			easy: options-difficulty.easy
-			normal: options-difficulty.normal
-		Default: easy
-	TintPostProcessEffect:
 	WeatherOverlay:
 		RequiresCondition: winter
 		InitialParticlePercentage: 0
@@ -71,126 +40,7 @@ World:
 		FadeInTicks: 250
 		FadeOutTicks: 250
 
-^CivBuilding:
-	DamageMultiplier@CITY:
-		Modifier: 0
-
-# The raids come without a target marker
-powerproxy.parabombs:
-	AirstrikePower:
-		DisplayBeacon: False
-
-# ---- Units, landmarks and their conditions ----
-
-^Infantry:
-	DamageMultiplier@HISTORIA:
-		Modifier: 45
-	ExternalCondition@ENTRENCHED:
-		Condition: entrenched
-	DamageMultiplier@ENTRENCHED:
-		RequiresCondition: entrenched
-		Modifier: 55
-	ExternalCondition@FAVOURED:
-		Condition: favoured
-	FirepowerMultiplier@FAVOURED:
-		RequiresCondition: favoured
-		Modifier: 160
-	ExternalCondition@WEAKENED:
-		Condition: weakened
-	FirepowerMultiplier@WEAKENED:
-		RequiresCondition: weakened
-		Modifier: 60
-	ExternalCondition@UNSUPPLIED:
-		Condition: unsupplied
-	ChangesHealth@UNSUPPLIED:
-		RequiresCondition: unsupplied
-		Step: 0
-		PercentageStep: -1
-		Delay: 100
-		StartIfBelow: 101
-	ExternalCondition@STARVING:
-		Condition: starving
-	ChangesHealth@STARVING:
-		RequiresCondition: starving
-		Step: 0
-		PercentageStep: -1
-		Delay: 200
-		StartIfBelow: 101
-	ExternalCondition@NOFUEL:
-		Condition: nofuel
-	SpeedMultiplier@NOFUEL:
-		RequiresCondition: nofuel
-		Modifier: 55
-	ExternalCondition@NOAMMO:
-		Condition: noammo
-	FirepowerMultiplier@NOAMMO:
-		RequiresCondition: noammo
-		Modifier: 55
-
-^Vehicle:
-	DamageMultiplier@HISTORIA:
-		Modifier: 45
-	ExternalCondition@ENTRENCHED:
-		Condition: entrenched
-	DamageMultiplier@ENTRENCHED:
-		RequiresCondition: entrenched
-		Modifier: 55
-	ExternalCondition@FAVOURED:
-		Condition: favoured
-	FirepowerMultiplier@FAVOURED:
-		RequiresCondition: favoured
-		Modifier: 160
-	ExternalCondition@WEAKENED:
-		Condition: weakened
-	FirepowerMultiplier@WEAKENED:
-		RequiresCondition: weakened
-		Modifier: 60
-	ExternalCondition@UNSUPPLIED:
-		Condition: unsupplied
-	ChangesHealth@UNSUPPLIED:
-		RequiresCondition: unsupplied
-		Step: 0
-		PercentageStep: -1
-		Delay: 100
-		StartIfBelow: 101
-	ExternalCondition@STARVING:
-		Condition: starving
-	ChangesHealth@STARVING:
-		RequiresCondition: starving
-		Step: 0
-		PercentageStep: -1
-		Delay: 200
-		StartIfBelow: 101
-	ExternalCondition@NOFUEL:
-		Condition: nofuel
-	SpeedMultiplier@NOFUEL:
-		RequiresCondition: nofuel
-		Modifier: 55
-	ExternalCondition@NOAMMO:
-		Condition: noammo
-	FirepowerMultiplier@NOAMMO:
-		RequiresCondition: noammo
-		Modifier: 55
-
-# Houses and trees stay off the minimap so that the armies and the front line read clearly
-^CivBuilding:
-	-AppearsOnRadar:
-
-^Landmark:
-	Inherits: ^TechBuilding
-	# Landmarks and their names stay in view through the fog: they are how a player finds their way
-	-FrozenUnderFog:
-	-FrozenUnderFogUpdatedByGps:
-	WithNameLabel:
-		Position: Top
-		ValidRelationships: Ally, Neutral, Enemy
-	-Huntable:
-	DamageMultiplier@LANDMARK:
-		Modifier: 0
-	Tooltip:
-		GenericVisibility: None
-	RevealsShroud:
-		Range: 4c0
+# ---- Units and landmarks ----
 
 sov.rifle:
 	Inherits: E1
