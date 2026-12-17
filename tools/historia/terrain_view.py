@@ -30,7 +30,11 @@ def tileset(path):
     return out
 
 
-def terrain(folder, tiles_path="mods/ra/tilesets/temperat.yaml"):
+def terrain(folder, tiles_path=None):
+    if tiles_path is None:
+        # The map says which tile set its terrain was generated with
+        named = re.search(r"^Tileset: (\w+)", open(f"{folder}/map.yaml").read(), re.M) if os.path.exists(f"{folder}/map.yaml") else None
+        tiles_path = "mods/ra/tilesets/" + {"SNOW": "snow", "DESERT": "desert", "INTERIOR": "interior"}.get(named.group(1) if named else "", "temperat") + ".yaml"
     ts = tileset(tiles_path)
     data = open(f"{folder}/map.bin", "rb").read()
     _, w, h, tiles_at, _, _ = struct.unpack_from("<BHHIII", data, 0)

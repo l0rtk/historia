@@ -27,7 +27,7 @@ Title: {title}
 
 Author: Historia
 
-Tileset: TEMPERAT
+Tileset: {tileset}
 
 MapSize: {w},{h}
 
@@ -68,7 +68,8 @@ def blank_bin(path, w, h):
 
 def build(battle):
     data = json.load(open(f"tools/historia/{battle}-map.json"))
-    size = json.load(open(f"tools/historia/{battle}-layout.json"))["size"]
+    layout = json.load(open(f"tools/historia/{battle}-layout.json"))
+    size = layout["size"]
     out = f"mods/ra/maps/{battle}"
     w, h = size[0] + 2, size[1] + 2  # one-cell border around the playable area
 
@@ -76,7 +77,7 @@ def build(battle):
     if not os.path.exists(f"{out}/map.bin"):
         blank_bin(f"{out}/map.bin", w, h)
 
-    header = HEADER.format(title=data["title"], w=w, h=h, bw=w - 2, bh=h - 2)
+    header = HEADER.format(title=data["title"], tileset=layout.get("tileset", "TEMPERAT"), w=w, h=h, bw=w - 2, bh=h - 2)
     for name, lines in data["players"].items():
         header += f"\tPlayerReference@{name}:\n\t\tName: {name}\n" + "".join(f"\t\t{line}\n" for line in lines)
     header += "\n"
@@ -129,6 +130,9 @@ def build(battle):
         add(l["actor"], x + dx + 1, y + dy + 1, name=l["name"])
 
     rng = random.Random(data.get("strip", data.get("towns", {})).get("seed", 1))
+    # The house of the town blocks and villages is the Russian one unless the battle names others ("houses" in its map file)
+    row_house = data.get("houses", {}).get("row", "rushouse")
+    village_houses = data.get("houses", {}).get("village", HOUSES[:6])
 
     def block(x, y):
         """Fill one 2 x 2 block with buildings, if it is free."""
@@ -141,7 +145,7 @@ def build(battle):
             return 1
         if kind < 0.85:
             for dx in (0, 1):
-                add("rushouse", x + dx + 1, y + 1, name=f"C{len(actors)}")
+                add(rng.choice(row_house) if isinstance(row_house, list) else row_house, x + dx + 1, y + 1, name=f"C{len(actors)}")
             return 2
         if kind < 0.95:
             for dy in (0, 1):
@@ -211,7 +215,7 @@ def build(battle):
                 x, y = vx + rng.randint(-sx, sx), vy + rng.randint(-sy, sy)
                 if placed < villages["houses"] and reserve(x, y, 3, 3, 0):
                     placed += 1
-                    add(rng.choice(HOUSES[:6]), x + 1, y + 1, name=f"C{len(actors)}")
+                    add(rng.choice(village_houses), x + 1, y + 1, name=f"C{len(actors)}")
 
     # Minefields: a mine on every other free cell along each line, a few cells deep
     mines = 0
