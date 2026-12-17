@@ -8,6 +8,8 @@
    The battle begins on the first chapter's first day, which may be before day 0.
    CatchUp, when a battle sets it, is how many cells a unit may fall behind its place in Watch before it
    breaks off the fight and drives there.
+   PlanDay(group), when a battle defines it, is the day of its plan a group has reached (a bot that waits
+   for something before it moves on).
 
    Watch: the script moves both sides along their keyframes, feeds in reinforcements and wears units
    down so that every chapter ends the way it did in history.
@@ -211,7 +213,7 @@ SendToSlots = function(group, s, onlyIdle)
 end
 
 UpdateGroup = function(group, placeAtSlots)
-	local s = Sample(group, Day)
+	local s = Sample(group, PlanDay ~= nil and PlanDay(group) or Day)
 	local alive = Alive(group)
 	if group.Quiet ~= nil and not group.Awake then
 		-- The sector wakes on its day, or in Play as soon as one of its units is hit
