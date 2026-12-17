@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""The quiz helper: a small local service that answers a student's question about one quiz question with a
-hint, and never with the answer. It asks Claude through Claude Code's headless mode (`claude -p`), so it
-uses the Claude Code login of whoever runs it and needs no API key.
+"""The quiz helper: a small service that answers a student's question about one quiz question with a hint,
+and never with the answer. The quiz page (OpenRA.Web/wwwroot/quiz.js) posts to /tutor.
 
-Run from the repository root:  python3 tools/historia/tutor/server.py
-It listens on 127.0.0.1:8140. The quiz page (OpenRA.Web/wwwroot/quiz.js) posts to /tutor.
+It asks Claude in one of two ways:
+- HISTORIA_TUTOR_GATEWAY is set: through a Nakle gateway (Claude Code behind an HTTP API). The test server uses this;
+  packaging/browser/deploy-play.sh starts it there.
+- otherwise: through Claude Code's headless mode (`claude -p`) with the login of whoever runs it. For local work:
+  python3 tools/historia/tutor/server.py
 
-HISTORIA_TUTOR_ORIGINS: extra sites allowed to call it, comma separated (pages served from this computer
-always may). HISTORIA_TUTOR_MODEL: the model Claude Code is asked for (default "sonnet").
+HISTORIA_TUTOR_ORIGINS: sites allowed to call it, comma separated (pages served from this computer always may).
+HISTORIA_TUTOR_MODEL (default "sonnet"), HISTORIA_TUTOR_BIND (default 127.0.0.1), HISTORIA_TUTOR_DAILY (default 500
+answers a day for all visitors together), HISTORIA_QUIZ_DIR (where the questions are).
 """
 import json
 import os
@@ -16,15 +19,19 @@ import subprocess
 import tempfile
 import threading
 import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-QUIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "OpenRA.Web", "wwwroot", "quiz")
+QUIZ = os.environ.get("HISTORIA_QUIZ_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "OpenRA.Web", "wwwroot", "quiz")
 MODEL = os.environ.get("HISTORIA_TUTOR_MODEL", "sonnet")
 EXTRA_ORIGINS = {o.strip() for o in os.environ.get("HISTORIA_TUTOR_ORIGINS", "").split(",") if o.strip()}
 LOCAL_ORIGIN = re.compile(r"^https?://(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$")
 WORKDIR = tempfile.mkdtemp(prefix="historia-tutor-")  # an empty folder: Claude Code finds no project there
 LANGUAGES = {"en": "English", "ka": "Georgian"}
+GATEWAY = os.environ.get("HISTORIA_TUTOR_GATEWAY", "").rstrip("/")
+DAILY = int(os.environ.get("HISTORIA_TUTOR_DAILY", "500"))
 recent, lock = [], threading.Lock()
+working = threading.BoundedSemaphore(4)  # answers being written at the same time
 
 RULES = """You are the helper in the quiz of Historia, a history game for school students aged 14 to 16. A student is \
 answering one multiple-choice question about a Second World War battle and has asked you for help.
@@ -49,11 +56,11 @@ def allowed(origin):
 
 
 def too_many():
-    """At most 20 questions a minute in all, so a stuck page cannot run away with the account."""
+    """At most 20 questions a minute and DAILY a day in all, so no visitor can run away with the account."""
     with lock:
         now = time.time()
-        recent[:] = [t for t in recent if now - t < 60]
-        if len(recent) >= 20:
+        recent[:] = [t for t in recent if now - t < 86400]
+        if len(recent) >= DAILY or sum(now - t < 60 for t in recent) >= 20:
             return True
         recent.append(now)
         return False
@@ -87,10 +94,26 @@ def hint(data):
     lines.append("This is hint %d." % (1 + sum(m["role"] == "tutor" for m in history)))
     lines.append("Write your next reply to the student.")
 
+    with working:
+        return ask_claude(RULES.format(language=LANGUAGES[lang]), "\n".join(lines))
+
+
+def ask_claude(system, prompt):
+    if GATEWAY:
+        body = {"model": MODEL, "system": system, "messages": [{"role": "user", "content": prompt}],
+                "allowed_tools": [], "source": "historia-quiz", "timeout": 60}
+        request = urllib.request.Request(GATEWAY + "/chat/completions", json.dumps(body).encode("utf-8"),
+                                         {"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=75) as response:
+            reply = json.load(response)["choices"][0]["message"]["content"].strip()
+        if not reply:
+            raise RuntimeError("no reply")
+        return reply
+
     result = subprocess.run(
         ["claude", "-p", "--model", MODEL, "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
-         "--no-session-persistence", "--system-prompt", RULES.format(language=LANGUAGES[lang])],
-        input="\n".join(lines), capture_output=True, text=True, timeout=90, cwd=WORKDIR)
+         "--no-session-persistence", "--system-prompt", system],
+        input=prompt, capture_output=True, text=True, timeout=90, cwd=WORKDIR)
     reply = result.stdout.strip()
     if result.returncode != 0 or not reply:
         raise RuntimeError(result.stderr.strip()[:300] or "no reply")
@@ -133,10 +156,15 @@ class Handler(BaseHTTPRequestHandler):
             if length > 20000:
                 raise ValueError("too long")
             self.answer(200, {"reply": hint(json.loads(self.rfile.read(length)))})
-        except (ValueError, KeyError, IndexError, FileNotFoundError, json.JSONDecodeError):
+        except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+            if isinstance(error, FileNotFoundError):
+                return self.answer(400, {"error": "no such quiz"})
+            print("tutor error:", str(error)[:200], flush=True)
+            self.answer(502, {"error": "the helper could not answer"})
+        except (ValueError, KeyError, IndexError, TypeError):
             self.answer(400, {"error": "bad request"})
         except Exception as error:  # the helper must never take the page down with it
-            print("tutor error:", error)
+            print("tutor error:", type(error).__name__, flush=True)
             self.answer(502, {"error": "the helper could not answer"})
 
     def log_message(self, *args):
@@ -144,5 +172,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("Historia quiz helper on http://127.0.0.1:8140/tutor (model: %s)" % MODEL)
-    ThreadingHTTPServer(("127.0.0.1", 8140), Handler).serve_forever()
+    bind = os.environ.get("HISTORIA_TUTOR_BIND", "127.0.0.1")
+    print("Historia quiz helper on %s:8140 (%s, model %s)" % (bind, "gateway" if GATEWAY else "claude -p", MODEL), flush=True)
+    ThreadingHTTPServer((bind, 8140), Handler).serve_forever()

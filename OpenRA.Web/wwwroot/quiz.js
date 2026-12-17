@@ -18,8 +18,9 @@ const TEXT = {
 	},
 };
 
-// Where the helper listens. On this computer it is the local service; a site that has its own sets window.HISTORIA_TUTOR_URL.
-const tutorUrl = () => window.HISTORIA_TUTOR_URL || 'http://127.0.0.1:8140/tutor';
+// Where the helper listens: beside a page served from this computer, or at /tutor on the site itself
+const local = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
+const tutorUrl = () => local ? 'http://127.0.0.1:8140/tutor' : '/tutor';
 
 let root, state;
 
