@@ -782,6 +782,7 @@ Judge = function()
 	end
 
 	Decided = true
+	Historia.Quiz(12)
 	Report(germanWins and "germany wins" or "usa wins")
 	local humanWins = (Human == USA and alliedWins) or (Human == Germany and germanWins)
 	Historia.Set("caption", UserInterface.GetFluentMessage(humanWins and "ending-won" or "ending-lost") .. "\n\n" .. UserInterface.GetFluentMessage("ending-history"))

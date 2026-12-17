@@ -1,6 +1,6 @@
 // A battle's map for the web page (the book and the quiz): the armies on any day of the calendar, the ground each
 // side holds and the front line between them. Data and map sheet come from tools/historia/make_book.py.
-const COLOURS = { alamein: ['#2c5f9b', '#4a4a3c'], other: ['#b23a28', '#3d4c59'] };
+const COLOURS = { alamein: ['#2c5f9b', '#4a4a3c'], bulge: ['#4c6b2f', '#46505e'], other: ['#b23a28', '#3d4c59'] };
 const CELL = 7; // picture pixels for one map cell
 const BLOCK = 2; // cells in one square of the grid the front line is worked out on
 export const still = matchMedia('(prefers-reduced-motion: reduce)');

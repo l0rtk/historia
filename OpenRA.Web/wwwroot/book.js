@@ -10,7 +10,7 @@ const TEXT = {
 		myths: 'Did it really happen?', mythsText: 'Things people often say about this battle. Decide what you think first, then open the answer.',
 		sources: 'See what the sources say', ending: 'How it ended', quiz: 'Take the quiz', again: 'Read from the start', to: 'to', start: 'Start reading', calendar: 'Calendar',
 		months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-		names: { stalingrad: 'The Battle of Stalingrad', kursk: 'The Battle of Kursk', alamein: 'The Battle of El Alamein' },
+		names: { stalingrad: 'The Battle of Stalingrad', kursk: 'The Battle of Kursk', alamein: 'The Battle of El Alamein', bulge: 'The Battle of the Bulge' },
 	},
 	ka: {
 		close: 'დახურვა', smaller: 'პატარა ტექსტი', larger: 'დიდი ტექსტი', night: 'მუქი ფურცლები', day: 'ღია ფურცლები', back: 'წინა გვერდი', next: 'შემდეგი გვერდი',
@@ -18,13 +18,14 @@ const TEXT = {
 		myths: 'მართლა ასე იყო?', mythsText: 'რას ამბობენ ხშირად ამ ბრძოლაზე. ჯერ თავად გადაწყვიტე, რას ფიქრობ, შემდეგ კი პასუხი გახსენი.',
 		sources: 'ნახე, რას ამბობს წყაროები', ending: 'როგორ დასრულდა', quiz: 'გადადი ვიქტორინაზე', again: 'თავიდან წაკითხვა', to: '–', start: 'დაიწყე კითხვა', calendar: 'კალენდარი',
 		months: ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'],
-		names: { stalingrad: 'სტალინგრადის ბრძოლა', kursk: 'კურსკის ბრძოლა', alamein: 'ელ-ალამეინის ბრძოლა' },
+		names: { stalingrad: 'სტალინგრადის ბრძოლა', kursk: 'კურსკის ბრძოლა', alamein: 'ელ-ალამეინის ბრძოლა', bulge: 'არდენების ბრძოლა' },
 	},
 };
 // The part of the map each chapter looks at: x, y, width, height in cells. Nothing given: the whole map.
 const FOCUS = {
 	stalingrad: [[0, 35, 152, 100], [88, 34, 66, 78], [92, 36, 60, 80], null, [34, 34, 118, 110]],
 	kursk: [null, null, [22, 112, 92, 78], [0, 0, 112, 84], [0, 136, 120, 75]],
+	bulge: [[118, 4, 78, 96], [84, 12, 98, 98], [4, 36, 132, 92], [68, 68, 74, 60], null],
 	alamein: [[108, 22, 112, 129], [112, 22, 74, 66], [112, 22, 74, 66], [96, 22, 90, 78], null],
 };
 const store = { get: (k, d) => { try { return localStorage.getItem('historia-book-' + k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('historia-book-' + k, v); } catch { } } };

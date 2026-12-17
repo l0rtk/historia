@@ -8,7 +8,7 @@ The original Red Alert art is not in git. It is in `~/.config/openra/Content`, p
 
 ## What Historia is
 
-A history lesson you watch and play. The menu tells one story, the Second World War, in twelve chapters; each chapter is a real battle that can be watched (two script-driven sides, history always wins) or played as one side. A chapter with no `Map` in `battles.yaml` is shown as coming. Built so far: Stalingrad (chapter 5) and Kursk (chapter 6). A new battle is a map folder with its own data script, plus `Map` and `Sides` on its chapter. Specs: `docs/stalingrad-spec.md`, `docs/kursk-spec.md`. Facts: `reports/<battle> battle game accuracy.md`.
+A history lesson you watch and play. The menu tells one story, the Second World War, in twelve chapters; each chapter is a real battle that can be watched (two script-driven sides, history always wins) or played as one side. A chapter with no `Map` in `battles.yaml` is shown as coming. Built so far: El Alamein (chapter 4), Stalingrad (5), Kursk (6) and the Bulge (11). A new battle is a map folder with its own data script, plus `Map` and `Sides` on its chapter, a quiz, a book and a picture (`tools/historia/story-art`). Specs: `docs/<battle>-spec.md`. Facts: `reports/<battle> battle game accuracy.md`.
 
 | Part | Where |
 | --- | --- |
@@ -19,7 +19,7 @@ A history lesson you watch and play. The menu tells one story, the Second World 
 | Calendar panel and Watch controls | `HistoriaHudLogic.cs`, `mods/ra/chrome/historia-hud.yaml` |
 | Script-to-interface bridge, camera, snow | `HistoriaBridge.cs` (world trait), `HistoriaGlobal.cs` (Lua global `Historia`) |
 | Battle engine, shared | `mods/ra/scripts/historia-battle.lua`: calendar, keyframe tracking, reinforcements, landmarks, panel, camera |
-| A battle | `mods/ra/maps/<battle>/` (`stalingrad`, `kursk`): `<battle>.lua` (its data: calendar, sides, army keyframes, landmarks, events; its rules: supply, weather, who has won), `rules.yaml` (script, place names, units, landmarks), `map.ftl` |
+| A battle | `mods/ra/maps/<battle>/` (`stalingrad`, `kursk`, `alamein`, `bulge`): `<battle>.lua` (its data: calendar, sides, army keyframes, landmarks, events; its rules: supply, weather, who has won), `rules.yaml` (script, place names, units, landmarks), `map.ftl` |
 | Rules and text every battle shares | `mods/ra/rules/historia-battle.yaml`, `mods/ra/fluent/historia-battle.ftl` (and `.ka.ftl`); each battle's `map.yaml` lists them before its own |
 | Menu background | `mods/ra/maps/historia-shellmap/` runs the Stalingrad script in `shell` mode |
 | Logo, load screen, icons, slate skin | drawn by `tools/historia/make_logo.py` |
@@ -43,6 +43,7 @@ The terrain command reshapes rivers to fit its bridges, so re-run the checker an
 - The rules checker (`./utility.sh ra --check-yaml`) fails on text keys nothing references. That is why the original main menu and sidebars stay loaded under other names (`mods/ra/chrome/classic-*.yaml`, `common|chrome/mainmenu.yaml`): nothing opens them. A key used only from code needs a default `Text:` in the layout or a `[FluentReference]` constant.
 - The browser build ships full culture data (`InvariantGlobalization` is off in `OpenRA.Web`): with it on, every text message that takes a number throws and shows its raw key.
 - Watch controls call the script directly (`HistoriaBridge.SendCommand`), not through game orders: fine for a local game, wrong for replays or multiplayer.
+- Lua scripts load in no fixed order: a battle script must not use engine functions at file level, only inside its own functions.
 - Maps not used by Historia live in `mods/ra/unused-maps/`.
 - The Watch camera takes any movement it did not make as the viewer scrolling and stops following (it logs `historia camera: left to the viewer`). That is why `historia-battle.yaml` turns screen shake off.
 - In Lua, `actor.Destroy()` waits behind what the unit is doing: call `actor.Stop()` first, or the unit lives on until it finishes its move.
@@ -91,6 +92,8 @@ On the server, two Docker containers: `web` (Caddy, HTTPS) and `game` (the strea
 | --- | --- |
 | `/` | Stream |
 | `/play/` | Browser version, static files from `~/site`, set up in `~/Caddyfile` |
+
+https://historia.ge (name in `~/.config/historia-aws/domain`, DNS at domenebi.ge) leads to `/play/` on the same server.
 
 Put the current code at `/play/` with one command. It builds, then updates the running server or starts a new one:
 

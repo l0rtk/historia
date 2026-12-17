@@ -20,7 +20,8 @@ import terrain_view  # noqa: E402
 OUT = "OpenRA.Web/wwwroot/book"
 SCALE = 7  # picture pixels for one map cell
 NAMES = {"stalingrad": {"en": ["USSR", "Axis"], "ka": ["სსრკ", "ღერძი"]}, "kursk": {"en": ["USSR", "Germany"], "ka": ["სსრკ", "გერმანია"]},
-         "alamein": {"en": ["Britain", "Axis"], "ka": ["ბრიტანეთი", "ღერძი"]}}
+         "alamein": {"en": ["Britain", "Axis"], "ka": ["ბრიტანეთი", "ღერძი"]},
+         "bulge": {"en": ["Allies", "Germany"], "ka": ["მოკავშირეები", "გერმანია"]}}
 
 
 def lua_table(source, name):
