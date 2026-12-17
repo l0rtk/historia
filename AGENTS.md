@@ -8,7 +8,7 @@ The original Red Alert art is not in git. It is in `~/.config/openra/Content`, p
 
 ## What Historia is
 
-A history lesson you watch and play. The menu tells one story, the Second World War, in twelve chapters; each chapter is a real battle that can be watched (two script-driven sides, history always wins) or played as one side. A chapter with no `Map` in `battles.yaml` is shown as coming. Built so far: Stalingrad (chapter 5). A new battle is a map folder with its own data script, plus `Map` and `Sides` on its chapter. Spec: `docs/stalingrad-spec.md`. Facts: `reports/Stalingrad battle game accuracy.md`.
+A history lesson you watch and play. The menu tells one story, the Second World War, in twelve chapters; each chapter is a real battle that can be watched (two script-driven sides, history always wins) or played as one side. A chapter with no `Map` in `battles.yaml` is shown as coming. Built so far: Stalingrad (chapter 5) and Kursk (chapter 6). A new battle is a map folder with its own data script, plus `Map` and `Sides` on its chapter. Specs: `docs/stalingrad-spec.md`, `docs/kursk-spec.md`. Facts: `reports/<battle> battle game accuracy.md`.
 
 | Part | Where |
 | --- | --- |
@@ -16,21 +16,22 @@ A history lesson you watch and play. The menu tells one story, the Second World 
 | Calendar panel and Watch controls | `HistoriaHudLogic.cs`, `mods/ra/chrome/historia-hud.yaml` |
 | Script-to-interface bridge, camera, snow | `HistoriaBridge.cs` (world trait), `HistoriaGlobal.cs` (Lua global `Historia`) |
 | Battle engine, shared | `mods/ra/scripts/historia-battle.lua`: calendar, keyframe tracking, reinforcements, landmarks, panel, camera |
-| A battle | `mods/ra/maps/stalingrad/`: `stalingrad.lua` (its data: calendar, sides, army keyframes, landmarks, events; its rules: supply, weather, who has won), `rules.yaml`, `map.ftl` |
-| Menu background | `mods/ra/maps/historia-shellmap/` runs the same script in `shell` mode |
+| A battle | `mods/ra/maps/<battle>/` (`stalingrad`, `kursk`): `<battle>.lua` (its data: calendar, sides, army keyframes, landmarks, events; its rules: supply, weather, who has won), `rules.yaml` (script, place names, units, landmarks), `map.ftl` |
+| Rules and text every battle shares | `mods/ra/rules/historia-battle.yaml`, `mods/ra/fluent/historia-battle.ftl` (and `.ka.ftl`); each battle's `map.yaml` lists them before its own |
+| Menu background | `mods/ra/maps/historia-shellmap/` runs the Stalingrad script in `shell` mode |
 | Logo, load screen, icons, slate skin | drawn by `tools/historia/make_logo.py` |
 
-**A battle is data.** Every army group in `stalingrad.lua` has keyframes `{ day, x, y, strength [, x2, y2] }`; day 0 is 17 July 1942. Watch tracks them (reinforces and wears down to match), Play uses them as arrival dates and as the bot's plan. Positions are cells of `tools/historia/stalingrad-layout.json` (map cell minus the one-cell border).
+**A battle is data.** Every army group in `<battle>.lua` has keyframes `{ day, x, y, strength [, x2, y2] }`; day 0 is 17 July 1942 at Stalingrad and 5 July 1943 at Kursk. Watch tracks them (reinforces and wears down to match), Play uses them as arrival dates and as the bot's plan. Positions are cells of `tools/historia/<battle>-layout.json` (map cell minus the one-cell border). What stands on the terrain (players, landmarks, towns, villages, minefields) is `tools/historia/<battle>-map.json`. The Kursk map stretches its battlefields: `python3 tools/historia/place.py kursk <km east> <km north>` turns a real position into a cell.
 
 Rebuild the map after changing the layout, landmarks or houses:
 
 ```
-./utility.sh ra --historia-terrain tools/historia/stalingrad-layout.json mods/ra/maps/stalingrad   # terrain: map.bin, terrain-actors.yaml, crossings.json
-python3 tools/historia/build_map.py        # map.yaml for the battle and for the menu background
-python3 tools/historia/check_script.py     # must print "positions to fix: 0"
+./utility.sh ra --historia-terrain tools/historia/kursk-layout.json mods/ra/maps/kursk   # terrain: map.bin, terrain-actors.yaml, crossings.json
+python3 tools/historia/build_map.py [battle]        # map.yaml for the battle (no name: every battle, and the menu background)
+python3 tools/historia/check_script.py [battle]     # must print "positions to fix: 0"
 ```
 
-The terrain command reshapes rivers to fit its bridges, so re-run the checker and look at `python3 tools/historia/terrain_view.py mods/ra/maps/stalingrad out.png` before trusting old positions.
+The terrain command reshapes rivers to fit its bridges, so re-run the checker and look at `python3 tools/historia/terrain_view.py mods/ra/maps/<battle> out.png` before trusting old positions. Trees move whenever the layout changes, and a keyframe end on a tree counts as a position to fix.
 
 **Language.** `x.ftl` is overlaid by `x.ka.ftl` when `Game.Language` is `ka` (the default). Any Georgian key can live in `mods/ra/fluent/historia.ka.ftl`; battle text is in `map.ftl` / `map.ka.ftl`. Use the `Regular`, `Bold`, `MediumBold` and `BigBold` fonts for Georgian; `Title` has no Georgian letters.
 
@@ -40,6 +41,8 @@ The terrain command reshapes rivers to fit its bridges, so re-run the checker an
 - The browser build ships full culture data (`InvariantGlobalization` is off in `OpenRA.Web`): with it on, every text message that takes a number throws and shows its raw key.
 - Watch controls call the script directly (`HistoriaBridge.SendCommand`), not through game orders: fine for a local game, wrong for replays or multiplayer.
 - Maps not used by Historia live in `mods/ra/unused-maps/`.
+- The Watch camera takes any movement it did not make as the viewer scrolling and stops following (it logs `historia camera: left to the viewer`). That is why `historia-battle.yaml` turns screen shake off.
+- A removal (`-Trait:`) inside a shared template fails when an actor that inherits it has no such trait: put removals on the actor (see `^Place`).
 
 ## Three ways it runs
 

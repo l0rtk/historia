@@ -1,10 +1,26 @@
 #!/bin/bash
-# One full Watch run at normal speed in headless Chrome. Usage: [URL=https://host/play/] watch_run.sh <name> [outDir]
-# Chapters last 90, 60, 180, 120 and 150 seconds; a screenshot is taken just after each starts and just before each ends.
+# One full Watch run at normal speed in headless Chrome.
+# Usage: [BATTLE=stalingrad|kursk] [URL=https://host/play/] watch_run.sh <name> [outDir]
+# A screenshot is taken just after each chapter starts and just before it ends.
 set -euo pipefail
 cd "$(dirname "$0")"
 NAME="${1:-run}"
+BATTLE="${BATTLE:-stalingrad}"
 OUT="${2:-/tmp/historia-test}/$NAME"
 mkdir -p "$OUT"
-STEPS="w:10;c:700,635;w:1;c:800,615;w:9;s:c1-start;w:80;s:c1-end;w:10;s:c2-start;w:50;s:c2-end;w:10;s:c3-start;w:170;s:c3-end;w:10;s:c4-start;w:110;s:c4-end;w:10;s:c5-start;w:140;s:c5-end;w:25;s:end"
+
+# Where the battle is in the chapter list, and how many seconds each of its chapters lasts
+case "$BATTLE" in
+	stalingrad) ITEM="700,635"; LENGTHS="90 60 180 120 150" ;;
+	kursk) ITEM="700,685"; LENGTHS="60 180 150 90 120" ;;
+	*) echo "unknown battle"; exit 1 ;;
+esac
+
+STEPS="w:10;c:$ITEM;w:1;c:800,615;w:9"
+N=0
+for L in $LENGTHS; do
+	N=$((N + 1))
+	STEPS="$STEPS;s:c$N-start;w:$((L - 10));s:c$N-end;w:10"
+done
+STEPS="$STEPS;w:15;s:end"
 LOGS=4000 node drive.js "${URL:-http://127.0.0.1:8123/}?Debug.PerfText=True" "$OUT" "$STEPS" 2>&1 | grep -E "historia|shot|xception|rror" | grep -v "options-time-limit\|enumerated-bot" | tee "$OUT/log.txt"

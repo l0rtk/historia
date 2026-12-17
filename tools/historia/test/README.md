@@ -8,11 +8,13 @@ They need `playwright-core` (`npm i playwright-core` in this folder) and Chrome 
 
 - `play_run.sh <scenario>`: one Play game at 4x speed driven by scripted orders (two idle games and one planned win per side). Prints who won.
 
+Both take the battle from `BATTLE` (`stalingrad`, the default, or `kursk`): `BATTLE=kursk ./watch_run.sh run1`.
+
 At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
 
 | Control | x, y |
 | --- | --- |
-| Chapter 5 (Stalingrad) in the list | 700, 635 |
+| Chapter 5 (Stalingrad) / chapter 6 (Kursk) in the list | 700, 635 / 700, 685 |
 | Watch | 800, 615 |
 | Play as the USSR / Germany | 672, 662 / 927, 662 |
 | Easy / Normal | 852, 704 / 987, 704 |
@@ -21,4 +23,7 @@ At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
 | Watch: follow the battle | 1049, 865 |
 | Play: pause, half, 1x, 2x, 4x | 712 / 797 / 839 / 881 / 923, 865 |
 | In-game menu (gear) | 1565, 31 |
-| Small map: cell (x, y) | 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25 |
+| Small map, Stalingrad: cell (x, y) | 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25 |
+| Small map, Kursk: cell (x, y) | 1398 + x * 1.033, 51 + y * 1.033 |
+
+The small map is a 220 px square at 1359, 51; a map is drawn in it as large as fits and centred, so a map of another size has its own numbers.
