@@ -1,0 +1,231 @@
+{
+ "opening": [
+  {
+   "en": "In the summer of 1942 Germany could no longer attack along the whole front, as it had a year before. It chose the south: the oil of the Caucasus and the Volga, the river that carried it. Stalingrad stood on that river.",
+   "ka": "1942 წლის ზაფხულში გერმანიას მთელ ფრონტზე შეტევა, როგორც ერთი წლით ადრე, აღარ შეეძლო. მან სამხრეთი აირჩია: კავკასიის ნავთობი და ვოლგა, რომლითაც ეს ნავთობი მიდიოდა. სტალინგრადი სწორედ ამ მდინარეზე იდგა."
+  },
+  {
+   "en": "The city was a narrow ribbon along the bank, 19 km long and at most 4 km deep. On the map it is only the thin strip beside the water. Two armies would spend half a year on it.",
+   "ka": "ქალაქი ნაპირის გასწვრივ ვიწრო ზოლად იყო გადაჭიმული: სიგრძით 19 კილომეტრი, სიგანით კი არაუმეტეს 4 კილომეტრისა. რუკაზე ის მხოლოდ წვრილი ზოლია წყალთან. ორი არმია მასზე ნახევარ წელს იბრძოლებს."
+  }
+ ],
+ "chapters": [
+  [
+   {
+    "en": "By tradition the battle begins on [17 July](day:0), when the armies first met on the Chir, far out in the steppe. The main German attack followed six days later.",
+    "ka": "ტრადიციულად ბრძოლის დასაწყისად [17 ივლისი](day:0) ითვლება, როცა არმიები პირველად შეხვდნენ ერთმანეთს მდინარე ჩირზე, შორს, ველზე. გერმანელთა მთავარი შეტევა ექვსი დღის შემდეგ დაიწყო."
+   },
+   {
+    "en": "Between them and the city lay one real obstacle, the Don. The crossings at [Kalach](place:kalach) and [Vertyachy](place:vertyachy) were the gates to Stalingrad, and for a month the fighting was about reaching them. Remember Kalach: the battle will turn on it twice.",
+    "ka": "მათსა და ქალაქს შორის ერთი ნამდვილი დაბრკოლება იყო — მდინარე დონი. გადასასვლელები [კალაჩთან](place:kalach) და [ვერტიაჩთან](place:vertyachy) სტალინგრადის კარიბჭე იყო და ერთი თვე სწორედ მათთვის იბრძოდნენ. დაიმახსოვრე კალაჩი: ბრძოლის ბედი მასთან ორჯერ გადაწყდება."
+   }
+  ],
+  [
+   {
+    "en": "On [23 August](day:37) German tanks crossed the land between the two rivers in a single day and reached the Volga at [Rynok](place:rynok). Among the first to fire on them were anti-aircraft gunners, many of them young women. Their regiment lost 35 guns that day.",
+    "ka": "[23 აგვისტოს](day:37) გერმანულმა ტანკებმა ორ მდინარეს შორის მანძილი ერთ დღეში გადალახეს და [რინოკთან](place:rynok) ვოლგას მიაღწიეს. მათ ერთ-ერთმა პირველებმა ზენიტელებმა გაუხსნეს ცეცხლი; ბევრი მათგანი ახალგაზრდა ქალი იყო. იმ დღეს მათმა პოლკმა 35 ქვემეხი დაკარგა."
+   },
+   {
+    "en": "That afternoon the bombing began. Nobody knows exactly how many people died: the records of the city and later estimates are very far apart. What is certain is that the city burned, and that it would now be defended as a field of ruins.",
+    "ka": "იმავე დღეს დაბომბვა დაიწყო. ზუსტად არავინ იცის, რამდენი ადამიანი დაიღუპა: ქალაქის ჩანაწერები და შემდგომი შეფასებები ერთმანეთისგან ძალიან განსხვავდება. უეჭველია, რომ ქალაქი დაიწვა და მისი დაცვა ნანგრევებში მოუწევდათ."
+   }
+  ],
+  [
+   {
+    "en": "In the ruins a division could vanish in a day. The 13th Guards crossed the river on the night of [14 September](day:59.9) with about 10,000 men and lost almost a third of them in twenty-four hours. More than 80,000 soldiers were ferried in to keep the defence alive.",
+    "ka": "ნანგრევებში დივიზია ერთ დღეში შეიძლებოდა გამქრალიყო. მე-13 გვარდიულმა დივიზიამ მდინარე [14 სექტემბრის](day:59.9) ღამეს გადალახა დაახლოებით 10 000 კაცით და ოცდაოთხ საათში მათი თითქმის მესამედი დაკარგა. თავდაცვის შესანარჩუნებლად ქალაქში ბორნებით 80 ათასზე მეტი ჯარისკაცი გადაიყვანეს."
+   },
+   {
+    "en": "Places became famous: [Mamayev Kurgan](place:mamayev), the [grain elevator](place:elevator), the [Tractor Factory](place:tractor). Meanwhile, from [10 October](day:85), the Romanian 3rd Army took over 138 km of the front on the Don. The strongest German divisions were in the city. The longest, weakest line was behind them.",
+    "ka": "ზოგი ადგილი სახელგანთქმული გახდა: [მამაის ყორღანი](place:mamayev), [ელევატორი](place:elevator), [ტრაქტორების ქარხანა](place:tractor). ამასობაში, [10 ოქტომბრიდან](day:85), დონზე ფრონტის 138 კილომეტრი რუმინეთის მე-3 არმიამ ჩაიბარა. უძლიერესი გერმანული დივიზიები ქალაქში იყვნენ. ყველაზე გრძელი და სუსტი ხაზი მათ ზურგში რჩებოდა."
+   }
+  ],
+  [
+   {
+    "en": "The Soviet plan did not attack the strong point. It went around it. On [19 November](day:125) tanks broke out of the bridgeheads in the north, and a day later from the south.",
+    "ka": "საბჭოთა გეგმა ძლიერ ადგილს არ უტევდა. ის მას გვერდს უვლიდა. [19 ნოემბერს](day:125) ტანკებმა ჩრდილოეთის პლაცდარმებიდან გაარღვიეს ფრონტი, ერთი დღის შემდეგ კი — სამხრეთიდან."
+   },
+   {
+    "en": "On [22 November](day:128) a small detachment seized the bridge at [Kalach](place:kalach) intact. The next afternoon the two arms met close by, at the village of [Sovetsky](place:sovetsky). Watch the front line on the map during these four days: the side that had been surrounding the city is now surrounded itself.",
+    "ka": "[22 ნოემბერს](day:128) პატარა რაზმმა [კალაჩთან](place:kalach) ხიდი დაუზიანებლად აიღო. მეორე დღეს, ნაშუადღევს, ორი ფრთა იქვე, სოფელ [სოვეტსკისთან](place:sovetsky) შეხვდა ერთმანეთს. დააკვირდი რუკაზე ფრონტის ხაზს ამ ოთხი დღის განმავლობაში: ის, ვინც ქალაქს ალყას არტყამდა, ახლა თავად აღმოჩნდა ალყაში."
+   }
+  ],
+  [
+   {
+    "en": "Before the ring closed, the 6th Army used about 750 tons of supplies a day. At the very least it needed 300. The aircraft brought about 100. On [16 January](day:183) the main airfield, [Pitomnik](place:pitomnik), was lost.",
+    "ka": "ალყამდე მე-6 არმია დღეში დაახლოებით 750 ტონა მარაგს ხარჯავდა. უკიდურესი მინიმუმი 300 ტონა იყო. თვითმფრინავებს კი 100 ტონამდე მიჰქონდათ. [16 იანვარს](day:183) მთავარი აეროდრომი, [პიტომნიკი](place:pitomnik), დაიკარგა."
+   },
+   {
+    "en": "From outside, Manstein's tanks came as close as 48 km, to the [Myshkova](place:myshkova), and could go no further. Inside, the bread ran out on 22 January. About 91,000 men were taken prisoner at the end. Only five or six thousand of them ever came home.",
+    "ka": "გარედან მანშტაინის ტანკები 48 კილომეტრზე მოახლოვდნენ, [მიშკოვამდე](place:myshkova), და წინ ვეღარ წავიდნენ. შიგნით 22 იანვარს პური გათავდა. ბოლოს დაახლოებით 91 000 კაცი ტყვედ ჩავარდა. მათგან შინ მხოლოდ ხუთი-ექვსი ათასი დაბრუნდა."
+   }
+  ]
+ ],
+ "people": [
+  {
+   "side": 0,
+   "name": {
+    "en": "Vasily Chuikov",
+    "ka": "ვასილი ჩუიკოვი"
+   },
+   "role": {
+    "en": "Commander, Soviet 62nd Army",
+    "ka": "საბჭოთა 62-ე არმიის მეთაური"
+   },
+   "text": {
+    "en": "Took over the defence of the city on 12 September with about 20,000 men and held the bank of the Volga until the counter-offensive.",
+    "ka": "ქალაქის დაცვა 12 სექტემბერს ჩაიბარა დაახლოებით 20 000 კაცით და ვოლგის ნაპირი კონტრშეტევამდე შეინარჩუნა."
+   }
+  },
+  {
+   "side": 1,
+   "name": {
+    "en": "Friedrich Paulus",
+    "ka": "ფრიდრიხ პაულუსი"
+   },
+   "role": {
+    "en": "Commander, German 6th Army",
+    "ka": "გერმანიის მე-6 არმიის მეთაური"
+   },
+   "text": {
+    "en": "When the ring closed he asked to break out. Hitler refused. He was taken prisoner on 31 January without signing a surrender for his whole army.",
+    "ka": "როცა ალყა შეიკრა, მან გარღვევის ნებართვა ითხოვა. ჰიტლერმა უარი უთხრა. 31 იანვარს ტყვედ ჩავარდა ისე, რომ მთელი არმიის კაპიტულაციისთვის ხელი არ მოუწერია."
+   }
+  },
+  {
+   "side": 0,
+   "name": {
+    "en": "Konstantin Rokossovsky",
+    "ka": "კონსტანტინე როკოსოვსკი"
+   },
+   "role": {
+    "en": "Commander, Don Front",
+    "ka": "დონის ფრონტის მეთაური"
+   },
+   "text": {
+    "en": "Led the Don Front from 28 September. You will meet him again on the northern side of the Kursk bulge.",
+    "ka": "28 სექტემბრიდან დონის ფრონტს მეთაურობდა. მას კიდევ შეხვდები — კურსკის შვერილის ჩრდილოეთ მხარეს."
+   }
+  },
+  {
+   "side": 0,
+   "name": {
+    "en": "The gunners of the 1077th",
+    "ka": "1077-ე პოლკის ზენიტელები"
+   },
+   "role": {
+    "en": "Anti-aircraft regiment",
+    "ka": "საზენიტო პოლკი"
+   },
+   "text": {
+    "en": "They turned their guns from the sky to the tanks on 23 August. Losses: 35 guns, 18 killed, 46 wounded, 74 missing.",
+    "ka": "23 აგვისტოს ქვემეხები ციდან ტანკებზე გადმოიტანეს. დანაკარგი: 35 ქვემეხი, 18 დაღუპული, 46 დაჭრილი, 74 უგზო-უკვლოდ დაკარგული."
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "label": {
+    "en": "Soldiers killed, wounded and captured",
+    "ka": "დაღუპული, დაჭრილი და ტყვედ ჩავარდნილი ჯარისკაცები"
+   },
+   "rows": [
+    {
+     "side": 0,
+     "name": {
+      "en": "Soviet Union",
+      "ka": "საბჭოთა კავშირი"
+     },
+     "lo": 1130000,
+     "hi": 1130000
+    },
+    {
+     "side": 1,
+     "name": {
+      "en": "Axis",
+      "ka": "ღერძის ქვეყნები"
+     },
+     "lo": 800000,
+     "hi": 1000000
+    }
+   ]
+  },
+  {
+   "label": {
+    "en": "Tons of supplies a day for the surrounded army",
+    "ka": "მარაგი ალყაში მოქცეული არმიისთვის, ტონა დღეში"
+   },
+   "rows": [
+    {
+     "side": 1,
+     "name": {
+      "en": "Used before",
+      "ka": "ადრე ხარჯავდა"
+     },
+     "lo": 750,
+     "hi": 750
+    },
+    {
+     "side": 1,
+     "name": {
+      "en": "Bare minimum",
+      "ka": "უკიდურესი მინიმუმი"
+     },
+     "lo": 300,
+     "hi": 300
+    },
+    {
+     "side": 1,
+     "name": {
+      "en": "Arrived by air",
+      "ka": "ჰაერით მოდიოდა"
+     },
+     "lo": 94,
+     "hi": 105
+    }
+   ]
+  }
+ ],
+ "myths": [
+  {
+   "claim": {
+    "en": "Winter beat the Germans at −40 °C.",
+    "ka": "გერმანელები ზამთარმა დაამარცხა, −40 °C-მა."
+   },
+   "fact": {
+    "en": "On 19 November it was about −7 °C on the Don. The coldest spells were about −25 to −30 °C. The cold made the encirclement worse; it did not cause it.",
+    "ka": "19 ნოემბერს დონზე დაახლოებით −7 °C იყო. ყველაზე ცივ დღეებში −25-დან −30 °C-მდე ციოდა. სიცივემ ალყა დაამძიმა, მაგრამ მისი მიზეზი არ ყოფილა."
+   }
+  },
+  {
+   "claim": {
+    "en": "Pavlov's House decided the battle.",
+    "ka": "ბრძოლის ბედი პავლოვის სახლმა გადაწყვიტა."
+   },
+   "fact": {
+    "en": "It was a real strongpoint and became a symbol. The military archives of both sides give it no special importance.",
+    "ka": "ის ნამდვილი საყრდენი პუნქტი იყო და სიმბოლოდ იქცა. ორივე მხარის სამხედრო არქივები მას განსაკუთრებულ მნიშვნელობას არ ანიჭებს."
+   }
+  },
+  {
+   "claim": {
+    "en": "The sniper Zaitsev fought a duel with a German master sniper.",
+    "ka": "სნაიპერი ზაიცევი გერმანელ ოსტატ სნაიპერს დუელში შეხვდა."
+   },
+   "fact": {
+    "en": "Zaitsev was real and was credited with over 200 kills. The duel is a legend: the archives contradict it.",
+    "ka": "ზაიცევი ნამდვილად არსებობდა და მას 200-ზე მეტი მოკლული მოწინააღმდეგე ეთვლება. დუელი კი ლეგენდაა: არქივები მას არ ადასტურებს."
+   }
+  },
+  {
+   "claim": {
+    "en": "The two Soviet arms met at Kalach, as in the film.",
+    "ka": "საბჭოთა ჯარის ორი ფრთა კალაჩთან შეხვდა, როგორც კინოკადრებშია."
+   },
+   "fact": {
+    "en": "The bridge at Kalach was taken on 22 November. The meeting was a day later at Sovetsky, and the famous newsreel of it was staged afterwards.",
+    "ka": "კალაჩის ხიდი 22 ნოემბერს აიღეს. შეხვედრა ერთი დღის შემდეგ, სოვეტსკისთან მოხდა, ცნობილი კინოკადრები კი მოგვიანებით დადგეს."
+   }
+  }
+ ]
+}

@@ -63,10 +63,33 @@ rsync -a --delete -e "$SSH" "$SITE/" "ubuntu@$ip:site/"
 gateway="$(cat "$STATE/tutor-gateway" 2> /dev/null || true)"
 rsync -a -e "$SSH" tools/historia/tutor/server.py "ubuntu@$ip:tutor/"
 
+# Our own domain, if there is one ($STATE/domain): its front page is the game. Only once its name leads to this
+# server, or Caddy would ask for a certificate it cannot get.
+domain="$(cat "$STATE/domain" 2> /dev/null || true)"
+names="" origins="$url" site=""
+if [ -n "$domain" ]; then
+	for name in "$domain" "www.$domain"; do
+		if [ "$(dig +short A "$name" @1.1.1.1 | tail -1)" = "$ip" ]; then
+			names="${names:+$names, }$name" origins="$origins,https://$name"
+		else
+			echo "Leaving out $name: it does not lead to $ip yet"
+		fi
+	done
+fi
+if [ -n "$names" ]; then
+	site="$names {
+	redir / /play/
+	import play
+	handle {
+		redir /play/
+	}
+}"
+fi
+
 $SSH "ubuntu@$ip" bash -s <<REMOTE
 set -e
 cat > ~/Caddyfile <<CADDY
-${url#https://} {
+(play) {
 	redir /play /play/
 	handle_path /play/* {
 		header Cache-Control no-cache
@@ -78,16 +101,22 @@ ${url#https://} {
 	handle /tutor {
 		reverse_proxy tutor:8140
 	}
+}
+
+${url#https://} {
+	import play
 	handle {
 		reverse_proxy game:3000
 	}
 }
+
+$site
 CADDY
 
 sudo docker rm -f tutor > /dev/null 2>&1 || true
 if [ -n "$gateway" ]; then
 	sudo docker run -d --name tutor --network historia --restart unless-stopped --memory 256m --read-only --tmpfs /tmp --user 1000:1000 \
-		-e HISTORIA_TUTOR_GATEWAY="$gateway" -e HISTORIA_TUTOR_ORIGINS="$url" -e HISTORIA_TUTOR_BIND=0.0.0.0 -e HISTORIA_QUIZ_DIR=/site/quiz \
+		-e HISTORIA_TUTOR_GATEWAY="$gateway" -e HISTORIA_TUTOR_ORIGINS="$origins" -e HISTORIA_TUTOR_BIND=0.0.0.0 -e HISTORIA_QUIZ_DIR=/site/quiz \
 		-v ~/tutor:/tutor:ro -v ~/site:/site:ro python:3.12-slim python3 /tutor/server.py > /dev/null
 fi
 
@@ -102,4 +131,4 @@ REMOTE
 main="$(curl -fsS --retry 10 --retry-delay 2 --retry-all-errors --compressed "$url/play/_framework/dotnet.js" | sha1sum)"
 [ "$main" = "$(sha1sum < "$SITE/_framework/dotnet.js")" ] || { echo "The site does not serve the new build"; exit 1; }
 [ "$(curl -s -o /dev/null -w '%{http_code}' "$url/play/")" = 200 ] || { echo "The site does not open without a login"; exit 1; }
-echo "Live at $url/play/"
+echo "Live at $url/play/${names:+ and https://$domain}"

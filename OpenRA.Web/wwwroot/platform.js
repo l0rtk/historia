@@ -96,7 +96,7 @@ export function pollEvents() {
 }
 
 export const setTitle = t => { document.title = t; };
-// A link that starts with "historia:" is a message from the game to the page (the quiz), not a place to go
+// A link that starts with "historia:" is a message from the game to the page (the quiz, the book), not a place to go
 export const openUrl = url => {
 	if (url.startsWith('historia:')) window.dispatchEvent(new CustomEvent('historia', { detail: url }));
 	else if (/^https?:/.test(url)) window.open(url, '_blank', 'noopener');

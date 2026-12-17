@@ -42,6 +42,13 @@ namespace OpenRA.Mods.Common.Traits
 				Game.Renderer.TryOpenUrl($"historia:quiz:{battle}:{FluentProvider.Language}:{wait}");
 		}
 
+		/// <summary>In the browser, asks the page to open a battle's reading book over the game.</summary>
+		public static void OpenBook(string battle)
+		{
+			if (OperatingSystem.IsBrowser() && !string.IsNullOrEmpty(battle))
+				Game.Renderer.TryOpenUrl($"historia:book:{battle}:{FluentProvider.Language}");
+		}
+
 		/// <summary>The folder name of a battle's map, which is also its key in the story.</summary>
 		public static string BattleKey(Map map)
 		{

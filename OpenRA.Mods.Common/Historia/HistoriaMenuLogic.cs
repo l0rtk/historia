@@ -175,6 +175,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			quiz.IsVisible = () => selected?.Map != null && OperatingSystem.IsBrowser();
 			quiz.OnClick = () => HistoriaBridge.OpenQuiz(selected.Map, 0);
 
+			// The reading book is drawn by the web page too
+			var read = battlePanel.Get<ButtonWidget>("BOOK_BUTTON");
+			read.IsVisible = quiz.IsVisible;
+			read.OnClick = () => HistoriaBridge.OpenBook(selected.Map);
+
 			// The story reads on from chapter to chapter
 			foreach (var (id, step) in new[] { ("PREVIOUS_BUTTON", -1), ("NEXT_BUTTON", 1) })
 			{

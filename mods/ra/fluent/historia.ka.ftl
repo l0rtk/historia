@@ -2,6 +2,7 @@
 label-historia-story = მეორე მსოფლიო ომი
 label-historia-ready = თამაში
 label-historia-soon = მალე
+button-historia-book = წაიკითხე ამბავი
 button-historia-quiz = ვიქტორინა
 button-historia-next = შემდეგი თავი
 button-historia-previous = წინა

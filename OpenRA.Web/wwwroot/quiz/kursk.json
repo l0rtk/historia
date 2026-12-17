@@ -27,7 +27,12 @@
    "en": "Operation Citadel. It was meant to cut off the bulge from the north and the south.",
    "ka": "ოპერაცია „ციტადელი“. მას შვერილი ჩრდილოეთიდან და სამხრეთიდან უნდა მოეჭრა."
   },
-  "context": "Barbarossa was the invasion of the Soviet Union in 1941. Typhoon was the attack on Moscow in 1941. Uranus was the Soviet counter-offensive at Stalingrad. The 1943 summer attack was planned for May and postponed several times until July."
+  "context": "Barbarossa was the invasion of the Soviet Union in 1941. Typhoon was the attack on Moscow in 1941. Uranus was the Soviet counter-offensive at Stalingrad. The 1943 summer attack was planned for May and postponed several times until July.",
+  "show": {
+   "day": 0,
+   "place": "kursk"
+  },
+  "read": 1
  },
  {
   "q": {
@@ -57,7 +62,12 @@
    "en": "5 July 1943, in the north and in the south on the same morning.",
    "ka": "1943 წლის 5 ივლისს — ჩრდილოეთშიც და სამხრეთშიც იმავე დილით."
   },
-  "context": "22 June 1941 is the invasion of the Soviet Union. The attack on the bulge began in the first week of July 1943 after several delays. 12 July is the day of the tank battle at Prokhorovka and the start of the Soviet attack towards Orel. 23 August is the day Kharkov was freed."
+  "context": "22 June 1941 is the invasion of the Soviet Union. The attack on the bulge began in the first week of July 1943 after several delays. 12 July is the day of the tank battle at Prokhorovka and the start of the Soviet attack towards Orel. 23 August is the day Kharkov was freed.",
+  "show": {
+   "day": 0.3,
+   "place": "ponyri"
+  },
+  "read": 2
  },
  {
   "q": {
@@ -87,7 +97,12 @@
    "en": "It knew an attack on the bulge was coming, decided to defend first, and built belt after belt of trenches, guns and mines.",
    "ka": "მან იცოდა, რომ შვერილზე შეტევა მზადდებოდა, გადაწყვიტა, ჯერ თავი დაეცვა, და ერთმანეთის მიყოლებით ააგო სანგრების, ქვემეხებისა და ნაღმების ხაზები."
   },
-  "context": "The bulge was an obvious target, and Soviet intelligence had warning. In April 1943 the Soviet command decided to let Germany attack first and wear its tanks down. Soldiers and civilians dug several defence belts and laid hundreds of thousands of mines. Large reserves waited behind them."
+  "context": "The bulge was an obvious target, and Soviet intelligence had warning. In April 1943 the Soviet command decided to let Germany attack first and wear its tanks down. Soldiers and civilians dug several defence belts and laid hundreds of thousands of mines. Large reserves waited behind them.",
+  "show": {
+   "day": -1,
+   "place": "kursk"
+  },
+  "read": 1
  },
  {
   "q": {
@@ -117,7 +132,12 @@
    "en": "Prokhorovka, in the south of the bulge.",
    "ka": "პროხოროვკა, შვერილის სამხრეთ ნაწილში."
   },
-  "context": "Ponyri and Olkhovatka were fought over in the north of the bulge in the first days. On 12 July a Soviet tank army counter-attacked the SS tank corps in the south, by a railway station and village. Borodino is near Moscow and belongs to other wars."
+  "context": "Ponyri and Olkhovatka were fought over in the north of the bulge in the first days. On 12 July a Soviet tank army counter-attacked the SS tank corps in the south, by a railway station and village. Borodino is near Moscow and belongs to other wars.",
+  "show": {
+   "day": 7.4,
+   "place": "prokhorovka"
+  },
+  "read": 3
  },
  {
   "q": {
@@ -147,7 +167,12 @@
    "en": "Orel in the north and Belgorod in the south.",
    "ka": "ორიოლი ჩრდილოეთში და ბელგოროდი სამხრეთში."
   },
-  "context": "After the German attack was stopped, the Red Army attacked north of the bulge on 12 July and south of it on 3 August. One freed city lies north of Kursk and one south of it, and both fell on the same day. Kursk itself was never taken by Germany in this battle. Kharkov was freed later, on 23 August."
+  "context": "After the German attack was stopped, the Red Army attacked north of the bulge on 12 July and south of it on 3 August. One freed city lies north of Kursk and one south of it, and both fell on the same day. Kursk itself was never taken by Germany in this battle. Kharkov was freed later, on 23 August.",
+  "show": {
+   "day": 31.8,
+   "place": "belgorod"
+  },
+  "read": 5
  },
  {
   "q": {
@@ -177,6 +202,11 @@
    "en": "It was Germany's last big attack in the east. From then on the Red Army attacked and Germany retreated.",
    "ka": "ეს იყო გერმანიის ბოლო დიდი შეტევა აღმოსავლეთში. ამის შემდეგ უტევდა წითელი არმია, გერმანია კი უკან იხევდა."
   },
-  "context": "Germany lost tanks and men it could not replace. The Red Army freed Orel, Belgorod and Kharkov and kept moving west towards the Dnieper. The initiative stayed with the Soviet side until the end of the war."
+  "context": "Germany lost tanks and men it could not replace. The Red Army freed Orel, Belgorod and Kharkov and kept moving west towards the Dnieper. The initiative stayed with the Soviet side until the end of the war.",
+  "show": {
+   "day": 49,
+   "place": "kharkov"
+  },
+  "read": 5
  }
 ]

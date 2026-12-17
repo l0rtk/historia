@@ -5,6 +5,7 @@
 	<title>Historia</title>
 	<meta name="viewport" content="width=device-width">
 	<link rel="icon" href="icon.png">
+	<link rel="stylesheet" href="book.css">
 	<style>
 		html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 		canvas { width: 100vw; height: 100vh; object-fit: contain; display: block; }
@@ -15,44 +16,6 @@
 		progress { width: min(360px, 80vw); height: 8px; accent-color: #b22222; }
 		button { font: inherit; font-size: 20px; padding: 12px 40px; border: 0; border-radius: 4px; background: #b22222; color: #fff; cursor: pointer; }
 		button:hover { background: #cc2b2b; }
-
-		/* The quiz and its helper, in the game's skin: dark glass, thin lines, brass */
-		#quiz { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 11, 14, .72);
-			font: 15px/1.4 system-ui, 'Noto Sans Georgian', sans-serif; color: #e8e4d8; z-index: 10; }
-		#quiz button { font: inherit; padding: 0; border-radius: 0; }
-		.quiz-box { width: min(980px, 94vw); max-height: 92vh; display: flex; flex-direction: column; background: rgba(20, 27, 35, .97); border: 1px solid #3e4b59; }
-		.quiz-head { display: flex; align-items: baseline; gap: 14px; padding: 14px 20px; border-bottom: 1px solid #3e4b59; }
-		.quiz-title { font-size: 20px; font-weight: 600; }
-		.quiz-count { color: #c9a45c; font-weight: 600; flex: 1; }
-		#quiz .quiz-x { background: none; color: #b9bdb8; font-size: 26px; line-height: 1; padding: 0 6px; }
-		#quiz .quiz-x:hover { color: #fff; background: none; }
-		.quiz-body { display: flex; min-height: 0; }
-		.quiz-main { flex: 1.25; padding: 20px; display: flex; flex-direction: column; gap: 10px; overflow: auto; }
-		.quiz-side { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 10px; border-left: 1px solid #3e4b59; min-height: 380px; }
-		.quiz-q { font-size: 19px; font-weight: 600; margin-bottom: 6px; }
-		#quiz .quiz-opt, #quiz .quiz-btn { background: #26303b; border: 1px solid #3e4b59; color: #e8e4d8; padding: 11px 14px; text-align: left; cursor: pointer; }
-		#quiz .quiz-btn { text-align: center; font-weight: 600; }
-		#quiz .quiz-opt:hover:not(:disabled), #quiz .quiz-btn:hover:not(:disabled) { background: #303c49; border-color: #c9a45c; }
-		#quiz .quiz-opt:disabled, #quiz .quiz-btn:disabled { cursor: default; opacity: .55; }
-		#quiz .quiz-opt.wrong { border-color: #a14a42; color: #c98f89; text-decoration: line-through; }
-		#quiz .quiz-opt.right { border-color: #c9a45c; color: #f1ead2; background: #36403f; opacity: 1; }
-		#quiz .quiz-btn.primary { border-color: #c9a45c; margin-top: 6px; }
-		.quiz-feedback { color: #d9a39d; }
-		.quiz-explain { color: #cfd4cc; border-left: 3px solid #c9a45c; padding-left: 12px; margin-top: 6px; }
-		.quiz-side-title { color: #c9a45c; font-weight: 600; }
-		.quiz-log { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 8px; min-height: 120px; max-height: 46vh; }
-		.quiz-msg { padding: 9px 12px; max-width: 92%; white-space: pre-wrap; }
-		.quiz-msg.tutor { background: #1b232c; border: 1px solid #2f3a46; align-self: flex-start; }
-		.quiz-msg.student { background: #303c49; align-self: flex-end; }
-		.quiz-msg.waiting { color: #8e97a2; }
-		.quiz-form { display: flex; gap: 8px; }
-		.quiz-input { flex: 1; min-width: 0; font: inherit; color: #e8e4d8; background: #181f27; border: 1px solid #3e4b59; padding: 10px 12px; outline: none; }
-		.quiz-input:focus { border-color: #c9a45c; }
-		.quiz-score { font-size: 56px; font-weight: 700; color: #c9a45c; text-align: center; margin-top: 30px; }
-		.quiz-note { text-align: center; color: #cfd4cc; }
-		.quiz-row { display: flex; gap: 12px; justify-content: center; margin: 24px 0 30px; }
-		.quiz-row .quiz-btn { min-width: 160px; }
-		@media (max-width: 760px) { .quiz-body { flex-direction: column; } .quiz-side { border-left: 0; border-top: 1px solid #3e4b59; min-height: 0; } }
 	</style>
 </head>
 <body>
@@ -66,5 +29,6 @@
 	</div>
 	<script type="module" src="main.js"></script>
 	<script type="module" src="quiz.js"></script>
+	<script type="module" src="book.js"></script>
 </body>
 </html>
