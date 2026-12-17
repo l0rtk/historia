@@ -6,6 +6,8 @@
    Groups, Landmarks, Events, CameraTrack, Raids and RaidOwner. It may also define Setup, Weather, Ruins,
    Supply and Judge (who has won), which are called from here when they exist.
    The battle begins on the first chapter's first day, which may be before day 0.
+   CatchUp, when a battle sets it, is how many cells a unit may fall behind its place in Watch before it
+   breaks off the fight and drives there.
 
    Watch: the script moves both sides along their keyframes, feeds in reinforcements and wears units
    down so that every chapter ends the way it did in history.
@@ -158,7 +160,10 @@ SpawnUnit = function(group, cell)
 	local actor = Actor.Create(kind, true, { Owner = group.Player, Location = cell })
 	group.Actors[#group.Actors + 1] = actor
 
-	if group.Player.IsBot or Watching then
+	if group.Quiet ~= nil and Day < group.Quiet and not group.Awake then
+		-- A sector that was quiet until a known day: its units answer fire but do not open it
+		actor.Stance = "ReturnFire"
+	elseif group.Player.IsBot or Watching then
 		actor.Stance = "Defend"
 	end
 	if group.Player.IsBot and Mode == "play" and Difficulty == "easy" then
@@ -187,12 +192,20 @@ end
 
 SendToSlots = function(group, s, onlyIdle)
 	for i, a in ipairs(group.Actors) do
-		if not onlyIdle or a.IsIdle then
-			local slot = Slot(group, s, i)
-			local dx, dy = a.Location.X - slot.X, a.Location.Y - slot.Y
-			if dx * dx + dy * dy > 9 then
-				a.AttackMove(slot, 1)
+		local slot = Slot(group, s, i)
+		local dx, dy = a.Location.X - slot.X, a.Location.Y - slot.Y
+		local far = dx * dx + dy * dy
+		if Watching and CatchUp ~= nil and far > CatchUp * CatchUp then
+			-- Watch, in a battle that sets CatchUp: a unit this many cells behind its place stops fighting
+			-- its way forward and drives there, so the group is where history had it
+			if not group.Hurrying[a] or a.IsIdle then
+				group.Hurrying[a] = true
+				a.Stop()
+				a.Move(slot, 2)
 			end
+		elseif far > 9 and (not onlyIdle or a.IsIdle or group.Hurrying[a]) then
+			group.Hurrying[a] = nil
+			a.AttackMove(slot, 1)
 		end
 	end
 end
@@ -200,6 +213,24 @@ end
 UpdateGroup = function(group, placeAtSlots)
 	local s = Sample(group, Day)
 	local alive = Alive(group)
+	if group.Quiet ~= nil and not group.Awake then
+		-- The sector wakes on its day, or in Play as soon as one of its units is hit
+		local wake = Day >= group.Quiet
+		if not wake and not Watching then
+			for _, a in ipairs(alive) do
+				if a.Health < a.MaxHealth then
+					wake = true
+					break
+				end
+			end
+		end
+		if wake then
+			group.Awake = true
+			for _, a in ipairs(alive) do
+				a.Stance = "Defend"
+			end
+		end
+	end
 	if s == nil then
 		return
 	end
@@ -255,7 +286,8 @@ UpdateGroup = function(group, placeAtSlots)
 		end
 	end
 
-	if not scripted then
+	-- Recalled: the battle's own rules have taken this group off its plan for now (see a battle's Judge)
+	if not scripted or group.Recalled then
 		return
 	end
 
@@ -285,6 +317,9 @@ ResetGroups = function()
 		end
 
 		group.Actors = { }
+		group.Hurrying = { }
+		group.Awake = nil
+		group.Recalled = nil
 		group.Dug = { }
 		group.Next = 0
 		group.Delivered = 0
@@ -322,7 +357,8 @@ end
 Presence = function(l)
 	local sov, axis = 0, 0
 	for _, a in ipairs(Map.ActorsInCircle(l.Ref.CenterPosition, WDist.FromCells(4))) do
-		if a.HasProperty("Move") and not a.IsDead then
+		-- Troops on the ground hold a place; an aircraft flying over it does not
+		if a.HasProperty("Move") and not a.HasProperty("ReturnToBase") and not a.IsDead then
 			local side = Sides[a.Owner.InternalName]
 			if side == SideNames[1] then
 				sov = sov + 1
@@ -473,7 +509,10 @@ JumpTo = function(day)
 		Supply()
 	end
 	Panel(true)
-	MoveCamera(true)
+	-- Someone playing has the camera to themselves
+	if Mode ~= "play" then
+		MoveCamera(true)
+	end
 end
 
 Advance = function()
