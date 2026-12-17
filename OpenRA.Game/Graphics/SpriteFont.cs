@@ -96,6 +96,12 @@ namespace OpenRA.Graphics
 
 		public void DrawText(string text, Vector2 location, Color c)
 		{
+			DrawFadedText(text, location, c, 1f);
+		}
+
+		/// <summary>Draws see-through text: <paramref name="opacity"/> runs from 0 to 1. The alpha of the color itself is not used.</summary>
+		public void DrawFadedText(string text, Vector2 location, Color c, float opacity)
+		{
 			// Offset from the baseline position to the top-left of the glyph for rendering
 			location += new Vector2(0, size);
 
@@ -118,7 +124,7 @@ namespace OpenRA.Graphics
 					Game.Renderer.RgbaSpriteRenderer.DrawSprite(g.Sprite,
 					((screen + g.Offset).ToVector2() / deviceScale).AsVector3(),
 					1f / deviceScale,
-					tint, 1f);
+					tint, opacity);
 
 				screen += new int2((int)(g.Advance + 0.5f), 0);
 			}

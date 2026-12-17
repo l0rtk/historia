@@ -8,6 +8,8 @@
    The battle begins on the first chapter's first day, which may be before day 0.
    CatchUp, when a battle sets it, is how many cells a unit may fall behind its place in Watch before it
    breaks off the fight and drives there.
+   Moments, when a battle has them, are its few key moments: Watch stops at each and shows a card. Such a
+   battle has no text panel, only the date; its Events are then just for the reading book.
    PlanDay(group), when a battle defines it, is the day of its plan a group has reached (a bot that waits
    for something before it moves on).
 
@@ -503,6 +505,9 @@ JumpTo = function(day)
 	for _, r in ipairs(Raids) do
 		r.Done = Day > r[1]
 	end
+	for _, m in ipairs(Moments or { }) do
+		m.Done = Day > m[1]
+	end
 	SetLandmarks()
 	if Weather ~= nil then
 		Weather()
@@ -517,6 +522,17 @@ JumpTo = function(day)
 	-- Someone playing has the camera to themselves
 	if Mode ~= "play" then
 		MoveCamera(true)
+	end
+end
+
+-- Watch stops at a battle's key moments, on a card with the place behind it
+ShowMoments = function()
+	for i, m in ipairs(Moments) do
+		if not m.Done and Day >= m[1] then
+			m.Done = true
+			Historia.Log("moment " .. i .. ": " .. DateText(Day))
+			Historia.Moment(i, #Moments, UserInterface.GetFluentMessage(m[2] .. "-title"), UserInterface.GetFluentMessage(m[2] .. "-text"), Map.CenterOfCell(C(m[3], m[4])))
+		end
 	end
 end
 
@@ -548,6 +564,9 @@ Tick = function()
 	end
 
 	Advance()
+	if Moments ~= nil and Mode == "watch" then
+		ShowMoments()
+	end
 
 	-- One group each tick keeps the work even
 	local group = Groups[Ticked % #Groups + 1]
@@ -640,6 +659,9 @@ WorldLoaded = function()
 	end
 	Watching = Mode ~= "play"
 	Historia.Set("mode", Mode)
+	if Moments ~= nil then
+		Historia.Set("moments", tostring(#Moments))
+	end
 
 	for _, group in ipairs(Groups) do
 		group.Player = Owners[group.Owner]

@@ -78,6 +78,42 @@ Container@HISTORIA_HUD:
 					Height: 20
 					Font: Small
 					TextColor: B9BDB8
+		Container@COMPACT:
+			X: 12
+			Y: 12
+			Width: 258
+			Height: 62
+			Children:
+				ColorBlock@SHADE:
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
+					Color: 0E1113C8
+				Label@DATE:
+					X: 14
+					Y: 8
+					Width: PARENT_WIDTH - 28
+					Height: 30
+					Font: BigBold
+				ColorBlock@BAR_WEST:
+					X: 14
+					Y: 46
+					Width: PARENT_WIDTH - 28
+					Height: 5
+					Color: 8E97A2
+				ColorBlock@BAR_EAST:
+					X: 14
+					Y: 46
+					Width: 10
+					Height: 5
+					Color: D9483B
+		HistoriaFadingLabel@TITLE:
+			X: (WINDOW_WIDTH - 700) / 2
+			Y: 46
+			Width: 700
+			Height: 30
+			Align: Center
+			Font: BigBold
+			TextColor: F1EAD2
 		Label@HINT:
 			X: (WINDOW_WIDTH - 700) / 2
 			Y: 14
@@ -87,6 +123,23 @@ Container@HISTORIA_HUD:
 			Font: MediumBold
 			Contrast: true
 			TextColor: F1EAD2
+		HistoriaMoment@MOMENT:
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
+			Children:
+				Container@CARD:
+					Children:
+						Button@SKIP_BUTTON:
+							X: 218
+							Width: 176
+							Height: 34
+							Text: button-historia-skip-moments
+						Button@CONTINUE_BUTTON:
+							X: 404
+							Width: 150
+							Height: 34
+							Font: Bold
+							Text: button-historia-resume
 		Container@CONTROLS:
 			X: (WINDOW_WIDTH - 820) / 2
 			Y: WINDOW_HEIGHT - 58

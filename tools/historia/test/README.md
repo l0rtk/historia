@@ -4,7 +4,7 @@ Headless Chrome tests against the local browser build (`tools/historia/web.sh bu
 They need `playwright-core` (`npm i playwright-core` in this folder) and Chrome installed.
 
 - `drive.js <url> <outDir> '<steps>'`: clicks, keys and screenshots; prints the page console. Step syntax is at the top of the file.
-- `watch_run.sh <name>`: one full Watch run at normal speed with a screenshot at the start and end of each chapter. Prints the script's own `historia ...` log lines (date, tick, unit counts, landmark holders).
+- `watch_run.sh <name>`: one full Watch run at normal speed, choosing "Skip all" at El Alamein's first key moment, with a screenshot at the start and end of each chapter. Prints the script's own `historia ...` log lines (date, tick, unit counts, landmark holders).
 
 - `play_run.sh <scenario>`: one Play game at 4x speed driven by scripted orders (two idle games and one planned win per side). Prints who won.
 

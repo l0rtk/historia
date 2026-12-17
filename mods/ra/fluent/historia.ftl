@@ -20,7 +20,8 @@ button-historia-other-language = ქართული
 
 ## Historia: in a battle
 button-historia-pause = Pause
-button-historia-resume = Resume
+button-historia-resume = Continue
+button-historia-skip-moments = Skip all
 button-historia-speed-slow = ½×
 button-historia-speed-normal = 1×
 button-historia-speed-fast = 2×

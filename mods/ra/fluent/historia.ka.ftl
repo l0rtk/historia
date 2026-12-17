@@ -24,6 +24,7 @@ button-back = უკან
 ## Historia: ბრძოლაში
 button-historia-pause = პაუზა
 button-historia-resume = გაგრძელება
+button-historia-skip-moments = ყველას გამოტოვება
 button-historia-camera = კამერა მიჰყვეს ბრძოლას
 button-historia-front = ფრონტის ხაზი
 label-historia-lead = ტერიტორია: სსრკ { $east }% · ღერძი { $west }%   ჯარები: { $eastUnits } · { $westUnits }   ბრძოლები: { $battles }

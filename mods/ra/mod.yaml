@@ -246,6 +246,10 @@ Fonts:
 		Font: common|FreeSans.ttf
 		Size: 14
 		Ascender: 11
+	Medium:
+		Font: common|FreeSans.ttf
+		Size: 18
+		Ascender: 14
 	Bold:
 		Font: common|FreeSansBold.ttf
 		Size: 14

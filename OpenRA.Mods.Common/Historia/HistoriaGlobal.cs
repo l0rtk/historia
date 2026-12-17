@@ -56,6 +56,13 @@ namespace OpenRA.Mods.Common.Scripting
 			bridge?.PanCamera(position, jump);
 		}
 
+		[Desc("Stops the battle for a key moment: the camera goes to the position and a card shows the title and text.",
+			"Does nothing once the viewer has asked for no more stops.")]
+		public void Moment(int number, int total, string title, string text, WPos position)
+		{
+			bridge?.ShowMoment(new HistoriaMoment(number, total, title, text, position));
+		}
+
 		[Desc("True when the map is running behind the menu.")]
 		public bool Shellmap => Context.World.Type == WorldType.Shellmap;
 

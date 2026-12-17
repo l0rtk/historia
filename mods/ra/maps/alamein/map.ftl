@@ -10,6 +10,20 @@ chapter-4-text = At 01:05 on 2 November two British brigades attack west from Po
 chapter-5-title = Pursuit
 chapter-5-text = The Axis army retreats along the one paved road. Its Italian infantry, left without vehicles, is taken prisoner. Fuel shortage, then rain, let Rommel's rearguard escape. On 8 November American and British troops land far behind him, in Morocco and Algeria. By 11 November no Axis soldier is left in Egypt.
 
+## Key moments: where Watch stops
+moment-guns-title = The guns open fire
+moment-guns-text = Nearly 900 British guns fire at once. Then the infantry walks into the minefields.
+moment-rommel-title = Rommel is back
+moment-rommel-text = He was at home, sick, when the battle began. Now his army has fuel for only three days.
+moment-snipe-title = 19 guns against the tanks
+moment-snipe-text = A small British outpost holds out all day and destroys about 30 tanks. Rommel cannot replace them.
+moment-charge-title = The charge at dawn
+moment-charge-text = 94 British tanks drive straight at the enemy guns, and 70 are lost. But Rommel uses up his last tanks to close the gap.
+moment-breakthrough-title = The line breaks
+moment-breakthrough-text = Hitler forbade Rommel to retreat, and that cost him a day. Now British tanks drive into the open desert.
+moment-end-title = Egypt is safe
+moment-end-text = No Axis soldier is left in Egypt. Churchill calls it, perhaps, the end of the beginning.
+
 ## Events
 event-montgomery = Montgomery takes command of the Eighth Army
 event-alam-halfa = Rommel's last attack begins. It fails at Alam el Halfa within a week

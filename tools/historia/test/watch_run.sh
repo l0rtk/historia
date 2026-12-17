@@ -25,5 +25,7 @@ for L in $LENGTHS; do
 	STEPS="$STEPS;s:c$N-start;w:$((L - 10));s:c$N-end;w:10"
 done
 # On a busy machine the game can run behind the clock: wait for the script's last line before the last picture
+# El Alamein stops at its key moments: at the first one, choose "Skip all"
+[ "$BATTLE" = alamein ] && STEPS="${STEPS/;w:122;/;u:moment 1:|90;w:3;c:816,780;w:85;}"
 STEPS="$STEPS;w:15;u:battle ends|180;s:end"
 LOGS=4000 node drive.js "${URL:-http://127.0.0.1:8123/}?Debug.PerfText=True" "$OUT" "$STEPS" 2>&1 | grep --line-buffered -E "historia|shot|reached|TIMEOUT|xception|rror" | grep --line-buffered -v "options-time-limit\|enumerated-bot" | tee "$OUT/log.txt"

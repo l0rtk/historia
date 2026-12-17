@@ -420,6 +420,14 @@ Events =
 	{ 17.8, "event-sidi-barrani" }, { 18, "event-churchill" }, { 19, "event-halfaya" }
 }
 
+-- Where Watch stops, with a card: day, text key and the place the card is about (x, y).
+-- In order: the front at the barrage, 15th Panzer, Snipe, the gun line on the Rahman track, the gap, the station
+Moments =
+{
+	{ 0.92, "moment-guns", 160, 62 }, { 2.8, "moment-rommel", 133, 66 }, { 4.3, "moment-snipe", 137, 71 },
+	{ 10.3, "moment-charge", 134, 56 }, { 12.3, "moment-breakthrough", 125, 60 }, { 19, "moment-end", 134, 54 }
+}
+
 -- Where the camera looks in Watch: day, x, y
 CameraTrack =
 {

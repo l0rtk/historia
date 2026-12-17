@@ -40,7 +40,27 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			var panel = widget.Get("PANEL");
-			panel.IsVisible = () => bridge.Get("date").Length > 0;
+
+			// A battle that stops for its key moments tells its story there: while it runs, only the date and the ground stay
+			var compact = widget.Get("COMPACT");
+			bool HasMoments() => bridge.Get("moments").Length > 0;
+			panel.IsVisible = () => bridge.Get("date").Length > 0 && !HasMoments();
+			compact.IsVisible = () => bridge.Get("date").Length > 0 && HasMoments();
+			compact.Get<LabelWidget>("DATE").GetText = () => bridge.Get("date");
+			var compactEast = compact.Get("BAR_EAST");
+			var compactWest = compact.Get("BAR_WEST");
+
+			var moment = widget.Get<HistoriaMomentWidget>("MOMENT");
+			var card = moment.Get("CARD");
+			card.IsVisible = () => moment.IsOpen;
+			card.Get<ButtonWidget>("CONTINUE_BUTTON").OnClick = moment.Continue;
+			card.Get<ButtonWidget>("SKIP_BUTTON").OnClick = moment.SkipAll;
+
+			// Play never stops: the name of each new chapter comes up and fades
+			var title = widget.Get<LabelWidget>("TITLE");
+			title.IsVisible = () => HasMoments() && bridge.Get("mode") == "play";
+			title.GetText = () => bridge.Get("title");
+
 			panel.Get<LabelWidget>("DATE").GetText = () => bridge.Get("date");
 			panel.Get<LabelWidget>("CHAPTER").GetText = () => bridge.Get("title");
 
@@ -85,9 +105,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			foreach (var (id, timestep) in speeds)
 			{
 				var button = controls.Get<ButtonWidget>(id);
-				button.IsHighlighted = () => world.TimestepOverride == timestep;
-				button.GetColor = () => world.TimestepOverride == timestep ? HistoriaMenuLogic.Selected : button.TextColor;
-				button.OnClick = () => world.TimestepOverride = timestep;
+				button.IsHighlighted = () => moment.Speed == timestep;
+				button.GetColor = () => moment.Speed == timestep ? HistoriaMenuLogic.Selected : button.TextColor;
+				button.OnClick = () => moment.Speed = timestep;
 			}
 
 			// The territory tint and front line can be switched off
@@ -99,14 +119,23 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var barEast = panel.Get("BAR_EAST");
 			var barWest = panel.Get("BAR_WEST");
 			lead.IsVisible = barEast.IsVisible = barWest.IsVisible = () => territory != null && territory.Visible;
+			compactEast.IsVisible = compactWest.IsVisible = lead.IsVisible;
 			if (territory != null)
 			{
 				// A battle may name its sides; the bar takes the colour of the first side's player
 				var eastName = territory.EastName != null ? FluentProvider.GetMessage(territory.EastName) : null;
 				var westName = territory.WestName != null ? FluentProvider.GetMessage(territory.WestName) : null;
 				var eastPlayer = System.Array.Find(world.Players, p => territory.IsEast(p.InternalName));
-				if (eastPlayer != null && barEast is ColorBlockWidget block)
-					block.GetColor = () => eastPlayer.Color;
+				if (eastPlayer != null)
+					foreach (var bar in new[] { barEast, compactEast })
+						if (bar is ColorBlockWidget block)
+							block.GetColor = () => eastPlayer.Color;
+
+				compactWest.IsVisible = () =>
+				{
+					compactEast.Bounds.Width = compactWest.Bounds.Width * territory.EastShare / 100;
+					return territory.Visible;
+				};
 
 				var shown = (-1, -1, -1, -1);
 				var text = "";

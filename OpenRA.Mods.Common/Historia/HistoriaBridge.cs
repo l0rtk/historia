@@ -32,6 +32,9 @@ namespace OpenRA.Mods.Common.Traits
 		public override object Create(ActorInitializer init) { return new HistoriaBridge(init.Self, this); }
 	}
 
+	/// <summary>A key moment of a battle: Watch stops for it and shows a card (HistoriaMomentWidget).</summary>
+	public sealed record HistoriaMoment(int Number, int Total, string Title, string Text, WPos Position);
+
 	public class HistoriaBridge : ITickRender, IWorldLoaded
 	{
 		/// <summary>In the browser, asks the page to open a battle's quiz over the game, after a wait in seconds.
@@ -66,8 +69,18 @@ namespace OpenRA.Mods.Common.Traits
 		Vector2? lastCamera;
 		long lastRender;
 
+		WPos? focus;
+		bool autoBeforeFocus;
+		bool glide;
+
 		/// <summary>True while the script may move the camera. Turns off when the viewer moves it.</summary>
 		public bool AutoCamera = true;
+
+		/// <summary>The key moment on screen, or null.</summary>
+		public HistoriaMoment Moment { get; private set; }
+
+		/// <summary>The viewer asked for no more stops in this battle.</summary>
+		public bool SkipMoments;
 
 		public HistoriaBridge(Actor self, HistoriaBridgeInfo info)
 		{
@@ -130,13 +143,39 @@ namespace OpenRA.Mods.Common.Traits
 		{
 			cameraTarget = target;
 			if (jump)
+			{
 				lastCamera = null;
+				glide = false;
+			}
+		}
+
+		/// <summary>Opens a key moment, and takes the camera there even when the viewer had moved it.</summary>
+		public void ShowMoment(HistoriaMoment moment)
+		{
+			if (SkipMoments)
+				return;
+
+			Moment = moment;
+			focus = moment.Position;
+			autoBeforeFocus = AutoCamera;
+			AutoCamera = true;
+			glide = true;
+		}
+
+		/// <summary>Closes the key moment. The camera goes back to the battle, or stays if the viewer has it.</summary>
+		public void EndMoment()
+		{
+			Moment = null;
+			focus = null;
+			AutoCamera = AutoCamera && autoBeforeFocus;
+			glide = true;
 		}
 
 		public void ResumeAutoCamera()
 		{
-			AutoCamera = true;
+			AutoCamera = autoBeforeFocus = true;
 			lastCamera = null;
+			glide = false;
 		}
 
 		void ITickRender.TickRender(WorldRenderer wr, Actor self)
@@ -145,11 +184,18 @@ namespace OpenRA.Mods.Common.Traits
 			var elapsed = Math.Min(now - lastRender, 100) / 1000f;
 			lastRender = now;
 
-			if (cameraTarget == null)
+			if (cameraTarget == null && focus == null)
 				return;
 
 			var viewport = wr.Viewport;
 			var current = viewport.CenterLocation;
+
+			// Start from where the picture is now, wherever the viewer left it
+			if (glide)
+			{
+				lastCamera = current;
+				glide = false;
+			}
 
 			// The viewer scrolled since the last frame: leave the camera to them
 			if (AutoCamera && lastCamera != null && Vector2.DistanceSquared(current, lastCamera.Value) > 4)
@@ -163,7 +209,12 @@ namespace OpenRA.Mods.Common.Traits
 			if (!AutoCamera)
 				return;
 
-			var target = wr.ScreenPxPosition(cameraTarget.Value).ToVector2();
+			var target = wr.ScreenPxPosition(focus ?? cameraTarget.Value).ToVector2();
+
+			// A key moment sits above the middle, clear of its card
+			if (focus != null)
+				target += new Vector2(0, viewport.ViewportSize.Height * 0.1f);
+
 			var next = lastCamera == null ? target : Vector2.Lerp(current, target, Math.Min(1, info.CameraEase * elapsed));
 			viewport.Scroll((next - current) * viewport.Zoom, false);
 			lastCamera = viewport.CenterLocation;
