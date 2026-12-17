@@ -26,6 +26,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 	{
 		sealed class Battle
 		{
+			[FieldLoader.Ignore]
+			public readonly string Key;
+
 			public readonly string Map = null;
 			public readonly string Title = null;
 			public readonly string Dates = null;
@@ -34,8 +37,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			[FieldLoader.Ignore]
 			public readonly List<(string Slot, string Label)> Sides = [];
 
-			public Battle(MiniYaml yaml)
+			public Battle(string key, MiniYaml yaml)
 			{
+				Key = key;
 				FieldLoader.Load(this, yaml);
 				var sides = yaml.NodeWithKeyOrDefault("Sides");
 				if (sides != null)
@@ -88,7 +92,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			using (var stream = modData.DefaultFileSystem.Open("ra|historia/battles.yaml"))
 				foreach (var node in MiniYaml.FromStream(stream, "battles.yaml"))
-					battles.Add(new Battle(node.Value));
+					battles.Add(new Battle(node.Key, node.Value));
 
 			listPanel.IsVisible = () => selected == null && !panelOpen;
 			battlePanel.IsVisible = () => selected != null && !panelOpen;
@@ -113,6 +117,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				var titleLabel = item.Get<LabelWidget>("TITLE");
 				var numberLabel = item.Get<LabelWidget>("NUMBER");
 				numberLabel.GetText = () => number;
+				item.Get<ImageWidget>("THUMB").GetImageName = () => "thumb-" + battle.Key;
 				titleLabel.GetText = () => title;
 				item.Get<LabelWidget>("DATES").GetText = () => dates;
 				item.Get("STRIPE").IsVisible = () => built;
@@ -153,6 +158,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			battlePanel.Get<ButtonWidget>("BACK_BUTTON").OnClick = () => { selected = null; lastBattle = null; };
 			battlePanel.Get<LabelWidget>("BATTLE_NUMBER").GetText = () => selectedNumber;
+			battlePanel.Get<ImageWidget>("BATTLE_ART").GetImageName = () => "banner-" + (selected ?? battles[0]).Key;
 			battlePanel.Get<LabelWidget>("BATTLE_TITLE").GetText = () => selectedTitle;
 			battlePanel.Get<LabelWidget>("BATTLE_DATES").GetText = () => selectedDates;
 

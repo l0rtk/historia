@@ -16,9 +16,9 @@ At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
 | Control | x, y |
 | --- | --- |
 | Chapter 4 (El Alamein) / chapter 5 (Stalingrad) / chapter 6 (Kursk) in the list | 575, 605 / 575, 665 / 575, 725 (card n: column (n-1)/6, row (n-1)%6; centre 575 + column·450, 425 + row·60) |
-| Watch | 800, 615 |
-| Play as the USSR (El Alamein: Britain) / Germany | 672, 662 / 927, 662 |
-| Easy / Normal | 852, 704 / 987, 704 |
+| Watch | 1025, 620 |
+| Play as the USSR (El Alamein: Britain) / Germany | 915, 665 / 1135, 665 |
+| Easy / Normal | 1042, 704 / 1177, 704 |
 | Watch: pause, half, 1x, 2x, 4x, front line | 452 / 538 / 580 / 622 / 664 / 749, 865 |
 | Watch: chapter N | 840 + 36 * (N - 1), 865 |
 | Watch: follow the battle | 1109, 865 |

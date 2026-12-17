@@ -17,7 +17,7 @@ case "$BATTLE" in
 	*) echo "unknown battle"; exit 1 ;;
 esac
 
-STEPS="w:10;c:$ITEM;w:1;c:800,615;w:9"
+STEPS="w:10;c:$ITEM;w:1;c:1025,620;w:9"
 N=0
 for L in $LENGTHS; do
 	N=$((N + 1))

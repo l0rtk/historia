@@ -31,36 +31,36 @@ esac
 # An order: select every unit (Q twice), press A for attack-move, then right-click the target cell on the small map.
 at() { echo "k:q;w:0.2;k:q;w:0.3;k:a;w:0.3;r:$(python3 -c "X,Y=$1,$2; print(round($PX), round($PY), sep=',')");w:${3:-20}"; }
 
-SIDE="672,662"; LEVEL="987,704" # USSR, Normal
+SIDE="915,665"; LEVEL="1177,704" # USSR, Normal
 case "$BATTLE-$NAME" in
 	*-ussr-idle | *-britain-idle) ORDERS="" ;;
-	*-germany-idle) SIDE="927,662"; LEVEL="852,704"; ORDERS="" ;;
+	*-germany-idle) SIDE="1135,665"; LEVEL="1042,704"; ORDERS="" ;;
 	stalingrad-ussr-win)
 		RING="$(at 60 90 40);$(at 73 88 40)"
-		LEVEL="852,704"; ORDERS="u:chapter 4 begins|900;$RING;$RING;$RING;$(at 66 89 5)" ;;
+		LEVEL="1042,704"; ORDERS="u:chapter 4 begins|900;$RING;$RING;$RING;$(at 66 89 5)" ;;
 	stalingrad-germany-win)
 		BANK="$(at 139 46 16);$(at 133 54 12);$(at 128 59 10);$(at 125 64 10);$(at 122 70 10);$(at 116 80 14)"
-		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$(at 126 50 50);$BANK;$BANK;$BANK;$BANK;$BANK;$BANK;$BANK;$BANK" ;;
+		SIDE="1135,665"; LEVEL="1042,704"; ORDERS="w:6;$(at 126 50 50);$BANK;$BANK;$BANK;$BANK;$BANK;$BANK;$BANK;$BANK" ;;
 	kursk-ussr-win)
 		# Belgorod, Kharkov, Orel: each stays Soviet once no German stands next to it
-		LEVEL="852,704"; ORDERS="u:chapter 3 begins|900;$(at 78 161 45);$(at 57 204 45);$(at 54 20 75);$(at 57 204 40);$(at 78 161 30);$(at 54 20 5)" ;;
+		LEVEL="1042,704"; ORDERS="u:chapter 3 begins|900;$(at 78 161 45);$(at 57 204 45);$(at 54 20 75);$(at 57 204 40);$(at 78 161 30);$(at 54 20 5)" ;;
 	kursk-germany-win)
 		KURSK="$(at 55 96 30)"
-		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK" ;;
+		SIDE="1135,665"; LEVEL="1042,704"; ORDERS="w:6;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK" ;;
 	alamein-britain-win)
 		# Tel el Aqqaqir first: the Axis does not retreat before it falls. Then the two places that win the battle.
 		WEST="$(at 89 22 40);$(at 22 16 60)"
-		LEVEL="852,704"; ORDERS="w:6;$(at 129 57 60);$(at 129 57 50);$WEST;$WEST;$WEST;$WEST" ;;
+		LEVEL="1042,704"; ORDERS="w:6;$(at 129 57 60);$(at 129 57 50);$WEST;$WEST;$WEST;$WEST" ;;
 	alamein-germany-win)
 		# Give up the line at once, dig in around El Daba and keep it until 11 November ends
-		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$(at 89 23 5)" ;;
+		SIDE="1135,665"; LEVEL="1042,704"; ORDERS="w:6;$(at 89 23 5)" ;;
 	alamein-germany-attack)
 		# Everything to El Alamein station (expected: the Panzerarmee is destroyed and Britain wins)
 		STATION="$(at 187 76 30)"
-		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION" ;;
+		SIDE="1135,665"; LEVEL="1042,704"; ORDERS="w:6;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION" ;;
 	*) echo "unknown scenario"; exit 1 ;;
 esac
 
-[ "${NORMAL:-}" = 1 ] && LEVEL="987,704"
+[ "${NORMAL:-}" = 1 ] && LEVEL="1177,704"
 STEPS="w:10;c:$ITEM;w:1;c:$LEVEL;w:0.5;c:$SIDE;w:10;s:start;c:863,865;w:1;$ORDERS;s:late;u:wins|${WAIT:-1100};w:3;s:end"
 LOGS=4000 node drive.js "${URL:-http://127.0.0.1:8123/}?Debug.PerfText=True" "$OUT" "$STEPS" 2>&1 | grep --line-buffered -E "historia|shot|reached|TIMEOUT|xception|rror" | grep --line-buffered -v "options-time-limit\|enumerated-bot\|selected-units" | tee "$OUT/log.txt"
