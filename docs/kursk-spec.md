@@ -74,10 +74,13 @@ Two players, USSR and Germany, both playable. About 330 units on 5 July, about 3
 
 | Side | Groups |
 |---|---|
-| Germany, north | XLVII Panzer Corps (the one Tiger unit), XLI Panzer Corps (the two Ferdinand units), XLVI Panzer Corps, XXIII Corps; 2nd Panzer Army on the east and north faces of the Orel bulge |
-| Germany, south | XLVIII Panzer Corps, Panzer Brigade 10 (the four Panther units, three of which break down in two days), II SS Panzer Corps (leaves the map 17–20 July), III Panzer Corps, Corps Raus on the Donets, LII Corps; from 11 August the returning panzer divisions at Bogodukhov |
+| Germany, north | XLVII Panzer Corps (the one Tiger unit of the north), XLI Panzer Corps (the two Ferdinand units), XLVI Panzer Corps, XXIII Corps; 2nd Panzer Army on the east and north faces of the Orel bulge; 5th and 8th Panzer in reserve at Orel |
+| Germany, south | XLVIII Panzer Corps, Panzer Brigade 10 (the four Panther units, three of which break down in two days), II SS Panzer Corps (leaves the map 17–20 July), III Panzer Corps, Corps Raus on the Donets, LII Corps, XLII Corps in Kharkov; from 11 August the returning panzer divisions at Bogodukhov |
 | USSR, north | 13th Army (first belt), its second belt on the Olkhovatka–Ponyri ridge, 2nd Tank Army, 48th and 70th Armies; from 12 July the 11th Guards Army and the Bryansk Front |
 | USSR, south | 6th Guards Army, 1st Tank Army, 7th Guards Army, 69th Army, 40th Army; from 7–10 July the 5th Guards Tank Army and 5th Guards Army from the east edge; from 18 July the Steppe Front |
+| USSR, centre | The fronts' reserves in Kursk |
+
+Three groups are there so that a city is never empty, not because the report places them **(choice)**: the reserves in Kursk, the reserve at Orel (the report names 5th and 8th Panzer as Army Group Centre's reserve, not where they stood), and XLII Corps, which in history held the Donets south-east of Kharkov and is drawn inside the city.
 
 Units are Red Alert art under period names: T-34, T-70, KV-1, SU-152, Churchill, Katyusha, anti-tank and artillery regiments, rifle and guards divisions; Panzer III and IV, Tiger, Panther, Ferdinand, StuG III, Marder, panzergrenadiers, artillery, infantry divisions. Ferdinands exist only in the north, Panthers only in the south. No T-34-85, IS, Tiger II or any later vehicle.
 
@@ -87,6 +90,9 @@ Rules that carry the report's lessons:
 - At Prokhorovka on 12 July the Soviet tanks attack from the north-east at 08:30 and the German line barely moves; the 5th Guards Tank Army loses about 40% of its units that day, II SS Panzer Corps almost none.
 - Soviet losses do not fall after 12 July: the attacking fronts lose units through both counter-offensives.
 - In Play, Soviet tank groups are slowly replaced; German ones are not.
+- Each sector opens fire on its real day: the south-west on the afternoon of 4 July, the north at 02:00 on 5 July, the Orel bulge on 12 July, the far south-west on 3 August. Until then its units answer fire but do not start it.
+
+Rules that make it playable **(choice)**: a dug-in unit takes 40% of the damage and deals 150% (the Soviet belts from the start; the Germans around Orel, on the Donets and in the cities from the start, the attacking corps once back on their start lines); all units die more slowly than at Stalingrad; tanks do not run infantry over, because an infantry unit is a division; when German units come within 14 cells of Kursk the Soviet bot sends the reserves of both fronts there.
 
 Left out **(choice)**: the quiet western face (German 2nd Army, Soviet 60th, 65th and 38th Armies), air combat (air power is scripted raids: German to 10 July, Soviet after), SU-122 and SU-76, the Borgward demolition vehicles, the trench lines (the belts are shown by the dug-in groups and the mines), partisans.
 
@@ -97,6 +103,17 @@ Left out **(choice)**: the quiet western face (German 2nd Army, Soviet 60th, 65t
 - If neither has happened when 23 August ends, Germany has won: it held the line that history lost.
 
 Easy and Normal work as at Stalingrad. The end text says what was achieved and what really happened.
+
+What four kinds of scripted game gave on the final rules (`tools/historia/test/play_run.sh`, 4x speed):
+
+| Game | Easy | Normal |
+|---|---|---|
+| USSR, no orders | Germany wins on 23 August | not run |
+| Germany, no orders | the USSR wins on 19 August | not run |
+| USSR, everything to Belgorod, Kharkov and Orel from 12 July | the USSR wins on 31 July | the USSR wins on 4 August |
+| Germany, everything to Kursk from 4 July | Germany wins on 12 July | the German army is destroyed by 18 July; the USSR wins on 19 August |
+
+Nobody has played it by hand. A Soviet player who masses everything wins three weeks earlier than history did; the difficulty is not tuned.
 
 ## 6. Wording
 

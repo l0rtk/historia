@@ -98,6 +98,7 @@ It is done when it prints `Live at`: by then it has checked that the site serves
 ## Not done yet
 
 - Nobody has played a full game by hand: difficulty of both sides is untuned (`docs/night-report.md` lists what was and was not tested).
+- Kursk: the western face of the bulge is left out, and its Play balance was only tried with scripted games (`docs/kursk-spec.md`, section 5). The menu background is still the Stalingrad map.
 - Sound and saved games are untested in the browser. Online multiplayer does not work there.
 - Both armies share Red Alert's sprites; German and Soviet art, period flags and voice narration are later steps.
 - Open facts from the research (Volga freeze date, Soviet markings, per-division tank counts) are not shown in the game.
