@@ -108,6 +108,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					{
 						shown = now;
 						barEast.Bounds.Width = barWest.Bounds.Width * territory.EastShare / 100;
+
 						// A battle between other sides words this line itself: "label-historia-lead-battle" in its messages
 						object[] numbers =
 						[
