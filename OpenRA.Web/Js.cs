@@ -48,6 +48,16 @@ namespace OpenRA.Platforms.Web
 		[JSImport("disposeCursor", M)]
 		internal static partial void DisposeCursor(int id);
 
+		// The trial 3D view
+		[JSImport("view3dStart", M)]
+		internal static partial void View3DStart(string battle);
+
+		[JSImport("view3dDraw", M)]
+		internal static partial void View3DDraw(nint data, int count);
+
+		[JSImport("view3dStop", M)]
+		internal static partial void View3DStop();
+
 		// Files
 		[JSImport("takeGameData", M)]
 		[return: JSMarshalAs<JSType.Array<JSType.Number>>]

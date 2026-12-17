@@ -351,7 +351,7 @@ export function bindFrameBuffer(id, r, g, b, a) {
 	currentFrameBuffer = f.buffer;
 	gl.bindFramebuffer(gl.FRAMEBUFFER, f.buffer);
 	gl.viewport(0, 0, f.width, f.height);
-	gl.clearColor(r, g, b, a);
+	gl.clearColor(r, g, b, view3d ? 0 : a);
 	gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 }
 
@@ -457,7 +457,7 @@ export const drawArrays = (mode, first, count) => gl.drawArrays(mode, first, cou
 export const drawElements = (count, offset) => gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, offset);
 
 export function clear(color) {
-	if (color) gl.clearColor(0, 0, 0, 1);
+	if (color) gl.clearColor(0, 0, 0, view3d ? 0 : 1);
 	gl.clear(color ? gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT : gl.DEPTH_BUFFER_BIT);
 }
 
@@ -492,6 +492,31 @@ export function blendMode(mode) {
 	gl.enable(gl.BLEND);
 	gl.blendEquationSeparate(mode === 3 ? gl.FUNC_REVERSE_SUBTRACT : gl.FUNC_ADD, gl.FUNC_ADD);
 	gl.blendFunc(...blends[mode]);
+}
+
+// ---------- The trial 3D view (look3d.js): a canvas under the game's own, which is then see-through where it draws nothing ----------
+
+let view3d = null;
+
+export function view3dStart(battle) {
+	const under = document.createElement('canvas');
+	const look = view3d = { under };
+	under.id = 'under';
+	canvas.before(under);
+	canvas.style.background = 'none';
+	canvas.style.position = 'relative';
+	import('./look3d.js').then(m => m.Look.on(under, battle)).then(l => { look.draw = l; }).catch(console.error);
+}
+
+export function view3dDraw(data, count) {
+	view3d?.draw?.draw(new Float32Array(memory().buffer, data, count), canvas.width, canvas.height);
+}
+
+export function view3dStop() {
+	view3d?.draw?.close();
+	view3d?.under.remove();
+	view3d = null;
+	canvas.style.background = '';
 }
 
 // ---------- Sound ----------

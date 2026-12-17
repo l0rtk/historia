@@ -138,10 +138,18 @@ namespace OpenRA.Graphics
 		}
 
 		// PERF: Avoid LINQ.
+		/// <summary>Set while something else draws the ground and some of the actors, under this renderer's picture.
+		/// It is called where the terrain would be drawn.</summary>
+		public static Action<WorldRenderer> DrawOutside;
+
+		/// <summary>The actors that <see cref="DrawOutside"/> draws, so that their sprites are left out.</summary>
+		public static Func<Actor, bool> IsDrawnOutside;
+
 		void GenerateRenderables()
 		{
 			foreach (var actor in onScreenActors)
-				renderablesBuffer.AddRange(actor.Render(this));
+				if (IsDrawnOutside == null || !IsDrawnOutside(actor))
+					renderablesBuffer.AddRange(actor.Render(this));
 
 			renderablesBuffer.AddRange(World.WorldActor.Render(this));
 
@@ -286,7 +294,10 @@ namespace OpenRA.Graphics
 			if (enableDepthBuffer)
 				Game.Renderer.Context.EnableDepthBuffer();
 
-			terrainRenderer?.RenderTerrain(this, Viewport);
+			if (DrawOutside != null)
+				DrawOutside(this);
+			else
+				terrainRenderer?.RenderTerrain(this, Viewport);
 
 			Game.Renderer.Flush();
 

@@ -114,21 +114,21 @@ precision highp float; in float vA; out vec4 o; uniform float uA; void main() { 
 
 // ------------------------------------------------------------ shapes: lists of flat triangles with their normals
 
-const shape = () => ({ v: [], tri(a, b, c) {
+export const shape = () => ({ v: [], tri(a, b, c) {
 	const u = b.map((x, i) => x - a[i]), w = c.map((x, i) => x - a[i]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n) || 1;
 	for (const p of [a, b, c]) this.v.push(...p, ...n.map(x => x / l));
 }, dark(from, by) { for (let i = from; i < this.v.length; i += 6) for (let k = 3; k < 6; k++) this.v[i + k] *= by; }, quad(a, b, c, d) { this.tri(a, b, c); this.tri(a, c, d); return this; } });
 
 // A bar through rings of corners, closed at both ends
-function tube(s, rings) {
+export function tube(s, rings) {
 	for (let r = 0; r + 1 < rings.length; r++) for (let i = 0, n = rings[r].length; i < n; i++) s.quad(rings[r][i], rings[r][(i + 1) % n], rings[r + 1][(i + 1) % n], rings[r + 1][i]);
 	const a = rings[0], b = rings.at(-1);
 	for (let i = 1; i + 1 < a.length; i++) { s.tri(a[0], a[i + 1], a[i]); s.tri(b[0], b[i], b[i + 1]); }
 	return s;
 }
 const ring = (y, x, z) => [[-x, y, -z], [-x, y, z], [x, y, z], [x, y, -z]];
-const box = (s, x, y, z, w, h, d, taper = 1) => tube(s, [ring(y, w / 2, d / 2), ring(y + h, w / 2 * taper, d / 2 * taper)].map(r => r.map(p => [p[0] + x, p[1], p[2] + z])));
-const round = (y, r, n = 10, q = 1) => Array.from({ length: n }, (_, i) => { const a = -i / n * Math.PI * 2; return [Math.cos(a) * r, y, Math.sin(a) * r * q]; });
+export const box = (s, x, y, z, w, h, d, taper = 1) => tube(s, [ring(y, w / 2, d / 2), ring(y + h, w / 2 * taper, d / 2 * taper)].map(r => r.map(p => [p[0] + x, p[1], p[2] + z])));
+export const round = (y, r, n = 10, q = 1) => Array.from({ length: n }, (_, i) => { const a = -i / n * Math.PI * 2; return [Math.cos(a) * r, y, Math.sin(a) * r * q]; });
 
 const SHAPES = {
 	block: () => box(shape(), 0, -1, 0, 1.15, 2, 1.15),
@@ -167,16 +167,16 @@ const SHAPES = {
 
 // ------------------------------------------------------------ small matrices, column by column
 
-const times = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[i * 4 + j] += a[k * 4 + j] * b[i * 4 + k]; return o; };
+export const times = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[i * 4 + j] += a[k * 4 + j] * b[i * 4 + k]; return o; };
 const unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-function look(eye, at) {
+export function look(eye, at) {
 	const z = unit(eye.map((x, i) => x - at[i])), x = unit(cross([0, 1, 0], z)), y = cross(z, x);
 	return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
 }
 const lens = (fov, aspect, near, far) => { const f = 1 / Math.tan(fov / 2); return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]); };
-const flat = (r, near, far) => new Float32Array([1 / r, 0, 0, 0, 0, 1 / r, 0, 0, 0, 0, -2 / (far - near), 0, 0, 0, -(far + near) / (far - near), 1]);
+export const flat = (r, near, far) => new Float32Array([1 / r, 0, 0, 0, 0, 1 / r, 0, 0, 0, 0, -2 / (far - near), 0, 0, 0, -(far + near) / (far - near), 1]);
 const mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 const css = c => `rgb(${c.map(v => Math.round(v * 255)).join(' ')})`;
 

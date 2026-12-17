@@ -39,6 +39,8 @@ The terrain command reshapes rivers to fit its bridges, so re-run the checker an
 
 **Language.** `x.ftl` is overlaid by `x.ka.ftl` when `Game.Language` is `ka` (the default). Any Georgian key can live in `mods/ra/fluent/historia.ka.ftl`; battle text is in `map.ftl` / `map.ka.ftl`. Use the `Regular`, `Bold`, `MediumBold` and `BigBold` fonts for Georgian; `Title` has no Georgian letters.
 
+**Trial: a battle in 3D.** Only El Alamein, only in the browser, only with `?Historia.View3D=True` in the URL. The engine runs unchanged; `HistoriaView3D.cs` sends the visible units to `look3d.js`, which draws the ground and units on a canvas under the game's own (made see-through). Anything without a model there keeps its sprite, as do shots, explosions and wrecks. The ground is `scene/alamein-map.bin` (`make_scene.py`).
+
 **Gotchas**
 
 - The rules checker (`./utility.sh ra --check-yaml`) fails on text keys nothing references. That is why the original main menu and sidebars stay loaded under other names (`mods/ra/chrome/classic-*.yaml`, `common|chrome/mainmenu.yaml`): nothing opens them. A key used only from code needs a default `Text:` in the layout or a `[FluentReference]` constant.

@@ -1,6 +1,8 @@
 World:
 	LuaScript:
 		Scripts: historia-battle.lua, alamein.lua
+	# A trial of drawing the battle in 3D, in the browser only and only when asked for (see HistoriaView3D)
+	HistoriaView3D:
 	# The desert in autumn: no snow
 	HistoriaBridge:
 		WinterCondition:

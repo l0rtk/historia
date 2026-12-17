@@ -181,6 +181,29 @@ def finish(battle, cx, cy, water, banks, road, rock, things, book):
     print(f"{battle}: {len(things)} houses and trees, sword at {cx},{cy}")
 
 
+def whole(battle, per=3):
+    """The whole map for the trial 3D view of a battle (wwwroot/look3d.js): `per` samples in a cell, in the same order."""
+    _, tall, wide, ridge = BATTLES[battle]
+    w, h, grid = terrain_view.terrain(f"mods/ra/maps/{battle}")
+
+    def mask(kinds, blur):
+        im = Image.new("L", (w, h))
+        im.putdata([255 if grid[x][y] in kinds else 0 for y in range(h) for x in range(w)])
+        return np.asarray(im.resize((w * per, h * per), Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur * per))).astype(float) / 255
+
+    water, road, rock = mask(("Water", "River"), .7), mask(("Road", "Bridge"), .45), mask(("Rock",), .5)
+    x, y = np.meshgrid((np.arange(w * per) + .5) / per, (np.arange(h * per) + .5) / per)
+    hill = sum(noise(x, y, wide / 2 ** o, 7 + o) / 2 ** o for o in range(4))
+    land = 1.2 + tall * .8 * ((hill * (1 - ridge) + (1 - 2 * np.sqrt(noise(x, y * 1.6, wide, 3) ** 2 + .03)) * ridge) * .5 + .5) + rock * 1.2
+    with open(f"{OUT}/{battle}-map.bin", "wb") as f:
+        f.write(np.array([w * per, h * per, per], "<u2").tobytes())
+        f.write((np.clip((land * (1 - water) + TOP / 4) / TOP, 0, 1) * 65535).astype("<u2").tobytes())
+        f.write((np.clip(water, 0, 1) * 255).astype("u1").tobytes())
+        f.write((np.clip(road * 1.4, 0, 1) * 255).astype("u1").tobytes())
+
+
 os.makedirs(OUT, exist_ok=True)
 for name in sys.argv[1:] or BATTLES:
     build(name)
+if "alamein" in (sys.argv[1:] or BATTLES):
+    whole("alamein")

@@ -51,6 +51,11 @@ namespace OpenRA.Platforms.Web
 			if (open != null)
 				Environment.SetEnvironmentVariable("HISTORIA_OPEN", open[Open.Length..]);
 
+			// "Historia.View3D=True": a trial of drawing a battle in 3D (wwwroot/look3d.js)
+			const string View3D = "Historia.View3D=True";
+			if (args.Contains(View3D))
+				OpenRA.Mods.Common.Traits.HistoriaView3D.Connect(Js.View3DStart, Js.View3DDraw, Js.View3DStop);
+
 			Report(() => Game.InitializeInBrowser(
 			[
 				"Engine.EngineDir=" + Root,
@@ -62,7 +67,7 @@ namespace OpenRA.Platforms.Web
 				"Debug.CheckVersion=False",
 				"Debug.SendSystemInformation=False",
 				"Debug.SystemInformationVersionPrompt=6",
-				.. args.Where(a => a != open)
+				.. args.Where(a => a != open && a != View3D)
 			]));
 		}
 
