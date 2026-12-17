@@ -12,6 +12,11 @@ STATE="${STATE:-$HOME/.config/historia-aws}"
 CONTENT="${CONTENT:-$HOME/.config/openra/Content}"
 SITE=.web/publish/wwwroot
 
+if [ -n "$(git ls-files --unmerged)" ]; then
+	echo "A merge is in progress: finish it first, or half-merged files go live"
+	exit 1
+fi
+
 if [ "${BUILD:-true}" = true ]; then
 	echo "Building..."
 	rm -rf .web/publish
@@ -20,7 +25,7 @@ fi
 python3 OpenRA.Web/pack.py "$SITE/game.data" "$CONTENT"
 
 # Caddy sends these instead of compressing on every request
-find "$SITE" -type f ! -name '*.png' -print0 | xargs -0 -P"$(nproc)" -n1 gzip -kf9
+find "$SITE" -type f ! -name '*.png' ! -name '*.gz' -print0 | xargs -0 -P"$(nproc)" -n1 gzip -kf9
 
 running() {
 	[ -f "$STATE/latest" ] || return 1
@@ -65,11 +70,12 @@ rsync -a -e "$SSH" tools/historia/tutor/server.py "ubuntu@$ip:tutor/"
 
 # Our own domain, if there is one ($STATE/domain): its front page is the game. Only once its name leads to this
 # server, or Caddy would ask for a certificate it cannot get.
+# Asked from the root down, as the certificate authority does: public resolvers keep old answers for hours.
 domain="$(cat "$STATE/domain" 2> /dev/null || true)"
 names="" origins="$url" site=""
 if [ -n "$domain" ]; then
 	for name in "$domain" "www.$domain"; do
-		if [ "$(dig +short A "$name" @1.1.1.1 | tail -1)" = "$ip" ]; then
+		if [ "$(dig +trace A "$name" | awk -v n="$name." '$1 == n && $4 == "A" { print $5 }' | tail -1)" = "$ip" ]; then
 			names="${names:+$names, }$name" origins="$origins,https://$name"
 		else
 			echo "Leaving out $name: it does not lead to $ip yet"
@@ -81,14 +87,14 @@ if [ -n "$names" ]; then
 	redir / /play/
 	import play
 	handle {
-		redir /play/
+		redir * /play/
 	}
 }"
 fi
 
 $SSH "ubuntu@$ip" bash -s <<REMOTE
 set -e
-cat > ~/Caddyfile <<CADDY
+cat > ~/Caddyfile.new <<CADDY
 (play) {
 	redir /play /play/
 	handle_path /play/* {
@@ -112,6 +118,9 @@ ${url#https://} {
 
 $site
 CADDY
+# A mistake in here would take the whole site down: try it before the running one is replaced
+sudo docker run --rm -v ~/Caddyfile.new:/etc/caddy/Caddyfile:ro caddy:2 caddy validate --config /etc/caddy/Caddyfile > /tmp/caddy.log 2>&1 || { tail -1 /tmp/caddy.log; exit 1; }
+mv ~/Caddyfile.new ~/Caddyfile
 
 sudo docker rm -f tutor > /dev/null 2>&1 || true
 if [ -n "$gateway" ]; then
