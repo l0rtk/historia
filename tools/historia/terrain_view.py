@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Draws a map's terrain types as a picture, to check a generated map by eye.
    python3 tools/historia/terrain_view.py <map folder> <out.png> [scale]"""
+import json
 import os
 import re
 import struct
@@ -30,8 +31,14 @@ def tileset(path):
     return out
 
 
-def terrain(folder, tiles_path="mods/ra/tilesets/temperat.yaml"):
-    ts = tileset(tiles_path)
+def tileset_name(folder):
+    """The tile set of a battle's map, from its layout file; maps without one are temperate."""
+    layout = f"tools/historia/{os.path.basename(os.path.normpath(folder))}-layout.json"
+    return json.load(open(layout)).get("tileset", "TEMPERAT") if os.path.exists(layout) else "TEMPERAT"
+
+
+def terrain(folder, tiles_path=None):
+    ts = tileset(tiles_path or f"mods/ra/tilesets/{tileset_name(folder).lower()}.yaml")
     data = open(f"{folder}/map.bin", "rb").read()
     _, w, h, tiles_at, _, _ = struct.unpack_from("<BHHIII", data, 0)
     grid = [[None] * h for _ in range(w)]
@@ -48,6 +55,8 @@ if __name__ == "__main__":
     folder, out = sys.argv[1], sys.argv[2]
     scale = int(sys.argv[3]) if len(sys.argv) > 3 else 5
     w, h, grid = terrain(folder)
+    if tileset_name(folder) == "DESERT":
+        COLOURS["Clear"] = (176, 140, 96)
     im = Image.new("RGB", (w, h))
     for x in range(w):
         for y in range(h):

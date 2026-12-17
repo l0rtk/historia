@@ -27,7 +27,7 @@ Title: {title}
 
 Author: Historia
 
-Tileset: TEMPERAT
+Tileset: {tileset}
 
 MapSize: {w},{h}
 
@@ -68,7 +68,8 @@ def blank_bin(path, w, h):
 
 def build(battle):
     data = json.load(open(f"tools/historia/{battle}-map.json"))
-    size = json.load(open(f"tools/historia/{battle}-layout.json"))["size"]
+    layout = json.load(open(f"tools/historia/{battle}-layout.json"))
+    size = layout["size"]
     out = f"mods/ra/maps/{battle}"
     w, h = size[0] + 2, size[1] + 2  # one-cell border around the playable area
 
@@ -76,7 +77,7 @@ def build(battle):
     if not os.path.exists(f"{out}/map.bin"):
         blank_bin(f"{out}/map.bin", w, h)
 
-    header = HEADER.format(title=data["title"], w=w, h=h, bw=w - 2, bh=h - 2)
+    header = HEADER.format(title=data["title"], tileset=layout.get("tileset", "TEMPERAT"), w=w, h=h, bw=w - 2, bh=h - 2)
     for name, lines in data["players"].items():
         header += f"\tPlayerReference@{name}:\n\t\tName: {name}\n" + "".join(f"\t\t{line}\n" for line in lines)
     header += "\n"
@@ -205,22 +206,29 @@ def build(battle):
     villages = data.get("villages")
     if villages:
         sx, sy = villages["spread"]
-        for vx, vy in villages["at"]:
+        # A map in another tile set names its own houses; a village may give its own number of them: [x, y, houses]
+        kinds = villages.get("kinds", HOUSES[:6])
+        for vx, vy, *count in villages["at"]:
             placed = 0
             for _ in range(60):
                 x, y = vx + rng.randint(-sx, sx), vy + rng.randint(-sy, sy)
-                if placed < villages["houses"] and reserve(x, y, 3, 3, 0):
+                if placed < (count[0] if count else villages["houses"]) and reserve(x, y, 3, 3, 0):
                     placed += 1
-                    add(rng.choice(HOUSES[:6]), x + 1, y + 1, name=f"C{len(actors)}")
+                    add(rng.choice(kinds), x + 1, y + 1, name=f"C{len(actors)}")
 
-    # Minefields: a mine on every other free cell along each line, a few cells deep
+    # Minefields: a mine on every other free cell along each line, a few cells deep.
+    # A field is one line ("from", "to") or several joined ("path"); its rows lie two cells apart to the south, or "across": [dx, dy]
     mines = 0
+    fields = []
     for field in data.get("minefields", []):
-        (x1, y1), (x2, y2) = field["from"], field["to"]
+        path = field.get("path") or [field["from"], field["to"]]
+        fields += [(field, a, b) for a, b in zip(path, path[1:])]
+    for field, (x1, y1), (x2, y2) in fields:
+        ax, ay = field.get("across", [0, 2])
         steps = max(abs(x2 - x1), abs(y2 - y1), 1)
         for i in range(steps + 1):
             for row in range(field.get("rows", 1)):
-                x, y = round(x1 + (x2 - x1) * i / steps), round(y1 + (y2 - y1) * i / steps) + row * 2
+                x, y = round(x1 + (x2 - x1) * i / steps) + row * ax, round(y1 + (y2 - y1) * i / steps) + row * ay
                 if (x + y + row) % 2 == 0 and (x, y) not in taken and reserve(x, y, 1, 1, 0):
                     add(field["actor"], x + 1, y + 1, owner=field["owner"], name=f"M{len(actors)}")
                     mines += 1
