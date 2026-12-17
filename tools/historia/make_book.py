@@ -160,25 +160,6 @@ def build(battle):
           f"{os.path.getsize(f'{OUT}/{battle}.png') // 1024} KB map")
 
 
-def story():
-    """The whole war for the landing page: every chapter with its dates, from the menu's own list and texts."""
-    texts = {"en": ftl("mods/ra/historia/story.ftl"), "ka": ftl("mods/ra/historia/story.ka.ftl")}
-    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    chapters = []
-    for block in re.split(r"\n(?=\w)", open("mods/ra/historia/battles.yaml").read()):
-        key = re.match(r"(\w+):", block)
-        if not key:
-            continue
-        key, span = key.group(1), texts["en"][f"{key.group(1)}-dates"]
-        first, last = (part.split() for part in span.split(" – "))
-        first += last[len(first):]  # "17 – 25 September 1944" names the month and year once
-        day = lambda d: f"{d[2]}-{months.index(d[1]) + 1:02}-{int(d[0]):02}"
-        chapters.append({"key": key, "open": "\tMap: " in block, "from": day(first), "to": day(last),
-                         **{part: {lang: texts[lang][f"{key}-{part}"] for lang in texts} for part in ("title", "dates", "text")}})
-    json.dump(chapters, open(f"{OUT}/story.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-
-
 os.makedirs(OUT, exist_ok=True)
-story()
 for name in sys.argv[1:] or sorted(f[:-5] for f in os.listdir("tools/historia/book") if f.endswith(".json")):
     build(name)

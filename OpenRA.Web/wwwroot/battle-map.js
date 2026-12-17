@@ -6,8 +6,7 @@ const BLOCK = 2; // cells in one square of the grid the front line is worked out
 export const still = matchMedia('(prefers-reduced-motion: reduce)');
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, f) => a + (b - a) * f;
-// How the map looks. The book prints it on paper; the landing page passes its own.
-const BOOK_SKIN = { paper: '233,237,227', ink: '#1f2a2f', water: '#2d5a6b', ring: '138,100,32', font: "'Historia Serif','Noto Serif',Georgia,serif", wash: 62, pace: 45, names: 4 };
+const PAPER = '233,237,227', INK = '#1f2a2f';
 
 export async function load(battle) {
 	const response = await fetch(`book/${battle}.json`);
@@ -19,10 +18,9 @@ export async function load(battle) {
 }
 
 export class BattleMap {
-	constructor({ book, sheet, colours, water }, lang, skin) {
-		this.skin = { ...BOOK_SKIN, ...skin };
-		Object.assign(this, { book, sheet, colours, water, lang, canvas: document.createElement('canvas'), day: 0, want: 0, named: new Set(), mute: false, dirty: true });
-		if (!this.skin.still) this.hands();
+	constructor({ book, sheet, colours }, lang) {
+		Object.assign(this, { book, sheet, colours, lang, canvas: document.createElement('canvas'), day: 0, want: 0, named: new Set(), mute: false, dirty: true });
+		this.hands();
 	}
 
 	get first() { return this.book.chapters[0].from; }
@@ -75,10 +73,7 @@ export class BattleMap {
 		const rgb = this.colours.map(v => [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)));
 		for (let i = 0; i < g.field.length; i++) {
 			const side = rgb[g.field[i] >= 0 ? 0 : 1], sure = Math.abs(g.field[i]) / (g.strong[i] + .02);
-			// Solid colours from white on: thin see-through ones lose their steps and show as stripes
-			const deep = this.skin.wash / 255 * Math.min(1, sure * 1.6) * Math.min(1, g.strong[i] * 9);
-			for (let k = 0; k < 3; k++) im.data[i * 4 + k] = 255 - (255 - side[k]) * deep;
-			im.data[i * 4 + 3] = 255;
+			im.data.set([...side, 62 * Math.min(1, sure * 1.6) * Math.min(1, g.strong[i] * 9)], i * 4);
 		}
 		x.putImageData(im, 0, 0);
 		return c;
@@ -102,14 +97,6 @@ export class BattleMap {
 	look(rect) {
 		const [x, y, w, h] = rect || [0, 0, ...this.book.size], c = this.canvas;
 		this.goal = { x: x + w / 2, y: y + h / 2, zoom: Math.min(c.width / w, c.height / h) };
-		this.view ||= { ...this.goal };
-		this.dirty = true;
-	}
-
-	// Fills the whole canvas around one cell. `aside` and `down` move that cell off the middle, by a part of the canvas.
-	fillAround(x, y, closer = 1, aside = 0, down = 0) {
-		const c = this.canvas, [w, h] = this.book.size, zoom = Math.max(c.width / w, c.height / h) * closer;
-		this.goal = { x: x - aside * c.width / zoom, y: y - down * c.height / zoom, zoom };
 		this.view ||= { ...this.goal };
 		this.dirty = true;
 	}
@@ -143,7 +130,7 @@ export class BattleMap {
 			}
 		}
 		// Working out the front takes a few milliseconds, so the calendar moves about twenty times a second
-		if (this.want !== this.day && now - (this.movedAt || 0) >= this.skin.pace) { this.day = this.want; this.movedAt = now; this.dirty = moved = true; }
+		if (this.want !== this.day && now - (this.movedAt || 0) > 45) { this.day = this.want; this.movedAt = now; this.dirty = moved = true; }
 		if ((this.dirty || this.ringed) && this.view && this.canvas.isConnected) { this.dirty = false; this.paint(); }
 		return moved;
 	}
@@ -151,7 +138,7 @@ export class BattleMap {
 	paint() {
 		const c = this.canvas, x = c.getContext('2d'), v = this.view, px = devicePixelRatio || 1, size = this.book.size;
 		x.setTransform(1, 0, 0, 1, 0, 0);
-		x.fillStyle = `rgb(${this.skin.paper})`;
+		x.fillStyle = `rgb(${PAPER})`;
 		x.fillRect(0, 0, c.width, c.height);
 		x.setTransform(v.zoom, 0, 0, v.zoom, c.width / 2 - v.x * v.zoom, c.height / 2 - v.y * v.zoom);
 		x.imageSmoothingQuality = 'high';
@@ -168,14 +155,12 @@ export class BattleMap {
 		x.globalCompositeOperation = 'multiply';
 		x.drawImage(this.wash, -BLOCK / 2, -BLOCK / 2, ...this.grid);
 		x.globalCompositeOperation = 'source-over';
-		if (this.water) x.drawImage(this.water, 0, 0, this.water.width / CELL, this.water.height / CELL);
 		x.lineJoin = x.lineCap = 'round';
-		x.strokeStyle = `rgba(${this.skin.paper},.95)`; x.lineWidth = 7 * px / v.zoom; x.stroke(this.line);
-		x.strokeStyle = this.skin.ink; x.lineWidth = 2.6 * px / v.zoom; x.stroke(this.line);
+		x.strokeStyle = `rgba(${PAPER},.95)`; x.lineWidth = 7 * px / v.zoom; x.stroke(this.line);
+		x.strokeStyle = INK; x.lineWidth = 2.6 * px / v.zoom; x.stroke(this.line);
 		x.restore();
 		const r = clamp(.42, 1.7 * px / v.zoom, 3.6 * px / v.zoom);
-		for (const u of this.units) { x.globalAlpha = this.side === undefined || this.side === u[2] ? 1 : .18; x.fillStyle = this.colours[u[2]]; x.beginPath(); x.arc(u[0], u[1], r, 0, 7); x.fill(); }
-		x.globalAlpha = 1;
+		for (const u of this.units) { x.fillStyle = this.colours[u[2]]; x.beginPath(); x.arc(u[0], u[1], r, 0, 7); x.fill(); }
 		this.names(x, c, v, px);
 	}
 
@@ -187,10 +172,9 @@ export class BattleMap {
 		// Towns and landmarks keep their squares clear of other names
 		for (const key in places) if (rank(key) < 3) { const [X, Y] = at(places[key]), q = 4 * px; taken.push([X - q, Y - q, X + q, Y + q]); }
 		for (const key of Object.keys(places).sort((a, b) => rank(a) - rank(b))) {
-			if (rank(key) > this.skin.names) continue;
 			const p = places[key], [X, Y] = at(p), level = rank(key), water = p.kind === 'water', size = (level < 2 ? 15 : level < 4 ? 13.5 : 12) * px;
 			if (X < 0 || Y < 0 || X > c.width || Y > c.height) continue;
-			x.font = `${water ? 'italic ' : ''}${level < 2 ? 700 : 400} ${size}px ${this.skin.font}`;
+			x.font = `${water ? 'italic ' : ''}${level < 2 ? 700 : 400} ${size}px 'Historia Serif','Noto Serif',Georgia,serif`;
 			const name = p.name[this.lang], w = x.measureText(name).width, h = size * 1.25;
 			const tries = water ? [[X - w / 2, Y]] : [[X + 8 * px, Y], [X - w - 8 * px, Y], [X - w / 2, Y - h], [X - w / 2, Y + h]];
 			const free = ([a, b]) => a > 2 && a + w < c.width - 2 && b - h / 2 > 0 && b + h / 2 < c.height && !taken.some(q => a < q[2] && a + w > q[0] && b - h / 2 < q[3] && b + h / 2 > q[1]);
@@ -198,14 +182,14 @@ export class BattleMap {
 			if (!spot) continue;
 			taken.push([spot[0] - 3, spot[1] - h / 2, spot[0] + w + 3, spot[1] + h / 2], [X - 4 * px, Y - 4 * px, X + 4 * px, Y + 4 * px]);
 			x.textBaseline = 'middle'; x.lineJoin = 'round';
-			x.lineWidth = 3.5 * px; x.strokeStyle = `rgba(${this.skin.paper},.92)`; x.strokeText(name, ...spot);
-			x.fillStyle = water ? this.skin.water : this.skin.ink; x.fillText(name, ...spot);
-			if (!water) { const q = (level < 3 ? 3.4 : 2.4) * px; x.strokeStyle = `rgb(${this.skin.paper})`; x.lineWidth = 1.5 * px; x.strokeRect(X - q, Y - q, 2 * q, 2 * q); x.fillRect(X - q, Y - q, 2 * q, 2 * q); }
+			x.lineWidth = 3.5 * px; x.strokeStyle = `rgba(${PAPER},.92)`; x.strokeText(name, ...spot);
+			x.fillStyle = water ? '#2d5a6b' : INK; x.fillText(name, ...spot);
+			if (!water) { const q = (level < 3 ? 3.4 : 2.4) * px; x.strokeStyle = `rgb(${PAPER})`; x.lineWidth = 1.5 * px; x.strokeRect(X - q, Y - q, 2 * q, 2 * q); x.fillRect(X - q, Y - q, 2 * q, 2 * q); }
 		}
 		if (!this.ringed) return;
 		const [X, Y] = at(places[this.ringed.key]), age = (performance.now() - this.ringed.at) / 2600;
 		if (age >= 1) { this.ringed = null; this.dirty = true; return; }
-		for (const o of [0, .33, .66]) { const f = (age * 2 + o) % 1; x.strokeStyle = `rgba(${this.skin.ring},${(1 - f) * (1 - age * age)})`; x.lineWidth = 3 * px; x.beginPath(); x.arc(X, Y, (8 + 34 * f) * px, 0, 7); x.stroke(); }
+		for (const o of [0, .33, .66]) { const f = (age * 2 + o) % 1; x.strokeStyle = `rgba(138,100,32,${(1 - f) * (1 - age * age)})`; x.lineWidth = 3 * px; x.beginPath(); x.arc(X, Y, (8 + 34 * f) * px, 0, 7); x.stroke(); }
 	}
 
 	// Dragging moves the map, the wheel brings it closer
