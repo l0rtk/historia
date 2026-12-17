@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using OpenRA.Network;
@@ -19,7 +20,8 @@ using OpenRA.Widgets;
 
 namespace OpenRA.Mods.Common.Widgets.Logic
 {
-	/// <summary>The whole Historia menu: a list of battles, and one page per battle that starts it to watch or to play.</summary>
+	/// <summary>The whole Historia menu: the story as a list of chapters, and one page per chapter that tells its part
+	/// and, when its battle is built, starts it to watch or to play.</summary>
 	public class HistoriaMenuLogic : ChromeLogic
 	{
 		sealed class Battle
@@ -48,6 +50,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		/// <summary>Text colour of the chosen option: the skin's highlighted buttons look too much like the others.</summary>
 		public static readonly Color Selected = Color.FromArgb(0xC9, 0xA4, 0x5C);
 
+		/// <summary>Title colour of a chapter whose battle is not built yet.</summary>
+		static readonly Color Soon = Color.FromArgb(0x9A, 0xA0, 0xA6);
+
 		// Remembered across games, so leaving a battle returns to its page
 		static string lastBattle;
 		static string difficulty = "easy";
@@ -57,6 +62,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		readonly Widget listPanel;
 		readonly Widget battlePanel;
 		readonly List<Battle> battles = [];
+		readonly FluentBundle story;
+		readonly FluentBundle storyOverlay;
 		Battle selected;
 
 		[ObjectCreator.UseCtor]
@@ -66,6 +73,14 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			rootMenu = widget;
 			listPanel = widget.Get("BATTLE_LIST");
 			battlePanel = widget.Get("BATTLE_PAGE");
+
+			// The story's text lives beside the chapter list and not in the mod's message files:
+			// there it would have to be named in a layout to pass the rules checker
+			var files = modData.DefaultFileSystem;
+			story = new FluentBundle(modData.Manifest.FluentCulture, ["ra|historia/story.ftl"], files);
+			var overlay = $"ra|historia/story.{FluentProvider.Language}.ftl";
+			if (FluentProvider.Language != "en" && files.Exists(overlay))
+				storyOverlay = new FluentBundle(modData.Manifest.FluentCulture, [overlay], files);
 
 			using (var stream = modData.DefaultFileSystem.Open("ra|historia/battles.yaml"))
 				foreach (var node in MiniYaml.FromStream(stream, "battles.yaml"))
@@ -80,8 +95,16 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			foreach (var battle in battles)
 			{
 				var item = ScrollItemWidget.Setup(template, () => false, () => Select(battle));
-				item.Get<LabelWidget>("TITLE").GetText = () => FluentProvider.GetMessage(battle.Title);
-				item.Get<LabelWidget>("DATES").GetText = () => FluentProvider.GetMessage(battle.Dates);
+				var number = (battles.IndexOf(battle) + 1).ToString(NumberFormatInfo.InvariantInfo);
+				var title = Text(battle.Title);
+				var dates = Text(battle.Dates);
+				var titleLabel = item.Get<LabelWidget>("TITLE");
+				item.Get<LabelWidget>("NUMBER").GetText = () => number;
+				titleLabel.GetText = () => title;
+				item.Get<LabelWidget>("DATES").GetText = () => dates;
+				item.Get("SOON").IsVisible = () => battle.Map == null;
+				if (battle.Map == null)
+					titleLabel.GetColor = () => Soon;
 				list.AddChild(item);
 			}
 
@@ -110,15 +133,30 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			};
 
 			battlePanel.Get<ButtonWidget>("BACK_BUTTON").OnClick = () => { selected = null; lastBattle = null; };
-			battlePanel.Get<LabelWidget>("BATTLE_TITLE").GetText = () => selected != null ? FluentProvider.GetMessage(selected.Title) : "";
-			battlePanel.Get<LabelWidget>("BATTLE_DATES").GetText = () => selected != null ? FluentProvider.GetMessage(selected.Dates) : "";
-			battlePanel.Get<ButtonWidget>("WATCH_BUTTON").OnClick = () => Start("watch", null);
+			battlePanel.Get<LabelWidget>("BATTLE_NUMBER").GetText = () => selectedNumber;
+			battlePanel.Get<LabelWidget>("BATTLE_TITLE").GetText = () => selectedTitle;
+			battlePanel.Get<LabelWidget>("BATTLE_DATES").GetText = () => selectedDates;
+
+			var watch = battlePanel.Get<ButtonWidget>("WATCH_BUTTON");
+			watch.OnClick = () => Start("watch", null);
+			watch.IsVisible = () => selected?.Map != null;
+			battlePanel.Get("BATTLE_SOON").IsVisible = () => selected != null && selected.Map == null;
+			foreach (var id in new[] { "DIFFICULTY_LABEL", "EASY_BUTTON", "NORMAL_BUTTON" })
+				battlePanel.Get(id).IsVisible = () => selected?.Map != null;
+
+			// The story reads on from chapter to chapter
+			foreach (var (id, step) in new[] { ("PREVIOUS_BUTTON", -1), ("NEXT_BUTTON", 1) })
+			{
+				var button = battlePanel.Get<ButtonWidget>(id);
+				button.IsVisible = () => selected != null && battles.IndexOf(selected) + step >= 0 && battles.IndexOf(selected) + step < battles.Count;
+				button.OnClick = () => Select(battles[battles.IndexOf(selected) + step]);
+			}
 
 			foreach (var (id, index) in new[] { ("PLAY_A_BUTTON", 0), ("PLAY_B_BUTTON", 1) })
 			{
 				var button = battlePanel.Get<ButtonWidget>(id);
 				button.IsVisible = () => selected != null && selected.Sides.Count > index;
-				button.GetText = () => selected != null && selected.Sides.Count > index ? FluentProvider.GetMessage(selected.Sides[index].Label) : "";
+				button.GetText = () => selected != null && selected.Sides.Count > index ? Text(selected.Sides[index].Label) : "";
 				button.OnClick = () => Start("play", selected.Sides[index].Slot);
 			}
 
@@ -132,20 +170,36 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			Game.BeforeGameStart += RemoveShellmapUI;
 
-			var last = battles.FirstOrDefault(b => b.Map == lastBattle);
+			var last = battles.FirstOrDefault(b => b.Title == lastBattle);
 			if (last != null)
 				Select(last);
 		}
 
 		bool panelOpen;
 
+		string selectedNumber = "";
+		string selectedTitle = "";
+		string selectedDates = "";
+
+		/// <summary>A text of the story, in the current language; keys that are not the story's own are ordinary messages.</summary>
+		string Text(string key)
+		{
+			if (storyOverlay != null && storyOverlay.TryGetMessage(key, out var translated))
+				return translated;
+
+			return story.TryGetMessage(key, out var text) ? text : FluentProvider.GetMessage(key);
+		}
+
 		void Select(Battle battle)
 		{
 			selected = battle;
-			lastBattle = battle.Map;
+			lastBattle = battle.Title;
+			selectedNumber = $"{battles.IndexOf(battle) + 1} / {battles.Count}";
+			selectedTitle = Text(battle.Title);
+			selectedDates = Text(battle.Dates);
 
 			var intro = battlePanel.Get<LabelWidget>("BATTLE_INTRO");
-			var text = WidgetUtils.WrapText(FluentProvider.GetMessage(battle.Intro), intro.Bounds.Width, Game.Renderer.Fonts[intro.Font]);
+			var text = WidgetUtils.WrapText(Text(battle.Intro), intro.Bounds.Width, Game.Renderer.Fonts[intro.Font]);
 			intro.GetText = () => text;
 		}
 

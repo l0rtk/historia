@@ -1,10 +1,55 @@
-# The battles shown in the menu, in order. Map is the folder name under maps/.
+# The story shown in the menu: its chapters in order. A chapter with a Map can be watched and played;
+# one without is shown as coming. Text keys are in story.ftl (and story.ka.ftl), next to this file.
 # Sides: lobby slot of the map -> text of its Play button. The first is the slot a joining player gets.
+france:
+	Title: france-title
+	Dates: france-dates
+	Intro: france-text
+britain:
+	Title: britain-title
+	Dates: britain-dates
+	Intro: britain-text
+moscow:
+	Title: moscow-title
+	Dates: moscow-dates
+	Intro: moscow-text
+alamein:
+	Title: alamein-title
+	Dates: alamein-dates
+	Intro: alamein-text
 stalingrad:
 	Map: stalingrad
-	Title: historia-stalingrad-title
-	Dates: historia-stalingrad-dates
-	Intro: historia-stalingrad-intro
+	Title: stalingrad-title
+	Dates: stalingrad-dates
+	Intro: stalingrad-text
 	Sides:
 		USSR: button-historia-play-ussr
 		Germany: button-historia-play-germany
+kursk:
+	Title: kursk-title
+	Dates: kursk-dates
+	Intro: kursk-text
+italy:
+	Title: italy-title
+	Dates: italy-dates
+	Intro: italy-text
+normandy:
+	Title: normandy-title
+	Dates: normandy-dates
+	Intro: normandy-text
+bagration:
+	Title: bagration-title
+	Dates: bagration-dates
+	Intro: bagration-text
+arnhem:
+	Title: arnhem-title
+	Dates: arnhem-dates
+	Intro: arnhem-text
+bulge:
+	Title: bulge-title
+	Dates: bulge-dates
+	Intro: bulge-text
+berlin:
+	Title: berlin-title
+	Dates: berlin-dates
+	Intro: berlin-text

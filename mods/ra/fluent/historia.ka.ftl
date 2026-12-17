@@ -1,5 +1,8 @@
 ## Historia: მენიუ
-label-historia-battles = ბრძოლები
+label-historia-story = მეორე მსოფლიო ომი
+label-historia-soon = მალე
+button-historia-next = შემდეგი თავი
+button-historia-previous = წინა
 label-historia-difficulty = თამაშის სირთულე:
 button-historia-watch = უყურე ბრძოლას
 button-historia-play-ussr = ითამაშე: სსრკ
@@ -12,9 +15,6 @@ button-quit = გასვლა
 button-back = უკან
 
 ## Historia: ბრძოლები
-historia-stalingrad-title = სტალინგრადის ბრძოლა
-historia-stalingrad-dates = 17 ივლისი 1942 – 2 თებერვალი 1943 · მეორე მსოფლიო ომი
-historia-stalingrad-intro = გერმანიის მე-6 არმია ვოლგისკენ მიიწევს. ქალაქისთვის ბრძოლა ექვს თვენახევარს გაგრძელდა და ომის მსვლელობა შეცვალა. უყურე, როგორ ვითარდება ბრძოლა ნამდვილი კალენდრით, ან თავად უმეთაურე ერთ-ერთ მხარეს.
 
 ## Historia: ბრძოლაში
 button-historia-pause = პაუზა
