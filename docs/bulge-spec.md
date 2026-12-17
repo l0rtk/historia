@@ -103,7 +103,7 @@ Place names without an owner: about eighty, from the report's two tables, and th
 
 ## 4. Forces
 
-Three players: the USA and Germany, both playable, and Britain, which fights on the American side and is always run by the script, as Romania is at Stalingrad. About 200 units on 16 December (140 German, 56 Allied), about 320 on 24 December, about 350 on 2 January (106 German, 246 Allied). One armour unit stands for about 25 tanks or assault guns and one infantry unit for about 5,000 men, as in the report's table; the Allied numbers are the report's compressed ones, a little lower still.
+Three players: the USA and Germany, both playable, and Britain, which fights on the American side and is always run by the script, as Romania is at Stalingrad. About 210 units on 16 December (151 German, 60 Allied), about 340 on 27 December, about 380 on 3 January (114 German, 267 Allied), about 330 on 25 January (89 and 240). One armour unit stands for about 25 tanks or assault guns and one infantry unit for about 5,000 men, as in the report's table; the Allied numbers are the report's compressed ones, a little lower still.
 
 | Side | Groups |
 |---|---|
@@ -149,12 +149,12 @@ What four kinds of scripted game gave on the final rules (`BATTLE=bulge tools/hi
 
 | Game | Easy | Normal |
 |---|---|---|
-| USA, no orders | not run | Germany wins on 25 January (the German bot also takes the fuel dump on 19 December) |
+| USA, no orders | not run | Germany wins on 25 January |
 | Germany, no orders | the USA wins on 27 December | not run |
 | USA, everything to Houffalize, St. Vith and Bastogne in turn from 22 December | the USA wins on 27 December | the USA wins on 27 December |
-| Germany, everything to St. Vith, then to Dinant | Germany reaches Dinant on 23 December and wins on 29 December | Germany reaches Dinant on 9 January with a third of its army and does not take it; it wins on 25 January, because the Allied reserves went to the Meuse and Houffalize is still German |
+| Germany, everything to St. Vith for two days, then to Dinant | Germany reaches Dinant on 22 December and wins on 3 January with 56 of its 151 units left | Germany reaches Dinant on 23 December and wins on 3 January with 19 units left |
 
-Nobody has played it by hand, and the difficulty is not tuned: an American player wins on the first day the rules allow, and the last row shows a German win that is a weakness of the Allied bot. Before the march and fuel rules of section 4 the same German plan stood at Dinant on the evening of 16 December and won on the 18th.
+Nobody has played it by hand, and the difficulty is not tuned: an American player wins on the first day the rules allow, and a German player who throws the whole army at one bridge gets it, at the price of the army. Before the march and fuel rules of section 4 the same German plan stood at Dinant on the evening of 16 December and won on the 18th.
 
 ## 6. Wording
 
