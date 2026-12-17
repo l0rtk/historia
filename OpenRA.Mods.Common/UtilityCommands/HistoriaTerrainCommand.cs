@@ -341,7 +341,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 			readonly bool desert;
 
 			/// <summary>Open water: template 1 in the temperate tile set, 256 in the desert one.</summary>
-			readonly ushort WaterTile;
+			readonly ushort waterTile;
 
 			Matrix<bool> water;
 			Matrix<bool> treeBlocked;
@@ -375,7 +375,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				treeRandom = new MersenneTwister(random.Next());
 				rockRandom = new MersenneTwister(random.Next());
 				desert = layout.Tileset == "DESERT";
-				WaterTile = (ushort)(desert ? 256 : 1);
+				waterTile = (ushort)(desert ? 256 : 1);
 			}
 
 			public void Generate()
@@ -809,7 +809,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				var sides = terraformer.InsideOutside(tilings, Terraformer.Side.In);
 				foreach (var mpos in Map.AllCells.MapCoords)
 					if (sides[mpos] == Terraformer.Side.Out)
-						Map.Tiles[mpos] = terraformer.PickTile(tileRandom, WaterTile);
+						Map.Tiles[mpos] = terraformer.PickTile(tileRandom, waterTile);
 
 				foreach (var c in layout.Crossings)
 					PaintBridge(c);
@@ -855,6 +855,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 					.Where(t => t.Size == new int2(1, 1) && !t.PickAny)
 					.Select(t => t.Id)
 					.Distinct()
+					.Where(id => terrainInfo.TerrainTypes[terrainInfo.GetTerrainIndex(new TerrainTile(id, 0))].Type == "Rock")
 					.ToArray();
 
 				foreach (var area in layout.Rocks)
@@ -1746,7 +1747,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				var rawShore = new List<CPos>();
 				for (var y = 1; y < height - 1; y++)
 					for (var x = 1; x < width - 1; x++)
-						if (Tile(x, y).Type == WaterTile && Spread4.Any(d => IsPlain(x + d.X, y + d.Y)))
+						if (Tile(x, y).Type == waterTile && Spread4.Any(d => IsPlain(x + d.X, y + d.Y)))
 							rawShore.Add(new CPos(x, y));
 
 				Console.WriteLine($"Open water cells directly beside plain grass (shore gaps): {rawShore.Count} {string.Join(" ", rawShore.Take(20))}");
