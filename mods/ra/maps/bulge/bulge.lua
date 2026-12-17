@@ -233,8 +233,8 @@ Groups =
 		Keys =
 		{
 			{ 0, 173, 113, 1, 178, 118 }, { 0.23, 173, 113, 1, 178, 118 }, { 0.7, 156, 127, 1, 163, 126 }, { 1.2, 156, 108, 1, 163, 110 },
-			{ 2.2, 141, 95, 1, 139, 103 }, { 3.2, 118, 88, 1, 117, 104 }, { 5.45, 91, 84, 0.95, 117, 92 }, { 10.7, 91, 84, 0.8, 117, 92 },
-			{ 17, 97, 80, 0.8, 119, 89 }, { 22, 103, 79, 0.75, 121, 85 }, { 30, 109, 79, 0.7, 122, 80 }, { 31, 121, 75, 0.7, 131, 80 },
+			{ 2.2, 141, 95, 1, 139, 103 }, { 3.2, 118, 88, 1, 117, 104 }, { 5.45, 92, 88, 0.95, 117, 93 }, { 10.7, 92, 88, 0.8, 117, 93 },
+			{ 17, 97, 86, 0.8, 119, 90 }, { 22, 103, 80, 0.75, 121, 85 }, { 30, 109, 79, 0.7, 122, 80 }, { 31, 121, 75, 0.7, 131, 80 },
 			{ 36, 142, 80, 0.65, 142, 91 }, { 40, 147, 80, 0.65, 146, 89 }
 		}
 	},
@@ -262,8 +262,8 @@ Groups =
 		Keys =
 		{
 			{ 0, 154, 125, 1, 176, 125 }, { 0.23, 154, 125, 1, 176, 125 }, { 0.6, 155, 112, 1, 166, 112 }, { 1.5, 146, 104, 1, 146, 116 },
-			{ 2.5, 135, 101, 1, 138, 117 }, { 3.5, 123, 108, 1, 131, 121 }, { 5.45, 90, 110, 0.95, 128, 114 }, { 6.25, 92, 112, 0.95, 125, 119 },
-			{ 10.7, 102, 108, 0.75, 132, 113 }, { 17, 113, 110, 0.7, 134, 113 }, { 26, 117, 105, 0.7, 138, 113 }, { 31, 131, 101, 0.65, 139, 113 },
+			{ 2.5, 135, 101, 1, 138, 117 }, { 3.5, 123, 108, 1, 131, 121 }, { 5.45, 91, 107, 0.95, 124, 111 }, { 6.25, 92, 108, 0.95, 121, 113 },
+			{ 10.7, 102, 108, 0.75, 127, 112 }, { 17, 113, 110, 0.7, 134, 113 }, { 26, 117, 105, 0.7, 138, 113 }, { 31, 131, 101, 0.65, 139, 113 },
 			{ 36, 142, 96, 0.65, 145, 113 }, { 40, 146, 96, 0.65, 146, 113 }
 		}
 	},
@@ -695,9 +695,12 @@ BlowBridge = function()
 	Report("trois-ponts bridge blown, " .. blown .. " spans")
 end
 
--- The groups an Allied commander would throw at a break-through to the Meuse, and how close is too close (cells)
-MeuseReserves = { ["2ad"] = true, ["3ad"] = true, ["84id"] = true, ["7k"] = true, ["29ab"] = true, ["30k"] = true, ["3a2"] = true }
+-- The groups an Allied commander would throw at a break-through to the Meuse, and how close is too close (cells).
+-- The British on the river answer any German who comes near; the rest come when it is a real force.
+MeuseGuards = { ["29ab"] = true, ["namur"] = true, ["30k"] = true }
+MeuseReserves = { ["2ad"] = true, ["3ad"] = true, ["84id"] = true, ["7k"] = true, ["3a2"] = true }
 MeuseAlarmRange = 14
+MeuseAlarmUnits = 4
 
 -- Play against the Allied bot: German units near a Meuse crossing bring the reserves down on them.
 -- When the crossings are safe again the reserves go back to the plan.
@@ -706,27 +709,32 @@ DefendMeuse = function()
 		return
 	end
 
-	local threatened
+	local threatened, most = nil, 0
 	for _, l in ipairs(Landmarks) do
-		if l.Meuse and threatened == nil then
+		if l.Meuse then
+			local count = 0
 			for _, a in ipairs(Map.ActorsInCircle(l.Ref.CenterPosition, WDist.FromCells(MeuseAlarmRange))) do
 				if a.Owner == Germany and a.HasProperty("Move") and not a.IsDead then
-					threatened = l
-					break
+					count = count + 1
 				end
+			end
+			if count > most then
+				threatened, most = l, count
 			end
 		end
 	end
 
-	if threatened ~= nil and not MeuseAlarm then
+	local alarm = most >= MeuseAlarmUnits
+	if alarm and not MeuseAlarm then
 		Report("meuse in danger at " .. threatened.Actor)
 	end
-	MeuseAlarm = threatened ~= nil
+	MeuseAlarm = alarm
 
 	for _, group in ipairs(Groups) do
-		if MeuseReserves[group.Id] then
-			group.Recalled = threatened ~= nil
-			if threatened ~= nil then
+		local called = (MeuseGuards[group.Id] and threatened ~= nil) or (MeuseReserves[group.Id] and alarm)
+		if MeuseGuards[group.Id] or MeuseReserves[group.Id] then
+			group.Recalled = called
+			if called then
 				for _, a in ipairs(Alive(group)) do
 					if a.IsIdle then
 						a.AttackMove(threatened.Ref.Location + CVec.New(1, 3), 3)
