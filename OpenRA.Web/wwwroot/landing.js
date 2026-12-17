@@ -17,7 +17,8 @@ const TEXT = {
 };
 const ORDER = ['normandy', 'alamein', 'bulge'];
 const BUILT = new Set(['alamein', 'bulge']); // Normandy is shown, but cannot be played yet
-const SECONDS = 20; // how long a battle plays before the next one
+const SECONDS = 15; // how long a battle plays
+const GLANCE = 5; // the first time round each battle is only shown for this long, so that all of them are seen soon
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -25,7 +26,7 @@ const ease = k => k < .5 ? 4 * k * k * k : 1 - (2 - 2 * k) ** 3 / 2;
 const store = { get: k => { try { return localStorage.getItem('historia-' + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('historia-' + k, v); } catch { } } };
 
 let root, t, refs, scene, frame, clock, lang = store.get('language') === 'en' ? 'en' : 'ka', chosenLanguage = !!store.get('language');
-let now = 0, next = null, way = 1, turn = 0, played = .02, held = 0, progress = 0, leaving = 0, started;
+let now = 0, next = null, way = 1, turn = 0, played = .02, held = 0, shown = 1, progress = 0, leaving = 0, started;
 
 function el(tag, cls, text, act) {
 	const e = document.createElement(tag);
@@ -60,10 +61,11 @@ function tick(time) {
 
 	if (next !== null) {
 		turn = Math.min(1, turn + dt / (still.matches ? .01 : .8));
-		if (turn >= 1) { now = next; next = null; turn = 0; played = 0; }
+		if (turn >= 1) { now = next; next = null; turn = 0; played = held = 0; shown++; }
 	} else if (!leaving && !still.matches) {
-		played += dt / SECONDS;
-		if (played >= 1) { played = 1; go(now + 1, 1); }
+		played = Math.min(1, played + dt / SECONDS);
+		held += dt / (shown <= ORDER.length ? GLANCE : SECONDS);
+		if (held >= 1) { held = 1; go(now + 1, 1); }
 	}
 	if (leaving) leaving = Math.min(1, leaving + dt / 2.2);
 	const k = ease(turn);
@@ -73,7 +75,7 @@ function tick(time) {
 		if (at === null) return;
 		n.style.opacity = clamp(1 - Math.abs(at) * 1.5, 0, 1) * (1 - leaving);
 		n.style.transform = `translateX(${at * 46}vw)`;
-		refs.bars[i].style.width = `${(i === now ? played * (next === null ? 1 : 1 - k) : 0) * 100}%`;
+		refs.bars[i].style.width = `${(i === now ? held * (next === null ? 1 : 1 - k) : 0) * 100}%`;
 	});
 	const text = date();
 	if (refs.date.textContent !== text) refs.date.textContent = text;
