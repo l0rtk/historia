@@ -45,6 +45,12 @@ namespace OpenRA.Platforms.Web
 				SavedTimes[name] = File.GetLastWriteTimeUtc(path);
 			}
 
+			// A link on the landing page can open the menu at one battle: "Historia.Open=kursk"
+			const string Open = "Historia.Open=";
+			var open = args.FirstOrDefault(a => a.StartsWith(Open, StringComparison.Ordinal));
+			if (open != null)
+				Environment.SetEnvironmentVariable("HISTORIA_OPEN", open[Open.Length..]);
+
 			Report(() => Game.InitializeInBrowser(
 			[
 				"Engine.EngineDir=" + Root,
@@ -56,7 +62,7 @@ namespace OpenRA.Platforms.Web
 				"Debug.CheckVersion=False",
 				"Debug.SendSystemInformation=False",
 				"Debug.SystemInformationVersionPrompt=6",
-				.. args
+				.. args.Where(a => a != open)
 			]));
 		}
 

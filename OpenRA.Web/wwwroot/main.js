@@ -1,15 +1,12 @@
 import { dotnet } from './_framework/dotnet.js';
 import * as platform from './platform.js';
+import { landing, opened } from './landing.js';
 
 const $ = id => document.getElementById(id);
 
 function fail(error) {
 	console.error(error);
-	$('overlay').hidden = false;
-	$('play').hidden = true;
-	$('bar').hidden = true;
-	$('status').textContent = 'Something went wrong: ' + (error?.message ?? error).split('\n')[0];
-	$('reload').hidden = false;
+	landing.fail(error);
 }
 
 async function download(url, progress) {
@@ -36,33 +33,34 @@ async function download(url, progress) {
 
 async function main() {
 	let gameProgress = 0, programProgress = 0;
-	const show = () => { $('bar').value = 0.6 * gameProgress + 0.4 * programProgress; };
+	const show = () => landing.progress(0.5 * gameProgress + 0.5 * programProgress);
 
-	const [runtime, data] = await Promise.all([
-		dotnet.withModuleConfig({
-			onDownloadResourceProgress: (loaded, total) => { programProgress = total ? loaded / total : 0; show(); }
-		}).create(),
-		download('game.data', p => { gameProgress = Math.min(p, 1); show(); })
-	]);
+	// The game (45 MB) comes down while the page is being read. On a phone or a saving connection only once it is asked for.
+	await opened;
+	const net = navigator.connection, careful = net?.saveData || /2g|3g/.test(net?.effectiveType) || matchMedia('(pointer: coarse)').matches;
+	await Promise.race([landing.start, careful ? new Promise(() => { }) : new Promise(resolve => setTimeout(resolve, 1500))]);
 
+	dotnet.withModuleConfig({
+		onDownloadResourceProgress: (loaded, total) => { programProgress = total ? loaded / total : 0; show(); }
+	});
+	const [data] = await Promise.all([download('game.data', p => { gameProgress = Math.min(p, 1); show(); }), dotnet.download()]);
+
+	// Browsers only allow sound after a click. Starting also stops the page for a moment, so it waits for that click too.
+	const chosen = await landing.start;
+	landing.progress(1);
+	await new Promise(resolve => setTimeout(resolve, 400));
+	const runtime = await dotnet.create();
 	runtime.setModuleImports('platform.js', platform);
 	const exports = await runtime.getAssemblyExports(runtime.getConfig().mainAssemblyName);
 	const program = exports.OpenRA.Platforms.Web.Program;
 	await platform.prepare(data);
 
-	// Browsers only allow sound after a click
-	$('bar').hidden = true;
-	$('status').textContent = '';
-	$('play').hidden = false;
-	await new Promise(resolve => $('play').onclick = resolve);
-	$('play').hidden = true;
-	$('status').textContent = 'Starting…';
 	platform.startPlatform($('game'), () => runtime.localHeapViewU8());
 
 	// Let the browser show the message before the game blocks it
 	await new Promise(resolve => setTimeout(resolve, 50));
-	program.Start([...new URLSearchParams(location.search)].map(([k, v]) => `${k}=${v}`));
-	$('overlay').hidden = true;
+	program.Start([...new URLSearchParams(location.search)].map(([k, v]) => `${k}=${v}`).concat(chosen));
+	landing.close();
 
 	window.addEventListener('pagehide', () => program.Save());
 	window.addEventListener('beforeunload', e => e.preventDefault());
@@ -78,5 +76,4 @@ async function main() {
 	requestAnimationFrame(frame);
 }
 
-$('reload').onclick = () => location.reload();
 main().catch(fail);

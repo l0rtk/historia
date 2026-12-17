@@ -63,7 +63,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		static readonly Color Soon = Color.FromArgb(0x9A, 0xA0, 0xA6);
 
 		// Remembered across games, so leaving a battle returns to its page
-		static string lastBattle;
+		static string lastBattle = Environment.GetEnvironmentVariable("HISTORIA_OPEN");
 		static string difficulty = "easy";
 
 		readonly ModData modData;
@@ -206,7 +206,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			Game.BeforeGameStart += RemoveShellmapUI;
 
-			var last = battles.FirstOrDefault(b => b.Title == lastBattle);
+			var last = battles.FirstOrDefault(b => b.Key == lastBattle);
 			if (last != null)
 				Select(last);
 		}
@@ -233,7 +233,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		void Select(Battle battle)
 		{
 			selected = battle;
-			lastBattle = battle.Title;
+			lastBattle = battle.Key;
 			selectedNumber = $"{battles.IndexOf(battle) + 1} / {battles.Count}";
 			selectedTitle = Text(battle.Title);
 			selectedDates = Text(battle.Dates);

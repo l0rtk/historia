@@ -1,0 +1,148 @@
+/* The landing page (landing.js): a white staff map marked in red and blue pencil, as commanders' maps were. */
+@font-face { font-family: 'Historia Sans'; src: url('fonts/sans-ka-400.woff2'); font-weight: 400; unicode-range: U+10A0-10FF, U+1C90-1CBF, U+201E; }
+@font-face { font-family: 'Historia Sans'; src: url('fonts/sans-en-400.woff2'); font-weight: 400; unicode-range: U+0-FF, U+2010-201D, U+2020-2192; }
+@font-face { font-family: 'Historia Sans'; src: url('fonts/sans-ka-600.woff2'); font-weight: 600; unicode-range: U+10A0-10FF, U+1C90-1CBF, U+201E; }
+@font-face { font-family: 'Historia Sans'; src: url('fonts/sans-en-600.woff2'); font-weight: 600; unicode-range: U+0-FF, U+2010-201D, U+2020-2192; }
+@font-face { font-family: 'Historia Display'; src: url('fonts/sans-ka-display.woff2'); unicode-range: U+10A0-10FF, U+1C90-1CBF, U+201E; }
+@font-face { font-family: 'Historia Display'; src: url('fonts/sans-en-display.woff2'); unicode-range: U+0-FF, U+2010-201D, U+2020-2192; }
+
+#overlay { --sheet: #f7f9fc; --ink: #0f131b; --soft: #55607a; --line: #d5dce8; --red: #ec3323; --blue: #1c4fff; --gap: clamp(20px, 5vw, 84px);
+	position: fixed; inset: 0; overflow: hidden auto; background: var(--sheet); color: var(--ink); font: 400 18px/1.6 'Historia Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+#overlay * { box-sizing: border-box; }
+#overlay button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+#overlay :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+#overlay h1, #overlay h2 { font: 400 1em/1.04 'Historia Display', system-ui, sans-serif; margin: 0; text-wrap: balance; }
+#overlay p { margin: 0; text-wrap: pretty; }
+
+.ld-top { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 24px var(--gap); }
+.ld-logo { font: 400 25px/1 'Historia Display', sans-serif; display: flex; align-items: center; gap: 11px; }
+.ld-logo i { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(112deg, var(--red) 46%, #fff 46% 54%, var(--blue) 54%); }
+#overlay .ld-lang { font-weight: 600; font-size: 16px; padding: 8px 4px; }
+#overlay .ld-lang:hover { color: var(--blue); }
+
+/* The map stays still while the first four screens pass over it */
+.ld-map { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; }
+.ld-map canvas { width: 100%; height: 100%; display: block; transition: opacity .35s; }
+.ld-map.away canvas { opacity: 0; }
+.ld-map::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+	background: linear-gradient(90deg, var(--sheet) 12%, rgb(247 249 252 / .93) 30%, rgb(247 249 252 / 0) 56%), linear-gradient(0deg, var(--sheet) 5%, rgb(247 249 252 / 0) 27%), linear-gradient(180deg, rgb(247 249 252 / .95) 4%, rgb(247 249 252 / 0) 13%); }
+.ld-screen { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; padding: 0 var(--gap); pointer-events: none; }
+.ld-screen > * { pointer-events: auto; }
+
+.ld-hero { display: grid; grid-template-rows: 1fr auto; }
+.ld-say { align-self: center; width: min(560px, 100%); padding: 92px 0 20px; pointer-events: none; }
+.ld-say > * { pointer-events: auto; }
+#overlay h1 { font-size: clamp(48px, 7.1vw, 116px); letter-spacing: -.025em; margin-bottom: .3em; }
+.ld-say p { font-size: 20px; color: var(--soft); max-width: 27em; }
+.ld-go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 34px; }
+#overlay .ld-start { background: var(--ink); color: #fff; font-weight: 600; font-size: 19px; line-height: 1; padding: 21px 34px; border-radius: 99px; transition: background .2s, transform .2s; }
+#overlay .ld-start:hover { background: var(--blue); transform: translateY(-2px); }
+#overlay .ld-text { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--line); padding: 8px 0; }
+#overlay .ld-text:hover { text-decoration-color: currentColor; }
+
+/* The calendar: drag it and the front line moves */
+.ld-time { padding-bottom: 30px; }
+.ld-tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 14px; }
+#overlay .ld-tabs button { color: var(--soft); font-size: 16px; padding: 5px 0; border-bottom: 3px solid transparent; }
+#overlay .ld-tabs button:hover { color: var(--ink); }
+#overlay .ld-tabs button[aria-pressed=true] { color: var(--ink); font-weight: 600; border-color: var(--ink); }
+.ld-now { display: grid; grid-template-columns: minmax(210px, auto) 1fr auto; gap: 24px; align-items: baseline; min-height: 58px; }
+.ld-date { font: 400 30px/1.1 'Historia Display', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ld-event { color: var(--ink); font-size: 17px; line-height: 1.4; }
+.ld-sides { display: flex; gap: 18px; font-size: 15px; font-weight: 600; }
+.ld-sides span::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; background: var(--c); }
+.ld-rail { position: relative; height: 44px; cursor: grab; touch-action: none; }
+.ld-rail:active { cursor: grabbing; }
+.ld-rail::before { content: ''; position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 2px; background: var(--line); }
+.ld-done { position: absolute; left: 0; top: 20px; height: 4px; border-radius: 2px; background: var(--ink); }
+.ld-rail i { position: absolute; top: 12px; width: 2px; height: 20px; margin-left: -1px; background: #a9b4c7; }
+.ld-rail i.past { background: var(--ink); }
+.ld-knob { position: absolute; top: 5px; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; border: 4px solid #fff; background: linear-gradient(90deg, var(--red) 50%, var(--blue) 50%); box-shadow: 0 2px 10px rgb(15 19 27 / .32); transition: transform .18s; }
+.ld-rail:hover .ld-knob { transform: scale(1.14); }
+
+/* Watch, join, understand */
+.ld-step { display: flex; align-items: center; }
+.ld-step.long { min-height: 200vh; align-items: flex-start; }
+.ld-step.long .ld-card { position: sticky; top: 30vh; }
+.ld-card { width: min(500px, 100%); }
+#overlay .ld-card h2 { font-size: clamp(44px, 5.4vw, 84px); letter-spacing: -.02em; margin-bottom: .32em; }
+.ld-card p { font-size: 20px; color: var(--soft); }
+.ld-card .ld-date { margin-top: 28px; font-size: 38px; }
+.ld-card .ld-event { min-height: 3em; margin-top: 8px; }
+.ld-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+#overlay .ld-pick button { background: var(--c); color: #fff; font-weight: 600; font-size: 19px; line-height: 1.25; border-radius: 18px; padding: 48px 20px 18px; transition: transform .2s, opacity .2s; }
+#overlay .ld-pick button:hover { transform: translateY(-4px); }
+.ld-pick:hover button:not(:hover) { opacity: .45; }
+.ld-ask { margin-top: 26px; }
+.ld-ask strong { display: block; font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--ink); margin-bottom: 14px; }
+#overlay .ld-ask button { display: block; width: 100%; background: #fff; border-radius: 14px; padding: 13px 18px; margin-bottom: 8px; line-height: 1.35; box-shadow: inset 0 0 0 1.5px var(--line); transition: box-shadow .15s; }
+#overlay .ld-ask button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--ink); }
+#overlay .ld-ask button:disabled { cursor: default; color: var(--soft); }
+#overlay .ld-ask button.no { text-decoration: line-through; background: none; }
+#overlay .ld-ask button.yes { background: var(--ink); color: #fff; font-weight: 600; box-shadow: none; }
+.ld-ask div { min-height: 4.8em; padding-top: 8px; font-size: 17px; line-height: 1.5; }
+
+/* The war: every chapter where it stood on the calendar */
+.ld-war { position: relative; z-index: 2; background: var(--ink); color: #fff; padding: clamp(80px, 12vh, 150px) var(--gap); }
+#overlay .ld-war h2, #overlay .ld-end h2 { font-size: clamp(38px, 5vw, 76px); letter-spacing: -.02em; max-width: 13em; }
+#overlay .ld-war > p { color: #a7b1c6; font-size: 20px; margin-top: 30px; }
+.ld-years { position: relative; height: 34px; margin: 64px 0 6px 320px; color: #a7b1c6; font-size: 16px; font-weight: 600; }
+.ld-years span { position: absolute; transform: translateX(-50%); }
+.ld-row { display: grid; grid-template-columns: 320px 1fr; align-items: center; min-height: 58px; border-radius: 14px; position: relative; }
+.ld-row .ld-name { padding: 8px 16px 8px 0; line-height: 1.25; color: #8793ab; }
+.ld-row .ld-name small { display: block; font-size: 14px; color: #8793ab; }
+.ld-row.open .ld-name { color: #fff; font-weight: 600; font-size: 20px; }
+.ld-row.open .ld-name small { font-weight: 400; color: #a7b1c6; }
+.ld-bar { position: relative; height: 58px; background: var(--years); }
+.ld-bar > i { position: absolute; top: 21px; height: 16px; min-width: 16px; border-radius: 8px; box-shadow: inset 0 0 0 2px #4b566c; }
+.ld-row.open .ld-bar > i { background: linear-gradient(90deg, var(--red), var(--red) 50%, var(--blue) 50%); box-shadow: none; }
+.ld-acts { position: absolute; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; white-space: nowrap; }
+#overlay .ld-acts button { font-size: 15px; font-weight: 600; line-height: 1; padding: 11px 16px; border-radius: 99px; color: #fff; background: #28303f; transition: background .15s, color .15s; }
+#overlay .ld-acts button:first-child { background: #fff; color: var(--ink); }
+#overlay .ld-acts button:hover { background: var(--blue); color: #fff; }
+.ld-acts span { color: #66728a; font-size: 15px; }
+
+.ld-end { position: relative; z-index: 2; background: var(--sheet); padding: clamp(90px, 16vh, 190px) var(--gap) 40px; }
+.ld-end .ld-foot { margin-top: clamp(80px, 14vh, 160px); color: var(--soft); font-size: 15px; }
+.ld-foot a { color: inherit; }
+
+/* Starting: the front line is the progress bar */
+#launch { position: fixed; inset: 0; z-index: 5; background: var(--blue); color: #fff; overflow: hidden; animation: ld-in .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes ld-in { from { transform: translateY(100%); } }
+.ld-front { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--red); border-right: 8px solid #fff; transition: width .35s linear; }
+.ld-load { position: absolute; left: var(--gap); bottom: 8vh; right: var(--gap); }
+#overlay .ld-load h2 { font-size: clamp(40px, 7vw, 110px); letter-spacing: -.02em; }
+#status { font-size: 20px; margin-top: 16px; font-weight: 600; }
+#overlay #reload { background: #fff; color: var(--ink); border-radius: 99px; font-weight: 600; padding: 16px 28px; margin-top: 20px; }
+
+@media (max-width: 860px) {
+	#overlay { font-size: 17px; }
+	.ld-map::after { background: linear-gradient(180deg, var(--sheet) 46%, rgb(247 249 252 / 0) 58%, rgb(247 249 252 / 0) 66%, var(--sheet) 76%); }
+	.ld-map.low::after { background: linear-gradient(180deg, var(--sheet) 12%, rgb(247 249 252 / 0) 40%); }
+	.ld-say { align-self: start; }
+	.ld-hero { grid-template-columns: minmax(0, 1fr); }
+	.ld-say { padding: 86px 0 0; }
+	.ld-go { margin-top: 22px; gap: 10px 22px; }
+	#overlay .ld-start { padding: 18px 26px; }
+	.ld-time { padding-bottom: 14px; }
+	.ld-tabs { flex-wrap: nowrap; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+	#overlay .ld-tabs button { font-size: 14px; white-space: nowrap; }
+	.ld-sides { font-size: 13px; gap: 10px; white-space: nowrap; align-self: center; }
+	.ld-now { grid-template-columns: 1fr auto; gap: 2px 10px; min-height: 84px; align-content: start; }
+	.ld-event { grid-column: 1 / -1; grid-row: 2; }
+	.ld-date { font-size: 22px; }
+	.ld-event { font-size: 15px; }
+	.ld-say p, .ld-card p { font-size: 18px; line-height: 1.5; }
+	.ld-step { align-items: flex-start; padding-top: 96px; }
+	.ld-step.long .ld-card { top: 96px; }
+	.ld-card { background: rgb(247 249 252 / .9); border-radius: 22px; padding: 22px; margin: 0 -10px; width: calc(100% + 20px); }
+	.ld-years { display: none; }
+	.ld-row { grid-template-columns: 1fr; padding: 10px 0; }
+	.ld-war > p { margin-bottom: 30px; }
+	.ld-bar { height: 30px; background: none; }
+	.ld-bar > i { top: 6px; }
+	.ld-row.open .ld-bar { height: 82px; }
+	.ld-acts { left: 0 !important; right: auto !important; top: 34px; transform: none; }
+	.ld-row:not(.open) .ld-acts { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #overlay *, #launch { transition: none !important; animation: none !important; } }
