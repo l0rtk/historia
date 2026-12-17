@@ -77,8 +77,8 @@ MeuseHoldDays = 2
 -- The day from which the USA can win by holding Bastogne, St. Vith and Houffalize: Bastogne was relieved on 26 December
 CloseFrom = 11
 
--- Every group's unit numbers below are multiplied by this. 1.06 puts about 380 units on the map on 2 January.
-ArmyScale = 1.06
+-- Every group's unit numbers below are multiplied by this. 1.16 puts about 390 units on the map on 2 January.
+ArmyScale = 1.16
 PlayStretch = 2.3 -- Play runs this many times slower than Watch
 
 -- Keyframe: { day, x, y, strength [, x2, y2] }. With x2, y2 the group stands in a line from x, y to x2, y2.
@@ -589,10 +589,10 @@ Weather = function()
 	-- The attack began at 05:30, in the dark
 	local night = Day < 0.5 and 1 - Ramp(0.2, 0.34) or 0
 
-	Lighting.Red = (0.72 * mud + 1.0 * clear + 0.84 * grey) * (1 - 0.35 * night)
-	Lighting.Green = (0.70 * mud + 1.0 * clear + 0.88 * grey) * (1 - 0.3 * night)
-	Lighting.Blue = (0.60 * mud + 1.08 * clear + 1.0 * grey) * (1 - 0.1 * night)
-	Lighting.Ambient = (0.82 * mud + 1.08 * clear + 0.9 * grey) * (1 - 0.2 * night)
+	Lighting.Red = (0.72 * mud + 1.0 * clear + 0.84 * grey) * (1 - 0.2 * night)
+	Lighting.Green = (0.70 * mud + 1.0 * clear + 0.88 * grey) * (1 - 0.18 * night)
+	Lighting.Blue = (0.60 * mud + 1.08 * clear + 1.0 * grey) * (1 - 0.05 * night)
+	Lighting.Ambient = (0.82 * mud + 1.08 * clear + 0.9 * grey) * (1 - 0.12 * night)
 	Historia.Winter = (Day >= 6 and Day < 7) or (Day >= 13 and Day < 37) or Day >= 38
 end
 
