@@ -1,6 +1,7 @@
 --[[
    Battle of Stalingrad, 17 July 1942 to 2 February 1943.
 
+   The battle's data and its own rules; the engine is mods/ra/scripts/historia-battle.lua.
    Everything is a function of the calendar. Day 0 is 17 July 1942, day 200 is 2 February 1943.
    Each army group has keyframes: where it stands and how strong it is on a given day.
    Watch: the script moves both sides along their keyframes, feeds in reinforcements and
@@ -11,8 +12,6 @@
    Facts and dates: reports/Stalingrad battle game accuracy.md
    Positions are cells of tools/historia/stalingrad-layout.json (x east, y south).
 ]]
-
--- ---------------------------------------------------------------- calendar
 
 Chapters =
 {
@@ -25,46 +24,34 @@ Chapters =
 
 LastDay = 200
 
+-- Day 0
+Start = { 17, 7, 1942 }
+
+-- Which side each player fights for; the first side named is the one that held the ground at the start
+Sides = { USSR = "USSR", Germany = "Germany", Romania = "Germany" }
+SideNames = { "USSR", "Germany" }
+
+-- The players a person can take, and where their camera starts
+Humans = { "USSR", "Germany" }
+StartCamera = { USSR = { 34, 72 }, Germany = { 22, 70 } }
+
+-- Behind the menu: the days that loop and the line the camera drifts along
+ShellLoop = { From = 62, To = 112, Camera = { 132, 60, 118, 82 } }
+
+RaidOwner = "Germany"
+
+Setup = function()
+	USSR = Owners.USSR
+	Germany = Owners.Germany
+	Romania = Owners.Romania
+end
+
 -- Days Germany must hold the whole river bank to win before the counter-offensive
 BankHoldDays = 7
 
 -- Every group's unit numbers below are multiplied by this. 1.8 puts about 380 units on the map on 19 November.
 ArmyScale = 1.8
 PlayStretch = 2.3 -- Play runs this many times slower than Watch
-
--- Days in each month from July 1942, to turn a day number into a date
-Months = { { 7, 31, 1942 }, { 8, 31, 1942 }, { 9, 30, 1942 }, { 10, 31, 1942 }, { 11, 30, 1942 }, { 12, 31, 1942 }, { 1, 31, 1943 }, { 2, 28, 1943 } }
-
-DateOf = function(day)
-	local d = math.floor(day) + 17
-	for _, m in ipairs(Months) do
-		if d <= m[2] then
-			return d, m[1], m[3]
-		end
-		d = d - m[2]
-	end
-	return 2, 2, 1943
-end
-
-DateText = function(day, short)
-	local d, m, y = DateOf(day)
-	local month = UserInterface.GetFluentMessage("month-" .. m)
-	if short then
-		return d .. " " .. month
-	end
-	return d .. " " .. month .. " " .. y
-end
-
-ChapterOf = function(day)
-	for i, c in ipairs(Chapters) do
-		if day < c.To then
-			return i
-		end
-	end
-	return #Chapters
-end
-
--- ---------------------------------------------------------------- data
 
 -- Keyframe: { day, x, y, strength [, x2, y2] }. With x2, y2 the group stands in a line from x, y to x2, y2.
 -- Entry: where reinforcements come from. Radius: how far units spread around their place.
@@ -226,293 +213,8 @@ Raids = { { 37.1, 125, 66 }, { 37.6, 117, 79 }, { 38.2, 131, 56 }, { 39, 112, 86
 -- The pocket once the ring is closed, as a box of cells
 Pocket = { 80, 40, 142, 100 }
 
--- ---------------------------------------------------------------- helpers
-
-C = function(x, y)
-	return CPos.New(math.floor(x + 0.5) + 1, math.floor(y + 0.5) + 1)
-end
-
-Lerp = function(a, b, f)
-	return a + (b - a) * f
-end
-
-Blocked = { Water = true, River = true, Rock = true, Tree = true, Wall = true }
-
--- The cell itself if units can stand there, else the nearest such cell on the way to the fallback
-LandCell = function(x, y, fx, fy)
-	for step = 0, 12 do
-		local f = step / 12
-		local cell = C(Lerp(x, fx, f), Lerp(y, fy, f))
-		if not Blocked[Map.TerrainType(cell)] then
-			return cell
-		end
-	end
-	return C(fx, fy)
-end
-
--- Where a group is on a day: line ends and strength, or nil before it exists
-Sample = function(group, day)
-	local keys = group.Keys
-	if day < keys[1][1] then
-		return nil
-	end
-
-	local a = keys[#keys]
-	local b = a
-	for i = 1, #keys - 1 do
-		if day >= keys[i][1] and day < keys[i + 1][1] then
-			a = keys[i]
-			b = keys[i + 1]
-			break
-		end
-	end
-
-	local f = 0
-	if b[1] > a[1] then
-		f = (day - a[1]) / (b[1] - a[1])
-	end
-
-	local ax2, ay2 = a[5] or a[2], a[6] or a[3]
-	local bx2, by2 = b[5] or b[2], b[6] or b[3]
-	return
-	{
-		X = Lerp(a[2], b[2], f), Y = Lerp(a[3], b[3], f),
-		X2 = Lerp(ax2, bx2, f), Y2 = Lerp(ay2, by2, f),
-		Strength = Lerp(a[4], b[4], f)
-	}
-end
-
--- The place of unit number i (from 1) of a group
-Slot = function(group, s, i)
-	local f = (i - 0.5) / group.Count
-	-- Spread along the line in an order that keeps a thinned-out group spread over its whole front
-	f = (f * 0.618034 * group.Count) % 1
-	local angle = i * 2.399963
-	local r = group.Radius * math.sqrt(((i * 7) % group.Count + 0.5) / group.Count)
-	local x = Lerp(s.X, s.X2, f) + math.cos(angle) * r
-	local y = Lerp(s.Y, s.Y2, f) + math.sin(angle) * r
-	return LandCell(x, y, (s.X + s.X2) / 2, (s.Y + s.Y2) / 2)
-end
-
-OwnerAt = function(landmark, day)
-	local owner = landmark.Own[1][2]
-	for _, o in ipairs(landmark.Own) do
-		if day >= o[1] then
-			owner = o[2]
-		end
-	end
-	return owner
-end
-
 InPocket = function(cell)
 	return cell.X >= Pocket[1] and cell.X <= Pocket[3] and cell.Y >= Pocket[2] and cell.Y <= Pocket[4]
-end
-
--- ---------------------------------------------------------------- armies
-
-Grant = function(actor, condition)
-	if actor.AcceptsCondition(condition) then
-		return actor.GrantCondition(condition)
-	end
-end
-
-SpawnUnit = function(group, cell)
-	local kind = group.Roster[group.Next % #group.Roster + 1]
-	group.Next = group.Next + 1
-	local actor = Actor.Create(kind, true, { Owner = group.Player, Location = cell })
-	group.Actors[#group.Actors + 1] = actor
-
-	if group.Player.IsBot or Watching then
-		actor.Stance = "Defend"
-	end
-	if group.Player.IsBot and Mode == "play" and Difficulty == "easy" then
-		Grant(actor, "weakened")
-	end
-
-	return actor
-end
-
--- A unit made this tick joins the world at the end of the tick, so "in the world" is no test of being alive
-Alive = function(group)
-	local alive = { }
-	for _, a in ipairs(group.Actors) do
-		if not a.IsDead then
-			alive[#alive + 1] = a
-		end
-	end
-	group.Actors = alive
-	return alive
-end
-
--- Scripted: this group is moved by the script (always in Watch, the bot's side in Play)
-Scripted = function(group)
-	return Watching or group.Player.IsBot
-end
-
-SendToSlots = function(group, s, onlyIdle)
-	for i, a in ipairs(group.Actors) do
-		if not onlyIdle or a.IsIdle then
-			local slot = Slot(group, s, i)
-			local dx, dy = a.Location.X - slot.X, a.Location.Y - slot.Y
-			if dx * dx + dy * dy > 9 then
-				a.AttackMove(slot, 1)
-			end
-		end
-	end
-end
-
-UpdateGroup = function(group, placeAtSlots)
-	local s = Sample(group, Day)
-	local alive = Alive(group)
-	if s == nil then
-		return
-	end
-
-	local want = math.floor(group.Count * s.Strength + 0.5)
-	local scripted = Scripted(group)
-
-	if Watching then
-		-- Track history: bring losses back up, and wear a group down when history says it shrank
-		if #alive < want then
-			local add = math.min(want - #alive, placeAtSlots and 99 or 2)
-			for _ = 1, add do
-				local index = #group.Actors + 1
-				local cell = placeAtSlots and Slot(group, s, index) or LandCell(group.Entry[1], group.Entry[2], s.X, s.Y)
-				SpawnUnit(group, cell)
-			end
-		elseif #alive > want then
-			local weakest = alive[1]
-			for _, a in ipairs(alive) do
-				if a.Health < weakest.Health then
-					weakest = a
-				end
-			end
-			weakest.Kill()
-		end
-	else
-		-- Play: units arrive when history brought them, and are not replaced
-		if want > group.Delivered then
-			local arriving = want - group.Delivered
-			for _ = 1, arriving do
-				local index = #group.Actors + 1
-				local cell = (placeAtSlots or group.Delivered == 0 and Day < 1) and Slot(group, s, index) or LandCell(group.Entry[1], group.Entry[2], s.X, s.Y)
-				SpawnUnit(group, cell)
-			end
-			-- Say so once, when a group first appears; later top-ups come quietly
-			if group.Delivered == 0 and Day >= 1 then
-				Arrived(group)
-			end
-			group.Delivered = want
-		end
-
-		-- The 62nd Army was kept alive by men ferried across the Volga every night: one unit every few days,
-		-- up to its strength in history, for as long as that lasted
-		local feed = group.Feed
-		if feed ~= nil and Day >= feed[1] and Day < feed[2] and #alive < want and Day - (group.Fed or -99) >= feed[3] then
-			group.Fed = Day
-			SpawnUnit(group, LandCell(group.Entry[1], group.Entry[2], s.X, s.Y))
-		end
-	end
-
-	if not scripted then
-		return
-	end
-
-	-- Units dug in on the river bank are hard to shift, as they were
-	if group.Entrenched and Day >= group.Entrenched then
-		for _, a in ipairs(group.Actors) do
-			if not group.Dug[a] then
-				group.Dug[a] = Grant(a, "entrenched") or true
-			end
-		end
-	end
-
-	-- Walk to today's place when it has moved, and bring back units that wandered or just arrived
-	local moved = group.OrderedX == nil or (s.X - group.OrderedX) ^ 2 + (s.Y - group.OrderedY) ^ 2 + (s.X2 - group.OrderedX2) ^ 2 + (s.Y2 - group.OrderedY2) ^ 2 >= 8
-	if moved then
-		group.OrderedX, group.OrderedY, group.OrderedX2, group.OrderedY2 = s.X, s.Y, s.X2, s.Y2
-	end
-	SendToSlots(group, s, not moved)
-end
-
-ResetGroups = function()
-	for _, group in ipairs(Groups) do
-		for _, a in ipairs(group.Actors or { }) do
-			if not a.IsDead then
-				a.Destroy()
-			end
-		end
-
-		group.Actors = { }
-		group.Dug = { }
-		group.Next = 0
-		group.Delivered = 0
-		group.Fed = nil
-		group.OrderedX = nil
-	end
-end
-
-Arrived = function(group)
-	if not group.Player.IsLocalPlayer then
-		return
-	end
-	local name = UserInterface.GetFluentMessage("group-" .. group.Id)
-	Media.DisplayMessage(UserInterface.GetFluentMessage("reinforcements-arrived", { ["group"] = name }), DateText(Day, true))
-	Media.PlaySpeechNotification(group.Player, "ReinforcementsArrived")
-end
-
--- ---------------------------------------------------------------- landmarks, supply, weather
-
-SetLandmarks = function()
-	for _, l in ipairs(Landmarks) do
-		local owner
-		if Watching then
-			owner = OwnerAt(l, Day)
-		else
-			owner = Presence(l)
-		end
-
-		if owner ~= nil and owner ~= l.Holder then
-			l.Holder = owner
-			l.Ref.Owner = Owners[owner]
-		end
-	end
-end
-
--- Play: whoever alone has units next to a landmark holds it. Nobody there: it stays as it was.
-Presence = function(l)
-	local sov, axis = 0, 0
-	for _, a in ipairs(Map.ActorsInCircle(l.Ref.CenterPosition, WDist.FromCells(4))) do
-		if a.HasProperty("Move") and not a.IsDead then
-			if a.Owner == USSR then
-				sov = sov + 1
-			elseif a.Owner == Germany or a.Owner == Romania then
-				axis = axis + 1
-			end
-		end
-	end
-
-	if sov > 0 and axis > 0 then
-		return "con"
-	elseif sov > 0 then
-		return "USSR"
-	elseif axis > 0 then
-		return "Germany"
-	end
-	return l.Holder or OwnerAt(l, 0)
-end
-
-Holds = function(side, flag)
-	local held, total = 0, 0
-	for _, l in ipairs(Landmarks) do
-		if l[flag] then
-			total = total + 1
-			if l.Holder == side then
-				held = held + 1
-			end
-		end
-	end
-	return held, total
 end
 
 RingClosed = function()
@@ -547,15 +249,6 @@ Supply = function()
 	end
 end
 
-Toggle = function(actor, tokens, condition, on)
-	if on and tokens[condition] == nil then
-		tokens[condition] = Grant(actor, condition)
-	elseif not on and tokens[condition] ~= nil then
-		actor.RevokeCondition(tokens[condition])
-		tokens[condition] = nil
-	end
-end
-
 Weather = function()
 	-- Frost from 7 November (day 113), snow from 19 November (day 125)
 	local cold = math.max(0, math.min(1, (Day - 110) / 12))
@@ -564,12 +257,6 @@ Weather = function()
 	Lighting.Blue = 1 + 0.16 * cold
 	Lighting.Ambient = 1 + 0.2 * cold
 	Historia.Winter = Day >= 125
-end
-
-Raid = function(x, y)
-	local proxy = Actor.Create("powerproxy.parabombs", false, { Owner = Germany })
-	proxy.TargetAirstrike(Map.CenterOfCell(C(x, y)), Angle.East)
-	proxy.Destroy()
 end
 
 -- After the August raids the city is a ruin
@@ -585,194 +272,6 @@ Ruins = function()
 		end
 	end
 end
-
--- ---------------------------------------------------------------- panel and camera
-
-ShownChapter = 0
-ShownEvent = 0
-ShownDate = ""
-
-Panel = function(force)
-	if Mode == "shell" then
-		return
-	end
-
-	local date = DateText(Day)
-	if date ~= ShownDate or force then
-		ShownDate = date
-		Historia.Set("date", date)
-	end
-
-	local chapter = ChapterOf(Day)
-	if chapter ~= ShownChapter or force then
-		if chapter ~= ReportedChapter or force then
-			ReportedChapter = chapter
-			Report("chapter " .. chapter .. " begins")
-		end
-		ShownChapter = chapter
-		Historia.Set("chapter", tostring(chapter))
-		Historia.Set("title", chapter .. " / " .. #Chapters .. "  " .. UserInterface.GetFluentMessage("chapter-" .. chapter .. "-title"))
-		Historia.Set("caption", UserInterface.GetFluentMessage("chapter-" .. chapter .. "-text"))
-		if Mode == "play" and Difficulty == "easy" then
-			Historia.Set("hint", UserInterface.GetFluentMessage("hint-" .. string.lower(Human.InternalName) .. "-" .. chapter))
-		end
-	end
-
-	local latest = 0
-	for i, e in ipairs(Events) do
-		if Day >= e[1] then
-			latest = i
-		end
-	end
-	if latest ~= ShownEvent or force then
-		ShownEvent = latest
-		for line = 1, 4 do
-			local e = Events[latest - line + 1]
-			local text = ""
-			if e ~= nil then
-				text = DateText(e[1], true) .. ":  " .. UserInterface.GetFluentMessage(e[2])
-			end
-			Historia.Set("event" .. line, text)
-		end
-	end
-end
-
--- One line in the log for each chapter: the date, the tick, how many units each side has and who holds what.
--- The test runs read these lines to compare a battle with history.
-Report = function(what)
-	local axis, soviet = 0, 0
-	for _, group in ipairs(Groups) do
-		local n = #Alive(group)
-		if group.Owner == "USSR" then
-			soviet = soviet + n
-		else
-			axis = axis + n
-		end
-	end
-	local held = { }
-	for _, l in ipairs(Landmarks) do
-		held[#held + 1] = l.Actor .. "=" .. tostring(l.Holder)
-	end
-	Historia.Log(what .. ": " .. DateText(Day) .. ", tick " .. Ticked .. ", axis " .. axis .. ", ussr " .. soviet .. ", " .. table.concat(held, " "))
-end
-
-MoveCamera = function(jump)
-	local a = CameraTrack[#CameraTrack]
-	local b = a
-	for i = 1, #CameraTrack - 1 do
-		if Day >= CameraTrack[i][1] and Day < CameraTrack[i + 1][1] then
-			a = CameraTrack[i]
-			b = CameraTrack[i + 1]
-			break
-		end
-	end
-	local f = 0
-	if b[1] > a[1] then
-		f = (Day - a[1]) / (b[1] - a[1])
-	end
-	Historia.PanCamera(Map.CenterOfCell(C(Lerp(a[2], b[2], f), Lerp(a[3], b[3], f))), jump)
-end
-
--- ---------------------------------------------------------------- the clock
-
--- Jump to a day: every group is put where it stood that day (Watch only)
-JumpTo = function(day)
-	Day = day
-	Ended = false
-	ResetGroups()
-	for _, group in ipairs(Groups) do
-		UpdateGroup(group, true)
-	end
-	for _, r in ipairs(Raids) do
-		r.Done = Day > r[1]
-	end
-	SetLandmarks()
-	Weather()
-	Ruins()
-	Supply()
-	Panel(true)
-	MoveCamera(true)
-end
-
-Advance = function()
-	local chapter = Chapters[ChapterOf(Day)]
-	local ticks = chapter.Ticks
-	if Mode == "play" then
-		ticks = ticks * PlayStretch
-	end
-	Day = math.min(LastDay + 0.5, Day + (chapter.To - chapter.From) / ticks)
-end
-
-Ticked = 0
-Tick = function()
-	Ticked = Ticked + 1
-
-	if Mode == "watch" then
-		local command = Historia.PollCommand()
-		while command ~= nil do
-			local chapter = tonumber(string.match(command, "^chapter (%d)$"))
-			if chapter ~= nil and Chapters[chapter] ~= nil then
-				JumpTo(Chapters[chapter].From)
-			end
-			command = Historia.PollCommand()
-		end
-	end
-
-	if Ended then
-		return
-	end
-
-	Advance()
-
-	-- One group each tick keeps the work even
-	local group = Groups[Ticked % #Groups + 1]
-	if Ticked % (#Groups * 2) < #Groups then
-		UpdateGroup(group, false)
-	end
-
-	for _, r in ipairs(Raids) do
-		if not r.Done and Day >= r[1] then
-			r.Done = true
-			Raid(r[2], r[3])
-		end
-	end
-
-	if Ticked % 5 == 0 and Mode == "watch" then
-		MoveCamera(false)
-	end
-
-	if Mode == "shell" then
-		-- Behind the menu: the city fight, over and over, with the camera drifting along the river bank
-		local f = (math.sin(Ticked / 900) + 1) / 2
-		Camera.Position = Map.CenterOfCell(C(Lerp(132, 118, f), Lerp(60, 82, f)))
-		if Day > 112 then
-			JumpTo(62)
-		end
-		return
-	end
-
-	if Ticked % 25 == 0 then
-		SetLandmarks()
-		Weather()
-		Ruins()
-		Supply()
-		Panel(false)
-		if Mode == "play" then
-			Judge()
-		end
-	end
-
-	if Day >= LastDay + 0.4 and Mode == "watch" then
-		Ended = true
-		Day = LastDay
-		SetLandmarks()
-		Panel(false)
-		Report("battle ends")
-		Historia.Set("caption", UserInterface.GetFluentMessage("ending-history"))
-	end
-end
-
--- ---------------------------------------------------------------- Play: winning and losing
 
 Judge = function()
 	if Decided then
@@ -843,79 +342,5 @@ Judge = function()
 		Human.MarkCompletedObjective(Objective)
 	else
 		Human.MarkFailedObjective(Objective)
-	end
-end
-
--- ---------------------------------------------------------------- start
-
--- The first minute of Play on Easy: how to give orders
-Tutorial = function()
-	for i = 1, 4 do
-		Trigger.AfterDelay(DateTime.Seconds(4 + (i - 1) * 14), function()
-			Historia.Set("hint", UserInterface.GetFluentMessage("tutorial-" .. i))
-		end)
-	end
-	Trigger.AfterDelay(DateTime.Seconds(62), function()
-		ShownChapter = 0
-	end)
-end
-
-WorldLoaded = function()
-	USSR = Player.GetPlayer("USSR")
-	Germany = Player.GetPlayer("Germany")
-	Romania = Player.GetPlayer("Romania")
-	Neutral = Player.GetPlayer("Neutral")
-	Owners = { USSR = USSR, Germany = Germany, Romania = Romania, con = Neutral }
-
-	-- Behind the menu there is no lobby, so the options hold their defaults
-	Mode = Map.LobbyOptionOrDefault("mode", "watch")
-	Difficulty = Map.LobbyOptionOrDefault("difficulty", "easy")
-	if Historia.Shellmap then
-		Mode = "shell"
-	end
-	Watching = Mode ~= "play"
-	Historia.Set("mode", Mode)
-
-	for _, group in ipairs(Groups) do
-		group.Player = Owners[group.Owner]
-		group.Roster = { }
-		group.Count = 0
-		-- Mix the unit kinds evenly, so a half-strength group still has some of each
-		local kinds = { }
-		for kind, count in pairs(group.Units) do
-			count = math.floor(count * ArmyScale + 0.5)
-			kinds[#kinds + 1] = { Kind = kind, Count = count, Given = 0 }
-			group.Count = group.Count + count
-		end
-		table.sort(kinds, function(a, b) return a.Kind < b.Kind end)
-		for i = 1, group.Count do
-			local best
-			for _, k in ipairs(kinds) do
-				local behind = k.Count * i / group.Count - k.Given
-				if best == nil or behind > best.Behind then
-					best = { Behind = behind, K = k }
-				end
-			end
-			best.K.Given = best.K.Given + 1
-			group.Roster[i] = best.K.Kind
-		end
-	end
-
-	for _, l in ipairs(Landmarks) do
-		l.Ref = Map.NamedActor(l.Actor)
-	end
-
-	if Mode == "play" then
-		Human = USSR.IsLocalPlayer and USSR or Germany
-		Objective = Human.AddPrimaryObjective(UserInterface.GetFluentMessage("objective-" .. string.lower(Human.InternalName)))
-	end
-
-	JumpTo(Mode == "shell" and 62 or 0)
-
-	if Mode == "play" then
-		Camera.Position = Map.CenterOfCell(Human == USSR and C(34, 72) or C(22, 70))
-		if Difficulty == "easy" then
-			Tutorial()
-		end
 	end
 end

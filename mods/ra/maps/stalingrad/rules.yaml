@@ -12,7 +12,7 @@ Player:
 
 World:
 	LuaScript:
-		Scripts: stalingrad.lua
+		Scripts: historia-battle.lua, stalingrad.lua
 	HistoriaBridge:
 	HistoriaTerritory:
 	HistoriaPlaceNames:
