@@ -4,8 +4,11 @@ World:
 	# A summer battle: no snow
 	HistoriaBridge:
 		WinterCondition:
+	# One side outnumbers the other four to one by August: the ground goes to whoever stands nearest
 	HistoriaTerritory:
 		West: Germany
+		Sharpness: 2
+		Reach: 6
 	HistoriaPlaceNames:
 		Places:
 			place-kromy: 37,27
@@ -53,6 +56,29 @@ World:
 			water-oka: 44,23
 			water-vorskla: 21,178
 
+# Seven weeks in twenty minutes: units die more slowly than at Stalingrad, so that an army lasts the battle.
+# The deepest field defences of the war: a dug-in unit is harder to shift, and its guns are ranged in.
+# An infantry unit is a division or a regiment: tanks do not run it over.
+^Infantry:
+	Crushable:
+		CrushClasses: none
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	DamageMultiplier@ENTRENCHED:
+		Modifier: 40
+	FirepowerMultiplier@ENTRENCHED:
+		RequiresCondition: entrenched
+		Modifier: 150
+
+^Vehicle:
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	DamageMultiplier@ENTRENCHED:
+		Modifier: 40
+	FirepowerMultiplier@ENTRENCHED:
+		RequiresCondition: entrenched
+		Modifier: 150
+
 # ---- Units and landmarks ----
 
 sov.rifle:
@@ -83,6 +109,10 @@ sov.atgun:
 		Image: e3
 	Tooltip:
 		Name: actor-sov-atgun-name
+	Health:
+		HP: 6000
+	FirepowerMultiplier@GUN:
+		Modifier: 150
 
 sov.gun:
 	Inherits: ARTY

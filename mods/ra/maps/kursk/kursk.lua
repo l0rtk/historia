@@ -43,6 +43,10 @@ Setup = function()
 	Germany = Owners.Germany
 end
 
+-- Watch: a unit more than this many cells behind its place stops fighting its way there and drives.
+-- The front moved up to 35 km in a week and 60 km in three days; units that fight for every cell fall behind it.
+CatchUp = 9
+
 -- Days Germany must hold Kursk to win
 KurskHoldDays = 2
 
@@ -52,9 +56,12 @@ PlayStretch = 2.3 -- Play runs this many times slower than Watch
 
 -- Keyframe: { day, x, y, strength [, x2, y2] }. With x2, y2 the group stands in a line from x, y to x2, y2.
 -- Entry: where reinforcements come from. Radius: how far units spread around their place.
--- Entrenched: the day from which its units are dug in. Feed: { from day, to day, days per unit } of steady
+-- Entrenched: the day from which its units are dug in (the Soviet belts from the start; the Germans around Orel,
+-- on the Donets and in the cities from the start, the attacking corps once they are back on their start lines). Feed: { from day, to day, days per unit } of steady
 -- replacements in Play (Soviet tank losses were made good; German ones were not).
 -- Leaves: the day from which a shrinking group is leaving the map, not dying.
+-- Quiet: the day its sector woke up. Until then its units answer fire but do not open it: on 4 July only the
+-- south-west saw fighting, the Orel bulge was quiet until 12 July and the far south-west until 3 August.
 --
 -- The lines come from the report: the 5 July front, the deepest German advance (8-12 km in the north by
 -- 10 July, 35 km in the south by 12 July), the return to the start line (18 July north, 23 July south) and
@@ -62,73 +69,90 @@ PlayStretch = 2.3 -- Play runs this many times slower than Watch
 Groups =
 {
 	{
-		Id = "47pz", Owner = "Germany", Radius = 3, Entry = { 46, 32 },
+		Id = "47pz", Owner = "Germany", Radius = 3, Entry = { 46, 32 }, Quiet = 0.09, Entrenched = 13,
 		Units = { ["ger.rifle"] = 7, ["ger.panzer"] = 7, ["ger.tiger"] = 1, ["ger.stug"] = 2, ["ger.gun"] = 2 },
 		Keys =
 		{
 			{ -1, 44, 38, 1, 54, 40 }, { -0.1, 44, 38, 1, 54, 40 }, { 0.23, 44, 42, 1, 54, 43 }, { 1, 44, 50, 1, 54, 51 }, { 5, 44, 54, 0.95, 54, 56 },
 			{ 7, 44, 54, 0.85, 54, 56 }, { 8, 44, 53, 0.6, 54, 55 }, { 13, 44, 42, 0.55, 54, 43 }, { 21, 39, 34, 0.5, 48, 34 }, { 29, 34, 26, 0.45, 40, 27 },
-			{ 31.3, 32, 20, 0.4, 38, 20 }, { 41, 6, 10, 0.35, 6, 15 }, { 44, 2, 10, 0.3, 2, 16 }, { 49, 2, 10, 0.3, 2, 16 }
+			{ 31.3, 32, 20, 0.4, 38, 20 }, { 41, 6, 10, 0.35, 6, 15 }, { 44, 5, 10, 0.3, 5, 16 }, { 49, 5, 10, 0.3, 5, 16 }
 		}
 	},
 	{
-		Id = "41pz", Owner = "Germany", Radius = 3, Entry = { 61, 32 },
+		Id = "41pz", Owner = "Germany", Radius = 3, Entry = { 61, 32 }, Quiet = 0.09, Entrenched = 13,
 		Units = { ["ger.rifle"] = 7, ["ger.panzer"] = 4, ["ger.ferdinand"] = 2, ["ger.stug"] = 2, ["ger.gun"] = 2 },
 		Keys =
 		{
 			{ -1, 56, 38, 1, 63, 38 }, { -0.1, 56, 38, 1, 63, 38 }, { 0.23, 56, 43, 1, 63, 42 }, { 0.8, 56, 50, 1, 62, 49 }, { 2, 56, 52, 0.95, 62, 52 },
 			{ 3, 56, 50, 0.9, 62, 50 }, { 5, 56, 52, 0.9, 62, 52 }, { 7, 56, 52, 0.8, 62, 52 }, { 13, 56, 43, 0.6, 63, 42 }, { 21, 56, 34, 0.5, 64, 32 },
-			{ 29, 54, 22, 0.45, 64, 20 }, { 31.3, 38, 14, 0.4, 39, 18 }, { 41, 6, 4, 0.3, 7, 8 }, { 44, 2, 4, 0.3, 2, 8 }, { 49, 2, 4, 0.3, 2, 8 }
+			{ 29, 54, 22, 0.45, 64, 20 }, { 31.3, 38, 14, 0.4, 39, 18 }, { 41, 6, 5, 0.3, 7, 8 }, { 44, 5, 5, 0.3, 5, 8 }, { 49, 5, 5, 0.3, 5, 8 }
 		}
 	},
 	{
-		Id = "46pz", Owner = "Germany", Radius = 2, Entry = { 35, 32 },
+		Id = "46pz", Owner = "Germany", Radius = 2, Entry = { 35, 32 }, Quiet = 0.09, Entrenched = 13,
 		Units = { ["ger.rifle"] = 7, ["ger.gun"] = 1 },
 		Keys =
 		{
 			{ -1, 35, 38, 1, 42, 39 }, { -0.1, 35, 38, 1, 42, 39 }, { 0.23, 35, 42, 1, 42, 42 }, { 1, 36, 43, 1, 42, 46 }, { 7, 36, 43, 0.9, 42, 46 },
 			{ 13, 35, 42, 0.8, 42, 42 }, { 21, 30, 35, 0.7, 37, 34 }, { 29, 28, 28, 0.6, 34, 26 }, { 35, 18, 19, 0.5, 22, 24 }, { 41, 5, 16, 0.4, 6, 20 },
-			{ 49, 4, 16, 0.4, 3, 20 }
+			{ 49, 5, 16, 0.4, 5, 20 }
 		}
 	},
 	{
-		Id = "23k", Owner = "Germany", Radius = 2, Entry = { 73, 32 },
+		Id = "23k", Owner = "Germany", Radius = 2, Entry = { 73, 32 }, Quiet = 0.09, Entrenched = 13,
 		Units = { ["ger.rifle"] = 7, ["ger.stug"] = 1, ["ger.gun"] = 1 },
 		Keys =
 		{
 			{ -1, 66, 38, 1, 79, 36 }, { -0.1, 66, 38, 1, 79, 36 }, { 0.23, 66, 41, 1, 79, 39 }, { 1, 66, 42, 1, 78, 40 }, { 7, 66, 42, 0.9, 78, 40 },
-			{ 13, 66, 41, 0.8, 79, 39 }, { 21, 67, 32, 0.7, 79, 30 }, { 29, 60, 18, 0.6, 70, 18 }, { 31.3, 38, 8, 0.5, 39, 12 }, { 41, 6, 2, 0.4, 7, 6 }, { 49, 2, 2, 0.4, 2, 6 }
+			{ 13, 66, 41, 0.8, 79, 39 }, { 21, 67, 32, 0.7, 79, 30 }, { 29, 60, 18, 0.6, 70, 18 }, { 31.3, 38, 8, 0.5, 39, 12 }, { 41, 6, 5, 0.4, 7, 6 }, { 49, 5, 5, 0.4, 5, 6 }
 		}
 	},
 	{
-		Id = "2pze", Owner = "Germany", Radius = 2, Entry = { 54, 12 },
+		Id = "2pze", Owner = "Germany", Radius = 2, Entry = { 54, 12 }, Quiet = 7.3, Entrenched = -1,
 		Units = { ["ger.rifle"] = 7, ["ger.stug"] = 1, ["ger.gun"] = 1 },
 		Keys =
 		{
-			{ -1, 98, 2, 1, 96, 32 }, { 7.3, 98, 2, 1, 96, 32 }, { 8, 92, 4, 0.9, 86, 30 }, { 11, 79, 5, 0.8, 74, 28 }, { 21, 64, 8, 0.7, 64, 24 }, { 29, 56, 10, 0.6, 58, 18 },
-			{ 31.3, 36, 6, 0.5, 36, 19 }, { 41, 6, 2, 0.4, 7, 12 }, { 49, 2, 2, 0.4, 2, 12 }
+			{ -1, 97, 4, 1, 96, 32 }, { 7.3, 97, 4, 1, 96, 32 }, { 8, 92, 5, 0.9, 86, 30 }, { 11, 79, 5, 0.8, 74, 28 }, { 21, 64, 8, 0.7, 64, 24 }, { 29, 56, 10, 0.6, 58, 18 },
+			{ 31.3, 36, 6, 0.5, 36, 19 }, { 41, 6, 5, 0.4, 7, 12 }, { 49, 5, 5, 0.4, 4, 11 }
 		}
 	},
 	{
-		Id = "2pzn", Owner = "Germany", Radius = 2, Entry = { 20, 12 },
-		Units = { ["ger.rifle"] = 6, ["ger.panzer"] = 2, ["ger.gun"] = 1 },
+		Id = "2pzn", Owner = "Germany", Radius = 2, Entry = { 20, 12 }, Quiet = 7.3, Entrenched = -1,
+		Units = { ["ger.rifle"] = 7, ["ger.gun"] = 1 },
 		Keys =
 		{
-			{ -1, 15, 2, 1, 44, 2 }, { 7.3, 15, 2, 1, 44, 2 }, { 8, 15, 5, 0.9, 42, 6 }, { 14, 14, 8, 0.8, 36, 10 }, { 21, 10, 8, 0.7, 25, 12 }, { 29, 10, 10, 0.6, 28, 12 },
-			{ 41, 5, 6, 0.4, 6, 12 }, { 49, 2, 6, 0.4, 2, 12 }
+			{ -1, 15, 5, 1, 44, 5 }, { 7.3, 15, 5, 1, 44, 5 }, { 8, 15, 5, 0.9, 42, 6 }, { 14, 14, 8, 0.8, 36, 10 }, { 21, 10, 8, 0.7, 25, 12 }, { 29, 10, 10, 0.6, 28, 12 },
+			{ 41, 5, 6, 0.4, 6, 12 }, { 49, 5, 6, 0.4, 4, 11 }
 		}
 	},
 	{
-		Id = "52k", Owner = "Germany", Radius = 2, Entry = { 30, 167 },
+		Id = "res", Owner = "Germany", Radius = 3, Entry = { 40, 12 }, Entrenched = -1,
+		Units = { ["ger.panzer"] = 3, ["ger.rifle"] = 3, ["ger.gun"] = 1 },
+		Keys =
+		{
+			{ -1, 50, 19, 1, 57, 23 }, { 29, 50, 19, 0.8, 57, 23 }, { 31.2, 50, 19, 0.6, 57, 23 }, { 31.3, 38, 8, 0.5, 38, 18 }, { 41, 6, 8, 0.4, 7, 14 },
+			{ 49, 5, 8, 0.4, 5, 14 }
+		}
+	},
+	{
+		Id = "42k", Owner = "Germany", Radius = 3, Entry = { 50, 208 }, Entrenched = -1,
+		Units = { ["ger.rifle"] = 5, ["ger.gun"] = 1 },
+		Keys =
+		{
+			{ -1, 51, 201, 1, 61, 205 }, { 40, 51, 201, 1, 61, 205 }, { 48.4, 51, 202, 0.7, 61, 205 }, { 49.3, 46, 204, 0.5, 52, 206 }
+		}
+	},
+	{
+		Id = "52k", Owner = "Germany", Radius = 2, Entry = { 30, 167 }, Quiet = 29, Entrenched = -1,
 		Units = { ["ger.rifle"] = 6 },
 		Keys =
 		{
-			{ -1, 28, 155, 1, 46, 160 }, { 29, 28, 155, 0.85, 46, 160 }, { 32, 25, 163, 0.7, 35, 166 }, { 33, 14, 170, 0.6, 26, 168 }, { 44, 3, 187, 0.5, 9, 191 },
-			{ 49, 3, 188, 0.5, 9, 192 }
+			{ -1, 28, 155, 1, 46, 160 }, { 29, 28, 155, 0.85, 46, 160 }, { 32, 25, 163, 0.7, 35, 166 }, { 33, 14, 170, 0.6, 26, 168 }, { 44, 5, 187, 0.5, 10, 191 },
+			{ 49, 5, 188, 0.5, 10, 192 }
 		}
 	},
 	{
-		Id = "48pz", Owner = "Germany", Radius = 3, Entry = { 52, 167 },
+		Id = "48pz", Owner = "Germany", Radius = 3, Entry = { 52, 167 }, Quiet = -0.6, Entrenched = 18,
 		Units = { ["ger.rifle"] = 8, ["ger.panzer"] = 7, ["ger.tiger"] = 1, ["ger.stug"] = 3, ["ger.marder"] = 1, ["ger.gun"] = 2 },
 		Keys =
 		{
@@ -138,7 +162,7 @@ Groups =
 		}
 	},
 	{
-		Id = "pz10", Owner = "Germany", Radius = 2, Entry = { 52, 167 },
+		Id = "pz10", Owner = "Germany", Radius = 2, Entry = { 52, 167 }, Quiet = -0.6,
 		Units = { ["ger.panther"] = 4 },
 		Keys =
 		{
@@ -148,7 +172,7 @@ Groups =
 		}
 	},
 	{
-		Id = "ss", Owner = "Germany", Radius = 3, Entry = { 66, 167 }, Leaves = 12,
+		Id = "ss", Owner = "Germany", Radius = 3, Entry = { 66, 167 }, Leaves = 12, Quiet = -0.06,
 		Units = { ["ger.grenadier"] = 4, ["ger.rifle"] = 4, ["ger.panzer"] = 9, ["ger.tiger"] = 1, ["ger.stug"] = 3, ["ger.marder"] = 2, ["ger.gun"] = 2 },
 		Keys =
 		{
@@ -158,36 +182,36 @@ Groups =
 		}
 	},
 	{
-		Id = "kempf", Owner = "Germany", Radius = 3, Entry = { 76, 156 },
+		Id = "kempf", Owner = "Germany", Radius = 3, Entry = { 76, 156 }, Quiet = 0.15, Entrenched = 18,
 		Units = { ["ger.rifle"] = 4, ["ger.panzer"] = 6, ["ger.tiger"] = 1, ["ger.stug"] = 2, ["ger.marder"] = 1, ["ger.gun"] = 1 },
 		Keys =
 		{
 			{ -1, 73, 160, 1, 86, 160 }, { 0.2, 73, 160, 1, 86, 160 }, { 0.6, 80, 171, 1, 92, 171 }, { 1.3, 84, 172, 0.95, 96, 169 }, { 3, 98, 163, 0.9, 106, 161 },
 			{ 6.8, 96, 154, 0.8, 105, 153 }, { 7.1, 98, 143, 0.75, 106, 141 }, { 9.3, 94, 142, 0.7, 102, 140 }, { 11.8, 94, 142, 0.7, 102, 140 },
 			{ 13, 96, 154, 0.7, 105, 153 }, { 15, 98, 163, 0.7, 106, 161 }, { 17, 84, 172, 0.7, 96, 169 }, { 18.5, 73, 160, 0.7, 86, 160 }, { 31.5, 73, 160, 0.6, 86, 160 },
-			{ 32.2, 60, 170, 0.5, 68, 172 }, { 38, 50, 195, 0.5, 62, 195 }, { 40, 50, 198, 0.45, 62, 198 }, { 48.4, 52, 202, 0.4, 60, 202 }, { 49.3, 44, 206, 0.35, 50, 209 }
+			{ 32.2, 60, 170, 0.5, 68, 172 }, { 38, 50, 195, 0.5, 62, 195 }, { 40, 50, 198, 0.45, 62, 198 }, { 48.4, 52, 202, 0.4, 60, 202 }, { 49.3, 44, 203, 0.35, 50, 205 }
 		}
 	},
 	{
-		Id = "raus", Owner = "Germany", Radius = 2, Entry = { 66, 180 },
+		Id = "raus", Owner = "Germany", Radius = 2, Entry = { 66, 180 }, Quiet = 0.15, Entrenched = -1,
 		Units = { ["ger.rifle"] = 6, ["ger.gun"] = 1 },
 		Keys =
 		{
 			{ -1, 70, 178, 1, 88, 189 }, { 31.5, 70, 178, 0.8, 88, 189 }, { 33, 66, 182, 0.7, 80, 192 }, { 38, 63, 196, 0.6, 72, 200 }, { 48.4, 62, 203, 0.5, 68, 207 },
-			{ 49.3, 50, 209, 0.45, 58, 210 }
+			{ 49.3, 48, 206, 0.45, 56, 207 }
 		}
 	},
 	{
-		Id = "ss2", Owner = "Germany", Radius = 3, Entry = { 30, 208 },
+		Id = "ss2", Owner = "Germany", Radius = 3, Entry = { 30, 206 },
 		Units = { ["ger.panzer"] = 6, ["ger.grenadier"] = 5, ["ger.tiger"] = 1, ["ger.stug"] = 2, ["ger.gun"] = 1 },
 		Keys =
 		{
-			{ 36, 29, 208, 0 }, { 37, 22, 199, 1, 32, 201 }, { 39, 22, 195, 1, 32, 196 }, { 43, 22, 195, 0.9, 32, 196 }, { 45, 13, 190, 0.9, 25, 195 },
+			{ 36, 29, 206, 0 }, { 37, 22, 199, 1, 32, 201 }, { 39, 22, 195, 1, 32, 196 }, { 43, 22, 195, 0.9, 32, 196 }, { 45, 13, 190, 0.9, 25, 195 },
 			{ 49, 15, 192, 0.8, 30, 199 }
 		}
 	},
 	{
-		Id = "13a", Owner = "USSR", Radius = 2, Entry = { 54, 61 }, Entrenched = -1,
+		Id = "13a", Owner = "USSR", Radius = 2, Entry = { 54, 61 }, Entrenched = -1, Quiet = 0.09,
 		Units = { ["sov.rifle"] = 14, ["sov.atgun"] = 6, ["sov.gun"] = 3 },
 		Keys =
 		{
@@ -197,7 +221,7 @@ Groups =
 		}
 	},
 	{
-		Id = "13b", Owner = "USSR", Radius = 2, Entry = { 54, 68 }, Entrenched = -1,
+		Id = "13b", Owner = "USSR", Radius = 2, Entry = { 54, 68 }, Entrenched = -1, Quiet = 0.09,
 		Units = { ["sov.rifle"] = 12, ["sov.atgun"] = 6, ["sov.gun"] = 4, ["sov.katyusha"] = 2 },
 		Keys =
 		{
@@ -206,7 +230,7 @@ Groups =
 		}
 	},
 	{
-		Id = "2ta", Owner = "USSR", Radius = 3, Entry = { 54, 74 }, Feed = { 7, 49, 2 },
+		Id = "2ta", Owner = "USSR", Radius = 3, Entry = { 54, 74 }, Feed = { 7, 49, 2 }, Quiet = 0.09,
 		Units = { ["sov.t34"] = 12, ["sov.t70"] = 4, ["sov.kv1"] = 1 },
 		Keys =
 		{
@@ -216,16 +240,16 @@ Groups =
 		}
 	},
 	{
-		Id = "48a", Owner = "USSR", Radius = 2, Entry = { 79, 61 }, Entrenched = -1,
+		Id = "48a", Owner = "USSR", Radius = 2, Entry = { 79, 61 }, Entrenched = -1, Quiet = 0.09,
 		Units = { ["sov.rifle"] = 8, ["sov.atgun"] = 2, ["sov.gun"] = 2 },
 		Keys =
 		{
 			{ -1, 65, 43, 1, 80, 41 }, { 13, 65, 43, 0.9, 80, 41 }, { 21, 61, 34, 0.9, 76, 33 }, { 29, 56, 21, 0.85, 68, 20 }, { 31.3, 52, 16, 0.8, 62, 16 },
-			{ 35, 37, 8, 0.7, 39, 14 }, { 41, 10, 4, 0.6, 12, 8 }, { 49, 7, 4, 0.6, 8, 8 }
+			{ 35, 37, 8, 0.7, 39, 14 }, { 41, 10, 5, 0.6, 12, 8 }, { 49, 7, 5, 0.6, 8, 8 }
 		}
 	},
 	{
-		Id = "70a", Owner = "USSR", Radius = 2, Entry = { 35, 61 }, Entrenched = -1,
+		Id = "70a", Owner = "USSR", Radius = 2, Entry = { 35, 61 }, Entrenched = -1, Quiet = 0.09,
 		Units = { ["sov.rifle"] = 8, ["sov.atgun"] = 2, ["sov.gun"] = 2 },
 		Keys =
 		{
@@ -242,26 +266,26 @@ Groups =
 		}
 	},
 	{
-		Id = "11g", Owner = "USSR", Radius = 3, Entry = { 28, 2 }, Feed = { 8, 49, 2 },
+		Id = "11g", Owner = "USSR", Radius = 3, Entry = { 28, 5 }, Feed = { 8, 49, 2 },
 		Units = { ["sov.guards"] = 12, ["sov.t34"] = 8, ["sov.gun"] = 3, ["sov.katyusha"] = 2 },
 		Keys =
 		{
-			{ 6.9, 28, 2, 0 }, { 7.3, 17, 2, 1, 40, 2 }, { 8, 16, 2, 1, 41, 4 }, { 14, 15, 4, 0.9, 36, 6 }, { 21, 11, 6, 0.85, 27, 9 }, { 29, 11, 6, 0.8, 29, 10 },
-			{ 41, 10, 2, 0.7, 11, 10 }, { 44, 6, 4, 0.6, 7, 10 }, { 49, 6, 4, 0.6, 7, 10 }
+			{ 6.9, 28, 5, 0 }, { 7.3, 17, 5, 1, 40, 5 }, { 8, 16, 5, 1, 41, 5 }, { 14, 15, 5, 0.9, 36, 6 }, { 21, 11, 6, 0.85, 27, 9 }, { 29, 11, 6, 0.8, 29, 10 },
+			{ 41, 10, 5, 0.7, 11, 10 }, { 44, 6, 5, 0.6, 7, 10 }, { 49, 6, 5, 0.6, 7, 10 }
 		}
 	},
 	{
-		Id = "bry", Owner = "USSR", Radius = 3, Entry = { 132, 12 }, Feed = { 8, 49, 2 },
+		Id = "bry", Owner = "USSR", Radius = 3, Entry = { 129, 12 }, Feed = { 8, 49, 2 }, Quiet = 7.3,
 		Units = { ["sov.rifle"] = 16, ["sov.t34"] = 8, ["sov.gun"] = 4, ["sov.katyusha"] = 2 },
 		Keys =
 		{
-			{ -1, 104, 4, 0.35, 102, 30 }, { 6.9, 104, 4, 0.35, 102, 30 }, { 7.3, 104, 4, 1, 102, 30 }, { 8, 100, 4, 1, 98, 30 }, { 11, 92, 5, 0.9, 86, 28 },
+			{ -1, 104, 5, 0.35, 102, 30 }, { 6.9, 104, 5, 0.35, 102, 30 }, { 7.3, 104, 5, 1, 102, 30 }, { 8, 100, 5, 1, 98, 30 }, { 11, 92, 5, 0.9, 86, 28 },
 			{ 21, 72, 8, 0.85, 70, 24 }, { 29, 62, 10, 0.8, 62, 18 }, { 30.9, 60, 14, 0.8, 60, 24 }, { 31.24, 50, 17, 0.8, 56, 23 }, { 35, 36, 5, 0.7, 36, 14 },
-			{ 41, 12, 2, 0.6, 14, 8 }, { 44, 9, 2, 0.6, 10, 12 }, { 49, 9, 2, 0.6, 10, 12 }
+			{ 41, 12, 5, 0.6, 14, 10 }, { 44, 9, 5, 0.6, 10, 13 }, { 49, 9, 5, 0.6, 10, 13 }
 		}
 	},
 	{
-		Id = "6g", Owner = "USSR", Radius = 2, Entry = { 60, 136 }, Entrenched = -1,
+		Id = "6g", Owner = "USSR", Radius = 2, Entry = { 60, 136 }, Entrenched = -1, Quiet = -0.6,
 		Units = { ["sov.guards"] = 14, ["sov.atgun"] = 6, ["sov.gun"] = 3 },
 		Keys =
 		{
@@ -271,7 +295,7 @@ Groups =
 		}
 	},
 	{
-		Id = "1ta", Owner = "USSR", Radius = 3, Entry = { 60, 128 }, Feed = { 7, 49, 1.5 },
+		Id = "1ta", Owner = "USSR", Radius = 3, Entry = { 60, 128 }, Feed = { 7, 49, 1.5 }, Quiet = -0.06,
 		Units = { ["sov.t34"] = 14, ["sov.t70"] = 4, ["sov.kv1"] = 1, ["sov.su152"] = 1, ["sov.rifle"] = 3 },
 		Keys =
 		{
@@ -281,7 +305,7 @@ Groups =
 		}
 	},
 	{
-		Id = "7g", Owner = "USSR", Radius = 2, Entry = { 112, 176 }, Entrenched = -1,
+		Id = "7g", Owner = "USSR", Radius = 2, Entry = { 112, 176 }, Entrenched = -1, Quiet = 0.15,
 		Units = { ["sov.guards"] = 8, ["sov.atgun"] = 3, ["sov.gun"] = 2 },
 		Keys =
 		{
@@ -292,7 +316,7 @@ Groups =
 		}
 	},
 	{
-		Id = "69a", Owner = "USSR", Radius = 2, Entry = { 100, 130 },
+		Id = "69a", Owner = "USSR", Radius = 2, Entry = { 100, 130 }, Quiet = 0.15,
 		Units = { ["sov.rifle"] = 9, ["sov.atgun"] = 2, ["sov.gun"] = 1 },
 		Keys =
 		{
@@ -302,40 +326,40 @@ Groups =
 		}
 	},
 	{
-		Id = "40a", Owner = "USSR", Radius = 2, Entry = { 35, 128 }, Entrenched = -1,
+		Id = "40a", Owner = "USSR", Radius = 2, Entry = { 35, 128 }, Entrenched = -1, Quiet = 29,
 		Units = { ["sov.rifle"] = 8, ["sov.atgun"] = 2, ["sov.gun"] = 2 },
 		Keys =
 		{
-			{ -1, 28, 151, 1, 44, 155 }, { 29, 28, 151, 1, 44, 155 }, { 32, 24, 160, 0.95, 34, 163 }, { 33, 11, 168, 0.9, 22, 166 }, { 38, 3, 171, 0.85, 14, 171 },
-			{ 44, 3, 171, 0.85, 14, 171 }, { 46, 8, 166, 0.7, 18, 165 }, { 49, 3, 171, 0.75, 14, 171 }
+			{ -1, 28, 151, 1, 44, 155 }, { 29, 28, 151, 1, 44, 155 }, { 32, 24, 160, 0.95, 34, 163 }, { 33, 11, 168, 0.9, 22, 166 }, { 38, 5, 172, 0.85, 14, 171 },
+			{ 44, 5, 172, 0.85, 14, 171 }, { 46, 8, 166, 0.7, 18, 165 }, { 49, 5, 172, 0.75, 14, 171 }
 		}
 	},
 	{
-		Id = "5gta", Owner = "USSR", Radius = 3, Entry = { 132, 124 }, Feed = { 7.5, 49, 1.5 },
+		Id = "5gta", Owner = "USSR", Radius = 3, Entry = { 129, 124 }, Feed = { 7.5, 49, 1.5 },
 		Units = { ["sov.t34"] = 16, ["sov.t70"] = 8, ["sov.churchill"] = 1, ["sov.rifle"] = 3 },
 		Keys =
 		{
-			{ 1.9, 132, 124, 0 }, { 2.1, 132, 122, 1, 132, 128 }, { 4.9, 95, 128, 1, 98, 136 }, { 7.33, 92, 130, 1, 96, 136 }, { 7.45, 87, 132, 1, 90, 137 },
+			{ 1.9, 129, 124, 0 }, { 2.1, 129, 122, 1, 129, 128 }, { 4.9, 95, 128, 1, 98, 136 }, { 7.33, 92, 130, 1, 96, 136 }, { 7.45, 87, 132, 1, 90, 137 },
 			{ 8, 88, 132, 0.58, 91, 137 }, { 11.8, 88, 132, 0.6, 91, 137 }, { 13, 84, 136, 0.65, 92, 143 }, { 18, 74, 150, 0.7, 84, 153 }, { 29, 64, 158, 1, 74, 159 },
-			{ 31, 54, 179, 0.85, 62, 180 }, { 33, 39, 184, 0.75, 48, 185 }, { 37, 32, 191, 0.65, 38, 192 }, { 43, 32, 191, 0.5, 38, 192 }, { 47, 44, 202, 0.5, 49, 207 },
-			{ 49, 44, 202, 0.5, 49, 207 }
+			{ 31, 54, 179, 0.85, 62, 180 }, { 33, 39, 184, 0.75, 48, 185 }, { 37, 32, 191, 0.65, 38, 192 }, { 43, 32, 191, 0.5, 38, 192 }, { 47, 44, 202, 0.5, 49, 206 },
+			{ 49, 44, 202, 0.5, 49, 206 }
 		}
 	},
 	{
-		Id = "5ga", Owner = "USSR", Radius = 2, Entry = { 132, 128 },
+		Id = "5ga", Owner = "USSR", Radius = 2, Entry = { 129, 128 },
 		Units = { ["sov.guards"] = 14, ["sov.atgun"] = 4, ["sov.gun"] = 3 },
 		Keys =
 		{
-			{ 4.4, 132, 128, 0 }, { 4.6, 132, 126, 1, 132, 131 }, { 5.9, 69, 128, 1, 89, 130 }, { 11.8, 69, 128, 0.8, 89, 130 }, { 18, 61, 152, 0.8, 76, 155 },
+			{ 4.4, 129, 128, 0 }, { 4.6, 129, 126, 1, 129, 131 }, { 5.9, 69, 128, 1, 89, 130 }, { 11.8, 69, 128, 0.8, 89, 130 }, { 18, 61, 152, 0.8, 76, 155 },
 			{ 29, 61, 157, 1, 72, 158 }, { 31, 50, 172, 0.95, 61, 173 }, { 33, 33, 182, 0.9, 40, 183 }, { 38, 27, 188, 0.85, 35, 188 }, { 49, 26, 190, 0.8, 34, 190 }
 		}
 	},
 	{
-		Id = "stp", Owner = "USSR", Radius = 3, Entry = { 132, 151 },
+		Id = "stp", Owner = "USSR", Radius = 3, Entry = { 129, 151 },
 		Units = { ["sov.rifle"] = 14, ["sov.t34"] = 5, ["sov.gun"] = 4, ["sov.katyusha"] = 2 },
 		Keys =
 		{
-			{ 13.4, 132, 151, 0 }, { 13.6, 130, 147, 1, 132, 154 }, { 18, 84, 144, 1, 88, 146 }, { 23, 78, 151, 1, 88, 152 }, { 29, 72, 155, 1, 86, 156 },
+			{ 13.4, 129, 151, 0 }, { 13.6, 129, 147, 1, 129, 154 }, { 18, 84, 144, 1, 88, 146 }, { 23, 78, 151, 1, 88, 152 }, { 29, 72, 155, 1, 86, 156 },
 			{ 31.75, 70, 158, 1, 80, 158 }, { 33, 58, 173, 0.95, 66, 174 }, { 38, 52, 188, 0.9, 64, 189 }, { 40, 52, 192, 0.85, 64, 193 }, { 48.5, 50, 200, 0.8, 62, 201 },
 			{ 49.3, 53, 203, 0.8, 59, 204 }
 		}
@@ -428,10 +452,51 @@ Weather = function()
 	Lighting.Ambient = 1 - 0.25 * night - 0.12 * storm
 end
 
+-- The groups a Soviet commander would throw at a break-in toward Kursk, and how close is too close (cells)
+KurskReserves = { kur = true, ["13b"] = true, ["2ta"] = true, ["1ta"] = true, ["5gta"] = true, ["5ga"] = true, ["69a"] = true }
+KurskAlarmRange = 14
+
+-- Play against the Soviet bot: German units near Kursk bring the reserves of both fronts down on them.
+-- When the town is safe again the reserves go back to the plan.
+DefendKursk = function()
+	if not USSR.IsBot then
+		return
+	end
+
+	local kursk = Find("Kursk").Ref
+	local threat = false
+	for _, a in ipairs(Map.ActorsInCircle(kursk.CenterPosition, WDist.FromCells(KurskAlarmRange))) do
+		if a.Owner == Germany and a.HasProperty("Move") and not a.IsDead then
+			threat = true
+			break
+		end
+	end
+
+	if threat and not KurskAlarm then
+		Report("kursk in danger")
+	end
+	KurskAlarm = threat
+
+	for _, group in ipairs(Groups) do
+		if KurskReserves[group.Id] then
+			group.Recalled = threat
+			if threat then
+				for _, a in ipairs(Alive(group)) do
+					if a.IsIdle then
+						a.AttackMove(kursk.Location + CVec.New(0, 3), 3)
+					end
+				end
+			end
+		end
+	end
+end
+
 Judge = function()
 	if Decided then
 		return
 	end
+
+	DefendKursk()
 
 	-- Germany's goal was Kursk: taking it and keeping it for two days is Citadel succeeding
 	local kursk = Find("Kursk")

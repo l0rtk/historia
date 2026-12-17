@@ -62,7 +62,7 @@
  },
  "villages": {"comment": "One cluster of houses at each named village", "houses": 6, "spread": [5, 3], "at": [[36, 42], [61, 39], [63, 30], [45, 50], [45, 56], [104, 13], [23, 6], [16, 38], [54, 157], [66, 154], [69, 149], [65, 145], [59, 140], [57, 146], [63, 137], [80, 141], [95, 153], [87, 147], [84, 155], [98, 161], [43, 164], [34, 169], [42, 184], [41, 206], [14, 197], [18, 122], [18, 96], [4, 141], [100, 85]]},
  "minefields": [
-  {"name": "Central Front, first belt", "actor": "sov.mine", "owner": "USSR", "from": [36, 43], "to": [78, 42], "rows": 2},
-  {"name": "Voronezh Front, first belt", "actor": "sov.mine", "owner": "USSR", "from": [44, 156], "to": [76, 157], "rows": 2}
+  {"name": "Central Front, first belt", "actor": "sov.mine", "owner": "USSR", "from": [36, 43], "to": [78, 42], "rows": 3},
+  {"name": "Voronezh Front, first belt", "actor": "sov.mine", "owner": "USSR", "from": [44, 155], "to": [76, 156], "rows": 3}
  ]
 }

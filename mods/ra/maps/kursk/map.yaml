@@ -1785,127 +1785,190 @@ Actors:
 		Location: 37,46
 		Owner: USSR
 	M576: sov.mine
-		Location: 43,46
+		Location: 42,48
 		Owner: USSR
 	M577: sov.mine
-		Location: 44,44
+		Location: 43,46
 		Owner: USSR
 	M578: sov.mine
-		Location: 47,46
+		Location: 44,44
 		Owner: USSR
 	M579: sov.mine
-		Location: 48,44
+		Location: 44,48
 		Owner: USSR
 	M580: sov.mine
-		Location: 49,46
+		Location: 46,48
 		Owner: USSR
 	M581: sov.mine
-		Location: 50,44
+		Location: 47,46
 		Owner: USSR
 	M582: sov.mine
-		Location: 51,46
+		Location: 48,44
 		Owner: USSR
 	M583: sov.mine
-		Location: 52,44
+		Location: 49,46
 		Owner: USSR
 	M584: sov.mine
-		Location: 53,46
+		Location: 50,44
 		Owner: USSR
 	M585: sov.mine
-		Location: 54,44
+		Location: 50,48
 		Owner: USSR
 	M586: sov.mine
-		Location: 55,46
+		Location: 51,46
 		Owner: USSR
 	M587: sov.mine
-		Location: 56,44
+		Location: 52,44
 		Owner: USSR
 	M588: sov.mine
-		Location: 57,46
+		Location: 52,48
 		Owner: USSR
 	M589: sov.mine
-		Location: 58,45
+		Location: 53,46
 		Owner: USSR
 	M590: sov.mine
-		Location: 63,43
+		Location: 54,44
 		Owner: USSR
 	M591: sov.mine
-		Location: 64,45
+		Location: 54,48
 		Owner: USSR
 	M592: sov.mine
-		Location: 66,45
+		Location: 55,46
 		Owner: USSR
 	M593: sov.mine
-		Location: 69,43
+		Location: 56,44
 		Owner: USSR
 	M594: sov.mine
-		Location: 71,43
+		Location: 56,48
 		Owner: USSR
 	M595: sov.mine
-		Location: 73,43
+		Location: 57,46
 		Owner: USSR
 	M596: sov.mine
-		Location: 75,43
+		Location: 58,45
 		Owner: USSR
 	M597: sov.mine
-		Location: 76,45
+		Location: 59,47
 		Owner: USSR
 	M598: sov.mine
-		Location: 77,43
+		Location: 61,47
 		Owner: USSR
 	M599: sov.mine
-		Location: 78,45
+		Location: 63,43
 		Owner: USSR
 	M600: sov.mine
-		Location: 79,43
+		Location: 63,47
 		Owner: USSR
 	M601: sov.mine
-		Location: 45,157
+		Location: 64,45
 		Owner: USSR
 	M602: sov.mine
-		Location: 46,159
+		Location: 65,47
 		Owner: USSR
 	M603: sov.mine
-		Location: 47,157
+		Location: 66,45
 		Owner: USSR
 	M604: sov.mine
-		Location: 48,159
+		Location: 69,43
 		Owner: USSR
 	M605: sov.mine
-		Location: 49,157
+		Location: 71,43
 		Owner: USSR
 	M606: sov.mine
-		Location: 50,159
+		Location: 71,47
 		Owner: USSR
 	M607: sov.mine
-		Location: 51,157
+		Location: 73,43
 		Owner: USSR
 	M608: sov.mine
-		Location: 55,157
+		Location: 75,43
 		Owner: USSR
 	M609: sov.mine
-		Location: 62,158
+		Location: 76,45
 		Owner: USSR
 	M610: sov.mine
-		Location: 63,160
+		Location: 77,43
 		Owner: USSR
 	M611: sov.mine
-		Location: 64,158
+		Location: 77,47
 		Owner: USSR
 	M612: sov.mine
-		Location: 70,158
+		Location: 78,45
 		Owner: USSR
 	M613: sov.mine
-		Location: 71,160
+		Location: 79,43
 		Owner: USSR
 	M614: sov.mine
-		Location: 72,158
+		Location: 79,47
 		Owner: USSR
 	M615: sov.mine
-		Location: 74,158
+		Location: 45,158
 		Owner: USSR
 	M616: sov.mine
-		Location: 76,158
+		Location: 46,156
+		Owner: USSR
+	M617: sov.mine
+		Location: 46,160
+		Owner: USSR
+	M618: sov.mine
+		Location: 47,158
+		Owner: USSR
+	M619: sov.mine
+		Location: 48,156
+		Owner: USSR
+	M620: sov.mine
+		Location: 48,160
+		Owner: USSR
+	M621: sov.mine
+		Location: 49,158
+		Owner: USSR
+	M622: sov.mine
+		Location: 50,156
+		Owner: USSR
+	M623: sov.mine
+		Location: 51,158
+		Owner: USSR
+	M624: sov.mine
+		Location: 55,158
+		Owner: USSR
+	M625: sov.mine
+		Location: 58,156
+		Owner: USSR
+	M626: sov.mine
+		Location: 60,156
+		Owner: USSR
+	M627: sov.mine
+		Location: 62,159
+		Owner: USSR
+	M628: sov.mine
+		Location: 63,157
+		Owner: USSR
+	M629: sov.mine
+		Location: 63,161
+		Owner: USSR
+	M630: sov.mine
+		Location: 64,159
+		Owner: USSR
+	M631: sov.mine
+		Location: 67,161
+		Owner: USSR
+	M632: sov.mine
+		Location: 69,161
+		Owner: USSR
+	M633: sov.mine
+		Location: 71,161
+		Owner: USSR
+	M634: sov.mine
+		Location: 73,161
+		Owner: USSR
+	M635: sov.mine
+		Location: 75,161
+		Owner: USSR
+	M636: sov.mine
+		Location: 76,159
+		Owner: USSR
+	M637: sov.mine
+		Location: 77,161
 		Owner: USSR
 	T0: t06
 		Owner: Neutral
