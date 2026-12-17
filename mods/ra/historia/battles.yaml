@@ -50,9 +50,13 @@ arnhem:
 	Dates: arnhem-dates
 	Intro: arnhem-text
 bulge:
+	Map: bulge
 	Title: bulge-title
 	Dates: bulge-dates
 	Intro: bulge-text
+	Sides:
+		USA: button-historia-play-usa
+		Germany: button-historia-play-germany
 berlin:
 	Title: berlin-title
 	Dates: berlin-dates

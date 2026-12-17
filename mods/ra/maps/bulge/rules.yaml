@@ -1,0 +1,680 @@
+World:
+	LuaScript:
+		Scripts: historia-battle.lua, bulge.lua
+	# The first side is the Allied one: the USA and the British on the Meuse
+	HistoriaTerritory:
+		East: USA, Britain
+		West: Germany
+		EastColor: 5C8A3C40
+		Sharpness: 2
+		Reach: 6
+	HistoriaPlaceNames:
+		Places:
+			place-hofen: 164,14
+			place-wahlerscheid: 170,21
+			place-bullingen: 164,37
+			place-butgenbach: 158,29
+			place-honsfeld: 168,42
+			place-lanzerath: 173,48
+			place-losheim: 177,45
+			place-losheimergraben: 173,43
+			place-waimes: 149,33
+			place-baugnez: 146,40
+			place-ligneuville: 144,48
+			place-francorchamps: 137,22
+			place-spa: 124,22
+			place-verviers: 122,12
+			place-eupen: 143,6
+			place-werbomont: 100,41
+			place-aywaille: 91,30
+			place-andenne: 48,24
+			place-auw: 169,50
+			place-schonberg: 163,49
+			place-bleialf: 167,61
+			place-poteau: 142,53
+			place-recht: 144,50
+			place-amel: 155,49
+			place-vielsalm: 132,59
+			place-gouvy: 134,67
+			place-baraque: 106,60
+			place-manhay: 96,54
+			place-erezee: 83,54
+			place-samree: 92,64
+			place-laroche: 81,71
+			place-ortheuville: 77,87
+			place-verdenne: 69,59
+			place-hargimont: 63,69
+			place-humain: 54,67
+			place-buissonville: 51,62
+			place-rochefort: 57,74
+			place-conneux: 43,60
+			place-foynd: 31,60
+			place-ciney: 51,57
+			place-sainthubert: 70,94
+			place-givet: 10,75
+			place-foy: 108,87
+			place-longvilly: 120,91
+			place-mageret: 114,93
+			place-wardin: 114,99
+			place-senonchamps: 95,94
+			place-mande: 91,90
+			place-flamierge: 88,83
+			place-bourcy: 116,83
+			place-assenois: 98,103
+			place-sibret: 91,103
+			place-chaumont: 98,113
+			place-villers: 108,111
+			place-harlange: 115,111
+			place-martelange: 101,133
+			place-ouren: 148,74
+			place-heinerscheid: 147,77
+			place-marnach: 146,85
+			place-hosingen: 148,93
+			place-dasburg: 169,80
+			place-clervaux: 143,88
+			place-wiltz: 134,106
+			place-troisvierges: 141,74
+			place-gemund: 169,111
+			place-vianden: 165,123
+			place-wallendorf: 173,124
+			place-ettelbruck: 135,139
+			place-esch: 129,114
+			place-diekirch: 153,140
+			place-echternach: 181,144
+			place-osweiler: 189,148
+			place-neufchateau: 74,127
+			place-libramont: 71,118
+			place-bitburg: 190,106
+			place-prum: 182,67
+			place-stadtkyll: 190,47
+			place-durbuy: 75,44
+			place-antwerp: 35,3
+			place-aachen: 151,3
+			place-trier: 191,151
+			place-reims: 9,153
+		Waters:
+			water-meuse: 9,45
+			water-meuse2: 43,21
+			water-ourthe: 73,41
+			water-ourthe2: 101,73
+			water-ambleve: 129,48
+			water-ambleve2: 103,37
+			water-our: 153,73
+			water-our2: 173,105
+			water-sauer: 123,126
+			water-sauer2: 171,134
+	WeatherOverlay:
+		RequiresCondition: winter
+		InitialParticlePercentage: 0
+		ChangingWindLevel: true
+		InstantWindChanges: false
+		UseSquares: true
+		ParticleColors: ECECEC, E4E4E4, D0D0D0, BCBCBC
+		LineTailAlphaValue: 0
+		FadeInTicks: 250
+		FadeOutTicks: 250
+
+# Six weeks in twenty minutes: units die more slowly than at Stalingrad, so that an army lasts the battle.
+# An infantry unit is a regiment: tanks do not run it over. A dug-in unit is harder to shift.
+# "march" is every unit in Play: at full speed a column would cross the whole map in one day of the calendar.
+# "dry" is a vehicle with empty tanks: it barely moves. The script grants both (see Supply in bulge.lua).
+^Infantry:
+	Crushable:
+		CrushClasses: none
+	ExternalCondition@MARCH:
+		Condition: march
+	SpeedMultiplier@MARCH:
+		RequiresCondition: march
+		Modifier: 35
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	DamageMultiplier@ENTRENCHED:
+		Modifier: 40
+	FirepowerMultiplier@ENTRENCHED:
+		RequiresCondition: entrenched
+		Modifier: 150
+
+^Vehicle:
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	DamageMultiplier@ENTRENCHED:
+		Modifier: 40
+	FirepowerMultiplier@ENTRENCHED:
+		RequiresCondition: entrenched
+		Modifier: 150
+	ExternalCondition@MARCH:
+		Condition: march
+	SpeedMultiplier@MARCH:
+		RequiresCondition: march
+		Modifier: 35
+	ExternalCondition@DRY:
+		Condition: dry
+	SpeedMultiplier@DRY:
+		RequiresCondition: dry
+		Modifier: 12
+
+# On snow a tree is a black dot on the small map and a third of the map is forest: trees stay off it,
+# so that the armies and the front line read clearly
+^Tree:
+	-AppearsOnRadar:
+	-RadarColorFromTerrain:
+
+# ---- Units and landmarks ----
+
+usa.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-usa-rifle-name
+
+usa.airborne:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-usa-airborne-name
+	Health:
+		HP: 7000
+
+usa.atgun:
+	Inherits: E3
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e3
+	Tooltip:
+		Name: actor-usa-atgun-name
+	Health:
+		HP: 6000
+	FirepowerMultiplier@GUN:
+		Modifier: 130
+
+usa.sherman:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-usa-sherman-name
+
+usa.sherman76:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-usa-sherman76-name
+	FirepowerMultiplier@GUN:
+		Modifier: 125
+
+usa.stuart:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-usa-stuart-name
+
+# A tank destroyer: a big gun on a thin hull
+usa.m10:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-usa-m10-name
+	Health:
+		HP: 16000
+	Armament:
+		Weapon: 90mm
+
+usa.m18:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-usa-m18-name
+	Health:
+		HP: 16000
+	Armament:
+		Weapon: 90mm
+	Mobile:
+		Speed: 128
+
+usa.m36:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-usa-m36-name
+	Health:
+		HP: 16000
+	Armament:
+		Weapon: 90mm
+	FirepowerMultiplier@GUN:
+		Modifier: 140
+
+usa.howitzer:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-usa-howitzer-name
+
+usa.howitzer155:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-usa-howitzer155-name
+	FirepowerMultiplier@GUN:
+		Modifier: 140
+
+usa.cavalry:
+	Inherits: JEEP
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: jeep
+	Tooltip:
+		Name: actor-usa-cavalry-name
+
+bri.sherman:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-bri-sherman-name
+
+bri.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-bri-rifle-name
+
+ger.vg:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ger-vg-name
+
+ger.para:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ger-para-name
+	Health:
+		HP: 6000
+
+ger.grenadier:
+	Inherits: APC
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: apc
+	Tooltip:
+		Name: actor-ger-grenadier-name
+
+ger.panzer4:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-ger-panzer4-name
+
+ger.panther:
+	Inherits: 3TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 3tnk
+	Tooltip:
+		Name: actor-ger-panther-name
+	FirepowerMultiplier@GUN:
+		Modifier: 120
+
+ger.skorzeny:
+	Inherits: 3TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 3tnk
+	Tooltip:
+		Name: actor-ger-skorzeny-name
+
+# An assault gun: a tank's gun and armour on a hull without a turret
+ger.stug:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ger-stug-name
+	Health:
+		HP: 40000
+	Armor:
+		Type: Heavy
+	Armament:
+		Weapon: 90mm
+	AttackFrontal:
+		FacingTolerance: 8
+	-FireWarheadsOnDeath:
+
+ger.jagdpanzer:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ger-jagdpanzer-name
+	Health:
+		HP: 40000
+	Armor:
+		Type: Heavy
+	Armament:
+		Weapon: 90mm
+	AttackFrontal:
+		FacingTolerance: 8
+	-FireWarheadsOnDeath:
+	FirepowerMultiplier@GUN:
+		Modifier: 125
+
+ger.gun:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ger-gun-name
+
+ger.werfer:
+	Inherits: V2RL
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: v2rl
+	Tooltip:
+		Name: actor-ger-werfer-name
+
+# The heaviest tank of the battle: slow and thirsty
+ger.tiger2:
+	Inherits: 4TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 4tnk
+	Tooltip:
+		Name: actor-ger-tiger2-name
+		-GenericName:
+	-Armament@SECONDARY:
+	-ChangesHealth:
+	Mobile:
+		Speed: 40
+
+lm.bastogne:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: miss
+	Tooltip:
+		Name: actor-lm-bastogne-name
+	Building:
+		Footprint: xxx xxx ===
+		Dimensions: 3,3
+	WithBuildingBib:
+
+lm.noville:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-noville-name
+
+lm.stvith:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: fcom
+	Tooltip:
+		Name: actor-lm-stvith-name
+	Building:
+		Footprint: xx xx ==
+		Dimensions: 2,3
+	WithBuildingBib:
+
+lm.schneeeifel:
+	Inherits: WINDMILL
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: windmill
+	Tooltip:
+		Name: actor-lm-schneeeifel-name
+
+lm.elsenborn:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-elsenborn-name
+
+lm.krinkelt:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-krinkelt-name
+
+lm.monschau:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-monschau-name
+
+lm.malmedy:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-malmedy-name
+
+lm.stavelot:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-stavelot-name
+
+lm.troisponts:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-troisponts-name
+
+lm.lagleize:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-lagleize-name
+
+lm.stoumont:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-stoumont-name
+
+lm.fueldump:
+	Inherits: V19
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v19
+	Tooltip:
+		Name: actor-lm-fueldump-name
+
+lm.houffalize:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-houffalize-name
+
+lm.hotton:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-hotton-name
+
+lm.marche:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-marche-name
+
+lm.celles:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-celles-name
+
+lm.dinant:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-dinant-name
+
+lm.namur:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: hosp
+	Tooltip:
+		Name: actor-lm-namur-name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithBuildingBib:
+
+lm.huy:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-huy-name
+
+lm.liege:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: hosp
+	Tooltip:
+		Name: actor-lm-liege-name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithBuildingBib:
+
+lm.arlon:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-arlon-name
+
+lm.luxembourg:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: hosp
+	Tooltip:
+		Name: actor-lm-luxembourg-name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithBuildingBib:
