@@ -285,3 +285,25 @@ def modern_skin():
 
 
 modern_skin()
+
+
+def usa_marker():
+    """The USA's owner marker: the white star painted on American vehicles in 1944, on olive drab.
+    It takes the slot of the unused "turkey" flag (the "usa" faction in chrome.yaml)."""
+    for name, s in (("glyphs.png", 1), ("glyphs-2x.png", 2), ("glyphs-3x.png", 3)):
+        im = Image.open("mods/ra/uibits/" + name).convert("RGBA")
+        x, y, w, h = 226 * s, 113 * s, 30 * s, 15 * s
+        big = Image.new("RGBA", (w * 4, h * 4), (74, 83, 52, 255))
+        d = ImageDraw.Draw(big)
+        cx, cy, r = w * 2, h * 2 + s, h * 2 - 3 * s
+        points = []
+        for k in range(10):
+            a = -math.pi / 2 + k * math.pi / 5
+            rr = r if k % 2 == 0 else r * 0.4
+            points.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr))
+        d.polygon(points, fill=(255, 255, 255, 255))
+        im.paste(big.resize((w, h), Image.LANCZOS), (x, y))
+        im.save("mods/ra/uibits/" + name)
+
+
+usa_marker()

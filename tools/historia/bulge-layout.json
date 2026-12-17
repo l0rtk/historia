@@ -1,0 +1,1050 @@
+{
+ "comment": "Terrain layout for the Battle of the Bulge map. Coordinates are cells inside the playable bounds, x to the right (east), y down (south). The frame is 135 x 125 km around Bastogne at 1 km per cell, with the tip of the bulge, the Bastogne ring, Peiper's pocket, Elsenborn Ridge and the Our drawn larger: get a cell with tools/historia/place.py bulge <km east> <km north>. River courses between their sourced points are drawn by inference, and each river turns east-west where a bridge crosses it. See docs/bulge-spec.md and reports/Bulge battle game accuracy.md.",
+ "title": "Battle of the Bulge",
+ "tileset": "SNOW",
+ "size": [196, 157],
+ "land": {
+  "joined": [
+   {
+    "name": "Bastogne",
+    "at": [103, 100]
+   },
+   {
+    "name": "St. Vith",
+    "at": [146, 58]
+   },
+   {
+    "name": "Malmedy",
+    "at": [141, 31]
+   },
+   {
+    "name": "Werbomont",
+    "at": [99, 43]
+   },
+   {
+    "name": "Marche",
+    "at": [61, 70]
+   },
+   {
+    "name": "Celles",
+    "at": [35, 65]
+   },
+   {
+    "name": "West bank of the Meuse",
+    "at": [8, 50]
+   },
+   {
+    "name": "North of the Meuse",
+    "at": [40, 8]
+   },
+   {
+    "name": "Prum",
+    "at": [182, 68]
+   },
+   {
+    "name": "Bitburg",
+    "at": [189, 109]
+   },
+   {
+    "name": "Between the Our's bends",
+    "at": [160, 100]
+   },
+   {
+    "name": "Wiltz",
+    "at": [133, 109]
+   },
+   {
+    "name": "Arlon",
+    "at": [117, 145]
+   },
+   {
+    "name": "Echternach, south bank",
+    "at": [180, 147]
+   }
+  ],
+  "apart": []
+ },
+ "water": [
+  {
+   "name": "Meuse",
+   "width": 3,
+   "path": [
+    [0, 84],
+    [4, 77],
+    [3, 71],
+    [23, 46],
+    [16, 36],
+    [10, 28],
+    [11, 23],
+    [50, 22],
+    [70, 13],
+    [80, 7],
+    [88, 0]
+   ]
+  },
+  {
+   "name": "Ourthe",
+   "width": 2,
+   "path": [
+    [107, 75],
+    [95, 74],
+    [68, 49],
+    [78, 34],
+    [84, 22],
+    [82, 12],
+    [80, 7]
+   ]
+  },
+  {
+   "name": "Ourthe, western branch",
+   "width": 2,
+   "path": [
+    [75, 95],
+    [95, 74]
+   ]
+  },
+  {
+   "name": "Ambleve",
+   "width": 2,
+   "path": [
+    [146, 44],
+    [104, 38],
+    [103, 32],
+    [84, 22]
+   ]
+  },
+  {
+   "name": "Our",
+   "width": 2,
+   "path": [
+    [178, 55],
+    [154, 71],
+    [171, 103],
+    [152, 131]
+   ]
+  },
+  {
+   "name": "Sauer",
+   "width": 2,
+   "path": [
+    [87, 124],
+    [122, 123],
+    [152, 131],
+    [166, 131],
+    [192, 144],
+    [196, 147]
+   ]
+  }
+ ],
+ "lakes": [],
+ "crossings": [
+  {
+   "name": "Dinant",
+   "river": "Meuse",
+   "at": [12, 59]
+  },
+  {
+   "name": "Namur",
+   "river": "Meuse",
+   "at": [23, 22]
+  },
+  {
+   "name": "Huy",
+   "river": "Meuse",
+   "at": [59, 18]
+  },
+  {
+   "name": "Hotton",
+   "river": "Ourthe",
+   "at": [78, 60]
+  },
+  {
+   "name": "Ortheuville",
+   "river": "Ourthe, western branch",
+   "at": [81, 81]
+  },
+  {
+   "name": "Trois-Ponts",
+   "river": "Ambleve",
+   "at": [115, 46]
+  },
+  {
+   "name": "Stavelot",
+   "river": "Ambleve",
+   "at": [133, 43]
+  },
+  {
+   "name": "Aywaille",
+   "river": "Ambleve",
+   "at": [95, 25]
+  },
+  {
+   "name": "Schonberg",
+   "river": "Our",
+   "at": [165, 57]
+  },
+  {
+   "name": "Dasburg",
+   "river": "Our",
+   "at": [160, 88]
+  },
+  {
+   "name": "Gemund",
+   "river": "Our",
+   "at": [160, 119]
+  },
+  {
+   "name": "Martelange",
+   "river": "Sauer",
+   "at": [105, 126]
+  },
+  {
+   "name": "Ettelbruck",
+   "river": "Sauer",
+   "at": [140, 133]
+  },
+  {
+   "name": "Echternach",
+   "river": "Sauer",
+   "at": [182, 136]
+  }
+ ],
+ "roads": [
+  {
+   "name": "Bastogne to Houffalize and Liege",
+   "path": [
+    [103, 97],
+    [107, 89],
+    [109, 83],
+    [114, 76],
+    [105, 62],
+    [95, 56],
+    [99, 43],
+    [91, 34],
+    [95, 25],
+    [99, 17],
+    [92, 14],
+    [89, 9]
+   ]
+  },
+  {
+   "name": "Bastogne to Clervaux and Dasburg",
+   "path": [
+    [103, 97],
+    [113, 95],
+    [119, 93],
+    [142, 87],
+    [145, 86],
+    [156, 97],
+    [160, 88],
+    [164, 80],
+    [176, 72],
+    [181, 66],
+    [196, 62]
+   ]
+  },
+  {
+   "name": "Bastogne to Wiltz and Gemund",
+   "path": [
+    [103, 97],
+    [113, 101],
+    [133, 105],
+    [148, 108],
+    [164, 111],
+    [160, 119]
+   ]
+  },
+  {
+   "name": "Bastogne to Arlon",
+   "path": [
+    [103, 97],
+    [105, 113],
+    [109, 118],
+    [105, 126],
+    [101, 135],
+    [117, 143],
+    [117, 157]
+   ]
+  },
+  {
+   "name": "Arlon to Luxembourg",
+   "path": [
+    [117, 143],
+    [150, 151]
+   ]
+  },
+  {
+   "name": "Bastogne to Neufchateau",
+   "path": [
+    [103, 97],
+    [97, 105],
+    [91, 107],
+    [73, 126],
+    [60, 138]
+   ]
+  },
+  {
+   "name": "Bastogne to Marche",
+   "path": [
+    [103, 97],
+    [91, 93],
+    [77, 90],
+    [81, 81],
+    [85, 73],
+    [72, 75],
+    [61, 65]
+   ]
+  },
+  {
+   "name": "Marche to Dinant",
+   "path": [
+    [61, 65],
+    [61, 70],
+    [52, 65],
+    [42, 62],
+    [30, 62],
+    [8, 68],
+    [12, 59],
+    [16, 51],
+    [8, 40]
+   ]
+  },
+  {
+   "name": "Marche to Hotton and Manhay",
+   "path": [
+    [61, 65],
+    [78, 60],
+    [82, 52],
+    [82, 57],
+    [95, 56]
+   ]
+  },
+  {
+   "name": "Manhay to Vielsalm and St. Vith",
+   "path": [
+    [95, 56],
+    [105, 62],
+    [131, 58],
+    [141, 55],
+    [148, 60]
+   ]
+  },
+  {
+   "name": "St. Vith to Schonberg and Prum",
+   "path": [
+    [148, 60],
+    [169, 49],
+    [165, 57],
+    [161, 66],
+    [166, 63],
+    [181, 66]
+   ]
+  },
+  {
+   "name": "St. Vith to Clervaux",
+   "path": [
+    [148, 60],
+    [146, 75],
+    [145, 86],
+    [147, 95],
+    [147, 112]
+   ]
+  },
+  {
+   "name": "St. Vith to Bullingen",
+   "path": [
+    [148, 60],
+    [154, 51],
+    [163, 39]
+   ]
+  },
+  {
+   "name": "Houffalize to St. Vith",
+   "path": [
+    [114, 76],
+    [133, 69],
+    [148, 60]
+   ]
+  },
+  {
+   "name": "Peiper's road",
+   "path": [
+    [176, 47],
+    [172, 49],
+    [166, 43],
+    [163, 39],
+    [154, 41],
+    [151, 37],
+    [145, 39],
+    [150, 41],
+    [146, 49],
+    [129, 52],
+    [133, 43],
+    [137, 35],
+    [128, 36],
+    [121, 35],
+    [115, 34]
+   ]
+  },
+  {
+   "name": "Trois-Ponts to Werbomont",
+   "path": [
+    [128, 36],
+    [119, 38],
+    [115, 46],
+    [111, 55],
+    [99, 43]
+   ]
+  },
+  {
+   "name": "Losheimergraben to Malmedy and Spa",
+   "path": [
+    [172, 43],
+    [163, 39],
+    [157, 31],
+    [148, 35],
+    [142, 33],
+    [134, 26],
+    [123, 21],
+    [121, 11],
+    [121, 0]
+   ]
+  },
+  {
+   "name": "Stavelot to the fuel dump",
+   "path": [
+    [137, 35],
+    [133, 30],
+    [134, 26]
+   ]
+  },
+  {
+   "name": "Monschau to Elsenborn",
+   "path": [
+    [163, 0],
+    [163, 13],
+    [163, 16],
+    [160, 27],
+    [157, 31]
+   ]
+  },
+  {
+   "name": "Wahlerscheid to Krinkelt",
+   "path": [
+    [169, 20],
+    [168, 31],
+    [163, 39]
+   ]
+  },
+  {
+   "name": "Malmedy to Eupen",
+   "path": [
+    [142, 33],
+    [142, 15],
+    [142, 5],
+    [142, 0]
+   ]
+  },
+  {
+   "name": "Namur to Marche",
+   "path": [
+    [30, 8],
+    [27, 14],
+    [23, 22],
+    [19, 31],
+    [36, 40],
+    [50, 56],
+    [61, 65]
+   ]
+  },
+  {
+   "name": "Dinant to Ciney",
+   "path": [
+    [8, 68],
+    [32, 58],
+    [50, 56]
+   ]
+  },
+  {
+   "name": "Huy to Marche",
+   "path": [
+    [59, 6],
+    [63, 10],
+    [59, 18],
+    [55, 27],
+    [58, 40],
+    [57, 58],
+    [61, 65]
+   ]
+  },
+  {
+   "name": "Neufchateau to Marche",
+   "path": [
+    [73, 126],
+    [70, 117],
+    [69, 93],
+    [56, 73],
+    [61, 70]
+   ]
+  },
+  {
+   "name": "Arlon to Neufchateau",
+   "path": [
+    [117, 143],
+    [73, 126]
+   ]
+  },
+  {
+   "name": "Echternach road",
+   "path": [
+    [196, 104],
+    [189, 105],
+    [186, 128],
+    [182, 136],
+    [178, 145],
+    [166, 142],
+    [150, 151]
+   ]
+  },
+  {
+   "name": "Ettelbruck road",
+   "path": [
+    [133, 105],
+    [144, 125],
+    [140, 133],
+    [136, 142],
+    [142, 140],
+    [150, 151]
+   ]
+  }
+ ],
+ "trees": [
+  {
+   "name": "Ambleve valley",
+   "along": "Ambleve",
+   "density": 0.4,
+   "band": 2,
+   "clumps": 60
+  },
+  {
+   "name": "Ourthe valley",
+   "along": "Ourthe",
+   "density": 0.4,
+   "band": 2,
+   "clumps": 60
+  },
+  {
+   "name": "Ourthe, western branch valley",
+   "along": "Ourthe, western branch",
+   "density": 0.3,
+   "band": 2,
+   "clumps": 60
+  },
+  {
+   "name": "Our valley",
+   "along": "Our",
+   "density": 0.4,
+   "band": 2,
+   "clumps": 60
+  },
+  {
+   "name": "Sauer valley",
+   "along": "Sauer",
+   "density": 0.3,
+   "band": 2,
+   "clumps": 60
+  },
+  {
+   "name": "Meuse valley",
+   "along": "Meuse",
+   "density": 0.08,
+   "band": 2
+  },
+  {
+   "name": "Border forest, Monschau to the Schnee Eifel",
+   "area": [
+    [162, 9],
+    [185, 69]
+   ],
+   "density": 1.5,
+   "clumps": 60
+  },
+  {
+   "name": "Hohes Venn",
+   "area": [
+    [127, 3],
+    [162, 23]
+   ],
+   "density": 0.8,
+   "clumps": 60
+  },
+  {
+   "name": "Eifel",
+   "area": [
+    [181, 0],
+    [196, 157]
+   ],
+   "density": 0.5,
+   "clumps": 60
+  },
+  {
+   "name": "Ambleve and Salm valleys",
+   "area": [
+    [87, 23],
+    [147, 59]
+   ],
+   "density": 0.8,
+   "clumps": 60
+  },
+  {
+   "name": "Plateau between Houffalize and La Roche",
+   "area": [
+    [78, 59],
+    [131, 78]
+   ],
+   "density": 0.6,
+   "clumps": 60
+  },
+  {
+   "name": "Our, Clerve and Sauer country",
+   "area": [
+    [129, 71],
+    [163, 131]
+   ],
+   "density": 0.5,
+   "clumps": 60
+  },
+  {
+   "name": "Forest of Saint-Hubert",
+   "area": [
+    [60, 77],
+    [81, 117]
+   ],
+   "density": 0.6,
+   "clumps": 60
+  },
+  {
+   "name": "Forest of Anlier and the south",
+   "area": [
+    [60, 123],
+    [127, 157]
+   ],
+   "density": 0.5,
+   "clumps": 60
+  },
+  {
+   "name": "Luxembourg Switzerland",
+   "area": [
+    [160, 133],
+    [189, 147]
+   ],
+   "density": 0.5,
+   "clumps": 60
+  },
+  {
+   "name": "Woods of the Losheim Gap and Amel",
+   "area": [
+    [147, 39],
+    [163, 68]
+   ],
+   "density": 0.5,
+   "clumps": 60
+  },
+  {
+   "name": "Bastogne plateau",
+   "area": [
+    [80, 78],
+    [129, 123]
+   ],
+   "density": 0.04
+  },
+  {
+   "name": "Farmland of the west and north",
+   "area": [
+    [0, 0],
+    [196, 157]
+   ],
+   "density": 0.02
+  }
+ ],
+ "keep_clear": [
+  {
+   "name": "Bastogne",
+   "area": [
+    [94, 90],
+    [113, 105]
+   ]
+  },
+  {
+   "name": "St. Vith",
+   "area": [
+    [138, 53],
+    [155, 68]
+   ]
+  },
+  {
+   "name": "Liege",
+   "area": [
+    [81, 0],
+    [102, 13]
+   ]
+  },
+  {
+   "name": "Namur",
+   "area": [
+    [18, 8],
+    [35, 21]
+   ]
+  },
+  {
+   "name": "Dinant",
+   "area": [
+    [5, 65],
+    [18, 74]
+   ]
+  },
+  {
+   "name": "Huy",
+   "area": [
+    [50, 20],
+    [63, 29]
+   ]
+  },
+  {
+   "name": "Luxembourg",
+   "area": [
+    [140, 145],
+    [161, 157]
+   ]
+  },
+  {
+   "name": "Arlon",
+   "area": [
+    [110, 137],
+    [125, 150]
+   ]
+  },
+  {
+   "name": "Malmedy",
+   "area": [
+    [135, 27],
+    [150, 40]
+   ]
+  },
+  {
+   "name": "Spa",
+   "area": [
+    [117, 17],
+    [130, 26]
+   ]
+  },
+  {
+   "name": "Verviers",
+   "area": [
+    [114, 7],
+    [129, 16]
+   ]
+  },
+  {
+   "name": "Eupen",
+   "area": [
+    [136, 1],
+    [149, 10]
+   ]
+  },
+  {
+   "name": "Marche",
+   "area": [
+    [55, 59],
+    [68, 72]
+   ]
+  },
+  {
+   "name": "Houffalize",
+   "area": [
+    [108, 72],
+    [121, 81]
+   ]
+  },
+  {
+   "name": "Clervaux",
+   "area": [
+    [136, 83],
+    [149, 92]
+   ]
+  },
+  {
+   "name": "Wiltz",
+   "area": [
+    [127, 101],
+    [140, 110]
+   ]
+  },
+  {
+   "name": "Neufchateau",
+   "area": [
+    [67, 122],
+    [80, 131]
+   ]
+  },
+  {
+   "name": "Monschau",
+   "area": [
+    [157, 9],
+    [170, 18]
+   ]
+  },
+  {
+   "name": "Rochefort",
+   "area": [
+    [50, 69],
+    [63, 78]
+   ]
+  },
+  {
+   "name": "Ciney",
+   "area": [
+    [44, 52],
+    [57, 61]
+   ]
+  },
+  {
+   "name": "Vielsalm",
+   "area": [
+    [125, 54],
+    [138, 63]
+   ]
+  },
+  {
+   "name": "Bitburg",
+   "area": [
+    [182, 99],
+    [196, 112]
+   ]
+  },
+  {
+   "name": "Prum",
+   "area": [
+    [175, 62],
+    [188, 71]
+   ]
+  },
+  {
+   "name": "Libramont",
+   "area": [
+    [64, 113],
+    [77, 122]
+   ]
+  },
+  {
+   "name": "Saint-Hubert",
+   "area": [
+    [63, 89],
+    [76, 98]
+   ]
+  },
+  {
+   "name": "Krinkelt-Rocherath",
+   "area": [
+    [162, 27],
+    [175, 36]
+   ]
+  },
+  {
+   "name": "Stavelot",
+   "area": [
+    [124, 33],
+    [137, 42]
+   ]
+  },
+  {
+   "name": "Echternach",
+   "area": [
+    [174, 139],
+    [187, 148]
+   ]
+  },
+  {
+   "name": "Diekirch",
+   "area": [
+    [146, 135],
+    [159, 144]
+   ]
+  },
+  {
+   "name": "La Roche",
+   "area": [
+    [74, 66],
+    [87, 75]
+   ]
+  },
+  {
+   "name": "Elsenborn Ridge",
+   "area": [
+    [156, 22],
+    [170, 37]
+   ]
+  },
+  {
+   "name": "Bastogne",
+   "area": [
+    [100, 94],
+    [107, 101]
+   ]
+  },
+  {
+   "name": "Noville",
+   "area": [
+    [106, 80],
+    [113, 87]
+   ]
+  },
+  {
+   "name": "StVith",
+   "area": [
+    [143, 57],
+    [150, 64]
+   ]
+  },
+  {
+   "name": "SchneeEifel",
+   "area": [
+    [172, 59],
+    [179, 66]
+   ]
+  },
+  {
+   "name": "Elsenborn",
+   "area": [
+    [157, 24],
+    [164, 31]
+   ]
+  },
+  {
+   "name": "Krinkelt",
+   "area": [
+    [165, 28],
+    [172, 35]
+   ]
+  },
+  {
+   "name": "Monschau",
+   "area": [
+    [160, 10],
+    [167, 17]
+   ]
+  },
+  {
+   "name": "Malmedy",
+   "area": [
+    [139, 30],
+    [146, 37]
+   ]
+  },
+  {
+   "name": "Stavelot",
+   "area": [
+    [132, 34],
+    [139, 41]
+   ]
+  },
+  {
+   "name": "TroisPonts",
+   "area": [
+    [110, 50],
+    [117, 57]
+   ]
+  },
+  {
+   "name": "LaGleize",
+   "area": [
+    [118, 32],
+    [125, 39]
+   ]
+  },
+  {
+   "name": "Stoumont",
+   "area": [
+    [112, 31],
+    [119, 38]
+   ]
+  },
+  {
+   "name": "FuelDump",
+   "area": [
+    [130, 27],
+    [137, 34]
+   ]
+  },
+  {
+   "name": "Houffalize",
+   "area": [
+    [111, 73],
+    [118, 80]
+   ]
+  },
+  {
+   "name": "Hotton",
+   "area": [
+    [71, 64],
+    [78, 71]
+   ]
+  },
+  {
+   "name": "Marche",
+   "area": [
+    [58, 62],
+    [65, 69]
+   ]
+  },
+  {
+   "name": "Celles",
+   "area": [
+    [29, 61],
+    [36, 68]
+   ]
+  },
+  {
+   "name": "Dinant",
+   "area": [
+    [8, 64],
+    [15, 71]
+   ]
+  },
+  {
+   "name": "Namur",
+   "area": [
+    [24, 12],
+    [31, 19]
+   ]
+  },
+  {
+   "name": "Huy",
+   "area": [
+    [52, 23],
+    [59, 30]
+   ]
+  },
+  {
+   "name": "Liege",
+   "area": [
+    [88, 3],
+    [95, 10]
+   ]
+  },
+  {
+   "name": "Arlon",
+   "area": [
+    [114, 140],
+    [121, 147]
+   ]
+  },
+  {
+   "name": "Luxembourg",
+   "area": [
+    [147, 148],
+    [154, 155]
+   ]
+  }
+ ]
+}

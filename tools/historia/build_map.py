@@ -130,6 +130,9 @@ def build(battle):
         add(l["actor"], x + dx + 1, y + dy + 1, name=l["name"])
 
     rng = random.Random(data.get("strip", data.get("towns", {})).get("seed", 1))
+    # The house of the town blocks and villages is the Russian one unless the battle names others ("houses" in its map file)
+    row_house = data.get("houses", {}).get("row", "rushouse")
+    village_houses = data.get("houses", {}).get("village", HOUSES[:6])
 
     def block(x, y):
         """Fill one 2 x 2 block with buildings, if it is free."""
@@ -142,7 +145,7 @@ def build(battle):
             return 1
         if kind < 0.85:
             for dx in (0, 1):
-                add("rushouse", x + dx + 1, y + 1, name=f"C{len(actors)}")
+                add(rng.choice(row_house) if isinstance(row_house, list) else row_house, x + dx + 1, y + 1, name=f"C{len(actors)}")
             return 2
         if kind < 0.95:
             for dy in (0, 1):
@@ -207,7 +210,7 @@ def build(battle):
     if villages:
         sx, sy = villages["spread"]
         # A map in another tile set names its own houses; a village may give its own number of them: [x, y, houses]
-        kinds = villages.get("kinds", HOUSES[:6])
+        kinds = villages.get("kinds", village_houses)
         for vx, vy, *count in villages["at"]:
             placed = 0
             for _ in range(60):

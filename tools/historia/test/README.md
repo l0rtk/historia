@@ -8,8 +8,9 @@ They need `playwright-core` (`npm i playwright-core` in this folder) and Chrome 
 
 - `play_run.sh <scenario>`: one Play game at 4x speed driven by scripted orders (two idle games and one planned win per side). Prints who won.
 
-Both take the battle from `BATTLE` (`stalingrad`, the default, `kursk` or `alamein`): `BATTLE=kursk ./watch_run.sh run1`.
+Both take the battle from `BATTLE` (`stalingrad`, the default, `kursk`, `alamein` or `bulge`): `BATTLE=kursk ./watch_run.sh run1`.
 El Alamein's sides are Britain and Germany, so its Play scenarios are `britain-idle`, `germany-idle`, `britain-win` and `germany-win`.
+In the Bulge the first side is the USA: its Play scenarios are `usa-idle` and `usa-win`.
 
 At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
 
@@ -27,5 +28,6 @@ At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
 | Small map, Stalingrad: cell (x, y) | 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25 |
 | Small map, Kursk: cell (x, y) | 1398 + x * 1.033, 51 + y * 1.033 |
 | Small map, El Alamein: cell (x, y) | 1359 + x * 0.991, 85.2 + y * 0.991 |
+| Small map, Bulge: cell (x, y) | 1359 + x * 1.111, 73 + y * 1.111 |
 
 The small map is a 220 px square at 1359, 51; a map is drawn in it as large as fits and centred, so a map of another size has its own numbers.

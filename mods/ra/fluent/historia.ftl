@@ -11,6 +11,7 @@ button-historia-watch = Watch the battle
 button-historia-play-ussr = Play as the USSR
 button-historia-play-germany = Play as Germany
 button-historia-play-britain = Play as Britain
+button-historia-play-usa = Play as the USA
 button-historia-easy = Easy
 button-historia-normal = Normal
 button-historia-other-language = ქართული

@@ -137,6 +137,9 @@ namespace OpenRA.Mods.Common.UtilityCommands
 			public string Along;
 			public int Band;
 			public float Density;
+
+			/// <summary>Share of the trees, in percent, that are clumps of several: a forest and not scattered trees.</summary>
+			public int Clumps;
 			public Rectangle Area;
 		}
 
@@ -256,6 +259,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 						Along = e.TryGetProperty("along", out var along) ? along.GetString() : null,
 						Band = e.TryGetProperty("band", out var band) ? band.GetInt32() : 0,
 						Density = e.GetProperty("density").GetSingle(),
+						Clumps = e.TryGetProperty("clumps", out var clumps) ? clumps.GetInt32() : 0,
 						Area = e.TryGetProperty("area", out var area) ? Area(area) : Rectangle.Empty,
 					});
 
@@ -1218,7 +1222,11 @@ namespace OpenRA.Mods.Common.UtilityCommands
 							banks.Add(HeadLabel(last.Crossing, b));
 
 						var candidate = RoadLegPoints(leg, a, b, clearance);
-						var score = candidate.Count + 100000 * (banks.Count - 1);
+
+						// A river that begins inside the map has both banks in one piece of land, so the banks
+						// cannot tell the ends of its bridges apart: a leg that fords the river loses instead.
+						var wet = candidate.Count(p => InMap(p) && TerrainType(p.X, p.Y) is "Water" or "River");
+						var score = candidate.Count + 100000 * (banks.Count - 1) + 100000 * wet;
 						if (score < bestScore)
 						{
 							bestScore = score;
@@ -1496,7 +1504,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 					var placed = 0;
 					for (var i = 0; i < wanted * 3 && placed < wanted && cells.Count > 0; i++)
 					{
-						var clump = river != null && treeRandom.Next(8) == 0;
+						var clump = area.Clumps > 0 ? treeRandom.Next(100) < area.Clumps : river != null && treeRandom.Next(8) == 0;
 						var types = desert ? (clump ? DesertTreeClumps : DesertTrees) : clump ? TreeClumps : SingleTrees;
 						if (TryPlaceTree(types[treeRandom.Next(types.Length)], cells[treeRandom.Next(cells.Count)]))
 							placed++;

@@ -38,6 +38,12 @@ World:
 			normal: options-difficulty.normal
 		Default: easy
 	TintPostProcessEffect:
+	# Sides that Red Alert has no faction for; the owner marker is the flag of the same name in chrome.yaml
+	Faction@usa:
+		Name: faction-usa.name
+		InternalName: usa
+		Side: Allies
+		Selectable: False
 
 ^CivBuilding:
 	DamageMultiplier@CITY:

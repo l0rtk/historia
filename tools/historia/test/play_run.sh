@@ -1,12 +1,14 @@
 #!/bin/bash
 # One Play game in headless Chrome at 4x speed, driven by a fixed list of orders.
-# Usage: [BATTLE=stalingrad|kursk|alamein] [NORMAL=1] play_run.sh <scenario> [outDir]
+# Usage: [BATTLE=stalingrad|kursk|alamein|bulge] [NORMAL=1] play_run.sh <scenario> [outDir]
+# In the Bulge the first side is the USA: its scenarios are usa-idle and usa-win.
 #   ussr-idle      play the USSR and give no orders (expected: Germany wins)
 #   germany-idle   play Germany and give no orders (expected: the USSR wins)
 #   ussr-win       play the USSR to a plan (Stalingrad: from 19 November send everything to Kalach, then Sovetsky, and hold;
-#                  Kursk: from 12 July send everything to Belgorod, Kharkov and Orel in turn)
+#                  Kursk: from 12 July send everything to Belgorod, Kharkov and Orel in turn;
+#                  Bulge, as usa-win: from 22 December send everything to Houffalize, St. Vith and Bastogne in turn)
 #   germany-win    play Germany to a plan (Stalingrad: send everything along the river bank, landmark by landmark;
-#                  Kursk: send everything to Kursk and hold it)
+#                  Kursk: send everything to Kursk and hold it; Bulge: send everything to St. Vith, then to Dinant, and hold it)
 # El Alamein has Britain in the first slot: britain-idle (expected: Germany wins), germany-idle (expected: Britain wins),
 #   britain-win (everything to Tel el Aqqaqir, then El Daba and Fuka), germany-win (everything back to El Daba, and hold it),
 #   germany-attack (everything to El Alamein station; expected: Britain wins)
@@ -21,10 +23,12 @@ mkdir -p "$OUT"
 # Stalingrad (162 x 178 cells): cell (x, y) is at 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25
 # Kursk (137 x 213 cells): cell (x, y) is at 1398 + x * 1.033, 51 + y * 1.033
 # El Alamein (222 x 153 cells): cell (x, y) is at 1359 + x * 0.991, 85.2 + y * 0.991
+# Bulge (198 x 159 cells): cell (x, y) is at 1359 + x * 1.111, 72.7 + y * 1.111
 case "$BATTLE" in
 	stalingrad) ITEM="575,665"; PX="1369+(X-1)*1.25"; PY="51+(Y-1)*1.25" ;;
 	kursk) ITEM="575,725"; PX="1398.2+X*1.0329"; PY="51+Y*1.0329" ;;
 	alamein) ITEM="575,605"; PX="1359+X*0.991"; PY="85.2+Y*0.991" ;;
+	bulge) ITEM="1025,665"; PX="1359+X*1.1111"; PY="72.7+Y*1.1111" ;;
 	*) echo "unknown battle"; exit 1 ;;
 esac
 
@@ -33,7 +37,7 @@ at() { echo "k:q;w:0.2;k:q;w:0.3;k:a;w:0.3;r:$(python3 -c "X,Y=$1,$2; print(roun
 
 SIDE="915,665"; LEVEL="1177,704" # USSR, Normal
 case "$BATTLE-$NAME" in
-	*-ussr-idle | *-britain-idle) ORDERS="" ;;
+	*-ussr-idle | *-britain-idle | *-usa-idle) ORDERS="" ;;
 	*-germany-idle) SIDE="1135,665"; LEVEL="1042,704"; ORDERS="" ;;
 	stalingrad-ussr-win)
 		RING="$(at 60 90 40);$(at 73 88 40)"
@@ -58,6 +62,17 @@ case "$BATTLE-$NAME" in
 		# Everything to El Alamein station (expected: the Panzerarmee is destroyed and Britain wins)
 		STATION="$(at 187 76 30)"
 		SIDE="1135,665"; LEVEL="1042,704"; ORDERS="w:6;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION" ;;
+	bulge-usa-win)
+		# Houffalize, St. Vith, Bastogne: each stays American once no German stands next to it
+		CLOSE="$(at 114 78 45);$(at 146 62 45);$(at 103 99 40)"
+		LEVEL="1042,704"; ORDERS="u:chapter 3 begins|900;$CLOSE;$CLOSE;$CLOSE;$CLOSE" ;;
+	bulge-germany-win)
+		# St. Vith for the first two days (a Meuse crossing only counts with a road hub behind it), then everything
+		# to Dinant until the game is decided. The orders follow the game's calendar, not the clock: how fast a
+		# 4x game really runs depends on the machine.
+		DINANT="$(at 12 68 1);u:wins|30"
+		SIDE="1135,665"; LEVEL="1042,704"; ORDERS="w:6;$(at 146 62 1);u:chapter 2 begins|900"
+		for _ in $(seq 40); do ORDERS="$ORDERS;$DINANT"; done ;;
 	*) echo "unknown scenario"; exit 1 ;;
 esac
 
