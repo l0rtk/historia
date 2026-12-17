@@ -50,15 +50,17 @@ CatchUp = 9
 -- Days Germany must hold Kursk to win
 KurskHoldDays = 2
 
--- Every group's unit numbers below are multiplied by this. 1.12 puts about 390 units on the map on 12 July.
+-- Every group's unit numbers below are multiplied by this. 1.12 puts about 400 units on the map at the two
+-- peaks, 12 July and 3 August, before losses.
 ArmyScale = 1.12
 PlayStretch = 2.3 -- Play runs this many times slower than Watch
 
 -- Keyframe: { day, x, y, strength [, x2, y2] }. With x2, y2 the group stands in a line from x, y to x2, y2.
 -- Entry: where reinforcements come from. Radius: how far units spread around their place.
 -- Entrenched: the day from which its units are dug in (the Soviet belts from the start; the Germans around Orel,
--- on the Donets and in the cities from the start, the attacking corps once they are back on their start lines). Feed: { from day, to day, days per unit } of steady
--- replacements in Play (Soviet tank losses were made good; German ones were not).
+-- on the Donets and in the cities from the start, the attacking corps once they are back on their start lines).
+-- Feed: { from day, to day, days per unit } of steady replacements in Play (Soviet tank losses were made good;
+-- German ones were not).
 -- Leaves: the day from which a shrinking group is leaving the map, not dying.
 -- Quiet: the day its sector woke up. Until then its units answer fire but do not open it: on 4 July only the
 -- south-west saw fighting, the Orel bulge was quiet until 12 July and the far south-west until 3 August.
