@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using OpenRA.Mods.Common.Traits;
 using OpenRA.Network;
 using OpenRA.Primitives;
 using OpenRA.Widgets;
@@ -168,6 +169,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			battlePanel.Get("BATTLE_SOON").IsVisible = () => selected != null && selected.Map == null;
 			foreach (var id in new[] { "DIFFICULTY_LABEL", "EASY_BUTTON", "NORMAL_BUTTON" })
 				battlePanel.Get(id).IsVisible = () => selected?.Map != null;
+
+			// The quiz can be taken at any time, not only after a battle. It is drawn by the web page.
+			var quiz = battlePanel.Get<ButtonWidget>("QUIZ_BUTTON");
+			quiz.IsVisible = () => selected?.Map != null && OperatingSystem.IsBrowser();
+			quiz.OnClick = () => HistoriaBridge.OpenQuiz(selected.Map, 0);
 
 			// The story reads on from chapter to chapter
 			foreach (var (id, step) in new[] { ("PREVIOUS_BUTTON", -1), ("NEXT_BUTTON", 1) })

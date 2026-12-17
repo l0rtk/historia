@@ -63,6 +63,8 @@ function listen() {
 	window.addEventListener('contextmenu', e => e.preventDefault());
 
 	window.addEventListener('keydown', e => {
+		// While the quiz is open the keyboard is the student's
+		if (window.historiaOverlayOpen) return;
 		readModifiers(e);
 
 		// Leave fullscreen and developer tools to the browser
@@ -79,7 +81,7 @@ function listen() {
 		if (paste && navigator.clipboard?.readText) navigator.clipboard.readText().then(t => clipboard = t).catch(() => { }).finally(send);
 		else send();
 	});
-	window.addEventListener('keyup', e => { readModifiers(e); push(KEYUP, keycode(e)); });
+	window.addEventListener('keyup', e => { if (window.historiaOverlayOpen) return; readModifiers(e); push(KEYUP, keycode(e)); });
 
 	window.addEventListener('blur', () => { modifiers = 0; push(FOCUS, 0); });
 	window.addEventListener('focus', () => push(FOCUS, 1));
@@ -94,7 +96,11 @@ export function pollEvents() {
 }
 
 export const setTitle = t => { document.title = t; };
-export const openUrl = url => { if (/^https?:/.test(url)) window.open(url, '_blank', 'noopener'); };
+// A link that starts with "historia:" is a message from the game to the page (the quiz), not a place to go
+export const openUrl = url => {
+	if (url.startsWith('historia:')) window.dispatchEvent(new CustomEvent('historia', { detail: url }));
+	else if (/^https?:/.test(url)) window.open(url, '_blank', 'noopener');
+};
 export const setClipboard = t => { clipboard = t; navigator.clipboard?.writeText(t).catch(() => { }); };
 export const getClipboard = () => clipboard;
 

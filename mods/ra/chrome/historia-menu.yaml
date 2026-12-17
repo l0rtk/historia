@@ -211,6 +211,13 @@ Container@HISTORIA_MENU:
 					Height: 34
 					Text: button-back
 					Font: Bold
+				Button@QUIZ_BUTTON:
+					X: 190
+					Y: PARENT_HEIGHT - 52
+					Width: 160
+					Height: 34
+					Text: button-historia-quiz
+					Font: Bold
 				Button@PREVIOUS_BUTTON:
 					X: PARENT_WIDTH - 350
 					Y: PARENT_HEIGHT - 52

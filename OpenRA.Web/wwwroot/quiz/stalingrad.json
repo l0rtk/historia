@@ -1,0 +1,182 @@
+[
+ {
+  "q": {
+   "en": "Which river did Stalingrad stand on?",
+   "ka": "რომელ მდინარეზე მდებარეობდა სტალინგრადი?"
+  },
+  "options": [
+   {
+    "en": "Don",
+    "ka": "დონი"
+   },
+   {
+    "en": "Dnieper",
+    "ka": "დნეპრი"
+   },
+   {
+    "en": "Volga",
+    "ka": "ვოლგა"
+   },
+   {
+    "en": "Oka",
+    "ka": "ოკა"
+   }
+  ],
+  "answer": 2,
+  "explain": {
+   "en": "The Volga. It carried Soviet fuel and cargo north, which is one reason Germany wanted the city.",
+   "ka": "ვოლგა. მასზე საბჭოთა საწვავი და ტვირთი ჩრდილოეთისკენ მიდიოდა — ესეც იყო მიზეზი, რის გამოც გერმანიას ქალაქი სჭირდებოდა."
+  },
+  "context": "German tanks reached the Volga north of the city on 23 August 1942. The Volga was a transport route for oil from the Caucasus. The 62nd Army held a narrow strip on its west bank and was supplied by boats across the river. The Don lies to the west and had to be crossed first."
+ },
+ {
+  "q": {
+   "en": "Who commanded the German 6th Army at Stalingrad?",
+   "ka": "ვინ მეთაურობდა გერმანიის მე-6 არმიას სტალინგრადთან?"
+  },
+  "options": [
+   {
+    "en": "Erwin Rommel",
+    "ka": "ერვინ რომელი"
+   },
+   {
+    "en": "Friedrich Paulus",
+    "ka": "ფრიდრიხ პაულუსი"
+   },
+   {
+    "en": "Heinz Guderian",
+    "ka": "ჰაინც გუდერიანი"
+   },
+   {
+    "en": "Walter Model",
+    "ka": "ვალტერ მოდელი"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "Friedrich Paulus. He was taken prisoner on 31 January 1943.",
+   "ka": "ფრიდრიხ პაულუსი. იგი 1943 წლის 31 იანვარს ტყვედ ჩავარდა."
+  },
+  "context": "The commander of the 6th Army surrendered in the basement of the Univermag department store on 31 January 1943. Rommel fought in North Africa. Guderian led tank forces in France and before Moscow. Model commanded in the north at Kursk in 1943."
+ },
+ {
+  "q": {
+   "en": "When did the Soviet counter-offensive, Operation Uranus, begin?",
+   "ka": "როდის დაიწყო საბჭოთა კონტრშეტევა, ოპერაცია „ურანი“?"
+  },
+  "options": [
+   {
+    "en": "23 August 1942",
+    "ka": "1942 წლის 23 აგვისტოს"
+   },
+   {
+    "en": "13 September 1942",
+    "ka": "1942 წლის 13 სექტემბერს"
+   },
+   {
+    "en": "19 November 1942",
+    "ka": "1942 წლის 19 ნოემბერს"
+   },
+   {
+    "en": "2 February 1943",
+    "ka": "1943 წლის 2 თებერვალს"
+   }
+  ],
+  "answer": 2,
+  "explain": {
+   "en": "19 November 1942. Four days later the ring around the 6th Army was closed.",
+   "ka": "1942 წლის 19 ნოემბერს. ოთხი დღის შემდეგ რკალი მე-6 არმიის გარშემო შეიკრა."
+  },
+  "context": "23 August 1942 is the day German tanks reached the Volga. 13 September is when the assault on the city itself began. The counter-offensive came in late autumn, when the first snow had fallen, and struck the Romanian armies on the flanks. 2 February 1943 is the day the last German troops in the city surrendered."
+ },
+ {
+  "q": {
+   "en": "Where did the Soviet attack strike first?",
+   "ka": "სად დაარტყა საბჭოთა შეტევამ თავდაპირველად?"
+  },
+  "options": [
+   {
+    "en": "At the German tanks in the city centre",
+    "ka": "გერმანულ ტანკებს ქალაქის ცენტრში"
+   },
+   {
+    "en": "At the Romanian armies on the flanks",
+    "ka": "რუმინულ არმიებს ფლანგებზე"
+   },
+   {
+    "en": "At the airfields inside the city",
+    "ka": "აეროდრომებს ქალაქის შიგნით"
+   },
+   {
+    "en": "Across the Volga into the factories",
+    "ka": "ვოლგის გავლით ქარხნებს"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "At the Romanian 3rd and 4th Armies guarding the long flanks. They were weaker and had few anti-tank guns.",
+   "ka": "რუმინეთის მე-3 და მე-4 არმიებს, რომლებიც გრძელ ფლანგებს იცავდნენ. ისინი უფრო სუსტები იყვნენ და ტანკსაწინააღმდეგო იარაღი ცოტა ჰქონდათ."
+  },
+  "context": "The 6th Army was tied down in the city. Its long flanks along the Don and south of the city were held by Romanian armies. Uranus hit the Romanian 3rd Army north-west of the city on 19 November and the Romanian 4th Army in the south on 20 November. The two attacks met near Kalach on the Don."
+ },
+ {
+  "q": {
+   "en": "Why did the surrounded 6th Army grow weaker every week?",
+   "ka": "რატომ სუსტდებოდა ალყაში მოქცეული მე-6 არმია ყოველ კვირას?"
+  },
+  "options": [
+   {
+    "en": "Its soldiers were sent home on leave",
+    "ka": "ჯარისკაცებს შვებულებაში უშვებდნენ"
+   },
+   {
+    "en": "Supplies came only by air, and far too little",
+    "ka": "მომარაგება მხოლოდ ჰაერით ხდებოდა და ძალიან ცოტა იყო"
+   },
+   {
+    "en": "Its tanks were moved to North Africa",
+    "ka": "ტანკები ჩრდილოეთ აფრიკაში გადაიყვანეს"
+   },
+   {
+    "en": "It was ordered to hand over its weapons",
+    "ka": "უბრძანეს, იარაღი ჩაებარებინა"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "It could be supplied only by aircraft, and the airlift brought a fraction of what was needed. When the airfields were lost, even that stopped.",
+   "ka": "მისი მომარაგება მხოლოდ თვითმფრინავებით შეიძლებოდა, საჰაერო ხიდს კი საჭიროს მცირე ნაწილი მოჰქონდა. აეროდრომების დაკარგვის შემდეგ ესეც შეწყდა."
+  },
+  "context": "After 23 November more than a quarter of a million men were inside the ring. Food, fuel and ammunition could arrive only by transport aircraft landing at Pitomnik and Gumrak. The airlift delivered much less than the minimum the army needed. Pitomnik fell on 16 January 1943."
+ },
+ {
+  "q": {
+   "en": "When did the battle end?",
+   "ka": "როდის დასრულდა ბრძოლა?"
+  },
+  "options": [
+   {
+    "en": "24 November 1942",
+    "ka": "1942 წლის 24 ნოემბერს"
+   },
+   {
+    "en": "31 December 1942",
+    "ka": "1942 წლის 31 დეკემბერს"
+   },
+   {
+    "en": "2 February 1943",
+    "ka": "1943 წლის 2 თებერვალს"
+   },
+   {
+    "en": "9 May 1945",
+    "ka": "1945 წლის 9 მაისს"
+   }
+  ],
+  "answer": 2,
+  "explain": {
+   "en": "On 2 February 1943, when the last German troops in the north of the city surrendered.",
+   "ka": "1943 წლის 2 თებერვალს, როცა ქალაქის ჩრდილოეთში ბოლო გერმანული ნაწილები დანებდნენ."
+  },
+  "context": "The battle began on 17 July 1942 and lasted six and a half months. Paulus was captured on 31 January 1943. The last pocket, in the factory district in the north, gave up two days later. 9 May 1945 is the end of the war in Europe as marked in the Soviet Union."
+ }
+]

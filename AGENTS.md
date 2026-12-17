@@ -13,6 +13,8 @@ A history lesson you watch and play. The menu tells one story, the Second World 
 | Part | Where |
 | --- | --- |
 | Menu (the story: chapter list, chapter page) | `OpenRA.Mods.Common/Historia/HistoriaMenuLogic.cs`, `mods/ra/chrome/historia-menu.yaml`; chapters in `mods/ra/historia/battles.yaml`, their text in `story.ftl` / `story.ka.ftl` beside it |
+| Quiz after a battle | Questions: `OpenRA.Web/wwwroot/quiz/<battle>.json` (English and Georgian). Window: `OpenRA.Web/wwwroot/quiz.js`, drawn by the web page, so it exists only in the browser version. The game opens it with a `historia:quiz:` link (`HistoriaBridge.OpenQuiz`, Lua `Historia.Quiz`) |
+| Quiz helper (hints, never the answer) | `tools/historia/tutor/server.py`, a local service on port 8140 that asks Claude through `claude -p` with the login of whoever runs it. Not for a public server: that needs an API key and limits per visitor. Without it the quiz works and says the helper is not available |
 | Calendar panel and Watch controls | `HistoriaHudLogic.cs`, `mods/ra/chrome/historia-hud.yaml` |
 | Script-to-interface bridge, camera, snow | `HistoriaBridge.cs` (world trait), `HistoriaGlobal.cs` (Lua global `Historia`) |
 | Battle engine, shared | `mods/ra/scripts/historia-battle.lua`: calendar, keyframe tracking, reinforcements, landmarks, panel, camera |

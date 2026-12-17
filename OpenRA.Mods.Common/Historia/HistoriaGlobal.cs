@@ -59,6 +59,12 @@ namespace OpenRA.Mods.Common.Scripting
 		[Desc("True when the map is running behind the menu.")]
 		public bool Shellmap => Context.World.Type == WorldType.Shellmap;
 
+		[Desc("In the browser, opens this battle's quiz over the game after the given number of seconds. Elsewhere it does nothing.")]
+		public void Quiz(int wait)
+		{
+			HistoriaBridge.OpenQuiz(HistoriaBridge.BattleKey(Context.World.Map), wait);
+		}
+
 		[Desc("Writes a line to the debug log (the browser console in the web build).")]
 		public void Log(string text)
 		{

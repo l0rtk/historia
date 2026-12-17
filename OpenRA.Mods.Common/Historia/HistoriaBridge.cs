@@ -34,6 +34,21 @@ namespace OpenRA.Mods.Common.Traits
 
 	public class HistoriaBridge : ITickRender, IWorldLoaded
 	{
+		/// <summary>In the browser, asks the page to open a battle's quiz over the game, after a wait in seconds.
+		/// The page takes links that begin with "historia:" as messages (OpenRA.Web/wwwroot/platform.js).</summary>
+		public static void OpenQuiz(string battle, int wait)
+		{
+			if (OperatingSystem.IsBrowser() && !string.IsNullOrEmpty(battle))
+				Game.Renderer.TryOpenUrl($"historia:quiz:{battle}:{FluentProvider.Language}:{wait}");
+		}
+
+		/// <summary>The folder name of a battle's map, which is also its key in the story.</summary>
+		public static string BattleKey(Map map)
+		{
+			var parts = map.Package.Name.Split(['/', '\\', '|'], StringSplitOptions.RemoveEmptyEntries);
+			return parts.Length > 0 ? parts[^1] : "";
+		}
+
 		readonly Actor self;
 		readonly HistoriaBridgeInfo info;
 		readonly Dictionary<string, string> state = [];

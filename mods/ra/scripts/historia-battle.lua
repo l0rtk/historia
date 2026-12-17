@@ -602,6 +602,7 @@ Tick = function()
 		SetLandmarks()
 		Panel(false)
 		Report("battle ends")
+		Historia.Quiz(10)
 		Historia.Set("caption", UserInterface.GetFluentMessage("ending-history"))
 	end
 end

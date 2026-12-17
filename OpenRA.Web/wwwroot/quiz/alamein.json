@@ -1,0 +1,182 @@
+[
+ {
+  "q": {
+   "en": "Where is El Alamein?",
+   "ka": "სად მდებარეობს ელ-ალამეინი?"
+  },
+  "options": [
+   {
+    "en": "In Libya, near Tripoli",
+    "ka": "ლიბიაში, ტრიპოლისთან"
+   },
+   {
+    "en": "In Egypt, on the Mediterranean coast",
+    "ka": "ეგვიპტეში, ხმელთაშუა ზღვის სანაპიროზე"
+   },
+   {
+    "en": "In Tunisia, near Tunis",
+    "ka": "ტუნისში, ქალაქ ტუნისთან"
+   },
+   {
+    "en": "In Italy, on Sicily",
+    "ka": "იტალიაში, სიცილიაზე"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "In Egypt, on the coast, about 100 km west of Alexandria.",
+   "ka": "ეგვიპტეში, ზღვის სანაპიროზე, ალექსანდრიიდან დაახლოებით 100 კილომეტრით დასავლეთით."
+  },
+  "context": "The Axis army had advanced from Libya into another country and stood close to a great port and to the Suez Canal. El Alamein was a small railway station by the sea."
+ },
+ {
+  "q": {
+   "en": "Who commanded the British 8th Army in the battle?",
+   "ka": "ვინ მეთაურობდა ბრძოლაში ბრიტანეთის მე-8 არმიას?"
+  },
+  "options": [
+   {
+    "en": "Bernard Montgomery",
+    "ka": "ბერნარდ მონტგომერი"
+   },
+   {
+    "en": "Winston Churchill",
+    "ka": "უინსტონ ჩერჩილი"
+   },
+   {
+    "en": "Dwight Eisenhower",
+    "ka": "დუაიტ ეიზენჰაუერი"
+   },
+   {
+    "en": "Erwin Rommel",
+    "ka": "ერვინ რომელი"
+   }
+  ],
+  "answer": 0,
+  "explain": {
+   "en": "Bernard Montgomery. Rommel commanded the other side.",
+   "ka": "ბერნარდ მონტგომერი. რომელი მოწინააღმდეგე მხარეს მეთაურობდა."
+  },
+  "context": "Churchill was Britain's prime minister, not a general in the field. Eisenhower was the American who led the landings in north-west Africa in November 1942. Rommel led the German and Italian army. The British general took command of the 8th Army in August 1942."
+ },
+ {
+  "q": {
+   "en": "Why could the Axis line at El Alamein not be driven around?",
+   "ka": "რატომ ვერ შემოუვლიდნენ ელ-ალამეინთან ღერძის ხაზს?"
+  },
+  "options": [
+   {
+    "en": "A wide river protected it",
+    "ka": "მას ფართო მდინარე იცავდა"
+   },
+   {
+    "en": "The sea lay to the north and the Qattara Depression to the south",
+    "ka": "ჩრდილოეთით ზღვა იყო, სამხრეთით კი კატარის ღრმული"
+   },
+   {
+    "en": "Mountains closed both ends",
+    "ka": "ორივე ბოლოს მთები კეტავდა"
+   },
+   {
+    "en": "It was surrounded by forest",
+    "ka": "გარშემო ტყე ერტყა"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "The sea in the north and the Qattara Depression in the south, which tanks could not cross. The only way was straight through.",
+   "ka": "ჩრდილოეთით ზღვა და სამხრეთით კატარის ღრმული, რომელსაც ტანკები ვერ გადალახავდნენ. ერთადერთი გზა პირდაპირ გარღვევა იყო."
+  },
+  "context": "The front was about 60 km long. In the desert an army usually goes around the open southern end of a line. Here the southern end was a huge area of salt marsh and soft sand below sea level that vehicles could not cross. There are no rivers, mountains or forests in this desert."
+ },
+ {
+  "q": {
+   "en": "How did the battle open on the night of 23 October 1942?",
+   "ka": "როგორ დაიწყო ბრძოლა 1942 წლის 23 ოქტომბრის ღამეს?"
+  },
+  "options": [
+   {
+    "en": "With a landing from the sea",
+    "ka": "ზღვიდან დესანტით"
+   },
+   {
+    "en": "With a great artillery barrage, then infantry clearing paths through the mines",
+    "ka": "ძლიერი საარტილერიო ცეცხლით, რის შემდეგაც ქვეითებმა ნაღმებში გასასვლელები გაწმინდეს"
+   },
+   {
+    "en": "With a parachute drop behind the lines",
+    "ka": "ზურგში საპარაშუტო დესანტით"
+   },
+   {
+    "en": "With a tank charge at noon",
+    "ka": "შუადღისას სატანკო იერიშით"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "With a barrage from hundreds of guns at 21:40, under a full moon; then infantry and engineers opened lanes through the minefields for the tanks.",
+   "ka": "21:40-ზე, სავსე მთვარის შუქზე, ასობით ქვემეხის ცეცხლით; შემდეგ ქვეითებმა და მესანგრეებმა ტანკებისთვის ნაღმების ველებში გასასვლელები გახსნეს."
+  },
+  "context": "The Axis had laid deep minefields in front of its line. The attack was made at night so that men could work in the mines under cover of darkness. It began with guns. The first phase was called Operation Lightfoot."
+ },
+ {
+  "q": {
+   "en": "What did the Axis army lack most during the battle?",
+   "ka": "რა აკლდა ყველაზე მეტად ღერძის არმიას ბრძოლის დროს?"
+  },
+  "options": [
+   {
+    "en": "Fuel",
+    "ka": "საწვავი"
+   },
+   {
+    "en": "Maps",
+    "ka": "რუკები"
+   },
+   {
+    "en": "Horses",
+    "ka": "ცხენები"
+   },
+   {
+    "en": "Winter clothing",
+    "ka": "ზამთრის ტანსაცმელი"
+   }
+  ],
+  "answer": 0,
+  "explain": {
+   "en": "Fuel. Its supply ships were being sunk in the Mediterranean, and its tanks could not move freely.",
+   "ka": "საწვავი. მის სატრანსპორტო გემებს ხმელთაშუა ზღვაში ძირავდნენ და ტანკები თავისუფლად ვეღარ მოძრაობდნენ."
+  },
+  "context": "Everything the Axis army used had to cross the Mediterranean by ship and then travel a long desert road. British aircraft and submarines sank many of the ships. When the battle began the army had fuel for only a few days of fighting, so it could not move its tank divisions back and forth."
+ },
+ {
+  "q": {
+   "en": "What was the name of the final break-through attack on 2 November?",
+   "ka": "რა ერქვა 2 ნოემბრის ბოლო, გამრღვევ შეტევას?"
+  },
+  "options": [
+   {
+    "en": "Operation Torch",
+    "ka": "ოპერაცია „ჩირაღდანი“ (Torch)"
+   },
+   {
+    "en": "Operation Supercharge",
+    "ka": "ოპერაცია „სუპერჩარჯი“ (Supercharge)"
+   },
+   {
+    "en": "Operation Overlord",
+    "ka": "ოპერაცია „ოვერლორდი“ (Overlord)"
+   },
+   {
+    "en": "Operation Crusader",
+    "ka": "ოპერაცია „ჯვაროსანი“ (Crusader)"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "Operation Supercharge. Two days later the Axis line broke and the retreat began.",
+   "ka": "ოპერაცია „სუპერჩარჯი“. ორი დღის შემდეგ ღერძის ხაზი გაირღვა და უკანდახევა დაიწყო."
+  },
+  "context": "Torch was the Allied landing in Morocco and Algeria on 8 November 1942. Overlord was the Normandy landing in 1944. Crusader was a British desert offensive in 1941. The last attack at El Alamein struck towards Tel el Aqqaqir and the Rahman track."
+ }
+]

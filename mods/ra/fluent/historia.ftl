@@ -2,6 +2,7 @@
 label-historia-story = The Second World War
 label-historia-ready = Play
 label-historia-soon = Coming soon
+button-historia-quiz = Quiz
 button-historia-next = Next chapter
 button-historia-previous = Previous
 label-historia-difficulty = Difficulty for Play:
