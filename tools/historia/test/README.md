@@ -12,10 +12,10 @@ At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
 
 | Control | x, y |
 | --- | --- |
-| Battle list item | 800, 505 |
-| Watch | 800, 590 |
-| Play as the USSR / Germany | 695, 637 / 907, 637 |
-| Easy / Normal | 842, 679 / 957, 679 |
+| Chapter 5 (Stalingrad) in the list | 700, 635 |
+| Watch | 800, 615 |
+| Play as the USSR / Germany | 672, 662 / 927, 662 |
+| Easy / Normal | 852, 704 / 987, 704 |
 | Watch: pause, half, 1x, 2x, 4x | 513 / 598 / 640 / 682 / 724, 865 |
 | Watch: chapter N | 781 + 36 * (N - 1), 865 |
 | Watch: follow the battle | 1049, 865 |

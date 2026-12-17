@@ -8,14 +8,15 @@ The original Red Alert art is not in git. It is in `~/.config/openra/Content`, p
 
 ## What Historia is
 
-A history lesson you watch and play: the menu lists real battles; each can be watched (two script-driven sides, history always wins) or played as one side. First battle: Stalingrad. Spec: `docs/stalingrad-spec.md`. Facts: `reports/Stalingrad battle game accuracy.md`.
+A history lesson you watch and play. The menu tells one story, the Second World War, in twelve chapters; each chapter is a real battle that can be watched (two script-driven sides, history always wins) or played as one side. A chapter with no `Map` in `battles.yaml` is shown as coming. Built so far: Stalingrad (chapter 5). A new battle is a map folder with its own data script, plus `Map` and `Sides` on its chapter. Spec: `docs/stalingrad-spec.md`. Facts: `reports/Stalingrad battle game accuracy.md`.
 
 | Part | Where |
 | --- | --- |
-| Menu (battle list, battle page) | `OpenRA.Mods.Common/Historia/HistoriaMenuLogic.cs`, `mods/ra/chrome/historia-menu.yaml`, list in `mods/ra/historia/battles.yaml` |
+| Menu (the story: chapter list, chapter page) | `OpenRA.Mods.Common/Historia/HistoriaMenuLogic.cs`, `mods/ra/chrome/historia-menu.yaml`; chapters in `mods/ra/historia/battles.yaml`, their text in `story.ftl` / `story.ka.ftl` beside it |
 | Calendar panel and Watch controls | `HistoriaHudLogic.cs`, `mods/ra/chrome/historia-hud.yaml` |
 | Script-to-interface bridge, camera, snow | `HistoriaBridge.cs` (world trait), `HistoriaGlobal.cs` (Lua global `Historia`) |
-| The battle | `mods/ra/maps/stalingrad/`: `stalingrad.lua` (calendar, army keyframes, landmarks, win rules), `rules.yaml`, `map.ftl` |
+| Battle engine, shared | `mods/ra/scripts/historia-battle.lua`: calendar, keyframe tracking, reinforcements, landmarks, panel, camera |
+| A battle | `mods/ra/maps/stalingrad/`: `stalingrad.lua` (its data: calendar, sides, army keyframes, landmarks, events; its rules: supply, weather, who has won), `rules.yaml`, `map.ftl` |
 | Menu background | `mods/ra/maps/historia-shellmap/` runs the same script in `shell` mode |
 | Logo, load screen, icons, slate skin | drawn by `tools/historia/make_logo.py` |
 
