@@ -10,9 +10,13 @@ britain:
 	Dates: britain-dates
 	Intro: britain-text
 moscow:
+	Map: moscow
 	Title: moscow-title
 	Dates: moscow-dates
 	Intro: moscow-text
+	Sides:
+		USSR: button-historia-play-ussr
+		Germany: button-historia-play-germany
 alamein:
 	Title: alamein-title
 	Dates: alamein-dates

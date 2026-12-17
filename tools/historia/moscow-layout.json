@@ -1,0 +1,498 @@
+{
+ "comment": "Terrain layout for the Moscow map. Coordinates are cells inside the playable bounds, x to the right (east), y down (south). The frame is 350 x 355 km around the Kremlin at 2 km per cell, with the north-west approaches and Kalinin drawn larger: get a cell with tools/historia/place.py moscow <km east> <km north>. River courses between their sourced points are drawn by inference; the canal is drawn 3 km east of its bed so that Lobnya and Yakhroma have ground to stand on. See docs/moscow-spec.md and reports/Moscow battle game accuracy.md.",
+ "title": "Moscow",
+ "tileset": "TEMPERAT",
+ "size": [190, 200],
+ "land": {
+  "joined": [
+   {"name": "Moscow", "at": [140, 94]},
+   {"name": "Vyazma", "at": [20, 124]},
+   {"name": "Klin", "at": [99, 48]},
+   {"name": "Zagorsk", "at": [156, 48]},
+   {"name": "Tula", "at": [140, 181]},
+   {"name": "Kashira", "at": [158, 147]},
+   {"name": "Mikhailov", "at": [185, 179]},
+   {"name": "Sukhinichi", "at": [52, 186]},
+   {"name": "Serpukhov", "at": [130, 140]},
+   {"name": "Kaluga", "at": [82, 160]},
+   {"name": "Kolomna", "at": [176, 130]},
+   {"name": "North of the Volga at Kalinin", "at": [70, 10]},
+   {"name": "North of Rzhev", "at": [18, 32]},
+   {"name": "Dmitrov", "at": [144, 45]},
+   {"name": "Kozelsk", "at": [66, 190]}
+  ],
+  "apart": []
+ },
+ "water": [
+  {
+   "name": "Upper Volga",
+   "width": 2,
+   "path": [
+    [0, 25],
+    [12, 40],
+    [22, 54],
+    [32, 59],
+    [42, 38],
+    [55, 27],
+    [72, 16],
+    [85, 21],
+    [96, 26],
+    [118, 25],
+    [131, 0]
+   ]
+  },
+  {
+   "name": "Moscow-Volga canal",
+   "width": 2,
+   "path": [
+    [118, 25],
+    [128, 42],
+    [132, 51],
+    [137, 61],
+    [138, 76]
+   ]
+  },
+  {
+   "name": "Oka",
+   "width": 2,
+   "path": [
+    [69, 162],
+    [82, 163],
+    [95, 162],
+    [108, 162],
+    [116, 158],
+    [120, 151],
+    [124, 145],
+    [131, 144],
+    [145, 144],
+    [158, 144],
+    [169, 145],
+    [179, 134],
+    [190, 140]
+   ]
+  },
+  {
+   "name": "Nara",
+   "width": 2,
+   "path": [
+    [96, 110],
+    [100, 116],
+    [106, 122],
+    [112, 126],
+    [118, 132],
+    [121, 136]
+   ]
+  }
+ ],
+ "lakes": [
+  {
+   "name": "Istra reservoir",
+   "center": [102, 72],
+   "radius": [2, 5]
+  }
+ ],
+ "crossings": [
+  {"name": "Rzhev bridge", "river": "Upper Volga", "at": [22, 54]},
+  {"name": "Kalinin bridge", "river": "Upper Volga", "at": [72, 16]},
+  {"name": "Crossing below Kalinin (the ice road of 5 December)", "river": "Upper Volga", "at": [93, 24]},
+  {"name": "Yakhroma bridge", "river": "Moscow-Volga canal", "at": [132, 51]},
+  {"name": "Naro-Fominsk bridge", "river": "Nara", "at": [100, 116]},
+  {"name": "Kaluga bridge", "river": "Oka", "at": [82, 163]},
+  {"name": "Serpukhov bridge", "river": "Oka", "at": [131, 144]},
+  {"name": "Kashira bridge", "river": "Oka", "at": [158, 144]}
+ ],
+ "roads": [
+  {
+   "name": "Leningrad highway",
+   "path": [
+    [134, 88],
+    [130, 84],
+    [119, 77],
+    [110, 60],
+    [99, 48],
+    [91, 37],
+    [75, 24]
+   ]
+  },
+  {
+   "name": "Volokolamsk highway",
+   "path": [
+    [130, 92],
+    [117, 88],
+    [105, 82],
+    [73, 72],
+    [50, 66],
+    [32, 62]
+   ]
+  },
+  {
+   "name": "Minsk highway",
+   "path": [
+    [130, 96],
+    [110, 102],
+    [96, 105],
+    [86, 106],
+    [75, 108],
+    [44, 106],
+    [20, 124],
+    [0, 134]
+   ]
+  },
+  {
+   "name": "Kiev highway",
+   "path": [
+    [133, 99],
+    [118, 108],
+    [100, 116],
+    [88, 136],
+    [82, 158]
+   ]
+  },
+  {
+   "name": "Warsaw highway, Moscow to the Nara",
+   "path": [
+    [138, 100],
+    [136, 112],
+    [116, 124]
+   ]
+  },
+  {
+   "name": "Warsaw highway, the Nara to Roslavl",
+   "path": [
+    [106, 128],
+    [88, 136],
+    [70, 138],
+    [49, 150],
+    [0, 180]
+   ]
+  },
+  {
+   "name": "Serpukhov road, Moscow to the Oka",
+   "path": [
+    [142, 101],
+    [134, 124],
+    [132, 140]
+   ]
+  },
+  {
+   "name": "Serpukhov road, the Oka to Orel",
+   "path": [
+    [126, 148],
+    [142, 164],
+    [140, 181],
+    [136, 192],
+    [130, 200]
+   ]
+  },
+  {
+   "name": "Kashira road",
+   "path": [
+    [145, 100],
+    [151, 122],
+    [158, 144],
+    [159, 160],
+    [160, 172],
+    [161, 190]
+   ]
+  },
+  {
+   "name": "Dmitrov road",
+   "path": [
+    [138, 87],
+    [134, 79],
+    [133, 61],
+    [132, 54]
+   ]
+  }
+ ],
+ "trees": [
+  {
+   "name": "Volga valley",
+   "along": "Upper Volga",
+   "density": 0.1,
+   "band": 2
+  },
+  {
+   "name": "Oka valley",
+   "along": "Oka",
+   "density": 0.1,
+   "band": 2
+  },
+  {
+   "name": "Nara valley",
+   "along": "Nara",
+   "density": 0.1,
+   "band": 2
+  },
+  {
+   "name": "Forest north and west of Moscow (extent not sourced)",
+   "area": [
+    [0, 0],
+    [150, 120]
+   ],
+   "density": 0.05
+  },
+  {
+   "name": "Fields and woods",
+   "area": [
+    [0, 0],
+    [190, 200]
+   ],
+   "density": 0.022
+  }
+ ],
+ "keep_clear": [
+  {
+   "name": "moscow",
+   "area": [
+    [124, 81],
+    [163, 108]
+   ]
+  },
+  {
+   "name": "kalinin",
+   "area": [
+    [63, 15],
+    [82, 26]
+   ]
+  },
+  {
+   "name": "klin",
+   "area": [
+    [92, 42],
+    [107, 55]
+   ]
+  },
+  {
+   "name": "solnechnogorsk",
+   "area": [
+    [104, 56],
+    [117, 65]
+   ]
+  },
+  {
+   "name": "istra",
+   "area": [
+    [99, 78],
+    [112, 87]
+   ]
+  },
+  {
+   "name": "volokolamsk",
+   "area": [
+    [67, 68],
+    [80, 77]
+   ]
+  },
+  {
+   "name": "dmitrov",
+   "area": [
+    [134, 42],
+    [147, 51]
+   ]
+  },
+  {
+   "name": "yakhroma",
+   "area": [
+    [126, 48],
+    [139, 57]
+   ]
+  },
+  {
+   "name": "krasnayapolyana",
+   "area": [
+    [124, 68],
+    [137, 77]
+   ]
+  },
+  {
+   "name": "rzhev",
+   "area": [
+    [15, 53],
+    [30, 64]
+   ]
+  },
+  {
+   "name": "vyazma",
+   "area": [
+    [13, 118],
+    [28, 131]
+   ]
+  },
+  {
+   "name": "gzhatsk",
+   "area": [
+    [38, 102],
+    [51, 111]
+   ]
+  },
+  {
+   "name": "mozhaisk",
+   "area": [
+    [68, 102],
+    [83, 115]
+   ]
+  },
+  {
+   "name": "narofominsk",
+   "area": [
+    [96, 111],
+    [109, 120]
+   ]
+  },
+  {
+   "name": "maloyaroslavets",
+   "area": [
+    [82, 132],
+    [95, 141]
+   ]
+  },
+  {
+   "name": "kaluga",
+   "area": [
+    [74, 155],
+    [91, 166]
+   ]
+  },
+  {
+   "name": "yukhnov",
+   "area": [
+    [43, 146],
+    [56, 155]
+   ]
+  },
+  {
+   "name": "serpukhov",
+   "area": [
+    [123, 134],
+    [138, 147]
+   ]
+  },
+  {
+   "name": "tula",
+   "area": [
+    [131, 175],
+    [150, 188]
+   ]
+  },
+  {
+   "name": "kashira",
+   "area": [
+    [152, 143],
+    [165, 152]
+   ]
+  },
+  {
+   "name": "stalinogorsk",
+   "area": [
+    [155, 186],
+    [168, 195]
+   ]
+  },
+  {
+   "name": "mikhailov",
+   "area": [
+    [179, 175],
+    [190, 184]
+   ]
+  },
+  {
+   "name": "podolsk",
+   "area": [
+    [130, 108],
+    [143, 117]
+   ]
+  },
+  {
+   "name": "kolomna",
+   "area": [
+    [170, 126],
+    [183, 135]
+   ]
+  },
+  {
+   "name": "zagorsk",
+   "area": [
+    [150, 44],
+    [163, 53]
+   ]
+  },
+  {
+   "name": "zvenigorod",
+   "area": [
+    [98, 92],
+    [111, 101]
+   ]
+  },
+  {
+   "name": "venev",
+   "area": [
+    [154, 168],
+    [167, 177]
+   ]
+  },
+  {
+   "name": "aleksin",
+   "area": [
+    [112, 160],
+    [125, 169]
+   ]
+  },
+  {
+   "name": "medyn",
+   "area": [
+    [64, 134],
+    [77, 143]
+   ]
+  },
+  {
+   "name": "borovsk",
+   "area": [
+    [84, 121],
+    [97, 130]
+   ]
+  },
+  {
+   "name": "staritsa",
+   "area": [
+    [38, 34],
+    [51, 43]
+   ]
+  },
+  {
+   "name": "sukhinichi",
+   "area": [
+    [46, 182],
+    [59, 191]
+   ]
+  },
+  {
+   "name": "kozelsk",
+   "area": [
+    [60, 186],
+    [73, 195]
+   ]
+  },
+  {
+   "name": "ruza",
+   "area": [
+    [74, 94],
+    [87, 103]
+   ]
+  },
+  {
+   "name": "tarusa",
+   "area": [
+    [111, 147],
+    [124, 156]
+   ]
+  },
+  {
+   "name": "khimki",
+   "area": [
+    [124, 80],
+    [137, 89]
+   ]
+  }
+ ]
+}

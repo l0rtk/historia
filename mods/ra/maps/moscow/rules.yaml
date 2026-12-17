@@ -1,0 +1,592 @@
+World:
+	LuaScript:
+		Scripts: historia-battle.lua, moscow.lua
+	# Snow falls when the script says so: for a night in early October, and from 7 November
+	WeatherOverlay:
+		RequiresCondition: winter
+		InitialParticlePercentage: 0
+		ChangingWindLevel: true
+		InstantWindChanges: false
+		UseSquares: true
+		ParticleColors: ECECEC, E4E4E4, D0D0D0, BCBCBC
+		LineTailAlphaValue: 0
+		FadeInTicks: 250
+		FadeOutTicks: 250
+	# In December the Red Army has many more units than the Germans: the ground goes to whoever stands nearest
+	HistoriaTerritory:
+		West: Germany
+		Sharpness: 2
+		Reach: 6
+	HistoriaPlaceNames:
+		Places:
+			place-khimki: 131,84
+			place-lobnya: 135,76
+			place-kryukovo: 120,77
+			place-dedovsk: 118,88
+			place-snegiri: 113,84
+			place-belyrast: 131,64
+			place-rogachevo: 119,42
+			place-zagorsk: 157,48
+			place-teryaevo: 80,60
+			place-lotoshino: 65,56
+			place-zavidovo: 92,37
+			place-staritsa: 45,38
+			place-zubtsov: 33,62
+			place-borodino: 69,108
+			place-ruza: 81,98
+			place-dorokhovo: 87,106
+			place-kubinka: 97,105
+			place-zvenigorod: 105,96
+			place-golitsyno: 111,102
+			place-yushkovo: 111,106
+			place-vereya: 81,118
+			place-borovsk: 91,125
+			place-ilyinskoye: 80,138
+			place-medyn: 71,138
+			place-podolsk: 137,112
+			place-tarusa: 118,151
+			place-aleksin: 119,164
+			place-yasnayapolyana: 137,188
+			place-shchekino: 137,192
+			place-dedilovo: 151,194
+			place-uzlovaya: 157,194
+			place-venev: 161,172
+			place-revyakino: 143,172
+			place-laptevo: 143,164
+			place-mordves: 160,160
+			place-serebryanyeprudy: 177,167
+			place-kolomna: 177,130
+			place-likhvin: 81,186
+			place-kozelsk: 67,190
+			place-sukhinichi: 53,186
+			place-spasdemensk: 11,169
+			place-smolensk: 6,131
+			place-roslavl: 7,175
+			place-orel: 125,195
+			place-ryazan: 185,157
+			place-torzhok: 56,6
+			place-bryansk: 8,195
+		Waters:
+			water-volga: 51,31
+			water-volga2: 6,31
+			water-moscowsea: 107,25
+			water-canal: 130,40
+			water-istra: 103,73
+			water-oka: 97,164
+			water-oka2: 165,146
+			water-nara: 114,129
+
+# A hundred days in ten minutes on a map 350 km wide: units move faster and die more slowly than at Stalingrad.
+# The weather then slows them by date (see Weather in moscow.lua): mud from 7 October, deep mud from 18 to
+# 28 October, deep snow from 16 December. German units fire less while their supply is stuck in the mud, and
+# in the frost of December, for which they had no winter clothing.
+# An infantry unit is a division or a regiment: tanks do not run it over.
+^Infantry:
+	Crushable:
+		CrushClasses: none
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	SpeedMultiplier@HISTORIA:
+		Modifier: 140
+	ExternalCondition@MUD:
+		Condition: mud
+	SpeedMultiplier@MUD:
+		RequiresCondition: mud
+		Modifier: 70
+	ExternalCondition@DEEPMUD:
+		Condition: deepmud
+	SpeedMultiplier@DEEPMUD:
+		RequiresCondition: deepmud
+		Modifier: 70
+	ExternalCondition@SHORTSUPPLY:
+		Condition: shortsupply
+	FirepowerMultiplier@SHORTSUPPLY:
+		RequiresCondition: shortsupply
+		Modifier: 70
+	ExternalCondition@FROST:
+		Condition: frost
+	FirepowerMultiplier@FROST:
+		RequiresCondition: frost
+		Modifier: 80
+	ExternalCondition@DEEPSNOW:
+		Condition: deepsnow
+	SpeedMultiplier@DEEPSNOW:
+		RequiresCondition: deepsnow
+		Modifier: 75
+
+^Vehicle:
+	DamageMultiplier@HISTORIA:
+		Modifier: 30
+	SpeedMultiplier@HISTORIA:
+		Modifier: 140
+	ExternalCondition@MUD:
+		Condition: mud
+	SpeedMultiplier@MUD:
+		RequiresCondition: mud
+		Modifier: 70
+	ExternalCondition@DEEPMUD:
+		Condition: deepmud
+	SpeedMultiplier@DEEPMUD:
+		RequiresCondition: deepmud
+		Modifier: 70
+	ExternalCondition@SHORTSUPPLY:
+		Condition: shortsupply
+	FirepowerMultiplier@SHORTSUPPLY:
+		RequiresCondition: shortsupply
+		Modifier: 70
+	ExternalCondition@FROST:
+		Condition: frost
+	FirepowerMultiplier@FROST:
+		RequiresCondition: frost
+		Modifier: 80
+	ExternalCondition@DEEPSNOW:
+		Condition: deepsnow
+	SpeedMultiplier@DEEPSNOW:
+		RequiresCondition: deepsnow
+		Modifier: 75
+
+# ---- Units and landmarks ----
+# Nothing here was in service later than 1941. Tanks were few and mostly old: about three light tanks to
+# one T-34 or KV. The German 37 mm gun and the short gun of the Panzer IV did little to a T-34.
+
+sov.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-sov-rifle-name
+
+# People's militia: volunteers with little training
+sov.militia:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-sov-militia-name
+	Health:
+		HP: 3500
+
+sov.cadets:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-sov-cadets-name
+	Health:
+		HP: 7000
+
+sov.ski:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-sov-ski-name
+	Mobile:
+		Speed: 80
+
+sov.cavalry:
+	Inherits: JEEP
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: jeep
+	Tooltip:
+		Name: actor-sov-cavalry-name
+
+sov.atgun:
+	Inherits: E3
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e3
+	Tooltip:
+		Name: actor-sov-atgun-name
+	Health:
+		HP: 6000
+	FirepowerMultiplier@GUN:
+		Modifier: 150
+
+sov.gun:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-sov-gun-name
+
+sov.katyusha:
+	Inherits: V2RL
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: v2rl
+	Tooltip:
+		Name: actor-sov-katyusha-name
+
+sov.t26:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-sov-t26-name
+
+sov.t60:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-sov-t60-name
+
+sov.t34:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-sov-t34-name
+	Health:
+		HP: 60000
+
+sov.kv1:
+	Inherits: 3TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 3tnk
+	Tooltip:
+		Name: actor-sov-kv1-name
+
+# British tanks: well armoured, slow
+sov.matilda:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-sov-matilda-name
+	Mobile:
+		Speed: 50
+
+ger.rifle:
+	Inherits: E1
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e1
+	Tooltip:
+		Name: actor-ger-rifle-name
+
+ger.motor:
+	Inherits: APC
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: apc
+	Tooltip:
+		Name: actor-ger-motor-name
+
+ger.pz3:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-ger-pz3-name
+	FirepowerMultiplier@GUN:
+		Modifier: 85
+
+ger.pz4:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 2tnk
+	Tooltip:
+		Name: actor-ger-pz4-name
+	FirepowerMultiplier@GUN:
+		Modifier: 85
+
+ger.pz38:
+	Inherits: 1TNK
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: 1tnk
+	Tooltip:
+		Name: actor-ger-pz38-name
+
+# An assault gun: a short gun and a tank's armour on a hull without a turret
+ger.stug:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ger-stug-name
+	Health:
+		HP: 40000
+	Armor:
+		Type: Heavy
+	-FireWarheadsOnDeath:
+
+ger.gun:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: arty
+	Tooltip:
+		Name: actor-ger-gun-name
+
+ger.pak:
+	Inherits: E3
+	Buildable:
+		Prerequisites: ~disabled
+	RenderSprites:
+		Image: e3
+	Tooltip:
+		Name: actor-ger-pak-name
+	FirepowerMultiplier@GUN:
+		Modifier: 70
+
+lm.kremlin:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: miss
+	Tooltip:
+		Name: actor-lm-kremlin-name
+	Building:
+		Footprint: xxx xxx ===
+		Dimensions: 3,3
+	WithBuildingBib:
+
+lm.tula:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: fcom
+	Tooltip:
+		Name: actor-lm-tula-name
+	Building:
+		Footprint: xx xx ==
+		Dimensions: 2,3
+	WithBuildingBib:
+
+lm.kalinin:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: hosp
+	Tooltip:
+		Name: actor-lm-kalinin-name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithBuildingBib:
+
+lm.kaluga:
+	Inherits: ^Landmark
+	RenderSprites:
+		Image: hosp
+	Tooltip:
+		Name: actor-lm-kaluga-name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithBuildingBib:
+
+lm.klin:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-klin-name
+
+lm.solnechnogorsk:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-solnechnogorsk-name
+
+lm.istra:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-istra-name
+
+lm.volokolamsk:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-volokolamsk-name
+
+lm.dmitrov:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-dmitrov-name
+
+lm.yakhroma:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-yakhroma-name
+
+lm.krasnayapolyana:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-krasnayapolyana-name
+
+lm.rzhev:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-rzhev-name
+
+lm.vyazma:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-vyazma-name
+
+lm.gzhatsk:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-gzhatsk-name
+
+lm.mozhaisk:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-mozhaisk-name
+
+lm.narofominsk:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-narofominsk-name
+
+lm.maloyaroslavets:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-maloyaroslavets-name
+
+lm.yukhnov:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-yukhnov-name
+
+lm.serpukhov:
+	Inherits: V03
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v03
+	Tooltip:
+		Name: actor-lm-serpukhov-name
+
+lm.kashira:
+	Inherits: V04
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v04
+	Tooltip:
+		Name: actor-lm-kashira-name
+
+lm.stalinogorsk:
+	Inherits: V01
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v01
+	Tooltip:
+		Name: actor-lm-stalinogorsk-name
+
+lm.mikhailov:
+	Inherits: V02
+	Inherits@place: ^Place
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	RenderSprites:
+		Image: v02
+	Tooltip:
+		Name: actor-lm-mikhailov-name
+

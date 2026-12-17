@@ -1,0 +1,4245 @@
+T0: t06
+	Owner: Neutral
+	Location: 39,44
+T1: t02
+	Owner: Neutral
+	Location: 44,30
+T2: t05
+	Owner: Neutral
+	Location: 8,50
+T3: t08
+	Owner: Neutral
+	Location: 33,36
+T4: t10
+	Owner: Neutral
+	Location: 69,10
+T5: t13
+	Owner: Neutral
+	Location: 120,10
+T6: t07
+	Owner: Neutral
+	Location: 55,35
+T7: tc05
+	Owner: Neutral
+	Location: 93,17
+T8: t03
+	Owner: Neutral
+	Location: 127,20
+T9: t02
+	Owner: Neutral
+	Location: 62,9
+T10: t02
+	Owner: Neutral
+	Location: 51,23
+T11: t13
+	Owner: Neutral
+	Location: 88,17
+T12: t12
+	Owner: Neutral
+	Location: 37,52
+T13: t14
+	Owner: Neutral
+	Location: 19,48
+T14: t17
+	Owner: Neutral
+	Location: 129,18
+T15: t05
+	Owner: Neutral
+	Location: 102,18
+T16: t02
+	Owner: Neutral
+	Location: 45,27
+T17: t11
+	Owner: Neutral
+	Location: 87,15
+T18: t16
+	Owner: Neutral
+	Location: 122,5
+T19: t13
+	Owner: Neutral
+	Location: 113,30
+T20: t11
+	Owner: Neutral
+	Location: 66,9
+T21: t08
+	Owner: Neutral
+	Location: 40,33
+T22: t13
+	Owner: Neutral
+	Location: 80,28
+T23: t06
+	Owner: Neutral
+	Location: 9,46
+T24: t07
+	Owner: Neutral
+	Location: 19,45
+T25: t17
+	Owner: Neutral
+	Location: 13,30
+T26: t14
+	Owner: Neutral
+	Location: 117,15
+T27: t01
+	Owner: Neutral
+	Location: 132,11
+T28: tc03
+	Owner: Neutral
+	Location: 79,10
+T29: t06
+	Owner: Neutral
+	Location: 7,42
+T30: t01
+	Owner: Neutral
+	Location: 83,10
+T31: t01
+	Owner: Neutral
+	Location: 115,19
+T32: t02
+	Owner: Neutral
+	Location: 20,41
+T33: tc04
+	Owner: Neutral
+	Location: 62,30
+T34: t08
+	Owner: Neutral
+	Location: 58,18
+T35: t17
+	Owner: Neutral
+	Location: 3,37
+T36: t07
+	Owner: Neutral
+	Location: 7,23
+T37: t12
+	Owner: Neutral
+	Location: 67,29
+T38: t14
+	Owner: Neutral
+	Location: 98,28
+T39: t10
+	Owner: Neutral
+	Location: 116,17
+T40: t16
+	Owner: Neutral
+	Location: 38,32
+T41: t06
+	Owner: Neutral
+	Location: 30,34
+T42: t12
+	Owner: Neutral
+	Location: 134,6
+T43: t16
+	Owner: Neutral
+	Location: 17,35
+T44: t03
+	Owner: Neutral
+	Location: 83,29
+T45: t16
+	Owner: Neutral
+	Location: 26,42
+T46: t07
+	Owner: Neutral
+	Location: 88,28
+T47: tc01
+	Owner: Neutral
+	Location: 121,7
+T48: t06
+	Owner: Neutral
+	Location: 108,30
+T49: t07
+	Owner: Neutral
+	Location: 9,52
+T50: t16
+	Owner: Neutral
+	Location: 42,44
+T51: t13
+	Owner: Neutral
+	Location: 97,18
+T52: t13
+	Owner: Neutral
+	Location: 86,29
+T53: t13
+	Owner: Neutral
+	Location: 56,20
+T54: t08
+	Owner: Neutral
+	Location: 110,31
+T55: t17
+	Owner: Neutral
+	Location: 100,17
+T56: t14
+	Owner: Neutral
+	Location: 105,18
+T57: t12
+	Owner: Neutral
+	Location: 87,12
+T58: t12
+	Owner: Neutral
+	Location: 74,10
+T59: t06
+	Owner: Neutral
+	Location: 27,45
+T60: t16
+	Owner: Neutral
+	Location: 8,44
+T61: t15
+	Owner: Neutral
+	Location: 38,47
+T62: t02
+	Owner: Neutral
+	Location: 77,9
+T63: t17
+	Owner: Neutral
+	Location: 9,56
+T64: t15
+	Owner: Neutral
+	Location: 24,48
+T65: t10
+	Owner: Neutral
+	Location: 5,40
+T66: t02
+	Owner: Neutral
+	Location: 36,57
+T67: t17
+	Owner: Neutral
+	Location: 19,39
+T68: t03
+	Owner: Neutral
+	Location: 137,2
+T69: t06
+	Owner: Neutral
+	Location: 8,25
+T70: t15
+	Owner: Neutral
+	Location: 12,58
+T71: t05
+	Owner: Neutral
+	Location: 60,10
+T72: t16
+	Owner: Neutral
+	Location: 64,160
+T73: t17
+	Owner: Neutral
+	Location: 157,138
+T74: t11
+	Owner: Neutral
+	Location: 174,145
+T75: t07
+	Owner: Neutral
+	Location: 108,155
+T76: t06
+	Owner: Neutral
+	Location: 102,168
+T77: t03
+	Owner: Neutral
+	Location: 186,144
+T78: t03
+	Owner: Neutral
+	Location: 148,149
+T79: t15
+	Owner: Neutral
+	Location: 95,157
+T80: t02
+	Owner: Neutral
+	Location: 69,167
+T81: t01
+	Owner: Neutral
+	Location: 174,142
+T82: t06
+	Owner: Neutral
+	Location: 150,138
+T83: t14
+	Owner: Neutral
+	Location: 138,149
+T84: t13
+	Owner: Neutral
+	Location: 132,148
+T85: t12
+	Owner: Neutral
+	Location: 88,168
+T86: t07
+	Owner: Neutral
+	Location: 129,154
+T87: t16
+	Owner: Neutral
+	Location: 182,142
+T88: t13
+	Owner: Neutral
+	Location: 178,140
+T89: t16
+	Owner: Neutral
+	Location: 81,169
+T90: t12
+	Owner: Neutral
+	Location: 169,149
+T91: t13
+	Owner: Neutral
+	Location: 188,132
+T92: t02
+	Owner: Neutral
+	Location: 142,138
+T93: t08
+	Owner: Neutral
+	Location: 69,157
+T94: t10
+	Owner: Neutral
+	Location: 147,138
+T95: t11
+	Owner: Neutral
+	Location: 77,169
+T96: t17
+	Owner: Neutral
+	Location: 86,169
+T97: t12
+	Owner: Neutral
+	Location: 159,137
+T98: t02
+	Owner: Neutral
+	Location: 84,169
+T99: t16
+	Owner: Neutral
+	Location: 117,142
+T100: t02
+	Owner: Neutral
+	Location: 171,148
+T101: t01
+	Owner: Neutral
+	Location: 186,131
+T102: t12
+	Owner: Neutral
+	Location: 184,142
+T103: t06
+	Owner: Neutral
+	Location: 65,165
+T104: tc03
+	Owner: Neutral
+	Location: 127,160
+T105: t17
+	Owner: Neutral
+	Location: 101,156
+T106: t06
+	Owner: Neutral
+	Location: 65,163
+T107: t08
+	Owner: Neutral
+	Location: 153,139
+T108: t01
+	Owner: Neutral
+	Location: 135,148
+T109: tc05
+	Owner: Neutral
+	Location: 165,129
+T110: t17
+	Owner: Neutral
+	Location: 129,150
+T111: t12
+	Owner: Neutral
+	Location: 164,132
+T112: t17
+	Owner: Neutral
+	Location: 110,166
+T113: t14
+	Owner: Neutral
+	Location: 142,149
+T114: t03
+	Owner: Neutral
+	Location: 99,156
+T115: t10
+	Owner: Neutral
+	Location: 116,115
+T116: t14
+	Owner: Neutral
+	Location: 115,124
+T117: t02
+	Owner: Neutral
+	Location: 115,111
+T118: t06
+	Owner: Neutral
+	Location: 126,132
+T119: t07
+	Owner: Neutral
+	Location: 124,128
+T120: t02
+	Owner: Neutral
+	Location: 88,107
+T121: t12
+	Owner: Neutral
+	Location: 115,121
+T122: t01
+	Owner: Neutral
+	Location: 97,105
+T123: t03
+	Owner: Neutral
+	Location: 105,121
+T124: t10
+	Owner: Neutral
+	Location: 99,105
+T125: t07
+	Owner: Neutral
+	Location: 87,109
+T126: t14
+	Owner: Neutral
+	Location: 115,118
+T127: t14
+	Owner: Neutral
+	Location: 119,126
+T128: t06
+	Owner: Neutral
+	Location: 111,135
+T129: t15
+	Owner: Neutral
+	Location: 104,123
+T130: t06
+	Owner: Neutral
+	Location: 86,113
+T131: t12
+	Owner: Neutral
+	Location: 87,115
+T132: t03
+	Owner: Neutral
+	Location: 111,40
+T133: t14
+	Owner: Neutral
+	Location: 65,76
+T134: t15
+	Owner: Neutral
+	Location: 129,46
+T135: t05
+	Owner: Neutral
+	Location: 57,82
+T136: t06
+	Owner: Neutral
+	Location: 72,81
+T137: t02
+	Owner: Neutral
+	Location: 6,68
+T138: t06
+	Owner: Neutral
+	Location: 80,81
+T139: t03
+	Owner: Neutral
+	Location: 84,47
+T140: t15
+	Owner: Neutral
+	Location: 139,24
+T141: t11
+	Owner: Neutral
+	Location: 130,38
+T142: t13
+	Owner: Neutral
+	Location: 90,14
+T143: t14
+	Owner: Neutral
+	Location: 6,90
+T144: t13
+	Owner: Neutral
+	Location: 56,44
+T145: t07
+	Owner: Neutral
+	Location: 36,3
+T146: t13
+	Owner: Neutral
+	Location: 68,61
+T147: t14
+	Owner: Neutral
+	Location: 130,30
+T148: t10
+	Owner: Neutral
+	Location: 142,3
+T149: t03
+	Owner: Neutral
+	Location: 72,48
+T150: t10
+	Owner: Neutral
+	Location: 82,88
+T151: t17
+	Owner: Neutral
+	Location: 11,12
+T152: t03
+	Owner: Neutral
+	Location: 40,23
+T153: t01
+	Owner: Neutral
+	Location: 147,22
+T154: t13
+	Owner: Neutral
+	Location: 135,34
+T155: t05
+	Owner: Neutral
+	Location: 102,6
+T156: t10
+	Owner: Neutral
+	Location: 5,110
+T157: t07
+	Owner: Neutral
+	Location: 81,61
+T158: t08
+	Owner: Neutral
+	Location: 52,54
+T159: t08
+	Owner: Neutral
+	Location: 94,10
+T160: t13
+	Owner: Neutral
+	Location: 115,47
+T161: t10
+	Owner: Neutral
+	Location: 141,8
+T162: t08
+	Owner: Neutral
+	Location: 10,66
+T163: t06
+	Owner: Neutral
+	Location: 8,102
+T164: t15
+	Owner: Neutral
+	Location: 81,58
+T165: t12
+	Owner: Neutral
+	Location: 16,25
+T166: t07
+	Owner: Neutral
+	Location: 29,87
+T167: t12
+	Owner: Neutral
+	Location: 21,97
+T168: t12
+	Owner: Neutral
+	Location: 96,7
+T169: t02
+	Owner: Neutral
+	Location: 74,27
+T170: t08
+	Owner: Neutral
+	Location: 31,101
+T171: t10
+	Owner: Neutral
+	Location: 6,16
+T172: t11
+	Owner: Neutral
+	Location: 29,84
+T173: t12
+	Owner: Neutral
+	Location: 19,6
+T174: t16
+	Owner: Neutral
+	Location: 11,110
+T175: t11
+	Owner: Neutral
+	Location: 27,4
+T176: t08
+	Owner: Neutral
+	Location: 20,112
+T177: t12
+	Owner: Neutral
+	Location: 49,17
+T178: t03
+	Owner: Neutral
+	Location: 26,86
+T179: t06
+	Owner: Neutral
+	Location: 82,116
+T180: t16
+	Owner: Neutral
+	Location: 42,117
+T181: t15
+	Owner: Neutral
+	Location: 130,27
+T182: t02
+	Owner: Neutral
+	Location: 44,98
+T183: t06
+	Owner: Neutral
+	Location: 52,80
+T184: t06
+	Owner: Neutral
+	Location: 32,86
+T185: t05
+	Owner: Neutral
+	Location: 4,68
+T186: t13
+	Owner: Neutral
+	Location: 111,2
+T187: t06
+	Owner: Neutral
+	Location: 111,12
+T188: t01
+	Owner: Neutral
+	Location: 22,10
+T189: t11
+	Owner: Neutral
+	Location: 57,79
+T190: t10
+	Owner: Neutral
+	Location: 144,22
+T191: t17
+	Owner: Neutral
+	Location: 49,70
+T192: t03
+	Owner: Neutral
+	Location: 39,96
+T193: t14
+	Owner: Neutral
+	Location: 57,62
+T194: t05
+	Owner: Neutral
+	Location: 132,19
+T195: t07
+	Owner: Neutral
+	Location: 22,12
+T196: t03
+	Owner: Neutral
+	Location: 83,8
+T197: t03
+	Owner: Neutral
+	Location: 147,34
+T198: t07
+	Owner: Neutral
+	Location: 118,100
+T199: t17
+	Owner: Neutral
+	Location: 91,61
+T200: t15
+	Owner: Neutral
+	Location: 60,100
+T201: t10
+	Owner: Neutral
+	Location: 21,94
+T202: t06
+	Owner: Neutral
+	Location: 66,3
+T203: t16
+	Owner: Neutral
+	Location: 79,45
+T204: t03
+	Owner: Neutral
+	Location: 118,13
+T205: t02
+	Owner: Neutral
+	Location: 93,58
+T206: t17
+	Owner: Neutral
+	Location: 13,19
+T207: t13
+	Owner: Neutral
+	Location: 69,33
+T208: t03
+	Owner: Neutral
+	Location: 68,50
+T209: t13
+	Owner: Neutral
+	Location: 14,99
+T210: t06
+	Owner: Neutral
+	Location: 65,6
+T211: t01
+	Owner: Neutral
+	Location: 65,79
+T212: t07
+	Owner: Neutral
+	Location: 71,79
+T213: t06
+	Owner: Neutral
+	Location: 47,53
+T214: t10
+	Owner: Neutral
+	Location: 62,34
+T215: t17
+	Owner: Neutral
+	Location: 25,6
+T216: t07
+	Owner: Neutral
+	Location: 146,71
+T217: t10
+	Owner: Neutral
+	Location: 136,15
+T218: t05
+	Owner: Neutral
+	Location: 56,68
+T219: t17
+	Owner: Neutral
+	Location: 14,24
+T220: t05
+	Owner: Neutral
+	Location: 39,52
+T221: t14
+	Owner: Neutral
+	Location: 110,5
+T222: t14
+	Owner: Neutral
+	Location: 44,100
+T223: t01
+	Owner: Neutral
+	Location: 46,115
+T224: t15
+	Owner: Neutral
+	Location: 13,92
+T225: t07
+	Owner: Neutral
+	Location: 14,71
+T226: t06
+	Owner: Neutral
+	Location: 44,19
+T227: t12
+	Owner: Neutral
+	Location: 3,115
+T228: t01
+	Owner: Neutral
+	Location: 89,8
+T229: t01
+	Owner: Neutral
+	Location: 74,29
+T230: t05
+	Owner: Neutral
+	Location: 134,10
+T231: t03
+	Owner: Neutral
+	Location: 107,4
+T232: t16
+	Owner: Neutral
+	Location: 114,77
+T233: t13
+	Owner: Neutral
+	Location: 150,35
+T234: t05
+	Owner: Neutral
+	Location: 45,7
+T235: t06
+	Owner: Neutral
+	Location: 50,9
+T236: t08
+	Owner: Neutral
+	Location: 55,96
+T237: t02
+	Owner: Neutral
+	Location: 147,13
+T238: t01
+	Owner: Neutral
+	Location: 137,59
+T239: t15
+	Owner: Neutral
+	Location: 64,92
+T240: t12
+	Owner: Neutral
+	Location: 55,4
+T241: t08
+	Owner: Neutral
+	Location: 60,33
+T242: t10
+	Owner: Neutral
+	Location: 63,116
+T243: t16
+	Owner: Neutral
+	Location: 113,32
+T244: t02
+	Owner: Neutral
+	Location: 60,54
+T245: t08
+	Owner: Neutral
+	Location: 135,23
+T246: t14
+	Owner: Neutral
+	Location: 48,44
+T247: t05
+	Owner: Neutral
+	Location: 11,78
+T248: t11
+	Owner: Neutral
+	Location: 103,29
+T249: t11
+	Owner: Neutral
+	Location: 20,91
+T250: t02
+	Owner: Neutral
+	Location: 99,60
+T251: t01
+	Owner: Neutral
+	Location: 21,4
+T252: t13
+	Owner: Neutral
+	Location: 6,52
+T253: t06
+	Owner: Neutral
+	Location: 109,50
+T254: t14
+	Owner: Neutral
+	Location: 102,14
+T255: t11
+	Owner: Neutral
+	Location: 40,62
+T256: t13
+	Owner: Neutral
+	Location: 140,5
+T257: t06
+	Owner: Neutral
+	Location: 67,84
+T258: t02
+	Owner: Neutral
+	Location: 92,4
+T259: t07
+	Owner: Neutral
+	Location: 16,74
+T260: t07
+	Owner: Neutral
+	Location: 9,73
+T261: t11
+	Owner: Neutral
+	Location: 69,5
+T262: t17
+	Owner: Neutral
+	Location: 67,120
+T263: t12
+	Owner: Neutral
+	Location: 58,119
+T264: t01
+	Owner: Neutral
+	Location: 74,47
+T265: t11
+	Owner: Neutral
+	Location: 147,77
+T266: t13
+	Owner: Neutral
+	Location: 15,83
+T267: t02
+	Owner: Neutral
+	Location: 27,90
+T268: t11
+	Owner: Neutral
+	Location: 39,82
+T269: t05
+	Owner: Neutral
+	Location: 69,85
+T270: t05
+	Owner: Neutral
+	Location: 37,21
+T271: t01
+	Owner: Neutral
+	Location: 28,78
+T272: t17
+	Owner: Neutral
+	Location: 13,73
+T273: t02
+	Owner: Neutral
+	Location: 6,104
+T274: t15
+	Owner: Neutral
+	Location: 123,56
+T275: t03
+	Owner: Neutral
+	Location: 46,13
+T276: t01
+	Owner: Neutral
+	Location: 61,46
+T277: t14
+	Owner: Neutral
+	Location: 87,80
+T278: t10
+	Owner: Neutral
+	Location: 25,66
+T279: t06
+	Owner: Neutral
+	Location: 18,77
+T280: t15
+	Owner: Neutral
+	Location: 74,56
+T281: t15
+	Owner: Neutral
+	Location: 55,103
+T282: t14
+	Owner: Neutral
+	Location: 40,74
+T283: t08
+	Owner: Neutral
+	Location: 36,105
+T284: t08
+	Owner: Neutral
+	Location: 126,30
+T285: t07
+	Owner: Neutral
+	Location: 43,3
+T286: t13
+	Owner: Neutral
+	Location: 36,27
+T287: t01
+	Owner: Neutral
+	Location: 108,90
+T288: t16
+	Owner: Neutral
+	Location: 51,92
+T289: t16
+	Owner: Neutral
+	Location: 52,99
+T290: t17
+	Owner: Neutral
+	Location: 48,87
+T291: t17
+	Owner: Neutral
+	Location: 54,21
+T292: t17
+	Owner: Neutral
+	Location: 56,10
+T293: t14
+	Owner: Neutral
+	Location: 62,84
+T294: t11
+	Owner: Neutral
+	Location: 39,9
+T295: t10
+	Owner: Neutral
+	Location: 11,107
+T296: t02
+	Owner: Neutral
+	Location: 9,119
+T297: t03
+	Owner: Neutral
+	Location: 86,63
+T298: t17
+	Owner: Neutral
+	Location: 4,43
+T299: t01
+	Owner: Neutral
+	Location: 149,7
+T300: t02
+	Owner: Neutral
+	Location: 49,72
+T301: t03
+	Owner: Neutral
+	Location: 10,62
+T302: t08
+	Owner: Neutral
+	Location: 116,75
+T303: t07
+	Owner: Neutral
+	Location: 91,66
+T304: t11
+	Owner: Neutral
+	Location: 150,118
+T305: t15
+	Owner: Neutral
+	Location: 60,86
+T306: t12
+	Owner: Neutral
+	Location: 146,73
+T307: t07
+	Owner: Neutral
+	Location: 147,54
+T308: t01
+	Owner: Neutral
+	Location: 5,20
+T309: t01
+	Owner: Neutral
+	Location: 65,35
+T310: t17
+	Owner: Neutral
+	Location: 6,119
+T311: t12
+	Owner: Neutral
+	Location: 18,101
+T312: t10
+	Owner: Neutral
+	Location: 75,39
+T313: t12
+	Owner: Neutral
+	Location: 85,2
+T314: t16
+	Owner: Neutral
+	Location: 150,24
+T315: t14
+	Owner: Neutral
+	Location: 22,79
+T316: t02
+	Owner: Neutral
+	Location: 63,5
+T317: t03
+	Owner: Neutral
+	Location: 32,18
+T318: t15
+	Owner: Neutral
+	Location: 26,97
+T319: t07
+	Owner: Neutral
+	Location: 41,70
+T320: t01
+	Owner: Neutral
+	Location: 43,70
+T321: t03
+	Owner: Neutral
+	Location: 56,58
+T322: t01
+	Owner: Neutral
+	Location: 53,84
+T323: t13
+	Owner: Neutral
+	Location: 38,15
+T324: t05
+	Owner: Neutral
+	Location: 22,89
+T325: t03
+	Owner: Neutral
+	Location: 63,113
+T326: t16
+	Owner: Neutral
+	Location: 29,76
+T327: t13
+	Owner: Neutral
+	Location: 24,19
+T328: t03
+	Owner: Neutral
+	Location: 133,14
+T329: t16
+	Owner: Neutral
+	Location: 32,110
+T330: t16
+	Owner: Neutral
+	Location: 21,73
+T331: t15
+	Owner: Neutral
+	Location: 50,3
+T332: t01
+	Owner: Neutral
+	Location: 75,53
+T333: t02
+	Owner: Neutral
+	Location: 79,54
+T334: t02
+	Owner: Neutral
+	Location: 12,8
+T335: t10
+	Owner: Neutral
+	Location: 88,42
+T336: t10
+	Owner: Neutral
+	Location: 9,117
+T337: t10
+	Owner: Neutral
+	Location: 58,5
+T338: t08
+	Owner: Neutral
+	Location: 25,109
+T339: t17
+	Owner: Neutral
+	Location: 137,7
+T340: t10
+	Owner: Neutral
+	Location: 144,24
+T341: t17
+	Owner: Neutral
+	Location: 115,99
+T342: t07
+	Owner: Neutral
+	Location: 119,106
+T343: t14
+	Owner: Neutral
+	Location: 31,68
+T344: t11
+	Owner: Neutral
+	Location: 18,72
+T345: t02
+	Owner: Neutral
+	Location: 121,64
+T346: t15
+	Owner: Neutral
+	Location: 41,76
+T347: t07
+	Owner: Neutral
+	Location: 82,54
+T348: t05
+	Owner: Neutral
+	Location: 41,120
+T349: t03
+	Owner: Neutral
+	Location: 110,9
+T350: t13
+	Owner: Neutral
+	Location: 50,48
+T351: t03
+	Owner: Neutral
+	Location: 116,77
+T352: t03
+	Owner: Neutral
+	Location: 20,66
+T353: t11
+	Owner: Neutral
+	Location: 144,32
+T354: t11
+	Owner: Neutral
+	Location: 62,104
+T355: t05
+	Owner: Neutral
+	Location: 69,95
+T356: t03
+	Owner: Neutral
+	Location: 91,78
+T357: t01
+	Owner: Neutral
+	Location: 148,79
+T358: t10
+	Owner: Neutral
+	Location: 39,27
+T359: t15
+	Owner: Neutral
+	Location: 19,32
+T360: t14
+	Owner: Neutral
+	Location: 43,48
+T361: t14
+	Owner: Neutral
+	Location: 136,13
+T362: t01
+	Owner: Neutral
+	Location: 49,80
+T363: t16
+	Owner: Neutral
+	Location: 60,91
+T364: t02
+	Owner: Neutral
+	Location: 107,9
+T365: t11
+	Owner: Neutral
+	Location: 139,17
+T366: t07
+	Owner: Neutral
+	Location: 145,5
+T367: t10
+	Owner: Neutral
+	Location: 93,74
+T368: t15
+	Owner: Neutral
+	Location: 71,41
+T369: t01
+	Owner: Neutral
+	Location: 80,118
+T370: t02
+	Owner: Neutral
+	Location: 83,4
+T371: t08
+	Owner: Neutral
+	Location: 102,107
+T372: t15
+	Owner: Neutral
+	Location: 119,116
+T373: t08
+	Owner: Neutral
+	Location: 40,8
+T374: t17
+	Owner: Neutral
+	Location: 6,48
+T375: t12
+	Owner: Neutral
+	Location: 119,46
+T376: t05
+	Owner: Neutral
+	Location: 38,17
+T377: t17
+	Owner: Neutral
+	Location: 77,3
+T378: t06
+	Owner: Neutral
+	Location: 97,60
+T379: t13
+	Owner: Neutral
+	Location: 18,106
+T380: t03
+	Owner: Neutral
+	Location: 70,93
+T381: t02
+	Owner: Neutral
+	Location: 59,76
+T382: t02
+	Owner: Neutral
+	Location: 98,32
+T383: t08
+	Owner: Neutral
+	Location: 45,88
+T384: t05
+	Owner: Neutral
+	Location: 95,71
+T385: t11
+	Owner: Neutral
+	Location: 32,104
+T386: t02
+	Owner: Neutral
+	Location: 33,29
+T387: t12
+	Owner: Neutral
+	Location: 108,36
+T388: t11
+	Owner: Neutral
+	Location: 23,73
+T389: t01
+	Owner: Neutral
+	Location: 78,7
+T390: t14
+	Owner: Neutral
+	Location: 60,120
+T391: t07
+	Owner: Neutral
+	Location: 85,55
+T392: t12
+	Owner: Neutral
+	Location: 28,93
+T393: t12
+	Owner: Neutral
+	Location: 111,75
+T394: t07
+	Owner: Neutral
+	Location: 35,107
+T395: t10
+	Owner: Neutral
+	Location: 20,28
+T396: t16
+	Owner: Neutral
+	Location: 3,81
+T397: t06
+	Owner: Neutral
+	Location: 38,7
+T398: t11
+	Owner: Neutral
+	Location: 48,23
+T399: t03
+	Owner: Neutral
+	Location: 38,19
+T400: t01
+	Owner: Neutral
+	Location: 59,98
+T401: t13
+	Owner: Neutral
+	Location: 15,114
+T402: t08
+	Owner: Neutral
+	Location: 34,59
+T403: t13
+	Owner: Neutral
+	Location: 105,13
+T404: t11
+	Owner: Neutral
+	Location: 50,120
+T405: t06
+	Owner: Neutral
+	Location: 48,94
+T406: t03
+	Owner: Neutral
+	Location: 31,10
+T407: t06
+	Owner: Neutral
+	Location: 4,9
+T408: t15
+	Owner: Neutral
+	Location: 70,118
+T409: t01
+	Owner: Neutral
+	Location: 31,21
+T410: t03
+	Owner: Neutral
+	Location: 148,15
+T411: t15
+	Owner: Neutral
+	Location: 64,59
+T412: t07
+	Owner: Neutral
+	Location: 29,112
+T413: t02
+	Owner: Neutral
+	Location: 24,70
+T414: t13
+	Owner: Neutral
+	Location: 73,44
+T415: t05
+	Owner: Neutral
+	Location: 50,113
+T416: t16
+	Owner: Neutral
+	Location: 33,93
+T417: t06
+	Owner: Neutral
+	Location: 29,90
+T418: t14
+	Owner: Neutral
+	Location: 97,74
+T419: t11
+	Owner: Neutral
+	Location: 9,20
+T420: t01
+	Owner: Neutral
+	Location: 80,33
+T421: t02
+	Owner: Neutral
+	Location: 57,48
+T422: t15
+	Owner: Neutral
+	Location: 114,95
+T423: t08
+	Owner: Neutral
+	Location: 69,8
+T424: t14
+	Owner: Neutral
+	Location: 48,100
+T425: t11
+	Owner: Neutral
+	Location: 34,83
+T426: t12
+	Owner: Neutral
+	Location: 92,9
+T427: t02
+	Owner: Neutral
+	Location: 149,21
+T428: t05
+	Owner: Neutral
+	Location: 69,35
+T429: t03
+	Owner: Neutral
+	Location: 11,100
+T430: t03
+	Owner: Neutral
+	Location: 8,94
+T431: t13
+	Owner: Neutral
+	Location: 4,100
+T432: t06
+	Owner: Neutral
+	Location: 52,9
+T433: t02
+	Owner: Neutral
+	Location: 20,34
+T434: t07
+	Owner: Neutral
+	Location: 33,24
+T435: t10
+	Owner: Neutral
+	Location: 71,97
+T436: t14
+	Owner: Neutral
+	Location: 150,70
+T437: t05
+	Owner: Neutral
+	Location: 50,85
+T438: t15
+	Owner: Neutral
+	Location: 24,34
+T439: t10
+	Owner: Neutral
+	Location: 41,86
+T440: t07
+	Owner: Neutral
+	Location: 60,64
+T441: t07
+	Owner: Neutral
+	Location: 20,99
+T442: t17
+	Owner: Neutral
+	Location: 21,18
+T443: t12
+	Owner: Neutral
+	Location: 94,34
+T444: t12
+	Owner: Neutral
+	Location: 52,64
+T445: t14
+	Owner: Neutral
+	Location: 14,65
+T446: t03
+	Owner: Neutral
+	Location: 62,90
+T447: t12
+	Owner: Neutral
+	Location: 8,108
+T448: t11
+	Owner: Neutral
+	Location: 32,7
+T449: t12
+	Owner: Neutral
+	Location: 47,18
+T450: t02
+	Owner: Neutral
+	Location: 110,71
+T451: t10
+	Owner: Neutral
+	Location: 145,28
+T452: t15
+	Owner: Neutral
+	Location: 55,110
+T453: t08
+	Owner: Neutral
+	Location: 61,63
+T454: t02
+	Owner: Neutral
+	Location: 133,41
+T455: t07
+	Owner: Neutral
+	Location: 28,28
+T456: t13
+	Owner: Neutral
+	Location: 50,117
+T457: t16
+	Owner: Neutral
+	Location: 63,79
+T458: t11
+	Owner: Neutral
+	Location: 55,54
+T459: t05
+	Owner: Neutral
+	Location: 44,77
+T460: t02
+	Owner: Neutral
+	Location: 93,65
+T461: t12
+	Owner: Neutral
+	Location: 57,12
+T462: t05
+	Owner: Neutral
+	Location: 19,16
+T463: t01
+	Owner: Neutral
+	Location: 92,86
+T464: t16
+	Owner: Neutral
+	Location: 113,11
+T465: t14
+	Owner: Neutral
+	Location: 22,2
+T466: t11
+	Owner: Neutral
+	Location: 136,5
+T467: t08
+	Owner: Neutral
+	Location: 5,46
+T468: t02
+	Owner: Neutral
+	Location: 75,7
+T469: t17
+	Owner: Neutral
+	Location: 103,40
+T470: t10
+	Owner: Neutral
+	Location: 17,28
+T471: t10
+	Owner: Neutral
+	Location: 131,35
+T472: t02
+	Owner: Neutral
+	Location: 14,79
+T473: t12
+	Owner: Neutral
+	Location: 36,60
+T474: t08
+	Owner: Neutral
+	Location: 58,10
+T475: t08
+	Owner: Neutral
+	Location: 129,36
+T476: t17
+	Owner: Neutral
+	Location: 142,10
+T477: t10
+	Owner: Neutral
+	Location: 9,88
+T478: t01
+	Owner: Neutral
+	Location: 24,42
+T479: t12
+	Owner: Neutral
+	Location: 85,9
+T480: t16
+	Owner: Neutral
+	Location: 100,31
+T481: t15
+	Owner: Neutral
+	Location: 66,115
+T482: t14
+	Owner: Neutral
+	Location: 151,73
+T483: t08
+	Owner: Neutral
+	Location: 27,82
+T484: t13
+	Owner: Neutral
+	Location: 144,10
+T485: t06
+	Owner: Neutral
+	Location: 114,9
+T486: t16
+	Owner: Neutral
+	Location: 92,91
+T487: t06
+	Owner: Neutral
+	Location: 45,5
+T488: t05
+	Owner: Neutral
+	Location: 6,74
+T489: t03
+	Owner: Neutral
+	Location: 42,90
+T490: t08
+	Owner: Neutral
+	Location: 67,112
+T491: t12
+	Owner: Neutral
+	Location: 80,50
+T492: t07
+	Owner: Neutral
+	Location: 56,42
+T493: t10
+	Owner: Neutral
+	Location: 128,24
+T494: t12
+	Owner: Neutral
+	Location: 120,57
+T495: t05
+	Owner: Neutral
+	Location: 104,10
+T496: t15
+	Owner: Neutral
+	Location: 119,59
+T497: t06
+	Owner: Neutral
+	Location: 42,14
+T498: t07
+	Owner: Neutral
+	Location: 49,15
+T499: t11
+	Owner: Neutral
+	Location: 122,89
+T500: t16
+	Owner: Neutral
+	Location: 69,27
+T501: t16
+	Owner: Neutral
+	Location: 6,6
+T502: t17
+	Owner: Neutral
+	Location: 13,86
+T503: t08
+	Owner: Neutral
+	Location: 33,108
+T504: t02
+	Owner: Neutral
+	Location: 22,31
+T505: t10
+	Owner: Neutral
+	Location: 22,8
+T506: t10
+	Owner: Neutral
+	Location: 57,66
+T507: t16
+	Owner: Neutral
+	Location: 33,101
+T508: t12
+	Owner: Neutral
+	Location: 29,105
+T509: t16
+	Owner: Neutral
+	Location: 85,118
+T510: t05
+	Owner: Neutral
+	Location: 57,60
+T511: t08
+	Owner: Neutral
+	Location: 147,61
+T512: t01
+	Owner: Neutral
+	Location: 110,46
+T513: t06
+	Owner: Neutral
+	Location: 30,29
+T514: t03
+	Owner: Neutral
+	Location: 60,94
+T515: t06
+	Owner: Neutral
+	Location: 88,86
+T516: t11
+	Owner: Neutral
+	Location: 10,92
+T517: t12
+	Owner: Neutral
+	Location: 3,88
+T518: t05
+	Owner: Neutral
+	Location: 16,30
+T519: t13
+	Owner: Neutral
+	Location: 49,19
+T520: t02
+	Owner: Neutral
+	Location: 119,85
+T521: t01
+	Owner: Neutral
+	Location: 17,108
+T522: t08
+	Owner: Neutral
+	Location: 119,9
+T523: t08
+	Owner: Neutral
+	Location: 18,91
+T524: t03
+	Owner: Neutral
+	Location: 87,117
+T525: t12
+	Owner: Neutral
+	Location: 134,66
+T526: t11
+	Owner: Neutral
+	Location: 83,49
+T527: t17
+	Owner: Neutral
+	Location: 27,12
+T528: t05
+	Owner: Neutral
+	Location: 6,13
+T529: t08
+	Owner: Neutral
+	Location: 42,98
+T530: t03
+	Owner: Neutral
+	Location: 22,42
+T531: t12
+	Owner: Neutral
+	Location: 60,34
+T532: t15
+	Owner: Neutral
+	Location: 57,36
+T533: t15
+	Owner: Neutral
+	Location: 86,33
+T534: t01
+	Owner: Neutral
+	Location: 16,70
+T535: t11
+	Owner: Neutral
+	Location: 31,5
+T536: t12
+	Owner: Neutral
+	Location: 37,82
+T537: t06
+	Owner: Neutral
+	Location: 102,11
+T538: t10
+	Owner: Neutral
+	Location: 119,97
+T539: t15
+	Owner: Neutral
+	Location: 14,102
+T540: t02
+	Owner: Neutral
+	Location: 98,57
+T541: t16
+	Owner: Neutral
+	Location: 98,86
+T542: t07
+	Owner: Neutral
+	Location: 33,90
+T543: t02
+	Owner: Neutral
+	Location: 53,42
+T544: t10
+	Owner: Neutral
+	Location: 91,97
+T545: t03
+	Owner: Neutral
+	Location: 40,93
+T546: t03
+	Owner: Neutral
+	Location: 64,57
+T547: t01
+	Owner: Neutral
+	Location: 10,112
+T548: t01
+	Owner: Neutral
+	Location: 3,104
+T549: t17
+	Owner: Neutral
+	Location: 136,26
+T550: t07
+	Owner: Neutral
+	Location: 66,96
+T551: t17
+	Owner: Neutral
+	Location: 27,109
+T552: t13
+	Owner: Neutral
+	Location: 74,49
+T553: t03
+	Owner: Neutral
+	Location: 85,6
+T554: t16
+	Owner: Neutral
+	Location: 62,77
+T555: t17
+	Owner: Neutral
+	Location: 150,112
+T556: t13
+	Owner: Neutral
+	Location: 67,57
+T557: t17
+	Owner: Neutral
+	Location: 30,115
+T558: t16
+	Owner: Neutral
+	Location: 150,27
+T559: t03
+	Owner: Neutral
+	Location: 87,6
+T560: t08
+	Owner: Neutral
+	Location: 90,35
+T561: t17
+	Owner: Neutral
+	Location: 94,6
+T562: t10
+	Owner: Neutral
+	Location: 30,98
+T563: t03
+	Owner: Neutral
+	Location: 33,80
+T564: t08
+	Owner: Neutral
+	Location: 49,64
+T565: t12
+	Owner: Neutral
+	Location: 84,62
+T566: t10
+	Owner: Neutral
+	Location: 71,46
+T567: t02
+	Owner: Neutral
+	Location: 16,88
+T568: t12
+	Owner: Neutral
+	Location: 14,14
+T569: t05
+	Owner: Neutral
+	Location: 9,7
+T570: t16
+	Owner: Neutral
+	Location: 58,46
+T571: t07
+	Owner: Neutral
+	Location: 42,115
+T572: t17
+	Owner: Neutral
+	Location: 59,104
+T573: t15
+	Owner: Neutral
+	Location: 9,83
+T574: t11
+	Owner: Neutral
+	Location: 35,11
+T575: t16
+	Owner: Neutral
+	Location: 96,88
+T576: t13
+	Owner: Neutral
+	Location: 32,114
+T577: t16
+	Owner: Neutral
+	Location: 3,2
+T578: t16
+	Owner: Neutral
+	Location: 71,60
+T579: t15
+	Owner: Neutral
+	Location: 110,67
+T580: t01
+	Owner: Neutral
+	Location: 34,113
+T581: t15
+	Owner: Neutral
+	Location: 134,58
+T582: t01
+	Owner: Neutral
+	Location: 83,67
+T583: t02
+	Owner: Neutral
+	Location: 36,9
+T584: t15
+	Owner: Neutral
+	Location: 88,40
+T585: t13
+	Owner: Neutral
+	Location: 134,16
+T586: t11
+	Owner: Neutral
+	Location: 94,68
+T587: t13
+	Owner: Neutral
+	Location: 79,39
+T588: t03
+	Owner: Neutral
+	Location: 30,110
+T589: t14
+	Owner: Neutral
+	Location: 108,11
+T590: t10
+	Owner: Neutral
+	Location: 78,57
+T591: t08
+	Owner: Neutral
+	Location: 11,23
+T592: t15
+	Owner: Neutral
+	Location: 26,72
+T593: t05
+	Owner: Neutral
+	Location: 93,11
+T594: t06
+	Owner: Neutral
+	Location: 99,35
+T595: t06
+	Owner: Neutral
+	Location: 131,14
+T596: t15
+	Owner: Neutral
+	Location: 92,14
+T597: t14
+	Owner: Neutral
+	Location: 102,16
+T598: t08
+	Owner: Neutral
+	Location: 41,80
+T599: t06
+	Owner: Neutral
+	Location: 96,77
+T600: t13
+	Owner: Neutral
+	Location: 25,24
+T601: t10
+	Owner: Neutral
+	Location: 44,85
+T602: t08
+	Owner: Neutral
+	Location: 4,113
+T603: t15
+	Owner: Neutral
+	Location: 72,83
+T604: t07
+	Owner: Neutral
+	Location: 30,81
+T605: t11
+	Owner: Neutral
+	Location: 53,46
+T606: t15
+	Owner: Neutral
+	Location: 51,15
+T607: t17
+	Owner: Neutral
+	Location: 21,114
+T608: t12
+	Owner: Neutral
+	Location: 55,48
+T609: t01
+	Owner: Neutral
+	Location: 81,41
+T610: t10
+	Owner: Neutral
+	Location: 37,70
+T611: t06
+	Owner: Neutral
+	Location: 18,112
+T612: t03
+	Owner: Neutral
+	Location: 8,64
+T613: t07
+	Owner: Neutral
+	Location: 53,38
+T614: t17
+	Owner: Neutral
+	Location: 58,93
+T615: t12
+	Owner: Neutral
+	Location: 17,33
+T616: t16
+	Owner: Neutral
+	Location: 136,66
+T617: t05
+	Owner: Neutral
+	Location: 12,6
+T618: t16
+	Owner: Neutral
+	Location: 91,52
+T619: t02
+	Owner: Neutral
+	Location: 87,2
+T620: t02
+	Owner: Neutral
+	Location: 97,62
+T621: t12
+	Owner: Neutral
+	Location: 26,104
+T622: t05
+	Owner: Neutral
+	Location: 73,79
+T623: t02
+	Owner: Neutral
+	Location: 77,48
+T624: t02
+	Owner: Neutral
+	Location: 44,61
+T625: t12
+	Owner: Neutral
+	Location: 93,60
+T626: t14
+	Owner: Neutral
+	Location: 12,75
+T627: t12
+	Owner: Neutral
+	Location: 62,7
+T628: t07
+	Owner: Neutral
+	Location: 22,99
+T629: t02
+	Owner: Neutral
+	Location: 115,97
+T630: t08
+	Owner: Neutral
+	Location: 83,76
+T631: t05
+	Owner: Neutral
+	Location: 10,4
+T632: t06
+	Owner: Neutral
+	Location: 61,88
+T633: t01
+	Owner: Neutral
+	Location: 113,99
+T634: t16
+	Owner: Neutral
+	Location: 73,39
+T635: t13
+	Owner: Neutral
+	Location: 44,81
+T636: t02
+	Owner: Neutral
+	Location: 96,28
+T637: t14
+	Owner: Neutral
+	Location: 94,98
+T638: t13
+	Owner: Neutral
+	Location: 95,13
+T639: t11
+	Owner: Neutral
+	Location: 121,66
+T640: t16
+	Owner: Neutral
+	Location: 56,39
+T641: t01
+	Owner: Neutral
+	Location: 104,32
+T642: t05
+	Owner: Neutral
+	Location: 54,87
+T643: t17
+	Owner: Neutral
+	Location: 116,40
+T644: t03
+	Owner: Neutral
+	Location: 68,65
+T645: t14
+	Owner: Neutral
+	Location: 82,43
+T646: t01
+	Owner: Neutral
+	Location: 33,20
+T647: t14
+	Owner: Neutral
+	Location: 118,50
+T648: t14
+	Owner: Neutral
+	Location: 11,80
+T649: t01
+	Owner: Neutral
+	Location: 33,98
+T650: t14
+	Owner: Neutral
+	Location: 34,96
+T651: t13
+	Owner: Neutral
+	Location: 88,62
+T652: t05
+	Owner: Neutral
+	Location: 45,91
+T653: t01
+	Owner: Neutral
+	Location: 24,82
+T654: t03
+	Owner: Neutral
+	Location: 13,111
+T655: t11
+	Owner: Neutral
+	Location: 137,33
+T656: t03
+	Owner: Neutral
+	Location: 116,80
+T657: t13
+	Owner: Neutral
+	Location: 111,36
+T658: t07
+	Owner: Neutral
+	Location: 15,112
+T659: t07
+	Owner: Neutral
+	Location: 150,3
+T660: t12
+	Owner: Neutral
+	Location: 43,23
+T661: t01
+	Owner: Neutral
+	Location: 66,47
+T662: t08
+	Owner: Neutral
+	Location: 150,66
+T663: t11
+	Owner: Neutral
+	Location: 55,15
+T664: t15
+	Owner: Neutral
+	Location: 93,79
+T665: t01
+	Owner: Neutral
+	Location: 140,28
+T666: t08
+	Owner: Neutral
+	Location: 150,117
+T667: t13
+	Owner: Neutral
+	Location: 148,19
+T668: t06
+	Owner: Neutral
+	Location: 18,67
+T669: t10
+	Owner: Neutral
+	Location: 66,40
+T670: t10
+	Owner: Neutral
+	Location: 9,115
+T671: t05
+	Owner: Neutral
+	Location: 37,55
+T672: t16
+	Owner: Neutral
+	Location: 22,111
+T673: t16
+	Owner: Neutral
+	Location: 151,31
+T674: t17
+	Owner: Neutral
+	Location: 38,67
+T675: t17
+	Owner: Neutral
+	Location: 97,72
+T676: t17
+	Owner: Neutral
+	Location: 91,68
+T677: t12
+	Owner: Neutral
+	Location: 11,28
+T678: t05
+	Owner: Neutral
+	Location: 26,16
+T679: t08
+	Owner: Neutral
+	Location: 54,76
+T680: t12
+	Owner: Neutral
+	Location: 31,77
+T681: t03
+	Owner: Neutral
+	Location: 11,96
+T682: t14
+	Owner: Neutral
+	Location: 93,63
+T683: t16
+	Owner: Neutral
+	Location: 14,108
+T684: t08
+	Owner: Neutral
+	Location: 73,38
+T685: t17
+	Owner: Neutral
+	Location: 108,38
+T686: t11
+	Owner: Neutral
+	Location: 82,118
+T687: t12
+	Owner: Neutral
+	Location: 15,32
+T688: t10
+	Owner: Neutral
+	Location: 22,26
+T689: t01
+	Owner: Neutral
+	Location: 44,50
+T690: t16
+	Owner: Neutral
+	Location: 62,57
+T691: t07
+	Owner: Neutral
+	Location: 148,2
+T692: t08
+	Owner: Neutral
+	Location: 134,9
+T693: t15
+	Owner: Neutral
+	Location: 143,38
+T694: t16
+	Owner: Neutral
+	Location: 35,99
+T695: t13
+	Owner: Neutral
+	Location: 81,120
+T696: t03
+	Owner: Neutral
+	Location: 64,9
+T697: t16
+	Owner: Neutral
+	Location: 4,47
+T698: t03
+	Owner: Neutral
+	Location: 63,53
+T699: t13
+	Owner: Neutral
+	Location: 7,87
+T700: t14
+	Owner: Neutral
+	Location: 7,4
+T701: t15
+	Owner: Neutral
+	Location: 51,11
+T702: t11
+	Owner: Neutral
+	Location: 22,66
+T703: t17
+	Owner: Neutral
+	Location: 77,55
+T704: t01
+	Owner: Neutral
+	Location: 71,7
+T705: t13
+	Owner: Neutral
+	Location: 42,82
+T706: t15
+	Owner: Neutral
+	Location: 96,30
+T707: t08
+	Owner: Neutral
+	Location: 66,68
+T708: t05
+	Owner: Neutral
+	Location: 88,67
+T709: t16
+	Owner: Neutral
+	Location: 105,4
+T710: t05
+	Owner: Neutral
+	Location: 45,56
+T711: t01
+	Owner: Neutral
+	Location: 64,89
+T712: t11
+	Owner: Neutral
+	Location: 22,14
+T713: t12
+	Owner: Neutral
+	Location: 31,107
+T714: t11
+	Owner: Neutral
+	Location: 11,103
+T715: t06
+	Owner: Neutral
+	Location: 102,2
+T716: t10
+	Owner: Neutral
+	Location: 143,78
+T717: t08
+	Owner: Neutral
+	Location: 91,76
+T718: t16
+	Owner: Neutral
+	Location: 139,3
+T719: t03
+	Owner: Neutral
+	Location: 23,115
+T720: t01
+	Owner: Neutral
+	Location: 4,17
+T721: t07
+	Owner: Neutral
+	Location: 13,60
+T722: t11
+	Owner: Neutral
+	Location: 34,70
+T723: t11
+	Owner: Neutral
+	Location: 27,107
+T724: t15
+	Owner: Neutral
+	Location: 18,12
+T725: t07
+	Owner: Neutral
+	Location: 93,28
+T726: t11
+	Owner: Neutral
+	Location: 149,67
+T727: t06
+	Owner: Neutral
+	Location: 64,48
+T728: t15
+	Owner: Neutral
+	Location: 20,21
+T729: t06
+	Owner: Neutral
+	Location: 35,34
+T730: t05
+	Owner: Neutral
+	Location: 140,39
+T731: t08
+	Owner: Neutral
+	Location: 151,21
+T732: t17
+	Owner: Neutral
+	Location: 130,44
+T733: t17
+	Owner: Neutral
+	Location: 85,108
+T734: t06
+	Owner: Neutral
+	Location: 4,13
+T735: t07
+	Owner: Neutral
+	Location: 48,58
+T736: t14
+	Owner: Neutral
+	Location: 131,118
+T737: t12
+	Owner: Neutral
+	Location: 51,21
+T738: t11
+	Owner: Neutral
+	Location: 35,74
+T739: t10
+	Owner: Neutral
+	Location: 119,54
+T740: t06
+	Owner: Neutral
+	Location: 29,20
+T741: t16
+	Owner: Neutral
+	Location: 132,46
+T742: t16
+	Owner: Neutral
+	Location: 40,3
+T743: t08
+	Owner: Neutral
+	Location: 122,61
+T744: t12
+	Owner: Neutral
+	Location: 60,79
+T745: t08
+	Owner: Neutral
+	Location: 76,83
+T746: t14
+	Owner: Neutral
+	Location: 3,117
+T747: t17
+	Owner: Neutral
+	Location: 3,84
+T748: t12
+	Owner: Neutral
+	Location: 38,61
+T749: t02
+	Owner: Neutral
+	Location: 22,47
+T750: t05
+	Owner: Neutral
+	Location: 109,74
+T751: t02
+	Owner: Neutral
+	Location: 73,34
+T752: t07
+	Owner: Neutral
+	Location: 34,78
+T753: t13
+	Owner: Neutral
+	Location: 69,97
+T754: t02
+	Owner: Neutral
+	Location: 59,50
+T755: t05
+	Owner: Neutral
+	Location: 63,74
+T756: t17
+	Owner: Neutral
+	Location: 11,60
+T757: t10
+	Owner: Neutral
+	Location: 129,58
+T758: t17
+	Owner: Neutral
+	Location: 45,69
+T759: t11
+	Owner: Neutral
+	Location: 27,2
+T760: t08
+	Owner: Neutral
+	Location: 15,97
+T761: t08
+	Owner: Neutral
+	Location: 133,27
+T762: t13
+	Owner: Neutral
+	Location: 65,104
+T763: t11
+	Owner: Neutral
+	Location: 65,50
+T764: t02
+	Owner: Neutral
+	Location: 79,59
+T765: t08
+	Owner: Neutral
+	Location: 113,19
+T766: t07
+	Owner: Neutral
+	Location: 47,82
+T767: t03
+	Owner: Neutral
+	Location: 76,46
+T768: t07
+	Owner: Neutral
+	Location: 58,110
+T769: t11
+	Owner: Neutral
+	Location: 24,4
+T770: t14
+	Owner: Neutral
+	Location: 70,58
+T771: t01
+	Owner: Neutral
+	Location: 46,77
+T772: t17
+	Owner: Neutral
+	Location: 128,26
+T773: t10
+	Owner: Neutral
+	Location: 3,56
+T774: t10
+	Owner: Neutral
+	Location: 14,21
+T775: t16
+	Owner: Neutral
+	Location: 59,40
+T776: t07
+	Owner: Neutral
+	Location: 70,54
+T777: t11
+	Owner: Neutral
+	Location: 25,29
+T778: t15
+	Owner: Neutral
+	Location: 76,42
+T779: t02
+	Owner: Neutral
+	Location: 31,32
+T780: t16
+	Owner: Neutral
+	Location: 4,64
+T781: t10
+	Owner: Neutral
+	Location: 127,22
+T782: t06
+	Owner: Neutral
+	Location: 31,66
+T783: t06
+	Owner: Neutral
+	Location: 147,57
+T784: t07
+	Owner: Neutral
+	Location: 59,52
+T785: t16
+	Owner: Neutral
+	Location: 13,158
+T786: t11
+	Owner: Neutral
+	Location: 132,127
+T787: t12
+	Owner: Neutral
+	Location: 59,159
+T788: t07
+	Owner: Neutral
+	Location: 21,174
+T789: t07
+	Owner: Neutral
+	Location: 112,143
+T790: t10
+	Owner: Neutral
+	Location: 62,66
+T791: t05
+	Owner: Neutral
+	Location: 148,197
+T792: t12
+	Owner: Neutral
+	Location: 7,98
+T793: t17
+	Owner: Neutral
+	Location: 42,26
+T794: t16
+	Owner: Neutral
+	Location: 153,117
+T795: t08
+	Owner: Neutral
+	Location: 163,56
+T796: t16
+	Owner: Neutral
+	Location: 60,128
+T797: t05
+	Owner: Neutral
+	Location: 52,131
+T798: t11
+	Owner: Neutral
+	Location: 98,146
+T799: t06
+	Owner: Neutral
+	Location: 182,120
+T800: t02
+	Owner: Neutral
+	Location: 151,193
+T801: t08
+	Owner: Neutral
+	Location: 157,134
+T802: t05
+	Owner: Neutral
+	Location: 82,182
+T803: t08
+	Owner: Neutral
+	Location: 172,153
+T804: t17
+	Owner: Neutral
+	Location: 48,11
+T805: t03
+	Owner: Neutral
+	Location: 156,179
+T806: t07
+	Owner: Neutral
+	Location: 179,47
+T807: t07
+	Owner: Neutral
+	Location: 26,188
+T808: t17
+	Owner: Neutral
+	Location: 146,126
+T809: t17
+	Owner: Neutral
+	Location: 155,19
+T810: t17
+	Owner: Neutral
+	Location: 75,60
+T811: t11
+	Owner: Neutral
+	Location: 80,172
+T812: t12
+	Owner: Neutral
+	Location: 153,165
+T813: t07
+	Owner: Neutral
+	Location: 12,141
+T814: t16
+	Owner: Neutral
+	Location: 44,170
+T815: t02
+	Owner: Neutral
+	Location: 32,144
+T816: t13
+	Owner: Neutral
+	Location: 21,75
+T817: t03
+	Owner: Neutral
+	Location: 59,131
+T818: t01
+	Owner: Neutral
+	Location: 37,150
+T819: t05
+	Owner: Neutral
+	Location: 180,52
+T820: t10
+	Owner: Neutral
+	Location: 175,31
+T821: t15
+	Owner: Neutral
+	Location: 112,186
+T822: t10
+	Owner: Neutral
+	Location: 147,121
+T823: t14
+	Owner: Neutral
+	Location: 50,60
+T824: t01
+	Owner: Neutral
+	Location: 151,156
+T825: t06
+	Owner: Neutral
+	Location: 41,132
+T826: t15
+	Owner: Neutral
+	Location: 176,21
+T827: t10
+	Owner: Neutral
+	Location: 56,75
+T828: t06
+	Owner: Neutral
+	Location: 143,122
+T829: t01
+	Owner: Neutral
+	Location: 63,40
+T830: t03
+	Owner: Neutral
+	Location: 138,164
+T831: t14
+	Owner: Neutral
+	Location: 155,15
+T832: t06
+	Owner: Neutral
+	Location: 108,180
+T833: t13
+	Owner: Neutral
+	Location: 133,43
+T834: t13
+	Owner: Neutral
+	Location: 175,197
+T835: t14
+	Owner: Neutral
+	Location: 59,42
+T836: t16
+	Owner: Neutral
+	Location: 142,124
+T837: t01
+	Owner: Neutral
+	Location: 60,141
+T838: t10
+	Owner: Neutral
+	Location: 165,76
+T839: t07
+	Owner: Neutral
+	Location: 152,5
+T840: t13
+	Owner: Neutral
+	Location: 60,66
+T841: t03
+	Owner: Neutral
+	Location: 168,157
+T842: t10
+	Owner: Neutral
+	Location: 186,150
+T843: t05
+	Owner: Neutral
+	Location: 173,192
+T844: t11
+	Owner: Neutral
+	Location: 130,163
+T845: t03
+	Owner: Neutral
+	Location: 12,156
+T846: t05
+	Owner: Neutral
+	Location: 46,48
+T847: t17
+	Owner: Neutral
+	Location: 4,71
+T848: t03
+	Owner: Neutral
+	Location: 33,181
+T849: t07
+	Owner: Neutral
+	Location: 175,165
+T850: t06
+	Owner: Neutral
+	Location: 80,125
+T851: t01
+	Owner: Neutral
+	Location: 20,148
+T852: t14
+	Owner: Neutral
+	Location: 91,170
+T853: t07
+	Owner: Neutral
+	Location: 172,69
+T854: t16
+	Owner: Neutral
+	Location: 62,181
+T855: t01
+	Owner: Neutral
+	Location: 80,139
+T856: t07
+	Owner: Neutral
+	Location: 69,132
+T857: t06
+	Owner: Neutral
+	Location: 103,177
+T858: t06
+	Owner: Neutral
+	Location: 183,95
+T859: t02
+	Owner: Neutral
+	Location: 32,59
+T860: t10
+	Owner: Neutral
+	Location: 173,181
+T861: t03
+	Owner: Neutral
+	Location: 179,3
+T862: t14
+	Owner: Neutral
+	Location: 73,169
+T863: t01
+	Owner: Neutral
+	Location: 185,89
+T864: t13
+	Owner: Neutral
+	Location: 131,152
+T865: t02
+	Owner: Neutral
+	Location: 173,8
+T866: t03
+	Owner: Neutral
+	Location: 47,91
+T867: t14
+	Owner: Neutral
+	Location: 23,165
+T868: t12
+	Owner: Neutral
+	Location: 154,78
+T869: t10
+	Owner: Neutral
+	Location: 49,143
+T870: t17
+	Owner: Neutral
+	Location: 29,187
+T871: t03
+	Owner: Neutral
+	Location: 30,158
+T872: t12
+	Owner: Neutral
+	Location: 130,188
+T873: t17
+	Owner: Neutral
+	Location: 182,48
+T874: t15
+	Owner: Neutral
+	Location: 174,107
+T875: t16
+	Owner: Neutral
+	Location: 17,7
+T876: t10
+	Owner: Neutral
+	Location: 120,188
+T877: t17
+	Owner: Neutral
+	Location: 72,179
+T878: t05
+	Owner: Neutral
+	Location: 125,23
+T879: t11
+	Owner: Neutral
+	Location: 52,118
+T880: t07
+	Owner: Neutral
+	Location: 96,180
+T881: t08
+	Owner: Neutral
+	Location: 47,144
+T882: t13
+	Owner: Neutral
+	Location: 184,15
+T883: t15
+	Owner: Neutral
+	Location: 154,196
+T884: t06
+	Owner: Neutral
+	Location: 37,106
+T885: t17
+	Owner: Neutral
+	Location: 147,135
+T886: t17
+	Owner: Neutral
+	Location: 139,123
+T887: t17
+	Owner: Neutral
+	Location: 170,124
+T888: t08
+	Owner: Neutral
+	Location: 54,196
+T889: t14
+	Owner: Neutral
+	Location: 187,154
+T890: t01
+	Owner: Neutral
+	Location: 165,74
+T891: t06
+	Owner: Neutral
+	Location: 168,111
+T892: t12
+	Owner: Neutral
+	Location: 81,185
+T893: t07
+	Owner: Neutral
+	Location: 173,162
+T894: t03
+	Owner: Neutral
+	Location: 55,139
+T895: t13
+	Owner: Neutral
+	Location: 66,149
+T896: t01
+	Owner: Neutral
+	Location: 103,191
+T897: t16
+	Owner: Neutral
+	Location: 47,179
+T898: t13
+	Owner: Neutral
+	Location: 166,155
+T899: t06
+	Owner: Neutral
+	Location: 71,170
+T900: t01
+	Owner: Neutral
+	Location: 84,53
+T901: t08
+	Owner: Neutral
+	Location: 78,90
+T902: t11
+	Owner: Neutral
+	Location: 26,139
+T903: t01
+	Owner: Neutral
+	Location: 71,33
+T904: t07
+	Owner: Neutral
+	Location: 179,80
+T905: t11
+	Owner: Neutral
+	Location: 21,37
+T906: t07
+	Owner: Neutral
+	Location: 119,179
+T907: t01
+	Owner: Neutral
+	Location: 159,119
+T908: t05
+	Owner: Neutral
+	Location: 141,133
+T909: t14
+	Owner: Neutral
+	Location: 112,177
+T910: t10
+	Owner: Neutral
+	Location: 62,43
+T911: t02
+	Owner: Neutral
+	Location: 138,166
+T912: t01
+	Owner: Neutral
+	Location: 72,53
+T913: t02
+	Owner: Neutral
+	Location: 104,193
+T914: t17
+	Owner: Neutral
+	Location: 96,155
+T915: t02
+	Owner: Neutral
+	Location: 137,29
+T916: t01
+	Owner: Neutral
+	Location: 9,192
+T917: t05
+	Owner: Neutral
+	Location: 25,78
+T918: t17
+	Owner: Neutral
+	Location: 117,106
+T919: t05
+	Owner: Neutral
+	Location: 74,123
+T920: t13
+	Owner: Neutral
+	Location: 151,11
+T921: t07
+	Owner: Neutral
+	Location: 185,42
+T922: t12
+	Owner: Neutral
+	Location: 167,182
+T923: t14
+	Owner: Neutral
+	Location: 147,193
+T924: t02
+	Owner: Neutral
+	Location: 134,37
+T925: t11
+	Owner: Neutral
+	Location: 167,45
+T926: t02
+	Owner: Neutral
+	Location: 87,181
+T927: t16
+	Owner: Neutral
+	Location: 8,96
+T928: t10
+	Owner: Neutral
+	Location: 179,191
+T929: t06
+	Owner: Neutral
+	Location: 12,187
+T930: t11
+	Owner: Neutral
+	Location: 44,128
+T931: t07
+	Owner: Neutral
+	Location: 137,19
+T932: t01
+	Owner: Neutral
+	Location: 113,42
+T933: t05
+	Owner: Neutral
+	Location: 133,63
+T934: t03
+	Owner: Neutral
+	Location: 123,172
+T935: t05
+	Owner: Neutral
+	Location: 37,189
+T936: t07
+	Owner: Neutral
+	Location: 109,194
+T937: t08
+	Owner: Neutral
+	Location: 33,193
+T938: t13
+	Owner: Neutral
+	Location: 28,136
+T939: t15
+	Owner: Neutral
+	Location: 29,13
+T940: t07
+	Owner: Neutral
+	Location: 176,122
+T941: t01
+	Owner: Neutral
+	Location: 114,80
+T942: t12
+	Owner: Neutral
+	Location: 32,82
+T943: t10
+	Owner: Neutral
+	Location: 3,173
+T944: t17
+	Owner: Neutral
+	Location: 48,128
+T945: t05
+	Owner: Neutral
+	Location: 157,60
+T946: t05
+	Owner: Neutral
+	Location: 170,187
+T947: t03
+	Owner: Neutral
+	Location: 96,5
+T948: t12
+	Owner: Neutral
+	Location: 181,66
+T949: t11
+	Owner: Neutral
+	Location: 124,182
+T950: t03
+	Owner: Neutral
+	Location: 20,170
+T951: t13
+	Owner: Neutral
+	Location: 19,166
+T952: t14
+	Owner: Neutral
+	Location: 169,67
+T953: t17
+	Owner: Neutral
+	Location: 183,167
+T954: t16
+	Owner: Neutral
+	Location: 153,178
+T955: t05
+	Owner: Neutral
+	Location: 92,190
+T956: t03
+	Owner: Neutral
+	Location: 184,146
+T957: t17
+	Owner: Neutral
+	Location: 116,9
+T958: t03
+	Owner: Neutral
+	Location: 31,3
+T959: t07
+	Owner: Neutral
+	Location: 4,49
+T960: t12
+	Owner: Neutral
+	Location: 186,189
+T961: t05
+	Owner: Neutral
+	Location: 171,115
+T962: t01
+	Owner: Neutral
+	Location: 180,50
+T963: t14
+	Owner: Neutral
+	Location: 122,124
+T964: t17
+	Owner: Neutral
+	Location: 158,79
+T965: t11
+	Owner: Neutral
+	Location: 21,81
+T966: t08
+	Owner: Neutral
+	Location: 23,154
+T967: t03
+	Owner: Neutral
+	Location: 53,95
+T968: t05
+	Owner: Neutral
+	Location: 144,30
+T969: t05
+	Owner: Neutral
+	Location: 15,195
+T970: t01
+	Owner: Neutral
+	Location: 58,126
+T971: t12
+	Owner: Neutral
+	Location: 184,144
+T972: t16
+	Owner: Neutral
+	Location: 152,169
+T973: t11
+	Owner: Neutral
+	Location: 96,2
+T974: t07
+	Owner: Neutral
+	Location: 55,83
+T975: t15
+	Owner: Neutral
+	Location: 57,113
+T976: t14
+	Owner: Neutral
+	Location: 100,154
+T977: t15
+	Owner: Neutral
+	Location: 15,141
+T978: t14
+	Owner: Neutral
+	Location: 29,149
+T979: t10
+	Owner: Neutral
+	Location: 97,168
+T980: t03
+	Owner: Neutral
+	Location: 154,29
+T981: t08
+	Owner: Neutral
+	Location: 136,40
+T982: t03
+	Owner: Neutral
+	Location: 64,111
+T983: t05
+	Owner: Neutral
+	Location: 182,115
+T984: t14
+	Owner: Neutral
+	Location: 187,167
+T985: t07
+	Owner: Neutral
+	Location: 56,100
+T986: t14
+	Owner: Neutral
+	Location: 51,125
+T987: t07
+	Owner: Neutral
+	Location: 12,123
+T988: t17
+	Owner: Neutral
+	Location: 13,185
+T989: t03
+	Owner: Neutral
+	Location: 184,29
+T990: t14
+	Owner: Neutral
+	Location: 116,36
+T991: t06
+	Owner: Neutral
+	Location: 23,136
+T992: t17
+	Owner: Neutral
+	Location: 43,189
+T993: t14
+	Owner: Neutral
+	Location: 182,105
+T994: t17
+	Owner: Neutral
+	Location: 52,164
+T995: t06
+	Owner: Neutral
+	Location: 145,76
+T996: t07
+	Owner: Neutral
+	Location: 184,74
+T997: t02
+	Owner: Neutral
+	Location: 85,91
+T998: t11
+	Owner: Neutral
+	Location: 177,19
+T999: t15
+	Owner: Neutral
+	Location: 153,11
+T1000: t16
+	Owner: Neutral
+	Location: 3,77
+T1001: t07
+	Owner: Neutral
+	Location: 153,153
+T1002: t11
+	Owner: Neutral
+	Location: 124,130
+T1003: t05
+	Owner: Neutral
+	Location: 45,136
+T1004: t10
+	Owner: Neutral
+	Location: 67,169
+T1005: t10
+	Owner: Neutral
+	Location: 89,174
+T1006: t14
+	Owner: Neutral
+	Location: 76,197
+T1007: t10
+	Owner: Neutral
+	Location: 170,49
+T1008: t11
+	Owner: Neutral
+	Location: 186,122
+T1009: t02
+	Owner: Neutral
+	Location: 184,57
+T1010: t02
+	Owner: Neutral
+	Location: 8,161
+T1011: t02
+	Owner: Neutral
+	Location: 166,121
+T1012: t13
+	Owner: Neutral
+	Location: 105,104
+T1013: t11
+	Owner: Neutral
+	Location: 4,164
+T1014: t13
+	Owner: Neutral
+	Location: 73,155
+T1015: t15
+	Owner: Neutral
+	Location: 46,89
+T1016: t01
+	Owner: Neutral
+	Location: 179,8
+T1017: t03
+	Owner: Neutral
+	Location: 184,188
+T1018: t02
+	Owner: Neutral
+	Location: 122,117
+T1019: t16
+	Owner: Neutral
+	Location: 69,172
+T1020: t02
+	Owner: Neutral
+	Location: 118,40
+T1021: t17
+	Owner: Neutral
+	Location: 78,192
+T1022: t01
+	Owner: Neutral
+	Location: 168,160
+T1023: t03
+	Owner: Neutral
+	Location: 178,106
+T1024: t03
+	Owner: Neutral
+	Location: 59,145
+T1025: t11
+	Owner: Neutral
+	Location: 161,15
+T1026: t12
+	Owner: Neutral
+	Location: 25,183
+T1027: t11
+	Owner: Neutral
+	Location: 9,121
+T1028: t17
+	Owner: Neutral
+	Location: 183,155
+T1029: t14
+	Owner: Neutral
+	Location: 35,153
+T1030: t17
+	Owner: Neutral
+	Location: 59,38
+T1031: t13
+	Owner: Neutral
+	Location: 176,181
+T1032: t01
+	Owner: Neutral
+	Location: 53,105
+T1033: t08
+	Owner: Neutral
+	Location: 7,198
+T1034: t16
+	Owner: Neutral
+	Location: 127,182
+T1035: t15
+	Owner: Neutral
+	Location: 8,129
+T1036: t14
+	Owner: Neutral
+	Location: 61,134
+T1037: t16
+	Owner: Neutral
+	Location: 182,90
+T1038: t15
+	Owner: Neutral
+	Location: 19,137
+T1039: t14
+	Owner: Neutral
+	Location: 38,137
+T1040: t11
+	Owner: Neutral
+	Location: 90,16
+T1041: t01
+	Owner: Neutral
+	Location: 65,55
+T1042: t03
+	Owner: Neutral
+	Location: 65,175
+T1043: t13
+	Owner: Neutral
+	Location: 137,122
+T1044: t06
+	Owner: Neutral
+	Location: 25,36
+T1045: t13
+	Owner: Neutral
+	Location: 53,113
+T1046: t02
+	Owner: Neutral
+	Location: 59,96
+T1047: t01
+	Owner: Neutral
+	Location: 98,40
+T1048: t13
+	Owner: Neutral
+	Location: 150,122
+T1049: t17
+	Owner: Neutral
+	Location: 120,184
+T1050: t15
+	Owner: Neutral
+	Location: 88,54
+T1051: t01
+	Owner: Neutral
+	Location: 106,188
+T1052: t01
+	Owner: Neutral
+	Location: 18,195
+T1053: t15
+	Owner: Neutral
+	Location: 168,55
+T1054: t05
+	Owner: Neutral
+	Location: 41,155
+T1055: t13
+	Owner: Neutral
+	Location: 138,154
+T1056: t12
+	Owner: Neutral
+	Location: 146,7
+T1057: t03
+	Owner: Neutral
+	Location: 57,160
+T1058: t14
+	Owner: Neutral
+	Location: 167,96
+T1059: t10
+	Owner: Neutral
+	Location: 186,36
+T1060: t01
+	Owner: Neutral
+	Location: 81,152
+T1061: t05
+	Owner: Neutral
+	Location: 45,53
+T1062: t15
+	Owner: Neutral
+	Location: 36,158
+T1063: t17
+	Owner: Neutral
+	Location: 181,124
+T1064: t07
+	Owner: Neutral
+	Location: 24,138
+T1065: t11
+	Owner: Neutral
+	Location: 111,184
+T1066: t02
+	Owner: Neutral
+	Location: 185,94
+T1067: t01
+	Owner: Neutral
+	Location: 24,150
+T1068: t16
+	Owner: Neutral
+	Location: 178,189
+T1069: t05
+	Owner: Neutral
+	Location: 133,195
+T1070: t11
+	Owner: Neutral
+	Location: 9,172
+T1071: t13
+	Owner: Neutral
+	Location: 16,14
+T1072: t06
+	Owner: Neutral
+	Location: 154,58
+T1073: t14
+	Owner: Neutral
+	Location: 117,140
+T1074: t12
+	Owner: Neutral
+	Location: 82,2
+T1075: t15
+	Owner: Neutral
+	Location: 45,58
+T1076: t08
+	Owner: Neutral
+	Location: 181,3
+T1077: t02
+	Owner: Neutral
+	Location: 170,157
+T1078: t10
+	Owner: Neutral
+	Location: 168,52
+T1079: t07
+	Owner: Neutral
+	Location: 109,13
+T1080: t12
+	Owner: Neutral
+	Location: 71,90
+T1081: t11
+	Owner: Neutral
+	Location: 100,56
+T1082: t02
+	Owner: Neutral
+	Location: 160,127
+T1083: t02
+	Owner: Neutral
+	Location: 58,135
+T1084: t13
+	Owner: Neutral
+	Location: 21,140
+T1085: t05
+	Owner: Neutral
+	Location: 48,74
+T1086: t15
+	Owner: Neutral
+	Location: 165,196
+T1087: t03
+	Owner: Neutral
+	Location: 58,165
+T1088: t03
+	Owner: Neutral
+	Location: 23,132
+T1089: t08
+	Owner: Neutral
+	Location: 20,163
+T1090: t08
+	Owner: Neutral
+	Location: 89,93
+T1091: t03
+	Owner: Neutral
+	Location: 45,181
+T1092: t17
+	Owner: Neutral
+	Location: 149,153
+T1093: t16
+	Owner: Neutral
+	Location: 57,157
+T1094: t03
+	Owner: Neutral
+	Location: 92,177
+T1095: t17
+	Owner: Neutral
+	Location: 117,120
+T1096: t10
+	Owner: Neutral
+	Location: 182,153
+T1097: t16
+	Owner: Neutral
+	Location: 20,195
+T1098: t11
+	Owner: Neutral
+	Location: 102,8
+T1099: t08
+	Owner: Neutral
+	Location: 84,183
+T1100: t10
+	Owner: Neutral
+	Location: 79,150
+T1101: t13
+	Owner: Neutral
+	Location: 154,3
+T1102: t08
+	Owner: Neutral
+	Location: 5,125
+T1103: t05
+	Owner: Neutral
+	Location: 157,162
+T1104: t01
+	Owner: Neutral
+	Location: 157,18
+T1105: t17
+	Owner: Neutral
+	Location: 18,23
+T1106: t13
+	Owner: Neutral
+	Location: 32,84
+T1107: t15
+	Owner: Neutral
+	Location: 172,111
+T1108: t17
+	Owner: Neutral
+	Location: 85,143
+T1109: t08
+	Owner: Neutral
+	Location: 52,145
+T1110: t08
+	Owner: Neutral
+	Location: 22,173
+T1111: t12
+	Owner: Neutral
+	Location: 179,5
+T1112: t08
+	Owner: Neutral
+	Location: 39,13
+T1113: t06
+	Owner: Neutral
+	Location: 103,62
+T1114: t05
+	Owner: Neutral
+	Location: 156,182
+T1115: t11
+	Owner: Neutral
+	Location: 171,41
+T1116: t07
+	Owner: Neutral
+	Location: 81,91
+T1117: t17
+	Owner: Neutral
+	Location: 20,135
+T1118: t06
+	Owner: Neutral
+	Location: 11,190
+T1119: t10
+	Owner: Neutral
+	Location: 92,31
+T1120: t06
+	Owner: Neutral
+	Location: 36,169
+T1121: t17
+	Owner: Neutral
+	Location: 54,136
+T1122: t14
+	Owner: Neutral
+	Location: 74,130
+T1123: t06
+	Owner: Neutral
+	Location: 33,127
+T1124: t03
+	Owner: Neutral
+	Location: 181,21
+T1125: t07
+	Owner: Neutral
+	Location: 28,24
+T1126: t01
+	Owner: Neutral
+	Location: 123,177
+T1127: t11
+	Owner: Neutral
+	Location: 98,151
+T1128: t16
+	Owner: Neutral
+	Location: 158,72
+T1129: t14
+	Owner: Neutral
+	Location: 93,143
+T1130: t16
+	Owner: Neutral
+	Location: 175,92
+T1131: t10
+	Owner: Neutral
+	Location: 173,114
+T1132: t14
+	Owner: Neutral
+	Location: 164,16
+T1133: t12
+	Owner: Neutral
+	Location: 184,38
+T1134: t01
+	Owner: Neutral
+	Location: 46,119
+T1135: t02
+	Owner: Neutral
+	Location: 185,160
+T1136: t14
+	Owner: Neutral
+	Location: 88,188
+T1137: t06
+	Owner: Neutral
+	Location: 46,112
+T1138: t15
+	Owner: Neutral
+	Location: 156,70
+T1139: t17
+	Owner: Neutral
+	Location: 182,79
+T1140: t01
+	Owner: Neutral
+	Location: 106,172
+T1141: t06
+	Owner: Neutral
+	Location: 51,95
+T1142: t01
+	Owner: Neutral
+	Location: 180,15
+T1143: t10
+	Owner: Neutral
+	Location: 129,192
+T1144: t03
+	Owner: Neutral
+	Location: 42,18
+T1145: t15
+	Owner: Neutral
+	Location: 173,21
+T1146: t10
+	Owner: Neutral
+	Location: 175,150
+T1147: t06
+	Owner: Neutral
+	Location: 172,6
+T1148: t01
+	Owner: Neutral
+	Location: 100,168
+T1149: t01
+	Owner: Neutral
+	Location: 146,167
+T1150: t02
+	Owner: Neutral
+	Location: 146,152
+T1151: t05
+	Owner: Neutral
+	Location: 23,193
+T1152: t01
+	Owner: Neutral
+	Location: 106,170
+T1153: t12
+	Owner: Neutral
+	Location: 183,86
+T1154: t13
+	Owner: Neutral
+	Location: 47,166
+T1155: t03
+	Owner: Neutral
+	Location: 142,152
+T1156: t02
+	Owner: Neutral
+	Location: 21,168
+T1157: t08
+	Owner: Neutral
+	Location: 130,128
+T1158: t10
+	Owner: Neutral
+	Location: 147,32
+T1159: t14
+	Owner: Neutral
+	Location: 55,129
+T1160: t17
+	Owner: Neutral
+	Location: 97,133
+T1161: t02
+	Owner: Neutral
+	Location: 24,190
+T1162: t08
+	Owner: Neutral
+	Location: 5,127
+T1163: t08
+	Owner: Neutral
+	Location: 163,12
+T1164: t14
+	Owner: Neutral
+	Location: 169,30
+T1165: t07
+	Owner: Neutral
+	Location: 165,159
+T1166: t12
+	Owner: Neutral
+	Location: 152,27
+T1167: t01
+	Owner: Neutral
+	Location: 116,180
+T1168: t08
+	Owner: Neutral
+	Location: 149,196
+T1169: t12
+	Owner: Neutral
+	Location: 171,44
+T1170: t01
+	Owner: Neutral
+	Location: 13,68
+T1171: t06
+	Owner: Neutral
+	Location: 24,171
+T1172: t14
+	Owner: Neutral
+	Location: 128,176
+T1173: t05
+	Owner: Neutral
+	Location: 54,197
+T1174: t17
+	Owner: Neutral
+	Location: 170,18
+T1175: t13
+	Owner: Neutral
+	Location: 72,150
+T1176: t07
+	Owner: Neutral
+	Location: 161,57
+T1177: t17
+	Owner: Neutral
+	Location: 167,125
+T1178: t17
+	Owner: Neutral
+	Location: 176,94
+T1179: t15
+	Owner: Neutral
+	Location: 13,10
+T1180: t05
+	Owner: Neutral
+	Location: 20,103
+T1181: t06
+	Owner: Neutral
+	Location: 46,172
+T1182: t03
+	Owner: Neutral
+	Location: 54,19
+T1183: t01
+	Owner: Neutral
+	Location: 153,68
+T1184: t15
+	Owner: Neutral
+	Location: 35,25
+T1185: t14
+	Owner: Neutral
+	Location: 17,93
+T1186: t01
+	Owner: Neutral
+	Location: 164,166
+T1187: t02
+	Owner: Neutral
+	Location: 9,17
+T1188: t02
+	Owner: Neutral
+	Location: 59,195
+T1189: t08
+	Owner: Neutral
+	Location: 105,192
+T1190: t03
+	Owner: Neutral
+	Location: 175,28
+T1191: t01
+	Owner: Neutral
+	Location: 148,24
+T1192: t06
+	Owner: Neutral
+	Location: 153,64
+T1193: t13
+	Owner: Neutral
+	Location: 126,126
+T1194: t13
+	Owner: Neutral
+	Location: 188,98
+T1195: t01
+	Owner: Neutral
+	Location: 18,168
+T1196: t12
+	Owner: Neutral
+	Location: 184,23
+T1197: t15
+	Owner: Neutral
+	Location: 39,168
+T1198: t03
+	Owner: Neutral
+	Location: 7,100
+T1199: t11
+	Owner: Neutral
+	Location: 167,27
+T1200: t08
+	Owner: Neutral
+	Location: 174,56
+T1201: t01
+	Owner: Neutral
+	Location: 105,179
+T1202: t17
+	Owner: Neutral
+	Location: 186,38
+T1203: t05
+	Owner: Neutral
+	Location: 132,167
+T1204: t07
+	Owner: Neutral
+	Location: 82,174
+T1205: t13
+	Owner: Neutral
+	Location: 40,100
+T1206: t11
+	Owner: Neutral
+	Location: 3,189
+T1207: t06
+	Owner: Neutral
+	Location: 100,189
+T1208: t02
+	Owner: Neutral
+	Location: 8,150
+T1209: t06
+	Owner: Neutral
+	Location: 165,48
+T1210: t08
+	Owner: Neutral
+	Location: 140,156
+T1211: t11
+	Owner: Neutral
+	Location: 78,130
+T1212: t11
+	Owner: Neutral
+	Location: 59,117
+T1213: t08
+	Owner: Neutral
+	Location: 8,177
+T1214: t05
+	Owner: Neutral
+	Location: 67,102
+T1215: t01
+	Owner: Neutral
+	Location: 135,24
+T1216: t08
+	Owner: Neutral
+	Location: 15,168
+T1217: t14
+	Owner: Neutral
+	Location: 129,41
+T1218: t11
+	Owner: Neutral
+	Location: 42,137
+T1219: t06
+	Owner: Neutral
+	Location: 122,113
+T1220: t07
+	Owner: Neutral
+	Location: 181,5
+T1221: t02
+	Owner: Neutral
+	Location: 23,157
+T1222: t03
+	Owner: Neutral
+	Location: 59,169
+T1223: t08
+	Owner: Neutral
+	Location: 178,73
+T1224: t13
+	Owner: Neutral
+	Location: 46,168
+T1225: t01
+	Owner: Neutral
+	Location: 107,142
+T1226: t17
+	Owner: Neutral
+	Location: 42,5
+T1227: t17
+	Owner: Neutral
+	Location: 56,134
+T1228: t01
+	Owner: Neutral
+	Location: 130,20
+T1229: t06
+	Owner: Neutral
+	Location: 160,40
+T1230: t12
+	Owner: Neutral
+	Location: 108,6
+T1231: t01
+	Owner: Neutral
+	Location: 184,157
+T1232: t16
+	Owner: Neutral
+	Location: 71,168
+T1233: t17
+	Owner: Neutral
+	Location: 33,131
+T1234: t02
+	Owner: Neutral
+	Location: 177,33
+T1235: t06
+	Owner: Neutral
+	Location: 71,86
+T1236: t12
+	Owner: Neutral
+	Location: 83,188
+T1237: t12
+	Owner: Neutral
+	Location: 116,54
+T1238: t06
+	Owner: Neutral
+	Location: 70,144
+T1239: t02
+	Owner: Neutral
+	Location: 97,93
+T1240: t13
+	Owner: Neutral
+	Location: 156,72
+T1241: t08
+	Owner: Neutral
+	Location: 58,59
+T1242: t14
+	Owner: Neutral
+	Location: 178,195
+T1243: t02
+	Owner: Neutral
+	Location: 130,169
+T1244: t05
+	Owner: Neutral
+	Location: 124,2
+T1245: t17
+	Owner: Neutral
+	Location: 44,167
+T1246: t02
+	Owner: Neutral
+	Location: 188,194
+T1247: t16
+	Owner: Neutral
+	Location: 131,130
+T1248: t06
+	Owner: Neutral
+	Location: 19,114
+T1249: t11
+	Owner: Neutral
+	Location: 85,178
+T1250: t02
+	Owner: Neutral
+	Location: 162,28
+T1251: t11
+	Owner: Neutral
+	Location: 124,66
+T1252: t14
+	Owner: Neutral
+	Location: 50,115
+T1253: t07
+	Owner: Neutral
+	Location: 105,156
+T1254: t17
+	Owner: Neutral
+	Location: 147,158
+T1255: t02
+	Owner: Neutral
+	Location: 108,178
+T1256: t12
+	Owner: Neutral
+	Location: 39,175
+T1257: t02
+	Owner: Neutral
+	Location: 163,35
+T1258: t12
+	Owner: Neutral
+	Location: 127,195
+T1259: t06
+	Owner: Neutral
+	Location: 35,185
+T1260: t17
+	Owner: Neutral
+	Location: 107,144
+T1261: t16
+	Owner: Neutral
+	Location: 41,139
+T1262: t17
+	Owner: Neutral
+	Location: 21,185
+T1263: t12
+	Owner: Neutral
+	Location: 66,45
+T1264: t17
+	Owner: Neutral
+	Location: 126,186
+T1265: t11
+	Owner: Neutral
+	Location: 187,196
+T1266: t13
+	Owner: Neutral
+	Location: 74,150
+T1267: t12
+	Owner: Neutral
+	Location: 85,172
+T1268: t02
+	Owner: Neutral
+	Location: 86,49
+T1269: t06
+	Owner: Neutral
+	Location: 180,163
+T1270: t15
+	Owner: Neutral
+	Location: 182,60
+T1271: t10
+	Owner: Neutral
+	Location: 25,135
+T1272: t12
+	Owner: Neutral
+	Location: 179,68
+T1273: t17
+	Owner: Neutral
+	Location: 180,70
+T1274: t06
+	Owner: Neutral
+	Location: 170,77
+T1275: t12
+	Owner: Neutral
+	Location: 35,151
+T1276: t12
+	Owner: Neutral
+	Location: 131,25
+T1277: t16
+	Owner: Neutral
+	Location: 105,153
+T1278: t14
+	Owner: Neutral
+	Location: 63,86
+T1279: t07
+	Owner: Neutral
+	Location: 46,71
+T1280: t08
+	Owner: Neutral
+	Location: 34,180
+T1281: t16
+	Owner: Neutral
+	Location: 25,157
+T1282: t14
+	Owner: Neutral
+	Location: 187,3
+T1283: t07
+	Owner: Neutral
+	Location: 33,137
+T1284: t13
+	Owner: Neutral
+	Location: 41,193
+T1285: t03
+	Owner: Neutral
+	Location: 17,173
+T1286: t05
+	Owner: Neutral
+	Location: 89,178
+T1287: t06
+	Owner: Neutral
+	Location: 47,130
+T1288: t07
+	Owner: Neutral
+	Location: 15,173
+T1289: t15
+	Owner: Neutral
+	Location: 45,45
+T1290: t14
+	Owner: Neutral
+	Location: 11,154
+T1291: t11
+	Owner: Neutral
+	Location: 34,149
+T1292: t06
+	Owner: Neutral
+	Location: 113,93
+T1293: t03
+	Owner: Neutral
+	Location: 122,194
+T1294: t17
+	Owner: Neutral
+	Location: 146,164
+T1295: t03
+	Owner: Neutral
+	Location: 123,126
+T1296: t03
+	Owner: Neutral
+	Location: 12,82
+T1297: t07
+	Owner: Neutral
+	Location: 97,184
+T1298: t05
+	Owner: Neutral
+	Location: 107,185
+T1299: t01
+	Owner: Neutral
+	Location: 99,4
+T1300: t08
+	Owner: Neutral
+	Location: 133,192
+T1301: t05
+	Owner: Neutral
+	Location: 54,122
+T1302: t03
+	Owner: Neutral
+	Location: 91,47
+T1303: t02
+	Owner: Neutral
+	Location: 188,101
+T1304: t13
+	Owner: Neutral
+	Location: 39,135
+T1305: t16
+	Owner: Neutral
+	Location: 48,140
+T1306: t07
+	Owner: Neutral
+	Location: 101,170
+T1307: t05
+	Owner: Neutral
+	Location: 28,116
+T1308: t17
+	Owner: Neutral
+	Location: 152,24
+T1309: t03
+	Owner: Neutral
+	Location: 62,165
+T1310: t16
+	Owner: Neutral
+	Location: 57,84
+T1311: t06
+	Owner: Neutral
+	Location: 187,126
+T1312: t11
+	Owner: Neutral
+	Location: 81,193
+T1313: t03
+	Owner: Neutral
+	Location: 186,7
+T1314: t06
+	Owner: Neutral
+	Location: 170,28
+T1315: t15
+	Owner: Neutral
+	Location: 94,183
+T1316: t01
+	Owner: Neutral
+	Location: 160,75
+T1317: t08
+	Owner: Neutral
+	Location: 145,121
+T1318: t05
+	Owner: Neutral
+	Location: 79,133
+T1319: t03
+	Owner: Neutral
+	Location: 183,107
+T1320: t14
+	Owner: Neutral
+	Location: 118,193
+T1321: t08
+	Owner: Neutral
+	Location: 87,120
+T1322: t02
+	Owner: Neutral
+	Location: 119,52
+T1323: t10
+	Owner: Neutral
+	Location: 152,185
+T1324: t07
+	Owner: Neutral
+	Location: 33,185
+T1325: t02
+	Owner: Neutral
+	Location: 186,5
+T1326: t07
+	Owner: Neutral
+	Location: 118,191
+T1327: t03
+	Owner: Neutral
+	Location: 8,169
+T1328: t02
+	Owner: Neutral
+	Location: 53,4
+T1329: t12
+	Owner: Neutral
+	Location: 61,102
+T1330: t03
+	Owner: Neutral
+	Location: 71,173
+T1331: t06
+	Owner: Neutral
+	Location: 100,135
+T1332: t03
+	Owner: Neutral
+	Location: 140,138
+T1333: t14
+	Owner: Neutral
+	Location: 160,59
+T1334: t13
+	Owner: Neutral
+	Location: 112,175
+T1335: t05
+	Owner: Neutral
+	Location: 100,89
+T1336: t01
+	Owner: Neutral
+	Location: 37,97
+T1337: t06
+	Owner: Neutral
+	Location: 182,33
+T1338: t13
+	Owner: Neutral
+	Location: 7,185
+T1339: t16
+	Owner: Neutral
+	Location: 93,193
+T1340: t16
+	Owner: Neutral
+	Location: 32,176
+T1341: t17
+	Owner: Neutral
+	Location: 66,157
+T1342: t05
+	Owner: Neutral
+	Location: 175,109
+T1343: t06
+	Owner: Neutral
+	Location: 182,70
+T1344: t10
+	Owner: Neutral
+	Location: 27,32
+T1345: t15
+	Owner: Neutral
+	Location: 24,160
+T1346: t03
+	Owner: Neutral
+	Location: 144,16
+T1347: t01
+	Owner: Neutral
+	Location: 63,154
+T1348: t08
+	Owner: Neutral
+	Location: 67,148
+T1349: t02
+	Owner: Neutral
+	Location: 138,36
+T1350: t05
+	Owner: Neutral
+	Location: 45,123
+T1351: t02
+	Owner: Neutral
+	Location: 39,121
+T1352: t17
+	Owner: Neutral
+	Location: 181,149
+T1353: t05
+	Owner: Neutral
+	Location: 188,95
+T1354: t13
+	Owner: Neutral
+	Location: 171,54
+T1355: t07
+	Owner: Neutral
+	Location: 152,79
+T1356: t16
+	Owner: Neutral
+	Location: 8,11
+T1357: t03
+	Owner: Neutral
+	Location: 128,167
+T1358: t12
+	Owner: Neutral
+	Location: 10,164
+T1359: t05
+	Owner: Neutral
+	Location: 52,18
+T1360: t03
+	Owner: Neutral
+	Location: 124,189
+T1361: t03
+	Owner: Neutral
+	Location: 156,3
+T1362: t06
+	Owner: Neutral
+	Location: 172,32
+T1363: t05
+	Owner: Neutral
+	Location: 95,148
+T1364: t10
+	Owner: Neutral
+	Location: 47,137
+T1365: t12
+	Owner: Neutral
+	Location: 163,38
+T1366: t12
+	Owner: Neutral
+	Location: 110,52
+T1367: t06
+	Owner: Neutral
+	Location: 15,177
+T1368: t08
+	Owner: Neutral
+	Location: 63,151
+T1369: t11
+	Owner: Neutral
+	Location: 114,3
+T1370: t12
+	Owner: Neutral
+	Location: 26,169
+T1371: t14
+	Owner: Neutral
+	Location: 39,191
+T1372: t11
+	Owner: Neutral
+	Location: 33,16
+T1373: t17
+	Owner: Neutral
+	Location: 103,186
+T1374: t07
+	Owner: Neutral
+	Location: 120,191
+T1375: t14
+	Owner: Neutral
+	Location: 90,57
+T1376: t08
+	Owner: Neutral
+	Location: 100,41
+T1377: t15
+	Owner: Neutral
+	Location: 179,42
+T1378: t17
+	Owner: Neutral
+	Location: 119,61
+T1379: t01
+	Owner: Neutral
+	Location: 136,126
+T1380: t02
+	Owner: Neutral
+	Location: 52,48
+T1381: t03
+	Owner: Neutral
+	Location: 180,151
+T1382: t06
+	Owner: Neutral
+	Location: 87,44
+T1383: t01
+	Owner: Neutral
+	Location: 86,52
+T1384: t16
+	Owner: Neutral
+	Location: 10,146
+T1385: t07
+	Owner: Neutral
+	Location: 39,127
+T1386: t17
+	Owner: Neutral
+	Location: 82,128
+T1387: t06
+	Owner: Neutral
+	Location: 84,51
+T1388: t03
+	Owner: Neutral
+	Location: 94,173
+T1389: t11
+	Owner: Neutral
+	Location: 179,101
+T1390: t16
+	Owner: Neutral
+	Location: 55,65
+T1391: t05
+	Owner: Neutral
+	Location: 5,94
+T1392: t16
+	Owner: Neutral
+	Location: 20,43
+T1393: t12
+	Owner: Neutral
+	Location: 111,16
+T1394: t08
+	Owner: Neutral
+	Location: 66,100
+T1395: t01
+	Owner: Neutral
+	Location: 16,134
+T1396: t12
+	Owner: Neutral
+	Location: 175,119
+T1397: t15
+	Owner: Neutral
+	Location: 85,104
+T1398: t06
+	Owner: Neutral
+	Location: 151,133
+T1399: t12
+	Owner: Neutral
+	Location: 15,154
+T1400: t01
+	Owner: Neutral
+	Location: 28,15
+T1401: t05
+	Owner: Neutral
+	Location: 148,162
+T1402: t17
+	Owner: Neutral
+	Location: 4,15
+T1403: t03
+	Owner: Neutral
+	Location: 160,37
+T1404: t11
+	Owner: Neutral
+	Location: 177,12
+T1405: t02
+	Owner: Neutral
+	Location: 84,190
+T1406: t08
+	Owner: Neutral
+	Location: 161,32
+T1407: t08
+	Owner: Neutral
+	Location: 72,184
+T1408: t13
+	Owner: Neutral
+	Location: 98,137
+T1409: t07
+	Owner: Neutral
+	Location: 89,190
+T1410: t11
+	Owner: Neutral
+	Location: 81,144
+T1411: t10
+	Owner: Neutral
+	Location: 140,189
+T1412: t01
+	Owner: Neutral
+	Location: 82,191
+T1413: t03
+	Owner: Neutral
+	Location: 173,48
+T1414: t11
+	Owner: Neutral
+	Location: 21,16

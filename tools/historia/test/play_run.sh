@@ -1,12 +1,13 @@
 #!/bin/bash
 # One Play game in headless Chrome at 4x speed, driven by a fixed list of orders.
-# Usage: [BATTLE=stalingrad|kursk] [NORMAL=1] play_run.sh <scenario> [outDir]
+# Usage: [BATTLE=stalingrad|kursk|moscow] [NORMAL=1] play_run.sh <scenario> [outDir]
 #   ussr-idle      play the USSR and give no orders (expected: Germany wins)
 #   germany-idle   play Germany and give no orders (expected: the USSR wins)
 #   ussr-win       play the USSR to a plan (Stalingrad: from 19 November send everything to Kalach, then Sovetsky, and hold;
-#                  Kursk: from 12 July send everything to Belgorod, Kharkov and Orel in turn)
+#                  Kursk: from 12 July send everything to Belgorod, Kharkov and Orel in turn;
+#                  Moscow: from 5 December send everything to Klin, Kalinin and Kaluga in turn)
 #   germany-win    play Germany to a plan (Stalingrad: send everything along the river bank, landmark by landmark;
-#                  Kursk: send everything to Kursk and hold it)
+#                  Kursk: send everything to Kursk and hold it; Moscow: send everything to the Kremlin and hold it)
 set -euo pipefail
 cd "$(dirname "$0")"
 NAME="${1:?scenario}"
@@ -17,9 +18,11 @@ mkdir -p "$OUT"
 # The small map at 1600x900 is a 220 px square at 1359, 51; a map is drawn in it as large as fits, centred.
 # Stalingrad (162 x 178 cells): cell (x, y) is at 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25
 # Kursk (137 x 213 cells): cell (x, y) is at 1398 + x * 1.033, 51 + y * 1.033
+# Moscow (192 x 202 cells): cell (x, y) is at 1364 + x * 1.089, 51 + y * 1.089
 case "$BATTLE" in
 	stalingrad) ITEM="700,635"; PX="1369+(X-1)*1.25"; PY="51+(Y-1)*1.25" ;;
 	kursk) ITEM="700,685"; PX="1398.2+X*1.0329"; PY="51+Y*1.0329" ;;
+	moscow) ITEM="700,535"; PX="1364.4+X*1.0891"; PY="51+Y*1.0891" ;;
 	*) echo "unknown battle"; exit 1 ;;
 esac
 
@@ -42,6 +45,12 @@ case "$BATTLE-$NAME" in
 	kursk-germany-win)
 		KURSK="$(at 55 96 30)"
 		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK" ;;
+	moscow-ussr-win)
+		# Klin, Kalinin, Kaluga: each stays Soviet once no German stands next to it. Tula is held by its garrison.
+		LEVEL="852,704"; ORDERS="u:chapter 4 begins|1500;$(at 102 51 60);$(at 68 24 80);$(at 86 155 110);$(at 102 51 60);$(at 68 24 60);$(at 86 155 5)" ;;
+	moscow-germany-win)
+		KREMLIN="$(at 141 99 30)"
+		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:30;$KREMLIN;$KREMLIN;$KREMLIN;$KREMLIN;$KREMLIN;$KREMLIN;$KREMLIN;$KREMLIN;$KREMLIN;$KREMLIN;$KREMLIN;$KREMLIN" ;;
 	*) echo "unknown scenario"; exit 1 ;;
 esac
 
