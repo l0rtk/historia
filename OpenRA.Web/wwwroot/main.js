@@ -48,6 +48,8 @@ async function main() {
 	// Browsers only allow sound after a click. Starting also stops the page for a moment, so it waits for that click too.
 	const chosen = await landing.start;
 	landing.progress(1);
+	// On a touch screen a finger drags the map (platform.js), and no mouse waits at the screen's edge
+	if (matchMedia('(pointer: coarse)').matches) chosen.push('Game.MouseScroll=Standard', 'Game.ViewportEdgeScroll=False');
 	await new Promise(resolve => setTimeout(resolve, 400));
 	const runtime = await dotnet.create();
 	runtime.setModuleImports('platform.js', platform);

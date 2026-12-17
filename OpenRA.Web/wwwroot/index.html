@@ -10,12 +10,13 @@
 	<link rel="stylesheet" href="book.css">
 	<style>
 		html, body { margin: 0; height: 100%; background: #f7f9fc; overflow: hidden; }
-		canvas { width: 100vw; height: 100vh; object-fit: contain; display: block; background: #000; }
+		canvas { width: 100vw; height: 100vh; height: 100dvh; touch-action: none; object-fit: contain; display: block; background: #000; }
 		[hidden] { display: none !important; }
 	</style>
 </head>
 <body>
 	<canvas id="game"></canvas>
+	<div id="turn" onclick="this.classList.add('off')"></div>
 	<div id="overlay"></div>
 	<script type="module" src="main.js"></script>
 	<script type="module" src="quiz.js"></script>

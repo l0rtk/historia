@@ -406,8 +406,8 @@ export class Scene {
 		const soft = 1 - Math.exp(-dt * 3);
 		this.leanX += (this.toX - this.leanX) * soft; this.leanY += (this.toY - this.leanY) * soft;
 		this.yaw += (this.turnBy - this.yaw) * (1 - Math.exp(-dt * 6));
-		const aspect = innerWidth / innerHeight, yaw = this.yaw - this.leanX * .13 + Math.sin(time * .11) * .05 + swing * way * .35, pitch = .27 + this.leanY * .04 + swing * .12 - leaving * .12;
-		const far = (aspect > 1 ? 90 : 104) + swing * 16 - leaving * 62, at = [0, aspect > 1 ? 15.5 - leaving * 3 : 15, 0];
+		const aspect = innerWidth / innerHeight, yaw = this.yaw - this.leanX * .13 + Math.sin(time * .11) * .05 + swing * way * .35, pitch = .27 + this.leanY * .04 + swing * .12 - leaving * .03;
+		const far = (aspect > 1 ? 90 : 104) + swing * 16 - leaving * 10, at = [0, aspect > 1 ? 15.5 : 15, 0];
 		const eye = [Math.sin(yaw) * Math.cos(pitch) * far, at[1] + Math.sin(pitch) * far, Math.cos(yaw) * Math.cos(pitch) * far];
 		const view = times(lens(aspect > 1 ? .5 : .68, aspect, 1, 400), look(eye, at));
 		// The sun goes round behind the land: the sword's shadow is the hand of the clock

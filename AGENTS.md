@@ -18,8 +18,8 @@ A history lesson you watch and play. The menu tells one story, the Second World 
 | Quiz after a battle | Questions: `OpenRA.Web/wwwroot/quiz/<battle>.json` (English and Georgian). Window: `OpenRA.Web/wwwroot/quiz.js`, drawn by the web page, so it exists only in the browser version. `show` is the day and place the map jumps to on a right answer, `read` the book page about it. The game opens it with a `historia:quiz:` link (`HistoriaBridge.OpenQuiz`, Lua `Historia.Quiz`) |
 | Quiz helper (hints, never the answer) | `tools/historia/tutor/server.py`, asks Claude through a Nakle gateway on the test server (container `tutor`, served at `/tutor`; gateway address in `~/.config/historia-aws/tutor-gateway`, out of git), or through `claude -p` when run locally (port 8140). Public, so capped at 20 answers a minute and 500 a day in all. Without it the quiz works and says the helper is not available |
 | Calendar panel and Watch controls | `HistoriaHudLogic.cs`, `mods/ra/chrome/historia-hud.yaml` |
-| Key moments (El Alamein only so far) | Watch stops at each on a card: `HistoriaMomentWidget.cs`, data in `Moments` in `<battle>.lua`, text `moment-*` in `map.ftl`. A battle with `Moments` shows only the date and a territory bar instead of the text panel (the user found it annoying). Play never stops |
-| Details (El Alamein only so far) | While a battle is paused, dots on places and units, each opening a card: `HistoriaDetailsWidget.cs` (shares `HistoriaCardWidget.cs` with the key moments), data in `Details` in `<battle>.lua`, text `detail-*` in `map.ftl`. They never open by themselves (the user's wish) |
+| Key moments | Watch stops at each on a card: `HistoriaMomentWidget.cs`, data in `Moments` in `<battle>.lua`, text `moment-*` in `map.ftl`. While a battle runs only the date and a territory bar show: the user found the old text panel annoying (a battle without `Moments` still gets it). Play never stops |
+| Details | While a battle is paused, dots on places and units, each opening a card: `HistoriaDetailsWidget.cs` (shares `HistoriaCardWidget.cs` with the key moments), data in `Details` in `<battle>.lua`, text `detail-*` in `map.ftl`. They never open by themselves (the user's wish) |
 | Script-to-interface bridge, camera, snow | `HistoriaBridge.cs` (world trait), `HistoriaGlobal.cs` (Lua global `Historia`) |
 | Battle engine, shared | `mods/ra/scripts/historia-battle.lua`: calendar, keyframe tracking, reinforcements, landmarks, panel, camera |
 | A battle | `mods/ra/maps/<battle>/` (`stalingrad`, `kursk`, `alamein`, `bulge`): `<battle>.lua` (its data: calendar, sides, army keyframes, landmarks, events; its rules: supply, weather, who has won), `rules.yaml` (script, place names, units, landmarks), `map.ftl` |
@@ -38,6 +38,8 @@ python3 tools/historia/check_script.py [battle]     # must print "positions to f
 ```
 
 The terrain command reshapes rivers to fit its bridges, so re-run the checker and look at `python3 tools/historia/terrain_view.py mods/ra/maps/<battle> out.png` before trusting old positions. Trees move whenever the layout changes, and a keyframe end on a tree counts as a position to fix.
+
+**Phones.** `platform.js` makes the game for the long side of the screen and draws it smaller on small screens (at least 1000 × 720 game pixels), so the menus fit. One finger drags the map, two zoom, a long press is the right button. Starting asks for full screen sideways; where the browser cannot (iPhone), a note asks to turn the phone.
 
 **Language.** `x.ftl` is overlaid by `x.ka.ftl` when `Game.Language` is `ka` (the default). Any Georgian key can live in `mods/ra/fluent/historia.ka.ftl`; battle text is in `map.ftl` / `map.ka.ftl`. Use the `Regular`, `Bold`, `MediumBold` and `BigBold` fonts for Georgian; `Title` has no Georgian letters.
 

@@ -5,12 +5,12 @@ import { Scene, still } from './landing-scene.js';
 
 const TEXT = {
 	ka: {
-		other: 'English', otherShort: 'EN', play: 'თამაში', book: 'წიგნი', starting: 'ირთვება', failed: 'ვერ ჩაირთო', reload: 'სცადე თავიდან',
+		other: 'English', otherShort: 'EN', play: 'თამაში', book: 'წიგნი', loading: 'იტვირთება', starting: 'ირთვება', turn: 'გადაატრიალე ტელეფონი', failed: 'ვერ ჩაირთო', reload: 'სცადე თავიდან',
 		soon: 'მალე', names: { normandy: 'ნორმანდია', alamein: 'ელ-ალამეინი', bulge: 'არდენები', stalingrad: 'სტალინგრადი', kursk: 'კურსკი' },
 		months: ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'],
 	},
 	en: {
-		other: 'ქართული', otherShort: 'ქარ', play: 'Play', book: 'Book', starting: 'Starting', failed: 'It did not start', reload: 'Try again',
+		other: 'ქართული', otherShort: 'ქარ', play: 'Play', book: 'Book', loading: 'Loading', starting: 'Starting', turn: 'Turn your phone sideways', failed: 'It did not start', reload: 'Try again',
 		soon: 'Coming soon', names: { normandy: 'Normandy', alamein: 'El Alamein', bulge: 'Ardennes', stalingrad: 'Stalingrad', kursk: 'Kursk' },
 		months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 	},
@@ -73,14 +73,14 @@ function tick(time) {
 		const at = i === now ? -k * way : i === next ? (1 - k) * way : null, n = refs.names[i];
 		n.style.visibility = at === null ? 'hidden' : '';
 		if (at === null) return;
-		n.style.opacity = clamp(1 - Math.abs(at) * 1.5, 0, 1) * (1 - leaving);
+		n.style.opacity = clamp(1 - Math.abs(at) * 1.5, 0, 1);
 		n.style.transform = `translateX(${at * 46}vw)`;
 		refs.bars[i].style.width = `${(i === now ? held * (next === null ? 1 : 1 - k) : 0) * 100}%`;
 	});
 	const text = date();
 	if (refs.date.textContent !== text) refs.date.textContent = text;
 	const built = BUILT.has(ORDER[next ?? now]);
-	refs.soon.style.opacity = built ? 0 : 1;
+	refs.soon.style.opacity = built || leaving ? 0 : 1;
 	refs.book.classList.toggle('none', !built);
 	root.style.background = scene.draw({ from: ORDER[now], to: next === null ? null : ORDER[next], k, way, played, leaving: ease(leaving), dt, time: time / 1000 });
 }
@@ -140,8 +140,7 @@ function draw() {
 
 	const play = el('button', 'ld-play', undefined, launch), book = el('button', 'ld-book', undefined, () => window.dispatchEvent(new CustomEvent('historia', { detail: `historia:book:${ORDER[now]}:${lang}` })));
 	play.id = 'play';
-	refs.fill = el('i'); refs.word = el('b', '', t.play);
-	play.append(refs.fill, refs.word);
+	play.append(el('b', '', t.play));
 	book.ariaLabel = book.title = t.book;
 	book.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.500 5-2 9-2v-14c-4 0-7 .5-9 2zm0 0v14"/></svg>';
 
@@ -152,6 +151,13 @@ function draw() {
 	line.append(refs.date, buttons, refs.soon);
 	refs.bars = ORDER.map((k, i) => { const b = el('button', '', undefined, () => go(i)), fill = el('i'); b.ariaLabel = b.title = t.names[k]; b.append(fill); bars.append(b); return fill; });
 	bottom.append(line, bars);
+	const load = el('div', 'ld-load'), words = el('div'), bar = el('div', 'ld-bar');
+	refs.word = el('span'); refs.dots = el('span', 'ld-dots'); refs.dots.append(el('i', '', '.'), el('i', '', '.'), el('i', '', '.')); refs.percent = el('span'); refs.fill = el('i');
+	const left = el('span'); left.append(refs.word, refs.dots);
+	words.append(left, refs.percent);
+	bar.append(refs.fill);
+	load.append(el('div', 'ld-turn', t.turn), words, bar);
+	bottom.append(load);
 	root.replaceChildren(...refs.names, canvas, logo, other, bottom);
 	fit();
 	if (leaving) showProgress();
@@ -168,13 +174,19 @@ function launch() {
 	showProgress();
 	const here = ORDER[next ?? now], args = BUILT.has(here) ? [`Historia.Open=${here}`] : []; // otherwise the whole list
 	if (chosenLanguage) args.push(`Game.Language=${lang}`);
+	// A phone held upright is too narrow for the game: ask the browser for the whole screen, sideways. Where it cannot
+	// (iPhone), the page asks the player to turn the phone.
+	if (matchMedia('(pointer: coarse)').matches) document.documentElement.requestFullscreen?.().then(() => screen.orientation.lock('landscape')).catch(() => { });
+	document.body.dataset.turn = $('turn').dataset.text = t.turn;
 	started(args);
 }
 
 function showProgress() {
 	if (!leaving || !refs) return;
-	refs.fill.style.width = `${progress * 100}%`;
-	refs.word.textContent = progress < 1 ? `${Math.floor(progress * 100)}%` : t.starting;
+	refs.fill.style.transform = `scaleX(${progress})`;
+	refs.word.textContent = progress < 1 ? t.loading : t.starting;
+	refs.percent.textContent = progress < 1 ? `${Math.floor(progress * 100)}%` : '';
+	root.classList.toggle('starting', progress >= 1);
 }
 
 // What main.js needs: the download's progress, the click that starts the game, its failure, and the end of the page

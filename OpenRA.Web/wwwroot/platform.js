@@ -49,10 +49,44 @@ function readMouse(e) {
 
 	// The canvas may be shown at another size than it was created with
 	const r = canvas.getBoundingClientRect();
-	mouseX = (e.clientX - r.left) * canvas.width / scale / r.width;
-	mouseY = (e.clientY - r.top) * canvas.height / scale / r.height;
+	// and then keeps its shape, with empty space at two sides
+	const shown = Math.min(r.width / canvas.width, r.height / canvas.height) * scale;
+	mouseX = (e.clientX - r.left - (r.width - canvas.width / scale * shown) / 2) / shown;
+	mouseY = (e.clientY - r.top - (r.height - canvas.height / scale * shown) / 2) / shown;
 	mouseX = Math.max(0, Math.min(canvas.width / scale - 1, mouseX));
 	mouseY = Math.max(0, Math.min(canvas.height / scale - 1, mouseY));
+}
+
+// One finger drags the map (the engine's middle button), two fingers zoom. A tap reaches the game as a click.
+function touch() {
+	let finger = null, apart = 0;
+	const between = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+	const letGo = () => { if (finger?.drags) push(UP, 1); finger = null; };
+	canvas.addEventListener('touchstart', e => {
+		letGo();
+		if (e.touches.length === 1) finger = { from: e.touches[0], drags: false };
+		else apart = between(e.touches);
+	}, { passive: true });
+	canvas.addEventListener('touchmove', e => {
+		e.preventDefault();
+		const to = e.touches[0];
+		if (e.touches.length > 1) {
+			const now = between(e.touches);
+			if (Math.abs(now - apart) < 24) return;
+			readMouse({ clientX: (to.clientX + e.touches[1].clientX) / 2, clientY: (to.clientY + e.touches[1].clientY) / 2 });
+			push(MOVE); push(WHEEL, now > apart ? 1 : -1);
+			apart = now;
+		} else if (finger) {
+			if (!finger.drags) {
+				if (Math.hypot(to.clientX - finger.from.clientX, to.clientY - finger.from.clientY) < 10) return;
+				finger.drags = true;
+				readMouse(finger.from); push(MOVE); push(DOWN, 1);
+			}
+			readMouse(to); push(MOVE);
+		}
+	}, { passive: false });
+	canvas.addEventListener('touchend', letGo);
+	canvas.addEventListener('touchcancel', letGo);
 }
 
 function listen() {
@@ -60,7 +94,14 @@ function listen() {
 	canvas.addEventListener('mousedown', e => { e.preventDefault(); readMouse(e); push(DOWN, e.button); });
 	window.addEventListener('mouseup', e => { readMouse(e); push(UP, e.button); });
 	canvas.addEventListener('wheel', e => { e.preventDefault(); readMouse(e); if (e.deltaY) push(WHEEL, e.deltaY < 0 ? 1 : -1); }, { passive: false });
-	window.addEventListener('contextmenu', e => e.preventDefault());
+	window.addEventListener('contextmenu', e => {
+		e.preventDefault();
+		if (e.pointerType !== 'touch' || e.target !== canvas) return;
+
+		// A long press gives an order, like the right button
+		readMouse(e); push(MOVE); push(DOWN, 2); push(UP, 2);
+	});
+	touch();
 
 	window.addEventListener('keydown', e => {
 		// While the quiz is open the keyboard is the student's
@@ -607,9 +648,14 @@ export async function prepare(data) {
 export function startPlatform(target, getMemory) {
 	canvas = target;
 	memory = getMemory;
-	scale = window.devicePixelRatio || 1;
-	screenWidth = canvas.width = Math.round(window.innerWidth * scale);
-	screenHeight = canvas.height = Math.round(window.innerHeight * scale);
+
+	// A phone held upright will be turned: the game is made for its long side. On a small screen everything is drawn
+	// smaller, so that the widest menu still fits.
+	const dots = window.devicePixelRatio || 1, upright = matchMedia('(pointer: coarse)').matches && window.innerHeight > window.innerWidth;
+	const [wide, high] = upright ? [window.innerHeight, window.innerWidth] : [window.innerWidth, window.innerHeight];
+	screenWidth = canvas.width = Math.round(wide * dots);
+	screenHeight = canvas.height = Math.round(high * dots);
+	scale = Math.min(dots, screenWidth / 1000, screenHeight / 720);
 
 	gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
 	if (!gl) throw new Error('This browser does not support WebGL 2.');
