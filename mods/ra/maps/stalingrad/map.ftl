@@ -10,6 +10,60 @@ chapter-4-text = On 19 November Soviet forces strike the Romanian army in the no
 chapter-5-title = Encirclement and surrender
 chapter-5-text = Hitler forbids a breakout, and supply by air covers only a small part of what is needed. In December Manstein's forces try to break through from outside and fail. On 31 January Paulus is taken prisoner, and on 2 February the last units give up. About 91,000 soldiers are captured.
 
+## Dots: what to read while the battle is paused
+detail-mamayev-title = Mamayev Kurgan
+detail-mamayev-number = 102 metres high
+detail-mamayev-text = The highest hill in the city: whoever stood on it could see the river and the streets. The two armies fought over it from September to January.
+detail-pavlov-title = Pavlov's House
+detail-pavlov-number = One apartment house
+detail-pavlov-text = Soviet soldiers turned it into a fortress. It became a symbol of the defence, though the archives of both sides give it no special importance.
+detail-elevator-title = The grain elevator
+detail-elevator-number = Five days of fighting
+detail-elevator-text = A tall concrete building for storing grain. A small group of Soviet soldiers defended it floor by floor in September.
+detail-tractor-title = The Tractor Factory
+detail-tractor-number = It built T-34 tanks
+detail-tractor-text = Before the war it made tractors, in the war tanks. In October the Germans took it and reached the river behind it.
+detail-crossing-title = The river crossing
+detail-crossing-number = More than 80,000 soldiers
+detail-crossing-text = That many were ferried over the Volga to keep the defence alive, mostly at night and under fire. In November drifting ice stopped the boats.
+detail-gunners-title = The gunners of Rynok
+detail-gunners-number = 35 guns lost in a day
+detail-gunners-text = On 23 August anti-aircraft gunners turned their guns from the sky to the German tanks. Many of them were young women.
+detail-airfield-title = Pitomnik airfield
+detail-airfield-number = About 100 tons a day
+detail-airfield-text = The surrounded army needed at least 300 tons a day, and had used 750 before. Planes landed here until the airfield was lost on 16 January.
+detail-kalach-title = Kalach
+detail-kalach-number = One bridge
+detail-kalach-text = In August the Germans crossed the Don here on the way to the city. On 22 November a small Soviet group seized the bridge whole.
+detail-sovetsky-title = Sovetsky
+detail-sovetsky-number = 23 November 1942
+detail-sovetsky-text = The two Soviet arms met at this village. The famous film of soldiers running to each other was staged afterwards.
+detail-t34-title = T-34 tank
+detail-t34-number = 78 in the city in September
+detail-t34-text = The most common Soviet tank of the battle. In November hundreds of them broke through in the steppe and closed the ring.
+detail-katyusha-title = Katyusha
+detail-katyusha-number = Many rockets at once
+detail-katyusha-text = Rockets fired from rails on a truck. Soviet soldiers gave it a girl's name. The Germans called it Stalin's organ, because of its sound and shape.
+detail-romanians-title = Romanian soldiers
+detail-romanians-number = 138 km of front
+detail-romanians-text = The Romanian 3rd Army had to guard this much of the line on the Don, with few guns that could stop a tank. The Soviet attack came there.
+
+## Key moments: where Watch stops
+moment-volga-title = German tanks reach the Volga
+moment-volga-text = They crossed the land between two rivers in a single day. That afternoon aircraft bomb the city, and thousands of civilians die.
+moment-guards-title = A division in the ruins
+moment-guards-text = The 13th Guards Division crosses the river at night with about 10,000 men. In one day it loses almost a third of them.
+moment-factory-title = The defenders are cut in two
+moment-factory-text = The Germans take the Tractor Factory. Chuikov's army now holds only narrow strips of the river bank.
+moment-uranus-title = Not in the city, but around it
+moment-uranus-text = The strongest German divisions are in the ruins. Soviet tanks strike far behind them, at the long, weak line held by the Romanians.
+moment-ring-title = The ring closes
+moment-ring-text = Soviet tanks from the north and from the south meet here, at Sovetsky. More than a quarter of a million soldiers are surrounded.
+moment-relief-title = 48 km short
+moment-relief-text = Manstein's tanks try to break the ring from outside and stop here. Aircraft bring the surrounded army only a third of what it needs.
+moment-paulus-title = Paulus is taken prisoner
+moment-paulus-text = About 91,000 soldiers are captured. Only five or six thousand of them will ever come home.
+
 ## Events
 event-chir = The battle begins on the Chir river
 event-order-227 = Order No. 227: "Not a step back!"

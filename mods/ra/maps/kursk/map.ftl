@@ -10,6 +10,61 @@ chapter-4-text = Three Soviet fronts, about 1.3 million soldiers, press on the G
 chapter-5-title = Rumyantsev: Belgorod and Kharkov
 chapter-5-text = On 3 August the Voronezh and Steppe Fronts attack in the south. On 5 August Orel and Belgorod are both freed, and Moscow fires its first victory salute of the war. German tank counter-attacks at Bogodukhov and Akhtyrka slow the advance but do not stop it. On 23 August Kharkov is freed.
 
+## Dots: what to read while the battle is paused
+detail-kursk-title = Kursk
+detail-kursk-number = 300,000 civilians
+detail-kursk-text = They dug trenches beside the soldiers all spring. The Germans attacked toward this city from the north and the south, and never got here.
+detail-mines-title = Three belts of defence
+detail-mines-number = 943,000 mines
+detail-mines-text = They lay in front of trenches and guns about 40 km deep. On the first morning 36 new German Panthers got stuck in one minefield.
+detail-ponyri-title = Ponyri
+detail-ponyri-number = 10 km in a week
+detail-ponyri-text = A village with a railway station. The attack from the north got about this far and no further.
+detail-prokhorovka-title = Prokhorovka
+detail-prokhorovka-number = 300–400 Soviet tanks lost in a day
+detail-prokhorovka-text = It is often called the largest tank battle in history. It was one of the largest: at Brody in 1941 more than 2,000 tanks fought.
+detail-ditch-title = The ditch
+detail-ditch-number = Dug by their own side
+detail-ditch-text = On 12 July Soviet tanks charged across this open ground. Some drove into an anti-tank ditch that the Red Army had dug earlier.
+detail-psel-title = The river Psel
+detail-psel-number = 35 km deep
+detail-psel-text = This is how far the attack from the south got in a week. Kursk was still far to the north.
+detail-orel-title = Orel
+detail-orel-number = 430,000 killed, wounded and missing
+detail-orel-text = That is what freeing the land around this city cost the Red Army. Defending the bulge before that had cost about 178,000.
+detail-belgorod-title = Belgorod
+detail-belgorod-number = Freed on 5 August
+detail-belgorod-text = The Germans had retaken the city in March. It was freed on the same day as Orel, 250 km to the north.
+detail-kharkov-title = Kharkov
+detail-kharkov-number = Freed on 23 August
+detail-kharkov-text = In August General Kempf asked to give up the city and was dismissed. A week later Manstein agreed to leave it, to save his army.
+detail-tiger-title = Tiger tank
+detail-tiger-number = 42 to 2
+detail-tiger-text = On the first day Tigers met about 90 Soviet T-34s. 42 of those were lost, and two Tigers. But there were few Tigers.
+detail-panther-title = Panther tank
+detail-panther-number = 184, and five days later 38
+detail-panther-text = Hitler put off the attack to wait for this new tank. Mines, mud and breakdowns stopped most of them.
+detail-ferdinand-title = Ferdinand
+detail-ferdinand-number = 33 of 45 stopped on day one
+detail-ferdinand-text = A heavy new gun on tracks, made to destroy tanks. By five in the afternoon most of one battalion could not move, mainly because of mines.
+detail-t34-title = T-34 tank
+detail-t34-number = By far the most common Soviet tank
+detail-t34-text = Its gun could hurt a Tiger only from close range. So the crews tried to drive up fast.
+
+## Key moments: where Watch stops
+moment-guns-title = The Red Army fires first
+moment-guns-text = It knew the attack was coming, and shells the Germans a few hours before it. In front of its trenches lie almost a million mines.
+moment-ponyri-title = House by house
+moment-ponyri-text = In Ponyri the two sides fight for every building. In a week the attack from the north gains about 10 km and stops.
+moment-prokhorovka-title = Tanks at Prokhorovka
+moment-prokhorovka-text = 500 to 600 Soviet tanks charge about 300 German ones. The Red Army loses far more, but the German attack goes no further.
+moment-orel-title = Now the roles change
+moment-orel-text = The Red Army attacks the Germans around Orel from three sides. Attacking costs it far more than defending did.
+moment-salute-title = Two cities in one day
+moment-salute-text = Orel and Belgorod are freed on 5 August. At midnight guns fire in Moscow, not at an enemy but to celebrate, for the first time in the war.
+moment-end-title = Kharkov is free
+moment-end-text = This was Germany's last big attack in the east. From here the front keeps moving west.
+
 ## Events
 event-zhukov = Zhukov advises Stalin to defend first and counter-attack afterwards
 event-order-6 = Hitler orders Operation Citadel for early May. It will be postponed four times

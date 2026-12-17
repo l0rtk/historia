@@ -10,6 +10,66 @@ chapter-4-text = The Germans attack the narrow road into Bastogne again and agai
 chapter-5-title = Closing the bulge
 chapter-5-text = On 3 January the Americans attack from the north and the south, through deep snow and bitter cold. The two armies meet at Houffalize on 16 January; most German troops have already pulled back. St. Vith is retaken on 23 January. By 25 January the front is back where it began.
 
+## Dots: what to read while the battle is paused
+detail-bastogne-title = Bastogne
+detail-bastogne-number = Ten shells a day for each gun
+detail-bastogne-text = The roads of the Ardennes met here, so both sides needed the town. More than 22,800 surrounded defenders held it.
+detail-stvith-title = St. Vith
+detail-stvith-number = Four days too late
+detail-stvith-text = The Germans wanted this road junction on the second day. The Americans held it until 21 December, and the whole plan fell behind.
+detail-elsenborn-title = Elsenborn Ridge
+detail-elsenborn-number = 10,000 shells in a day
+detail-elsenborn-text = The Germans attacked here again and again. American guns fired from behind the ridge, and it never fell.
+detail-lanzerath-title = Lanzerath
+detail-lanzerath-number = 18 against 500
+detail-lanzerath-text = Eighteen Americans held up about 500 German paratroopers until four in the afternoon. A whole tank column waited behind them.
+detail-schnee-title = Schnee Eifel
+detail-schnee-number = About 7,000 prisoners
+detail-schnee-text = Two American regiments were cut off on this ridge on the second day. They surrendered on 19 December.
+detail-baugnez-title = Baugnez crossroads
+detail-baugnez-number = At least 84 murdered prisoners
+detail-baugnez-text = On 17 December soldiers of an SS column shot unarmed American prisoners here. It was a war crime. Their frozen bodies were found in January.
+detail-fuel-title = The fuel store
+detail-fuel-number = 470,000 litres burned
+detail-fuel-text = The Germans hoped to capture fuel on the way. Here the Americans set it alight on the road, and Peiper's tanks got none of it.
+detail-lagleize-title = La Gleize
+detail-lagleize-number = 800 men walked out
+detail-lagleize-text = Peiper's tank column was trapped here without fuel. He left every vehicle behind and led his men out on foot at night.
+detail-meuse-title = The bridges of the Meuse
+detail-meuse-number = Planned for the fourth day
+detail-meuse-text = Over this river the Germans wanted to go on to the port of Antwerp. British tanks guarded the bridges, and no German tank reached them.
+detail-sherman-title = Sherman tank
+detail-sherman-number = 483, and 17 days later 2,409
+detail-sherman-text = That is how many tanks the Allies had in this battle. A crew that lost its Sherman got a new one within days.
+detail-panther-title = German tanks
+detail-panther-number = 557, and 17 days later 287
+detail-panther-text = The Panther was a strong tank. But Germany could not replace the ones it lost, and there was little fuel for the rest.
+detail-tiger2-title = Tiger II
+detail-tiger2-number = Almost 70 tons
+detail-tiger2-text = The heaviest tank of the battle. It was too heavy for many bridges in these hills, and burned a great deal of fuel.
+detail-disguise-title = Tanks in disguise
+detail-disguise-number = Five Panthers
+detail-disguise-text = These German tanks were made to look American. 44 men in American uniform also got through the lines. They did little damage, but the fear was real.
+detail-airborne-title = Airborne soldiers
+detail-airborne-number = 172 km in one night
+detail-airborne-text = The 101st were paratroopers, but they came to Bastogne in trucks. They arrived two days before the town was surrounded.
+
+## Key moments: where Watch stops
+moment-fog-title = Attack out of the fog
+moment-fog-text = Before dawn about 1,600 German guns open fire. The American line here is thin, and in the fog no Allied aircraft can fly.
+moment-bridges-title = The bridges are gone
+moment-bridges-text = American engineers blow the bridges at Trois-Ponts in front of Peiper's tanks. He turns aside and gets no further than Stoumont.
+moment-nuts-title = “Nuts!”
+moment-nuts-text = The Germans tell surrounded Bastogne to surrender. General McAuliffe writes back one word. It means: no way.
+moment-meuse-title = Almost at the river
+moment-meuse-text = German tanks stand here without fuel, 6 to 9 km from the Meuse. This is the furthest they will get.
+moment-relief-title = Patton breaks through
+moment-relief-text = American tanks from the south reach Bastogne. The siege is over, but the battle is not.
+moment-houffalize-title = Two armies meet
+moment-houffalize-text = The Americans coming from the north and from the south join hands at Houffalize. Most of the Germans have already slipped away.
+moment-end-title = Back where it began
+moment-end-text = The front is again where it was in December. Germany has lost men and tanks that it cannot replace.
+
 ## Events
 event-hitler = Hitler announces an attack out of the Ardennes. The goal is Antwerp
 event-barrage = 05:30: about 1,600 German guns open fire on a front of 130 km

@@ -406,6 +406,35 @@ Events =
 	{ 49, "event-kharkov" }
 }
 
+-- Where Watch stops, with a card: day, text key and the place the card is about (x, y)
+Moments =
+{
+	{ 0.1, "moment-guns", 56, 155 },
+	{ 2, "moment-ponyri", 60, 54 },
+	{ 7.36, "moment-prokhorovka", 88, 135 },
+	{ 14.5, "moment-orel", 74, 20 },
+	{ 31.8, "moment-salute", 78, 160 },
+	{ 49, "moment-end", 56, 204 }
+}
+
+-- What a paused battle has dots for: text key, and a place (x, y) or the units it is about
+Details =
+{
+	{ "kursk", 53, 95 },
+	{ "mines", 53, 150 },
+	{ "ponyri", 60, 55 },
+	{ "prokhorovka", 90, 133 },
+	{ "ditch", 86, 139 },
+	{ "psel", 72, 134 },
+	{ "orel", 54, 20 },
+	{ "belgorod", 78, 160 },
+	{ "kharkov", 56, 204 },
+	{ "tiger", Units = "ger.tiger" },
+	{ "panther", Units = "ger.panther" },
+	{ "ferdinand", Units = "ger.ferdinand" },
+	{ "t34", Units = "sov.t34" }
+}
+
 -- Where the camera looks in Watch: day, x, y
 CameraTrack =
 {

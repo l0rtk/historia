@@ -536,6 +536,37 @@ Events =
 	{ 37.4, "event-sun" }, { 38.3, "event-stvith-back" }, { 40, "event-end" }
 }
 
+-- Where Watch stops, with a card: day, text key and the place the card is about (x, y)
+Moments =
+{
+	{ 0.35, "moment-fog", 171, 50 },
+	{ 2.5, "moment-bridges", 115, 52 },
+	{ 6.5, "moment-nuts", 105, 97 },
+	{ 8.35, "moment-meuse", 34, 64 },
+	{ 10.7, "moment-relief", 99, 104 },
+	{ 31.25, "moment-houffalize", 115, 77 },
+	{ 40, "moment-end", 149, 62 }
+}
+
+-- What a paused battle has dots for: text key, and a place (x, y) or the units it is about
+Details =
+{
+	{ "bastogne", 105, 98 },
+	{ "stvith", 149, 61 },
+	{ "elsenborn", 160, 28 },
+	{ "lanzerath", 173, 48 },
+	{ "schnee", 177, 64 },
+	{ "baugnez", 146, 40 },
+	{ "fuel", 134, 32 },
+	{ "lagleize", 122, 37 },
+	{ "meuse", 14, 68 },
+	{ "sherman", Units = "usa.sherman,usa.sherman76" },
+	{ "panther", Units = "ger.panther,ger.panzer4" },
+	{ "tiger2", Units = "ger.tiger2" },
+	{ "disguise", Units = "ger.skorzeny" },
+	{ "airborne", Units = "usa.airborne" }
+}
+
 -- Where the camera looks in Watch: day, x, y
 CameraTrack =
 {

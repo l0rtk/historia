@@ -198,6 +198,35 @@ Events =
 	{ 193, "event-pocket-split" }, { 198, "event-paulus" }, { 200, "event-surrender" }
 }
 
+-- Where Watch stops, with a card: day, text key and the place the card is about (x, y)
+Moments =
+{
+	{ 37.4, "moment-volga", 138, 50 },
+	{ 60, "moment-guards", 122, 76 },
+	{ 90.2, "moment-factory", 133, 56 },
+	{ 125.1, "moment-uranus", 26, 24 },
+	{ 129.6, "moment-ring", 73, 89 },
+	{ 156, "moment-relief", 60, 121 },
+	{ 198.5, "moment-paulus", 117, 81 }
+}
+
+-- What a paused battle has dots for: text key, and a place (x, y) or the units it is about
+Details =
+{
+	{ "mamayev", 123, 71 },
+	{ "pavlov", 122, 78 },
+	{ "elevator", 111, 86 },
+	{ "tractor", 133, 55 },
+	{ "crossing", 141, 80 },
+	{ "gunners", 140, 47 },
+	{ "airfield", 96, 79 },
+	{ "kalach", 61, 91 },
+	{ "sovetsky", 74, 89 },
+	{ "t34", Units = "sov.t34" },
+	{ "katyusha", Units = "sov.katyusha" },
+	{ "romanians", Units = "rom.rifle" }
+}
+
 -- Where the camera looks in Watch: day, x, y
 CameraTrack =
 {
