@@ -23,7 +23,7 @@ namespace OpenRA.Mods.Common.Traits
 	public class HistoriaBridgeInfo : TraitInfo
 	{
 		[GrantedConditionReference]
-		[Desc("Condition granted to the world actor while the script asks for winter weather.")]
+		[Desc("Condition granted to the world actor while the script asks for winter weather. Empty: the battle has none.")]
 		public readonly string WinterCondition = "winter";
 
 		[Desc("Share of the remaining distance the automatic camera covers each second.")]
@@ -93,7 +93,8 @@ namespace OpenRA.Mods.Common.Traits
 			get => winterToken != Actor.InvalidConditionToken;
 			set
 			{
-				if (value == Winter)
+				// A battle without winter weather has no such condition
+				if (value == Winter || string.IsNullOrEmpty(info.WinterCondition))
 					return;
 
 				if (value)
@@ -130,7 +131,10 @@ namespace OpenRA.Mods.Common.Traits
 
 			// The viewer scrolled since the last frame: leave the camera to them
 			if (AutoCamera && lastCamera != null && Vector2.DistanceSquared(current, lastCamera.Value) > 4)
+			{
+				Log.Write("debug", $"historia camera: left to the viewer at {current}, was at {lastCamera.Value}");
 				AutoCamera = false;
+			}
 
 			if (!AutoCamera)
 				return;
