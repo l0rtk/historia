@@ -38,3 +38,4 @@ bot-historia-scripted =
 ## Sides
 player-name-ussr = USSR
 player-name-germany = Germany
+player-name-usa = USA

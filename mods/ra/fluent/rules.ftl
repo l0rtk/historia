@@ -76,6 +76,9 @@ faction-ukraine =
      Special Ability: Parabombs
      Special Unit: Demolition Truck
 
+faction-usa =
+    .name = United States
+
 faction-random =
     .name = Any
     .description = Random Country

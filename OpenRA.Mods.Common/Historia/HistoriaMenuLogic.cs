@@ -175,6 +175,10 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				Select(last);
 		}
 
+		// Play button texts that only the chapter list (battles.yaml) names
+		[FluentReference]
+		public const string PlayAsUsa = "button-historia-play-usa";
+
 		bool panelOpen;
 
 		string selectedNumber = "";

@@ -28,3 +28,4 @@ bot-historia-scripted =
 ## მხარეები
 player-name-ussr = სსრკ
 player-name-germany = გერმანია
+player-name-usa = აშშ

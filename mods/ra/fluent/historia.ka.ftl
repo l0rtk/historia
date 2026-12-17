@@ -7,6 +7,7 @@ label-historia-difficulty = თამაშის სირთულე:
 button-historia-watch = უყურე ბრძოლას
 button-historia-play-ussr = ითამაშე: სსრკ
 button-historia-play-germany = ითამაშე: გერმანია
+button-historia-play-usa = ითამაშე: აშშ
 button-historia-easy = მარტივი
 button-historia-normal = ნორმალური
 button-historia-other-language = English
