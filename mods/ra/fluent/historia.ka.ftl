@@ -7,6 +7,7 @@ label-historia-difficulty = თამაშის სირთულე:
 button-historia-watch = უყურე ბრძოლას
 button-historia-play-ussr = ითამაშე: სსრკ
 button-historia-play-germany = ითამაშე: გერმანია
+button-historia-play-britain = ითამაშე: ბრიტანეთი
 button-historia-easy = მარტივი
 button-historia-normal = ნორმალური
 button-historia-other-language = English
@@ -22,6 +23,7 @@ button-historia-resume = გაგრძელება
 button-historia-camera = კამერა მიჰყვეს ბრძოლას
 button-historia-front = ფრონტის ხაზი
 label-historia-lead = ტერიტორია: სსრკ { $east }% · ღერძი { $west }%   ჯარები: { $eastUnits } · { $westUnits }   ბრძოლები: { $battles }
+label-historia-lead-named = ტერიტორია: { $eastName } { $east }% · { $westName } { $west }%   ჯარები: { $eastUnits } · { $westUnits }   ბრძოლები: { $battles }
 
 ## ძრავის ეკრანები, რომლებსაც ბრძოლაში ვიყენებთ
 label-menu-buttons-title = მენიუ

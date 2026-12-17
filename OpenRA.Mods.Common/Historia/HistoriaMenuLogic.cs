@@ -47,6 +47,10 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		[FluentReference]
 		const string OtherLanguage = "button-historia-other-language";
 
+		/// <summary>Play button texts that only the chapter list (battles.yaml) names: listed here so the rules checker knows them.</summary>
+		[FluentReference]
+		public const string PlayBritain = "button-historia-play-britain";
+
 		/// <summary>Text colour of the chosen option: the skin's highlighted buttons look too much like the others.</summary>
 		public static readonly Color Selected = Color.FromArgb(0xC9, 0xA4, 0x5C);
 

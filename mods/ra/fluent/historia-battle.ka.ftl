@@ -28,3 +28,8 @@ bot-historia-scripted =
 ## მხარეები
 player-name-ussr = სსრკ
 player-name-germany = გერმანია
+player-name-britain = ბრიტანეთი
+player-name-italy = იტალია
+side-name-axis = ღერძი
+faction-italy =
+    .name = იტალია

@@ -26,6 +26,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		[FluentReference("east", "west", "eastUnits", "westUnits", "battles")]
 		const string Lead = "label-historia-lead";
 
+		[FluentReference("eastName", "westName", "east", "west", "eastUnits", "westUnits", "battles")]
+		const string LeadNamed = "label-historia-lead-named";
+
 		[ObjectCreator.UseCtor]
 		public HistoriaHudLogic(Widget widget, World world)
 		{
@@ -98,6 +101,13 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			lead.IsVisible = barEast.IsVisible = barWest.IsVisible = () => territory != null && territory.Visible;
 			if (territory != null)
 			{
+				// A battle may name its sides; the bar takes the colour of the first side's player
+				var eastName = territory.EastName != null ? FluentProvider.GetMessage(territory.EastName) : null;
+				var westName = territory.WestName != null ? FluentProvider.GetMessage(territory.WestName) : null;
+				var eastPlayer = System.Array.Find(world.Players, p => territory.IsEast(p.InternalName));
+				if (eastPlayer != null && barEast is ColorBlockWidget block)
+					block.GetColor = () => eastPlayer.Color;
+
 				var shown = (-1, -1, -1, -1);
 				var text = "";
 				lead.GetText = () =>
@@ -107,9 +117,14 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					{
 						shown = now;
 						barEast.Bounds.Width = barWest.Bounds.Width * territory.EastShare / 100;
-						text = FluentProvider.GetMessage(Lead,
-							"east", territory.EastShare, "west", 100 - territory.EastShare,
-							"eastUnits", territory.EastUnits, "westUnits", territory.WestUnits, "battles", territory.Battles);
+						text = eastName != null && westName != null
+							? FluentProvider.GetMessage(LeadNamed,
+								"eastName", eastName, "westName", westName,
+								"east", territory.EastShare, "west", 100 - territory.EastShare,
+								"eastUnits", territory.EastUnits, "westUnits", territory.WestUnits, "battles", territory.Battles)
+							: FluentProvider.GetMessage(Lead,
+								"east", territory.EastShare, "west", 100 - territory.EastShare,
+								"eastUnits", territory.EastUnits, "westUnits", territory.WestUnits, "battles", territory.Battles);
 					}
 
 					return text;
