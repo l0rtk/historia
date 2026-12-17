@@ -132,7 +132,9 @@ namespace OpenRA.Mods.Common.Traits
 			// The viewer scrolled since the last frame: leave the camera to them
 			if (AutoCamera && lastCamera != null && Vector2.DistanceSquared(current, lastCamera.Value) > 4)
 			{
-				Log.Write("debug", $"historia camera: left to the viewer at {current}, was at {lastCamera.Value}");
+				// Behind the menu the script places the camera itself, every tick
+				if (self.World.Type == WorldType.Regular)
+					Log.Write("debug", $"historia camera: left to the viewer at {current}, was at {lastCamera.Value}");
 				AutoCamera = false;
 			}
 
