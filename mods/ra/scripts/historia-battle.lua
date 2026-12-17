@@ -256,6 +256,7 @@ UpdateGroup = function(group, placeAtSlots)
 			end
 			-- A group that history sent to another front leaves the map; any other loss is a loss in battle
 			if group.Leaves ~= nil and Day >= group.Leaves then
+				weakest.Stop()
 				weakest.Destroy()
 			else
 				weakest.Kill()
@@ -312,6 +313,8 @@ ResetGroups = function()
 	for _, group in ipairs(Groups) do
 		for _, a in ipairs(group.Actors or { }) do
 			if not a.IsDead then
+				-- Destroy waits its turn behind what the unit is doing, so drop that first
+				a.Stop()
 				a.Destroy()
 			end
 		end
