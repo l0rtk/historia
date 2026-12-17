@@ -17,7 +17,7 @@ const TEXT = {
 };
 const ORDER = ['normandy', 'alamein', 'bulge'];
 const BUILT = new Set(['alamein', 'bulge']); // Normandy is shown, but cannot be played yet
-const SECONDS = 40; // how long a battle plays before the next one
+const SECONDS = 20; // how long a battle plays before the next one
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -59,7 +59,7 @@ function tick(time) {
 	if (window.historiaOverlayOpen || document.hidden || !scene?.battle(ORDER[now])) return;
 
 	if (next !== null) {
-		turn = Math.min(1, turn + dt / (still.matches ? .01 : 1.9));
+		turn = Math.min(1, turn + dt / (still.matches ? .01 : .8));
 		if (turn >= 1) { now = next; next = null; turn = 0; played = 0; }
 	} else if (!leaving && !still.matches) {
 		played += dt / SECONDS;
@@ -90,7 +90,7 @@ function hands(canvas) {
 	root.addEventListener('wheel', e => {
 		e.preventDefault();
 		if (Math.abs(e.deltaY) + Math.abs(e.deltaX) < 8 || e.timeStamp < rest) return;
-		rest = e.timeStamp + 900;
+		rest = e.timeStamp + 700;
 		const by = Math.sign(Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX);
 		go(now + by, by);
 	}, { passive: false });
