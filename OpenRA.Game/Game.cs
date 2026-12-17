@@ -783,6 +783,7 @@ namespace OpenRA
 		// Timestamps for when the next logic and rendering should run
 		static long nextLogic;
 		static long nextRender;
+		static long lastRender;
 		static long forcedNextRender;
 		static bool renderBeforeNextTick;
 
@@ -900,8 +901,9 @@ namespace OpenRA
 					LogicTick();
 
 					// Force at least one render per tick during regular gameplay
+					// (a world sped up beyond 100 ticks a second shares a picture between ticks, about 30 a second)
 					if (OrderManager.World != null && !OrderManager.World.IsLoadingGameSave && !OrderManager.World.IsReplay)
-						renderBeforeNextTick = true;
+						renderBeforeNextTick = logicInterval >= 10 || now - lastRender >= 33;
 				}
 
 				var haveSomeTimeUntilNextLogic = now < nextLogic;
@@ -917,6 +919,7 @@ namespace OpenRA
 					// in this interval.
 					var maxRenderInterval = Math.Max(1000 / MinReplayFps, renderInterval);
 					forcedNextRender = now + maxRenderInterval;
+					lastRender = now;
 
 					RenderTick();
 					renderBeforeNextTick = false;
