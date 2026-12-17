@@ -25,8 +25,8 @@ void main() { vP = uView.xy + (aP * .5 + .5) * uView.zw; gl_Position = vec4(aP.x
 const FS_LAND = `#version 300 es
 precision highp float; in vec2 vP; out vec4 o; ${LIGHT}
 uniform sampler2D uLand; uniform vec2 uSize; uniform float uTime; uniform vec3 uLow, uHigh, uWater, uRoad, uFoam;
-float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
-float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
+uniform sampler2D uNoise;
+float noise(vec2 p) { return texture(uNoise, p / 256.).r; } // made once: working it out for every pixel was most of the frame
 float tall(vec2 p) { float ripple = sin(p.x * 2.1 + p.y * 3.4 + noise(p * .5) * 7.) * .022 * smoothstep(.35, .7, noise(p * .16)); return texture(uLand, p / uSize).r * 1.35 + noise(p * 1.7) * .07 + ripple; }
 void main() {
 	vec3 m = texture(uLand, vP / uSize).rgb; float e = .16;
@@ -122,6 +122,12 @@ export class Look {
 		gl.bindTexture(gl.TEXTURE_2D, this.land);
 		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.FLOAT, land);
 		this.smooth(gl.LINEAR);
+		const grain = new Float32Array(256 * 256).map(() => Math.random());
+		this.noise = gl.createTexture();
+		gl.bindTexture(gl.TEXTURE_2D, this.noise);
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, 256, 256, 0, gl.RED, gl.FLOAT, grain);
+		this.smooth(gl.LINEAR);
+		for (const way of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, way, gl.REPEAT);
 		this.programs = { land: this.program(VS_LAND, FS_LAND), thing: this.program(VS_THING, FS_THING), shade: this.program(VS_THING, FS_NONE) };
 		this.quad = gl.createVertexArray();
 		gl.bindVertexArray(this.quad);
@@ -220,6 +226,7 @@ export class Look {
 		const l = this.programs.land;
 		common(l);
 		gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.land); gl.uniform1i(l.at.uLand, 0);
+		gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.noise); gl.uniform1i(l.at.uNoise, 2);
 		gl.uniform4f(l.at.uView, left, top, w, h); gl.uniform2fv(l.at.uSize, this.size); gl.uniform1f(l.at.uTime, time);
 		for (const [u, c] of [['uLow', 'ground'], ['uHigh', 'high'], ['uWater', 'water'], ['uRoad', 'road'], ['uFoam', 'foam']]) gl.uniform3fv(l.at[u], AIR[c]);
 		gl.bindVertexArray(this.quad);

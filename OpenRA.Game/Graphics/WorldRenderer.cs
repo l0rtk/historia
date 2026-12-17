@@ -137,7 +137,6 @@ namespace OpenRA.Graphics
 			palette.SetColorShift(name, hueOffset, satOffset, valueModifier, minHue, maxHue);
 		}
 
-		// PERF: Avoid LINQ.
 		/// <summary>Set while something else draws the ground and some of the actors, under this renderer's picture.
 		/// It is called where the terrain would be drawn.</summary>
 		public static Action<WorldRenderer> DrawOutside;
@@ -145,6 +144,7 @@ namespace OpenRA.Graphics
 		/// <summary>The actors that <see cref="DrawOutside"/> draws, so that their sprites are left out.</summary>
 		public static Func<Actor, bool> IsDrawnOutside;
 
+		// PERF: Avoid LINQ.
 		void GenerateRenderables()
 		{
 			foreach (var actor in onScreenActors)
