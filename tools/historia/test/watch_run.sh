@@ -11,9 +11,9 @@ mkdir -p "$OUT"
 
 # Where the battle is in the chapter list, and how many seconds each of its chapters lasts
 case "$BATTLE" in
-	stalingrad) ITEM="700,635"; LENGTHS="90 60 180 120 150" ;;
-	kursk) ITEM="700,685"; LENGTHS="60 180 150 90 120" ;;
-	alamein) ITEM="700,585"; LENGTHS="132 108 84 156 120" ;;
+	stalingrad) ITEM="575,665"; LENGTHS="90 60 180 120 150" ;;
+	kursk) ITEM="575,725"; LENGTHS="60 180 150 90 120" ;;
+	alamein) ITEM="575,605"; LENGTHS="132 108 84 156 120" ;;
 	*) echo "unknown battle"; exit 1 ;;
 esac
 

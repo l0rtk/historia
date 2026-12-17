@@ -22,9 +22,9 @@ mkdir -p "$OUT"
 # Kursk (137 x 213 cells): cell (x, y) is at 1398 + x * 1.033, 51 + y * 1.033
 # El Alamein (222 x 153 cells): cell (x, y) is at 1359 + x * 0.991, 85.2 + y * 0.991
 case "$BATTLE" in
-	stalingrad) ITEM="700,635"; PX="1369+(X-1)*1.25"; PY="51+(Y-1)*1.25" ;;
-	kursk) ITEM="700,685"; PX="1398.2+X*1.0329"; PY="51+Y*1.0329" ;;
-	alamein) ITEM="700,585"; PX="1359+X*0.991"; PY="85.2+Y*0.991" ;;
+	stalingrad) ITEM="575,665"; PX="1369+(X-1)*1.25"; PY="51+(Y-1)*1.25" ;;
+	kursk) ITEM="575,725"; PX="1398.2+X*1.0329"; PY="51+Y*1.0329" ;;
+	alamein) ITEM="575,605"; PX="1359+X*0.991"; PY="85.2+Y*0.991" ;;
 	*) echo "unknown battle"; exit 1 ;;
 esac
 

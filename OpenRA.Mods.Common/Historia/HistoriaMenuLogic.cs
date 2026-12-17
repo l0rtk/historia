@@ -93,22 +93,37 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			listPanel.IsVisible = () => selected == null && !panelOpen;
 			battlePanel.IsVisible = () => selected != null && !panelOpen;
 
-			var list = listPanel.Get<ScrollPanelWidget>("BATTLES");
-			var template = list.Get<ScrollItemWidget>("BATTLE_TEMPLATE");
+			// The whole story on one board: two columns of chapter cards, read down the left and then down the right
+			var list = listPanel.Get("BATTLES");
+			var template = list.Get<ButtonWidget>("BATTLE_TEMPLATE");
 			list.RemoveChildren();
-			foreach (var battle in battles)
+			var rows = (battles.Count + 1) / 2;
+			for (var i = 0; i < battles.Count; i++)
 			{
-				var item = ScrollItemWidget.Setup(template, () => false, () => Select(battle));
-				var number = (battles.IndexOf(battle) + 1).ToString(NumberFormatInfo.InvariantInfo);
+				var battle = battles[i];
+				var item = template.Clone();
+				item.Bounds.X = i / rows * (template.Bounds.Width + 20);
+				item.Bounds.Y = i % rows * (template.Bounds.Height + 6);
+				item.OnClick = () => Select(battle);
+
+				var number = (i + 1).ToString(NumberFormatInfo.InvariantInfo);
 				var title = Text(battle.Title);
 				var dates = Text(battle.Dates);
+				var built = battle.Map != null;
 				var titleLabel = item.Get<LabelWidget>("TITLE");
-				item.Get<LabelWidget>("NUMBER").GetText = () => number;
+				var numberLabel = item.Get<LabelWidget>("NUMBER");
+				numberLabel.GetText = () => number;
 				titleLabel.GetText = () => title;
 				item.Get<LabelWidget>("DATES").GetText = () => dates;
-				item.Get("SOON").IsVisible = () => battle.Map == null;
-				if (battle.Map == null)
+				item.Get("STRIPE").IsVisible = () => built;
+				item.Get("READY").IsVisible = () => built;
+				item.Get("SOON").IsVisible = () => !built;
+				if (!built)
+				{
 					titleLabel.GetColor = () => Soon;
+					numberLabel.GetColor = () => Soon;
+				}
+
 				list.AddChild(item);
 			}
 

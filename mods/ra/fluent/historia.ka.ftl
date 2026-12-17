@@ -1,5 +1,6 @@
 ## Historia: მენიუ
 label-historia-story = მეორე მსოფლიო ომი
+label-historia-ready = თამაში
 label-historia-soon = მალე
 button-historia-next = შემდეგი თავი
 button-historia-previous = წინა

@@ -1,5 +1,6 @@
 ## Historia: menu
 label-historia-story = The Second World War
+label-historia-ready = Play
 label-historia-soon = Coming soon
 button-historia-next = Next chapter
 button-historia-previous = Previous
