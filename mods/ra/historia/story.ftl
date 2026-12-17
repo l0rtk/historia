@@ -12,7 +12,7 @@ moscow-title = Battle of Moscow
 moscow-dates = 2 October 1941 – 7 January 1942
 moscow-text = On 22 June 1941 Germany invaded the Soviet Union. By autumn its armies stood before Moscow. Mud, frost and fresh Soviet reserves stopped them, and on 5 December the Red Army struck back. It was Germany's first great defeat on land.
 
-alamein-title = Second Battle of El Alamein
+alamein-title = Battle of El Alamein
 alamein-dates = 23 October – 11 November 1942
 alamein-text = In North Africa Rommel's army had reached Egypt, about 100 km from Alexandria. At El Alamein the British 8th Army under Montgomery broke through after twelve days of fighting. The Axis never threatened the Suez Canal again.
 
