@@ -1,0 +1,10 @@
+11.3 [debug] historia camera: left to the viewer at <3036, 1740>, was at <3060, 1716>
+25.7 [debug] historia chapter 1 begins: 4 ივლისი 1943, tick 0, germany 176, ussr 210, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+33.9 shot start
+80.2 [debug] historia kursk in danger: 4 ივლისი 1943, tick 1950, germany 115, ussr 118, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=con Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=Germany Cherkasskoye=Germany Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+116.1 [debug] historia chapter 2 begins: 5 ივლისი 1943, tick 3450, germany 91, ussr 73, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=Germany Olkhovatka=USSR Teploye=Germany Kursk=con Oboyan=USSR Prokhorovka=USSR Hill252=Germany Cherkasskoye=Germany Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+336.1 [debug] historia chapter 3 begins: 12 ივლისი 1943, tick 13800, germany 57, ussr 44, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=Germany Olkhovatka=USSR Teploye=Germany Kursk=Germany Oboyan=USSR Prokhorovka=USSR Hill252=Germany Cherkasskoye=Germany Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+342.0 [debug] historia germany wins: 12 ივლისი 1943, tick 14025, germany 57, ussr 62, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=Germany Olkhovatka=USSR Teploye=Germany Kursk=Germany Oboyan=USSR Prokhorovka=USSR Hill252=Germany Cherkasskoye=Germany Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+357.0 shot late
+357.0 reached wins
+361.2 shot end

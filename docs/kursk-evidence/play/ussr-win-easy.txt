@@ -1,0 +1,12 @@
+9.8 [debug] historia camera: left to the viewer at <3036, 1740>, was at <3060, 1716>
+24.0 [debug] historia chapter 1 begins: 4 ივლისი 1943, tick 0, germany 176, ussr 210, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+32.4 shot start
+111.1 [debug] historia chapter 2 begins: 5 ივლისი 1943, tick 3450, germany 161, ussr 171, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=Germany Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+256.3 [debug] historia chapter 3 begins: 12 ივლისი 1943, tick 13800, germany 94, ussr 116, Orel=Germany Karachev=Germany Maloarkhangelsk=Germany Ponyri=Germany Olkhovatka=Germany Teploye=Germany Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=Germany Cherkasskoye=Germany Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+256.7 reached chapter 3 begins
+359.3 [debug] historia chapter 4 begins: 18 ივლისი 1943, tick 22425, germany 30, ussr 109, Orel=Germany Karachev=Germany Maloarkhangelsk=Germany Ponyri=Germany Olkhovatka=Germany Teploye=Germany Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=Germany Belgorod=USSR Tomarovka=USSR Bogodukhov=Germany Akhtyrka=Germany Kharkov=USSR
+403.2 [debug] historia ussr wins: 31 ივლისი 1943, tick 26775, germany 8, ussr 146, Orel=USSR Karachev=Germany Maloarkhangelsk=Germany Ponyri=USSR Olkhovatka=Germany Teploye=Germany Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=Germany Belgorod=USSR Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=USSR
+411.5 [debug] historia chapter 5 begins: 3 აგვისტო 1943, tick 27600, germany 8, ussr 152, Orel=USSR Karachev=Germany Maloarkhangelsk=Germany Ponyri=USSR Olkhovatka=Germany Teploye=Germany Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=Germany Belgorod=USSR Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=USSR
+504.8 shot late
+504.8 reached wins
+508.0 shot end

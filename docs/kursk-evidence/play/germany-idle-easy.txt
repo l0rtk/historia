@@ -1,0 +1,11 @@
+7.5 [debug] historia camera: left to the viewer at <3036, 1740>, was at <3060, 1716>
+21.9 [debug] historia chapter 1 begins: 4 ივლისი 1943, tick 0, germany 176, ussr 210, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+29.9 shot start
+31.6 shot late
+63.2 [debug] historia chapter 2 begins: 5 ივლისი 1943, tick 3450, germany 163, ussr 174, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+198.5 [debug] historia chapter 3 begins: 12 ივლისი 1943, tick 13800, germany 135, ussr 206, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+321.5 [debug] historia chapter 4 begins: 18 ივლისი 1943, tick 22425, germany 114, ussr 241, Orel=Germany Karachev=Germany Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=Germany Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+393.3 [debug] historia chapter 5 begins: 3 აგვისტო 1943, tick 27600, germany 53, ussr 237, Orel=Germany Karachev=USSR Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=USSR Tomarovka=Germany Bogodukhov=Germany Akhtyrka=Germany Kharkov=Germany
+470.8 [debug] historia ussr wins: 19 აგვისტო 1943, tick 33400, germany 22, ussr 217, Orel=USSR Karachev=USSR Maloarkhangelsk=USSR Ponyri=USSR Olkhovatka=USSR Teploye=USSR Kursk=USSR Oboyan=USSR Prokhorovka=USSR Hill252=USSR Cherkasskoye=USSR Belgorod=USSR Tomarovka=USSR Bogodukhov=USSR Akhtyrka=Germany Kharkov=USSR
+471.1 reached wins
+474.5 shot end

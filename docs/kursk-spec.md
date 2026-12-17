@@ -108,12 +108,12 @@ What four kinds of scripted game gave on the final rules (`tools/historia/test/p
 
 | Game | Easy | Normal |
 |---|---|---|
-| USSR, no orders | Germany wins on 23 August | not run |
+| USSR, no orders | not run | Germany wins on 23 August |
 | Germany, no orders | the USSR wins on 19 August | not run |
 | USSR, everything to Belgorod, Kharkov and Orel from 12 July | the USSR wins on 31 July | the USSR wins on 4 August |
 | Germany, everything to Kursk from 4 July | Germany wins on 12 July | the German army is destroyed by 18 July; the USSR wins on 19 August |
 
-Nobody has played it by hand. A Soviet player who masses everything wins three weeks earlier than history did; the difficulty is not tuned.
+The logs are in `docs/kursk-evidence/play/`. Nobody has played it by hand. A Soviet player who masses everything wins three weeks earlier than history did; the difficulty is not tuned.
 
 ## 6. Wording
 
