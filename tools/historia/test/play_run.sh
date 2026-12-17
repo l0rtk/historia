@@ -54,9 +54,12 @@ case "$BATTLE-$NAME" in
 		CLOSE="$(at 114 78 45);$(at 146 62 45);$(at 103 99 40)"
 		LEVEL="852,704"; ORDERS="u:chapter 3 begins|900;$CLOSE;$CLOSE;$CLOSE;$CLOSE" ;;
 	bulge-germany-win)
-		# St. Vith first (a Meuse crossing only counts with a road hub behind it), then everything to Dinant
-		STVITH="$(at 146 62 30)"; DINANT="$(at 12 68 30)"
-		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$STVITH;$STVITH;$STVITH;$STVITH;$STVITH;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT" ;;
+		# St. Vith for the first two days (a Meuse crossing only counts with a road hub behind it), then everything
+		# to Dinant until the game is decided. The orders follow the game's calendar, not the clock: how fast a
+		# 4x game really runs depends on the machine.
+		DINANT="$(at 12 68 1);u:wins|30"
+		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$(at 146 62 1);u:chapter 2 begins|900"
+		for _ in $(seq 40); do ORDERS="$ORDERS;$DINANT"; done ;;
 	*) echo "unknown scenario"; exit 1 ;;
 esac
 
