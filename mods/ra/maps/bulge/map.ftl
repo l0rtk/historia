@@ -109,6 +109,7 @@ group-14cav = 14th Cavalry Group
 group-106s = 106th Infantry Division on the Schnee Eifel
 group-stvith = 7th Armored Division
 group-28id = 28th Infantry Division
+group-112 = 112th Infantry Regiment
 group-4id = 4th Infantry Division
 group-12k = XII Corps
 group-30id = 30th Infantry Division
