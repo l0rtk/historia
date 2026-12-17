@@ -21,7 +21,8 @@ chance = random.Random(5)
 OUT, N, HALF = "OpenRA.Web/wwwroot/scene", 256, 90  # samples across, and cells from the sword to the edge
 TOP = 24.0  # the height, in cells, that 65535 stands for; 0 is TOP / 4 below the ground
 # Where the sword stands, how high the hills are, how wide, and how sharp their tops are
-BATTLES = {"normandy": (None, 3.0, 30, 0), "alamein": (("aqqaqir", 4, 0), 3.2, 22, .8), "bulge": (("bastogne", 3, -3), 8.0, 26, .25)}
+BATTLES = {"normandy": (None, 3.0, 30, 0), "alamein": (("aqqaqir", 4, 0), 3.2, 22, .8), "bulge": (("bastogne", 3, -3), 8.0, 26, .25),
+           "stalingrad": (("mamayev", -3, -2), 3.4, 28, .2), "kursk": (("prokhorovka", -4, 3), 3.0, 34, 0)}
 
 
 def noise(x, y, size, seed):

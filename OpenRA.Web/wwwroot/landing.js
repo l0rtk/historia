@@ -6,17 +6,17 @@ import { Scene, still } from './landing-scene.js';
 const TEXT = {
 	ka: {
 		other: 'English', otherShort: 'EN', play: 'თამაში', book: 'წიგნი', starting: 'ირთვება', failed: 'ვერ ჩაირთო', reload: 'სცადე თავიდან',
-		soon: 'მალე', names: { normandy: 'ნორმანდია', alamein: 'ელ-ალამეინი', bulge: 'არდენები' },
+		soon: 'მალე', names: { normandy: 'ნორმანდია', alamein: 'ელ-ალამეინი', bulge: 'არდენები', stalingrad: 'სტალინგრადი', kursk: 'კურსკი' },
 		months: ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'],
 	},
 	en: {
 		other: 'ქართული', otherShort: 'ქარ', play: 'Play', book: 'Book', starting: 'Starting', failed: 'It did not start', reload: 'Try again',
-		soon: 'Coming soon', names: { normandy: 'Normandy', alamein: 'El Alamein', bulge: 'Ardennes' },
+		soon: 'Coming soon', names: { normandy: 'Normandy', alamein: 'El Alamein', bulge: 'Ardennes', stalingrad: 'Stalingrad', kursk: 'Kursk' },
 		months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 	},
 };
-const ORDER = ['normandy', 'alamein', 'bulge'];
-const BUILT = new Set(['alamein', 'bulge']); // Normandy is shown, but cannot be played yet
+const ORDER = ['normandy', 'alamein', 'bulge', 'stalingrad', 'kursk']; // western battles first: the user's wish
+const BUILT = new Set(['alamein', 'bulge', 'stalingrad', 'kursk']); // Normandy is shown, but cannot be played yet
 const SECONDS = 15; // how long a battle plays
 const GLANCE = 5; // the first time round each battle is only shown for this long, so that all of them are seen soon
 

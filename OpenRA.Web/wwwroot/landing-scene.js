@@ -10,6 +10,8 @@ const AIR = {
 	normandy: { top: '#2f6fae', mid: '#86b9d3', low: '#ffe2bd', fog: '#f2dcc0', ground: '#6e9f55', high: '#cfcf78', water: '#3d87a8', road: '#e9d9ad', tree: '#35684a', house: '#fff4e2', house2: '#e3a787', sun: '#fff0cf', shade: '#6486a8', ours: '#ffffff', theirs: '#4a4560', dust: .3 },
 	alamein: { top: '#d8502f', mid: '#f48a58', low: '#ffd7a2', fog: '#fcc795', ground: '#e79a5f', high: '#ffd29c', water: '#17919f', road: '#ffdfb4', tree: '#8a7a3c', house: '#fff2de', house2: '#f3c08d', sun: '#fff0cc', shade: '#b0607a', ours: '#ffffff', theirs: '#6a3140', dust: .5 },
 	bulge: { top: '#4f58c0', mid: '#979de8', low: '#efe0f4', fog: '#dcd9f5', ground: '#dfe3fa', high: '#ffffff', water: '#7488d8', road: '#b4b9e2', tree: '#3c4a8c', house: '#ffffff', house2: '#d79aa8', sun: '#fff0dc', shade: '#8792e0', ours: '#5b8a5e', theirs: '#45406a', dust: 1 },
+	stalingrad: { top: '#7d3a5e', mid: '#d88496', low: '#ffdcc4', fog: '#f0c3b6', ground: '#b88d78', high: '#e6c3a4', water: '#7f9fc4', road: '#ecd0b4', tree: '#6b5a4c', house: '#fbe9de', house2: '#b9788a', sun: '#ffe6cf', shade: '#8d6488', ours: '#ffffff', theirs: '#43313f', dust: .5 },
+	kursk: { top: '#1d86ad', mid: '#74c3cf', low: '#fff0b8', fog: '#f3e6ae', ground: '#d8b548', high: '#f6df86', water: '#3f94b4', road: '#f7e7ba', tree: '#3f7a45', house: '#fff6e0', house2: '#d98f6a', sun: '#fff3cc', shade: '#7d8f8e', ours: '#ffffff', theirs: '#4d4538', dust: .4 },
 };
 for (const a of Object.values(AIR)) for (const k in a) if (typeof a[k] === 'string') a[k] = rgb(a[k]);
 
