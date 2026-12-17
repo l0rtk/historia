@@ -10,6 +10,7 @@
    breaks off the fight and drives there.
    Moments, when a battle has them, are its few key moments: Watch stops at each and shows a card. Such a
    battle has no text panel, only the date; its Events are then just for the reading book.
+   Details, when a battle has them, are the places and units to read about while it is paused.
    PlanDay(group), when a battle defines it, is the day of its plan a group has reached (a bot that waits
    for something before it moves on).
 
@@ -661,6 +662,13 @@ WorldLoaded = function()
 	Historia.Set("mode", Mode)
 	if Moments ~= nil then
 		Historia.Set("moments", tostring(#Moments))
+	end
+	if Mode ~= "shell" then
+		for _, d in ipairs(Details or { }) do
+			local key = "detail-" .. d[1]
+			Historia.Detail(UserInterface.GetFluentMessage(key .. "-title"), UserInterface.GetFluentMessage(key .. "-number"),
+				UserInterface.GetFluentMessage(key .. "-text"), Map.CenterOfCell(C(d[2] or 0, d[3] or 0)), d.Units or "")
+		end
 	end
 
 	for _, group in ipairs(Groups) do

@@ -56,6 +56,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			card.Get<ButtonWidget>("CONTINUE_BUTTON").OnClick = moment.Continue;
 			card.Get<ButtonWidget>("SKIP_BUTTON").OnClick = moment.SkipAll;
 
+			var details = widget.Get<HistoriaDetailsWidget>("DETAILS");
+			var detailCard = details.Get("CARD");
+			detailCard.IsVisible = () => details.IsOpen;
+			detailCard.Get<ButtonWidget>("CLOSE_BUTTON").OnClick = details.Close;
+
 			// Play never stops: the name of each new chapter comes up and fades
 			var title = widget.Get<LabelWidget>("TITLE");
 			title.IsVisible = () => HasMoments() && bridge.Get("mode") == "play";
@@ -99,7 +104,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				("SPEED_SLOW", world.Timestep * 2),
 				("SPEED_NORMAL", 0),
 				("SPEED_FAST", world.Timestep / 2),
-				("SPEED_FASTEST", world.Timestep / 4)
+				("SPEED_FASTEST", world.Timestep / 4),
+				("SPEED_LIGHTNING", world.Timestep / 8)
 			};
 
 			foreach (var (id, timestep) in speeds)

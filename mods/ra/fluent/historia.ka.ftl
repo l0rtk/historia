@@ -24,6 +24,8 @@ button-back = უკან
 ## Historia: ბრძოლაში
 button-historia-pause = პაუზა
 button-historia-resume = გაგრძელება
+label-historia-details = შეეხე წერტილს და წაიკითხე მეტი
+label-historia-details-elsewhere = გადაადგილე რუკა: წასაკითხი წერტილები სხვაგანაა
 button-historia-skip-moments = ყველას გამოტოვება
 button-historia-camera = კამერა მიჰყვეს ბრძოლას
 button-historia-front = ფრონტის ხაზი

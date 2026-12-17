@@ -20,10 +20,10 @@ At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
 | Watch | 1025, 620 |
 | Play as the USSR (El Alamein: Britain) / Germany | 915, 665 / 1135, 665 |
 | Easy / Normal | 1042, 704 / 1177, 704 |
-| Watch: pause, half, 1x, 2x, 4x, front line | 452 / 538 / 580 / 622 / 664 / 749, 865 |
-| Watch: chapter N | 840 + 36 * (N - 1), 865 |
-| Watch: follow the battle | 1109, 865 |
-| Play: pause, half, 1x, 2x, 4x, front line | 651 / 737 / 779 / 821 / 863 / 948, 865 |
+| Watch: pause, half, 1x, 2x, 4x, 8x, front line | 431 / 517 / 559 / 601 / 643 / 685 / 770, 865 |
+| Watch: chapter N | 862 + 36 * (N - 1), 865 |
+| Watch: follow the battle | 1130, 865 |
+| Play: pause, half, 1x, 2x, 4x, 8x, front line | 631 / 716 / 758 / 800 / 842 / 884 / 969, 865 |
 | In-game menu (gear) | 1565, 31 |
 | Small map, Stalingrad: cell (x, y) | 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25 |
 | Small map, Kursk: cell (x, y) | 1398 + x * 1.033, 51 + y * 1.033 |

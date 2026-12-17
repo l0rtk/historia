@@ -35,6 +35,10 @@ namespace OpenRA.Mods.Common.Traits
 	/// <summary>A key moment of a battle: Watch stops for it and shows a card (HistoriaMomentWidget).</summary>
 	public sealed record HistoriaMoment(int Number, int Total, string Title, string Text, WPos Position);
 
+	/// <summary>Something to read about while the battle is paused (HistoriaDetailsWidget): a place,
+	/// or, when it names unit types, whichever of those units is in view.</summary>
+	public sealed record HistoriaDetail(string Title, string Number, string Text, WPos Position, string[] Units);
+
 	public class HistoriaBridge : ITickRender, IWorldLoaded
 	{
 		/// <summary>In the browser, asks the page to open a battle's quiz over the game, after a wait in seconds.
@@ -75,6 +79,8 @@ namespace OpenRA.Mods.Common.Traits
 
 		/// <summary>True while the script may move the camera. Turns off when the viewer moves it.</summary>
 		public bool AutoCamera = true;
+
+		public readonly List<HistoriaDetail> Details = [];
 
 		/// <summary>The key moment on screen, or null.</summary>
 		public HistoriaMoment Moment { get; private set; }
@@ -156,9 +162,24 @@ namespace OpenRA.Mods.Common.Traits
 				return;
 
 			Moment = moment;
-			focus = moment.Position;
-			autoBeforeFocus = AutoCamera;
+			Focus(moment.Position);
+		}
+
+		/// <summary>Takes the camera to a place, until <see cref="EndFocus"/>.</summary>
+		public void Focus(WPos position)
+		{
+			if (focus == null)
+				autoBeforeFocus = AutoCamera;
+
+			focus = position;
 			AutoCamera = true;
+			glide = true;
+		}
+
+		public void EndFocus(bool follow)
+		{
+			focus = null;
+			AutoCamera = follow;
 			glide = true;
 		}
 
@@ -166,9 +187,7 @@ namespace OpenRA.Mods.Common.Traits
 		public void EndMoment()
 		{
 			Moment = null;
-			focus = null;
-			AutoCamera = AutoCamera && autoBeforeFocus;
-			glide = true;
+			EndFocus(AutoCamera && autoBeforeFocus);
 		}
 
 		public void ResumeAutoCamera()

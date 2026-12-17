@@ -123,6 +123,21 @@ Container@HISTORIA_HUD:
 			Font: MediumBold
 			Contrast: true
 			TextColor: F1EAD2
+		HistoriaDetails@DETAILS:
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
+			Hint: label-historia-details
+			HintElsewhere: label-historia-details-elsewhere
+			Children:
+				Container@CARD:
+					Children:
+						Button@CLOSE_BUTTON:
+							X: 536
+							Y: 10
+							Width: 34
+							Height: 34
+							Font: MediumBold
+							Text: button-historia-close
 		HistoriaMoment@MOMENT:
 			Width: WINDOW_WIDTH
 			Height: WINDOW_HEIGHT
@@ -141,9 +156,9 @@ Container@HISTORIA_HUD:
 							Font: Bold
 							Text: button-historia-resume
 		Container@CONTROLS:
-			X: (WINDOW_WIDTH - 820) / 2
+			X: (WINDOW_WIDTH - 862) / 2
 			Y: WINDOW_HEIGHT - 58
-			Width: 422
+			Width: 464
 			Height: 46
 			Children:
 				ColorBlock@SHADE:
@@ -180,14 +195,20 @@ Container@HISTORIA_HUD:
 					Width: 40
 					Height: 30
 					Text: button-historia-speed-fastest
+				Button@SPEED_LIGHTNING:
+					X: 296
+					Y: 8
+					Width: 40
+					Height: 30
+					Text: button-historia-speed-lightning
 				Button@FRONT_BUTTON:
-					X: 304
+					X: 346
 					Y: 8
 					Width: 110
 					Height: 30
 					Text: button-historia-front
 		Container@WATCH_CONTROLS:
-			X: (WINDOW_WIDTH - 820) / 2 + 422
+			X: (WINDOW_WIDTH - 862) / 2 + 464
 			Y: WINDOW_HEIGHT - 58
 			Width: 398
 			Height: 46

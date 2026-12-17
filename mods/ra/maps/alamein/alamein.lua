@@ -428,6 +428,15 @@ Moments =
 	{ 10.3, "moment-charge", 134, 56 }, { 12.3, "moment-breakthrough", 125, 60 }, { 19, "moment-end", 134, 54 }
 }
 
+-- What a paused battle has dots for: text key, and a place (x, y) or the units it is about
+Details =
+{
+	{ "station", 186, 75 }, { "mines", 153, 69 }, { "miteirya", 160, 85 }, { "point29", 147, 51 }, { "snipe", 137, 73 },
+	{ "aqqaqir", 128, 56 }, { "folgore", 174, 121 }, { "himeimat", 173, 137 }, { "depression", 110, 143 }, { "dummies", 192, 118 },
+	{ "road", 105, 28 }, { "sherman", Units = "brit.sherman" }, { "88", Units = "ger.88" }, { "6pdr", Units = "brit.6pdr" },
+	{ "panzer", Units = "ger.pz3,ger.pz3l,ger.pz4" }
+}
+
 -- Where the camera looks in Watch: day, x, y
 CameraTrack =
 {

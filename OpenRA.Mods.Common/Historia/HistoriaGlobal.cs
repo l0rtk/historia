@@ -63,6 +63,13 @@ namespace OpenRA.Mods.Common.Scripting
 			bridge?.ShowMoment(new HistoriaMoment(number, total, title, text, position));
 		}
 
+		[Desc("Something to read about while the battle is paused, behind a dot on the map. `units` is a comma-separated list",
+			"of actor types: the dot is then on one of them in view. Leave it empty for a place.")]
+		public void Detail(string title, string number, string text, WPos position, string units)
+		{
+			bridge?.Details.Add(new HistoriaDetail(title, number, text, position, units.Split(',', System.StringSplitOptions.RemoveEmptyEntries)));
+		}
+
 		[Desc("True when the map is running behind the menu.")]
 		public bool Shellmap => Context.World.Type == WorldType.Shellmap;
 
