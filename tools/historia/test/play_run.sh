@@ -8,7 +8,8 @@
 #   germany-win    play Germany to a plan (Stalingrad: send everything along the river bank, landmark by landmark;
 #                  Kursk: send everything to Kursk and hold it)
 # El Alamein has Britain in the first slot: britain-idle (expected: Germany wins), germany-idle (expected: Britain wins),
-#   britain-win (everything to Tel el Aqqaqir, then El Daba and Fuka), germany-win (everything to El Alamein station, and hold it)
+#   britain-win (everything to Tel el Aqqaqir, then El Daba and Fuka), germany-win (everything back to El Daba, and hold it),
+#   germany-attack (everything to El Alamein station; expected: Britain wins)
 set -euo pipefail
 cd "$(dirname "$0")"
 NAME="${1:?scenario}"
@@ -51,6 +52,10 @@ case "$BATTLE-$NAME" in
 		WEST="$(at 89 22 40);$(at 22 16 60)"
 		LEVEL="852,704"; ORDERS="w:6;$(at 129 57 60);$(at 129 57 50);$WEST;$WEST;$WEST;$WEST" ;;
 	alamein-germany-win)
+		# Give up the line at once, dig in around El Daba and keep it until 11 November ends
+		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$(at 89 23 5)" ;;
+	alamein-germany-attack)
+		# Everything to El Alamein station (expected: the Panzerarmee is destroyed and Britain wins)
 		STATION="$(at 187 76 30)"
 		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION;$STATION" ;;
 	*) echo "unknown scenario"; exit 1 ;;
