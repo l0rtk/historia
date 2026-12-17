@@ -1,12 +1,14 @@
 #!/bin/bash
 # One Play game in headless Chrome at 4x speed, driven by a fixed list of orders.
-# Usage: [BATTLE=stalingrad|kursk] [NORMAL=1] play_run.sh <scenario> [outDir]
+# Usage: [BATTLE=stalingrad|kursk|bulge] [NORMAL=1] play_run.sh <scenario> [outDir]
+# In the Bulge the first side is the USA: its scenarios are usa-idle and usa-win.
 #   ussr-idle      play the USSR and give no orders (expected: Germany wins)
 #   germany-idle   play Germany and give no orders (expected: the USSR wins)
 #   ussr-win       play the USSR to a plan (Stalingrad: from 19 November send everything to Kalach, then Sovetsky, and hold;
-#                  Kursk: from 12 July send everything to Belgorod, Kharkov and Orel in turn)
+#                  Kursk: from 12 July send everything to Belgorod, Kharkov and Orel in turn;
+#                  Bulge, as usa-win: from 22 December send everything to Houffalize, St. Vith and Bastogne in turn)
 #   germany-win    play Germany to a plan (Stalingrad: send everything along the river bank, landmark by landmark;
-#                  Kursk: send everything to Kursk and hold it)
+#                  Kursk: send everything to Kursk and hold it; Bulge: send everything to St. Vith, then to Dinant, and hold it)
 set -euo pipefail
 cd "$(dirname "$0")"
 NAME="${1:?scenario}"
@@ -17,9 +19,14 @@ mkdir -p "$OUT"
 # The small map at 1600x900 is a 220 px square at 1359, 51; a map is drawn in it as large as fits, centred.
 # Stalingrad (162 x 178 cells): cell (x, y) is at 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25
 # Kursk (137 x 213 cells): cell (x, y) is at 1398 + x * 1.033, 51 + y * 1.033
+# Bulge (198 x 159 cells): cell (x, y) is at 1359 + x * 1.111, 72.7 + y * 1.111
+# A chapter below the visible part of the list is reached from Kursk's page with the Next button (NAV).
+NAV=""
+NEXT="c:970,758;w:0.5"
 case "$BATTLE" in
 	stalingrad) ITEM="700,635"; PX="1369+(X-1)*1.25"; PY="51+(Y-1)*1.25" ;;
 	kursk) ITEM="700,685"; PX="1398.2+X*1.0329"; PY="51+Y*1.0329" ;;
+	bulge) ITEM="700,685"; NAV="$NEXT;$NEXT;$NEXT;$NEXT;$NEXT;"; PX="1359+X*1.1111"; PY="72.7+Y*1.1111" ;;
 	*) echo "unknown battle"; exit 1 ;;
 esac
 
@@ -28,7 +35,7 @@ at() { echo "k:q;w:0.2;k:q;w:0.3;k:a;w:0.3;r:$(python3 -c "X,Y=$1,$2; print(roun
 
 SIDE="672,662"; LEVEL="987,704" # USSR, Normal
 case "$BATTLE-$NAME" in
-	*-ussr-idle) ORDERS="" ;;
+	*-ussr-idle | *-usa-idle) ORDERS="" ;;
 	*-germany-idle) SIDE="927,662"; LEVEL="852,704"; ORDERS="" ;;
 	stalingrad-ussr-win)
 		RING="$(at 60 90 40);$(at 73 88 40)"
@@ -42,9 +49,17 @@ case "$BATTLE-$NAME" in
 	kursk-germany-win)
 		KURSK="$(at 55 96 30)"
 		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK;$KURSK" ;;
+	bulge-usa-win)
+		# Houffalize, St. Vith, Bastogne: each stays American once no German stands next to it
+		CLOSE="$(at 114 78 45);$(at 146 62 45);$(at 103 99 40)"
+		LEVEL="852,704"; ORDERS="u:chapter 3 begins|900;$CLOSE;$CLOSE;$CLOSE;$CLOSE" ;;
+	bulge-germany-win)
+		# St. Vith first (a Meuse crossing only counts with a road hub behind it), then everything to Dinant
+		STVITH="$(at 146 62 30)"; DINANT="$(at 12 68 30)"
+		SIDE="927,662"; LEVEL="852,704"; ORDERS="w:6;$STVITH;$STVITH;$STVITH;$STVITH;$STVITH;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT;$DINANT" ;;
 	*) echo "unknown scenario"; exit 1 ;;
 esac
 
 [ "${NORMAL:-}" = 1 ] && LEVEL="987,704"
-STEPS="w:10;c:$ITEM;w:1;c:$LEVEL;w:0.5;c:$SIDE;w:10;s:start;c:863,865;w:1;$ORDERS;s:late;u:wins|${WAIT:-1100};w:3;s:end"
+STEPS="w:10;c:$ITEM;w:1;${NAV}c:$LEVEL;w:0.5;c:$SIDE;w:10;s:start;c:863,865;w:1;$ORDERS;s:late;u:wins|${WAIT:-1100};w:3;s:end"
 LOGS=4000 node drive.js "${URL:-http://127.0.0.1:8123/}?Debug.PerfText=True" "$OUT" "$STEPS" 2>&1 | grep --line-buffered -E "historia|shot|reached|TIMEOUT|xception|rror" | grep --line-buffered -v "options-time-limit\|enumerated-bot\|selected-units" | tee "$OUT/log.txt"
