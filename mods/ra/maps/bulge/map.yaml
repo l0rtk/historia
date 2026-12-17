@@ -49,7 +49,7 @@ Players:
 		LockFaction: True
 		Faction: germany
 		LockColor: True
-		Color: 8E97A2
+		Color: 56626E
 		LockSpawn: True
 		Spawn: 2
 		LockTeam: True

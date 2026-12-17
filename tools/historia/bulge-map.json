@@ -30,7 +30,7 @@
  ],
  "players": {
   "USA": ["Playable: True", "AllowBots: True", "LockFaction: True", "Faction: usa", "LockColor: True", "Color: 5C8A3C", "LockSpawn: True", "Spawn: 1", "LockTeam: True", "Team: 1", "Allies: Britain", "Enemies: Germany"],
-  "Germany": ["Playable: True", "AllowBots: True", "LockFaction: True", "Faction: germany", "LockColor: True", "Color: 8E97A2", "LockSpawn: True", "Spawn: 2", "LockTeam: True", "Team: 2", "Enemies: USA, Britain"],
+  "Germany": ["Playable: True", "AllowBots: True", "LockFaction: True", "Faction: germany", "LockColor: True", "Color: 56626E", "LockSpawn: True", "Spawn: 2", "LockTeam: True", "Team: 2", "Enemies: USA, Britain"],
   "Britain": ["Bot: scripted", "Faction: england", "Color: C9A24B", "Allies: USA", "Enemies: Germany"]
  },
  "houses": {
