@@ -29,6 +29,14 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Internal names of the players of the other side.")]
 		public readonly ImmutableArray<string> West = ["Germany", "Romania"];
 
+		[FluentReference(optional: true)]
+		[Desc("Message keys that name the two sides in the line that says who leads.",
+			"Without them the line names the USSR and the Axis, as the first battles do.")]
+		public readonly string EastName = null;
+
+		[FluentReference(optional: true)]
+		public readonly string WestName = null;
+
 		public readonly Color EastColor = Color.FromArgb(55, 217, 72, 59);
 		public readonly Color WestColor = Color.FromArgb(70, 20, 26, 40);
 		public readonly Color LineColor = Color.FromArgb(235, 241, 234, 210);
@@ -83,6 +91,12 @@ namespace OpenRA.Mods.Common.Traits
 
 		/// <summary>The overlay can be switched off from the interface.</summary>
 		public bool Visible;
+
+		/// <summary>Message keys naming the two sides, when the battle gives them.</summary>
+		public string EastName => info.EastName;
+		public string WestName => info.WestName;
+
+		public bool IsEast(string player) => east.Contains(player);
 
 		public HistoriaTerritory(Actor self, HistoriaTerritoryInfo info)
 		{

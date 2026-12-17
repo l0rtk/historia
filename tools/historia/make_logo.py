@@ -155,7 +155,10 @@ macos_background(2).save("packaging/artwork/macos-background-2x.png")
 def battle_flags():
     """Owner markers shown in tooltips during a battle (30 x 15 in glyphs.png, also at 2x and 3x).
     Germany: the black-and-white cross painted on its vehicles in 1942, on field grey. Romania (in the slot of
-    the unused "france" faction): its blue, yellow and red flag. The USSR keeps the game's Soviet flag."""
+    the unused "france" faction): its blue, yellow and red flag. The USSR keeps the game's Soviet flag.
+    Britain is the game's "england" marker, the Union Flag, which was the same in the 1940s.
+    Italy (in the slot once drawn for "spain", named "italy" in chrome.yaml): the green, white and red flag of
+    the Kingdom of Italy with the arms of Savoy, a white cross on red in a blue border, as flown until 1946."""
     for name, s in (("glyphs.png", 1), ("glyphs-2x.png", 2), ("glyphs-3x.png", 3)):
         im = Image.open("mods/ra/uibits/" + name).convert("RGBA")
         d = ImageDraw.Draw(im)
@@ -168,6 +171,15 @@ def battle_flags():
         x, y = 226 * s, 81 * s
         for i, colour in enumerate(((0, 43, 127, 255), (252, 209, 22, 255), (206, 17, 38, 255))):
             d.rectangle([x + i * w // 3, y, x + (i + 1) * w // 3 - 1, y + h - 1], fill=colour)
+        x, y = 226 * s, 97 * s
+        for i, colour in enumerate(((0, 140, 69, 255), (244, 245, 240, 255), (205, 33, 42, 255))):
+            d.rectangle([x + i * w // 3, y, x + (i + 1) * w // 3 - 1, y + h - 1], fill=colour)
+        # The shield of Savoy in the white stripe: 6 x 7 at the smallest size
+        sx, sy = x + 12 * s, y + 4 * s
+        d.rectangle([sx, sy, sx + 6 * s - 1, sy + 7 * s - 1], fill=(0, 82, 165, 255))
+        d.rectangle([sx + s, sy + s, sx + 5 * s - 1, sy + 6 * s - 1], fill=(205, 33, 42, 255))
+        d.rectangle([sx + 2 * s, sy + s, sx + 4 * s - 1, sy + 6 * s - 1], fill=(255, 255, 255, 255))
+        d.rectangle([sx + s, sy + 3 * s, sx + 5 * s - 1, sy + 4 * s - 1], fill=(255, 255, 255, 255))
         im.save("mods/ra/uibits/" + name)
 
 

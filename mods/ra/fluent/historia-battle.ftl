@@ -38,3 +38,8 @@ bot-historia-scripted =
 ## Sides
 player-name-ussr = USSR
 player-name-germany = Germany
+player-name-britain = Britain
+player-name-italy = Italy
+side-name-axis = Axis
+faction-italy =
+    .name = Italy

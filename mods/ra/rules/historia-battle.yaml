@@ -13,6 +13,12 @@ Player:
 		ExploredMapCheckboxEnabled: True
 
 World:
+	# Countries Red Alert has no faction for. A map names one as a player's Faction; its marker is in the "flags" images.
+	Faction@italy:
+		Name: faction-italy.name
+		InternalName: italy
+		Side: Allies
+		Selectable: False
 	HistoriaBridge:
 	HistoriaTerritory:
 	ScriptLobbyDropdown@mode:

@@ -1,0 +1,4 @@
+{
+  "comment": "Map cell coordinates (the one-cell border is included). Ground units cross from north over centre to south; north and south are the land cells at the two ends of the bridge, centre and bridge_cells are on the bridge.",
+  "crossings": []
+}

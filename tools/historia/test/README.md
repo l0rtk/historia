@@ -8,15 +8,16 @@ They need `playwright-core` (`npm i playwright-core` in this folder) and Chrome 
 
 - `play_run.sh <scenario>`: one Play game at 4x speed driven by scripted orders (two idle games and one planned win per side). Prints who won.
 
-Both take the battle from `BATTLE` (`stalingrad`, the default, or `kursk`): `BATTLE=kursk ./watch_run.sh run1`.
+Both take the battle from `BATTLE` (`stalingrad`, the default, `kursk` or `alamein`): `BATTLE=kursk ./watch_run.sh run1`.
+El Alamein's sides are Britain and Germany, so its Play scenarios are `britain-idle`, `germany-idle`, `britain-win` and `germany-win`.
 
 At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
 
 | Control | x, y |
 | --- | --- |
-| Chapter 5 (Stalingrad) / chapter 6 (Kursk) in the list | 700, 635 / 700, 685 |
+| Chapter 4 (El Alamein) / chapter 5 (Stalingrad) / chapter 6 (Kursk) in the list | 700, 585 / 700, 635 / 700, 685 |
 | Watch | 800, 615 |
-| Play as the USSR / Germany | 672, 662 / 927, 662 |
+| Play as the USSR (El Alamein: Britain) / Germany | 672, 662 / 927, 662 |
 | Easy / Normal | 852, 704 / 987, 704 |
 | Watch: pause, half, 1x, 2x, 4x, front line | 452 / 538 / 580 / 622 / 664 / 749, 865 |
 | Watch: chapter N | 840 + 36 * (N - 1), 865 |
@@ -25,5 +26,6 @@ At 1600 x 900 the interface scale is 1, so page pixels are game pixels:
 | In-game menu (gear) | 1565, 31 |
 | Small map, Stalingrad: cell (x, y) | 1369 + (x - 1) * 1.25, 51 + (y - 1) * 1.25 |
 | Small map, Kursk: cell (x, y) | 1398 + x * 1.033, 51 + y * 1.033 |
+| Small map, El Alamein: cell (x, y) | 1359 + x * 0.991, 85.2 + y * 0.991 |
 
 The small map is a 220 px square at 1359, 51; a map is drawn in it as large as fits and centred, so a map of another size has its own numbers.

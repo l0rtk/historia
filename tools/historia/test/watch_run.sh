@@ -1,6 +1,6 @@
 #!/bin/bash
 # One full Watch run at normal speed in headless Chrome.
-# Usage: [BATTLE=stalingrad|kursk] [URL=https://host/play/] watch_run.sh <name> [outDir]
+# Usage: [BATTLE=stalingrad|kursk|alamein] [URL=https://host/play/] watch_run.sh <name> [outDir]
 # A screenshot is taken just after each chapter starts and just before it ends.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -13,6 +13,7 @@ mkdir -p "$OUT"
 case "$BATTLE" in
 	stalingrad) ITEM="700,635"; LENGTHS="90 60 180 120 150" ;;
 	kursk) ITEM="700,685"; LENGTHS="60 180 150 90 120" ;;
+	alamein) ITEM="700,585"; LENGTHS="132 108 84 156 120" ;;
 	*) echo "unknown battle"; exit 1 ;;
 esac
 

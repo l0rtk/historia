@@ -140,10 +140,44 @@ namespace OpenRA.Mods.Common.UtilityCommands
 			public Rectangle Area;
 		}
 
+		/// <summary>An outlined piece of the map: open sea, or low ground behind a cliff.</summary>
+		sealed class Outline
+		{
+			public string Name;
+			public List<Vector2> Points;
+
+			public bool Contains(Vector2 p)
+			{
+				var inside = false;
+				for (int i = 0, j = Points.Count - 1; i < Points.Count; j = i++)
+				{
+					var a = Points[i];
+					var b = Points[j];
+					if (a.Y > p.Y != b.Y > p.Y && p.X < (b.X - a.X) * (p.Y - a.Y) / (b.Y - a.Y) + a.X)
+						inside = !inside;
+				}
+
+				return inside;
+			}
+		}
+
+		/// <summary>Boulders scattered along a line (a low ridge) or over an outlined area (broken ground).</summary>
+		sealed class RockArea
+		{
+			public string Name;
+			public List<Vector2> Path;
+			public Outline Area;
+			public float Band;
+			public float Density;
+		}
+
 		sealed class Layout
 		{
 			public string Tileset;
 			public Size Size;
+			public readonly List<Outline> Sea = [];
+			public readonly List<Outline> Cliffs = [];
+			public readonly List<RockArea> Rocks = [];
 			public readonly List<WaterBody> Water = [];
 			public readonly List<Lake> Lakes = [];
 			public readonly List<Crossing> Crossings = [];
@@ -228,6 +262,26 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				foreach (var e in root.GetProperty("keep_clear").EnumerateArray())
 					layout.KeepClear.Add(Area(e.GetProperty("area")));
 
+				// What a map without rivers is made of. A layout that has none of these gives the same map as before.
+				if (root.TryGetProperty("sea", out var sea))
+					foreach (var e in sea.EnumerateArray())
+						layout.Sea.Add(new Outline { Name = e.GetProperty("name").GetString(), Points = Points(e.GetProperty("outline")) });
+
+				if (root.TryGetProperty("cliffs", out var cliffs))
+					foreach (var e in cliffs.EnumerateArray())
+						layout.Cliffs.Add(new Outline { Name = e.GetProperty("name").GetString(), Points = Points(e.GetProperty("outline")) });
+
+				if (root.TryGetProperty("rocks", out var rocks))
+					foreach (var e in rocks.EnumerateArray())
+						layout.Rocks.Add(new RockArea
+						{
+							Name = e.GetProperty("name").GetString(),
+							Path = e.TryGetProperty("path", out var rockPath) ? Points(rockPath) : null,
+							Area = e.TryGetProperty("outline", out var rockOutline) ? new Outline { Points = Points(rockOutline) } : null,
+							Band = e.TryGetProperty("band", out var rockBand) ? rockBand.GetSingle() : 1,
+							Density = e.GetProperty("density").GetSingle(),
+						});
+
 				return layout;
 			}
 		}
@@ -236,7 +290,6 @@ namespace OpenRA.Mods.Common.UtilityCommands
 		const int Seed = 19421119;
 		const int StubLength = 3;
 		const ushort LandTile = 255;
-		const ushort WaterTile = 1;
 
 		// Long bridge templates (see BR1, BR2 and BR3 in mods/ra/rules/civilian.yaml).
 		const ushort NorthShoreBridge = 235;
@@ -253,6 +306,10 @@ namespace OpenRA.Mods.Common.UtilityCommands
 		static readonly JsonSerializerOptions IndentedJson = new() { WriteIndented = true };
 
 		static readonly string[] TreeClumps = ["tc01", "tc02", "tc03", "tc04", "tc05"];
+
+		// The desert has its own few trees, and its art files their own ending.
+		static readonly string[] DesertTrees = ["t04", "t08", "t09"];
+		static readonly string[] DesertTreeClumps = ["tc01"];
 
 		static readonly CVec[] Spread4 = [new(1, 0), new(0, 1), new(-1, 0), new(0, -1)];
 		static readonly CVec[] Spread8 =
@@ -280,6 +337,11 @@ namespace OpenRA.Mods.Common.UtilityCommands
 			readonly MersenneTwister roadRandom;
 			readonly MersenneTwister debrisRandom;
 			readonly MersenneTwister treeRandom;
+			readonly MersenneTwister rockRandom;
+			readonly bool desert;
+
+			/// <summary>Open water: template 1 in the temperate tile set, 256 in the desert one.</summary>
+			readonly ushort waterTile;
 
 			Matrix<bool> water;
 			Matrix<bool> treeBlocked;
@@ -311,6 +373,9 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				roadRandom = new MersenneTwister(random.Next());
 				debrisRandom = new MersenneTwister(random.Next());
 				treeRandom = new MersenneTwister(random.Next());
+				rockRandom = new MersenneTwister(random.Next());
+				desert = layout.Tileset == "DESERT";
+				waterTile = (ushort)(desert ? 256 : 1);
 			}
 
 			public void Generate()
@@ -322,7 +387,9 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				PlaceCrossings();
 				PlanWater();
 				PaintShoresAndWater();
+				PaintCliffs();
 				PaintRoads();
+				PaintRocks();
 				PaintDebris();
 				PlaceTrees();
 			}
@@ -516,7 +583,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 					for (var x = 0; x < width; x++)
 					{
 						var p = new Vector2(x + 0.5f, y + 0.5f);
-						var wet = layout.Water.Any(w => PathDistance(p, w.Path) < w.HalfWidth);
+						var wet = layout.Water.Any(w => PathDistance(p, w.Path) < w.HalfWidth) || layout.Sea.Any(s => s.Contains(p));
 						foreach (var lake in layout.Lakes)
 						{
 							var dx = (p.X - lake.Center.X) / lake.Radius.X;
@@ -742,10 +809,86 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				var sides = terraformer.InsideOutside(tilings, Terraformer.Side.In);
 				foreach (var mpos in Map.AllCells.MapCoords)
 					if (sides[mpos] == Terraformer.Side.Out)
-						Map.Tiles[mpos] = terraformer.PickTile(tileRandom, WaterTile);
+						Map.Tiles[mpos] = terraformer.PickTile(tileRandom, waterTile);
 
 				foreach (var c in layout.Crossings)
 					PaintBridge(c);
+			}
+
+			/// <summary>A cliff along the edge of each outlined piece of low ground. Nothing on the ground crosses it.</summary>
+			void PaintCliffs()
+			{
+				if (layout.Cliffs.Count == 0)
+					return;
+
+				var high = new Matrix<bool>(width, height);
+				for (var y = 0; y < height; y++)
+					for (var x = 0; x < width; x++)
+						high[x, y] = !layout.Cliffs.Any(c => c.Contains(new Vector2(x + 0.5f, y + 0.5f)));
+
+				foreach (var points in CellLayerUtils.FromMatrixPoints(MatrixUtils.BordersToPoints(high), Map.Tiles).Where(p => p.Length >= 2))
+				{
+					MultiBrush tiling = null;
+					for (var deviation = 1; deviation <= 3 && tiling == null; deviation++)
+						tiling = TilingPath.QuickCreate(Map, brushes, points, deviation, "Cliff", "Clear").ExtendEdge(4).Tile(shoreRandom);
+
+					if (tiling == null)
+						throw new InvalidOperationException(
+							$"Could not fit cliff templates from {points[0]} to {points[^1]} ({points.Length} points)");
+
+					terraformer.PaintTiling(tileRandom, tiling);
+				}
+			}
+
+			/// <summary>
+			/// Boulders mark a ridge or broken ground. No two touch, so they never join into a wall:
+			/// a ridge in the desert is a low swell that armies walk over.
+			/// </summary>
+			void PaintRocks()
+			{
+				if (layout.Rocks.Count == 0)
+					return;
+
+				var boulders = terrainInfo.MultiBrushCollections["Obstructions"]
+					.Where(b => b.Actors.Length == 0 && b.Tiles.Length == 0 && b.Templates.Length == 1)
+					.Select(b => terrainInfo.Templates[b.Templates[0].Type])
+					.Where(t => t.Size == new int2(1, 1) && !t.PickAny)
+					.Select(t => t.Id)
+					.Distinct()
+					.Where(id => terrainInfo.TerrainTypes[terrainInfo.GetTerrainIndex(new TerrainTile(id, 0))].Type == "Rock")
+					.ToArray();
+
+				foreach (var area in layout.Rocks)
+				{
+					var cells = new List<CPos>();
+					for (var y = Border + 1; y < height - Border - 1; y++)
+						for (var x = Border + 1; x < width - Border - 1; x++)
+						{
+							var p = new Vector2(x + 0.5f, y + 0.5f);
+							var inside = area.Path != null ? PathDistance(p, area.Path) < area.Band : area.Area.Contains(p);
+							if (inside && IsPlain(x, y) && !InKeepClear(x, y))
+								cells.Add(new CPos(x, y));
+						}
+
+					var wanted = (int)(cells.Count * area.Density);
+					var placed = 0;
+					for (var i = 0; i < wanted * 4 && placed < wanted && cells.Count > 0; i++)
+					{
+						var cell = cells[rockRandom.Next(cells.Count)];
+						var free = true;
+						for (var dy = -1; dy <= 1 && free; dy++)
+							for (var dx = -1; dx <= 1 && free; dx++)
+								free = IsPlain(cell.X + dx, cell.Y + dy);
+
+						if (!free)
+							continue;
+
+						Map.Tiles[new MPos(cell.X, cell.Y)] = new TerrainTile(boulders[rockRandom.Next(boulders.Length)], 0);
+						placed++;
+					}
+
+					Console.WriteLine($"Rocks: {area.Name}: {placed} placed ({cells.Count} cells, density {area.Density})");
+				}
 			}
 
 			static void CutPath(List<CPos[]> paths, CPos from, CPos to, string name)
@@ -1354,7 +1497,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 					for (var i = 0; i < wanted * 3 && placed < wanted && cells.Count > 0; i++)
 					{
 						var clump = river != null && treeRandom.Next(8) == 0;
-						var types = clump ? TreeClumps : SingleTrees;
+						var types = desert ? (clump ? DesertTreeClumps : DesertTrees) : clump ? TreeClumps : SingleTrees;
 						if (TryPlaceTree(types[treeRandom.Next(types.Length)], cells[treeRandom.Next(cells.Count)]))
 							placed++;
 					}
@@ -1604,7 +1747,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 				var rawShore = new List<CPos>();
 				for (var y = 1; y < height - 1; y++)
 					for (var x = 1; x < width - 1; x++)
-						if (Tile(x, y).Type == WaterTile && Spread4.Any(d => IsPlain(x + d.X, y + d.Y)))
+						if (Tile(x, y).Type == waterTile && Spread4.Any(d => IsPlain(x + d.X, y + d.Y)))
 							rawShore.Add(new CPos(x, y));
 
 				Console.WriteLine($"Open water cells directly beside plain grass (shore gaps): {rawShore.Count} {string.Join(" ", rawShore.Take(20))}");
@@ -1807,7 +1950,7 @@ namespace OpenRA.Mods.Common.UtilityCommands
 
 				foreach (var (type, location) in actors.OrderBy(a => a.Location.Y))
 				{
-					var frames = Frames(type + ".tem");
+					var frames = Frames(type + (desert ? ".des" : ".tem"));
 					if (frames == null || frames.Length == 0)
 						continue;
 

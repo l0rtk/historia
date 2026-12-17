@@ -14,9 +14,13 @@ moscow:
 	Dates: moscow-dates
 	Intro: moscow-text
 alamein:
+	Map: alamein
 	Title: alamein-title
 	Dates: alamein-dates
 	Intro: alamein-text
+	Sides:
+		Britain: button-historia-play-britain
+		Germany: button-historia-play-germany
 stalingrad:
 	Map: stalingrad
 	Title: stalingrad-title
