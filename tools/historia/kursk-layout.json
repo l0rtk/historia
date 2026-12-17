@@ -1,0 +1,81 @@
+{
+  "comment": "Terrain layout for the Kursk map. Coordinates are cells inside the playable bounds, x to the right (east), y down (south). The frame is 220 x 365 km around Kursk at 2 km per cell, with the Ponyri and Prokhorovka battlefields and Kharkov drawn larger: get a cell with tools/historia/place.py kursk <km east> <km north>. River courses between their sourced points are drawn by inference. See docs/kursk-spec.md and reports/Kursk battle game accuracy.md.",
+  "title": "Kursk",
+  "tileset": "TEMPERAT",
+  "size": [135, 211],
+  "land": {
+    "joined": [
+      {"name": "Kursk", "at": [54,94]},
+      {"name": "Orel, east bank", "at": [53,21]},
+      {"name": "Orel, west bank", "at": [48,8]},
+      {"name": "Karachev", "at": [8,6]},
+      {"name": "Ponyri", "at": [60,54]},
+      {"name": "Prokhorovka", "at": [89,133]},
+      {"name": "Butovo", "at": [54,157]},
+      {"name": "Korocha", "at": [110,152]},
+      {"name": "Belgorod", "at": [77,160]},
+      {"name": "Akhtyrka", "at": [5,186]},
+      {"name": "Sudzha", "at": [18,120]},
+      {"name": "Kharkov", "at": [56,204]},
+      {"name": "Volchansk", "at": [104,184]}
+    ],
+    "apart": []
+  },
+  "water": [
+    {"name": "Psel", "width": 2, "path": [[80,124],[79,131],[70,132],[62,129],[55,124],[44,124],[28,131],[14,138],[0,145]]},
+    {"name": "Northern Donets", "width": 2, "path": [[103,134],[102,142],[100,148],[92,158],[82,166],[76,173],[98,185],[97,197],[92,211]]},
+    {"name": "Oka", "width": 2, "path": [[46,27],[43,20],[45,15],[56,14],[58,6],[60,0]]},
+    {"name": "Vorskla", "width": 2, "path": [[46,167],[32,174],[20,177],[9,179],[0,180]]}
+  ],
+  "lakes": [],
+  "crossings": [
+    {"name": "Psel bend", "river": "Psel", "at": [70,132]},
+    {"name": "Rzhavets", "river": "Northern Donets", "at": [100,148]},
+    {"name": "Mikhailovka", "river": "Northern Donets", "at": [82,166]},
+    {"name": "Orel bridge", "river": "Oka", "at": [50,14]},
+    {"name": "Vorskla crossing at Grayvoron", "river": "Vorskla", "at": [32,174]},
+    {"name": "Vorskla crossing at Akhtyrka", "river": "Vorskla", "at": [9,179]}
+  ],
+  "roads": [
+    {"name": "Railway Orel to Kursk", "path": [[55,20],[63,30],[61,39],[60,52],[57,74],[54,94]]},
+    {"name": "Railway Kursk to Kharkov", "path": [[54,94],[74,114],[90,122],[89,133],[82,142],[83,154],[78,159],[66,161],[63,176],[60,190],[56,203]]},
+    {"name": "Railway Orel to Bryansk", "path": [[53,10],[40,6],[23,4],[8,5],[0,4]]},
+    {"name": "Kursk to Orel highway", "path": [[54,94],[38,72],[36,42],[36,28],[38,14],[46,8]]},
+    {"name": "Oboyan road, north of the Psel", "path": [[54,94],[57,112],[58,120]]},
+    {"name": "Oboyan road, south of the Psel", "path": [[61,134],[66,146],[68,149],[76,158]]},
+    {"name": "Kharkov to Poltava", "path": [[55,204],[41,208],[33,211]]}
+  ],
+  "trees": [
+    {"name": "River valleys", "along": "Psel", "density": 0.12, "band": 2},
+    {"name": "Donets valley", "along": "Northern Donets", "density": 0.14, "band": 2},
+    {"name": "Oka valley", "along": "Oka", "density": 0.12, "band": 2},
+    {"name": "Vorskla valley", "along": "Vorskla", "density": 0.12, "band": 2},
+    {"name": "Forest toward Bryansk", "area": [[0,0],[30,24]], "density": 0.10},
+    {"name": "Open farmland", "area": [[0,0],[135,211]], "density": 0.012}
+  ],
+  "keep_clear": [
+    {"name": "Kharkov", "area": [[39,194],[73,211]]},
+    {"name": "Kursk", "area": [[40,86],[69,105]]},
+    {"name": "Orel, east bank", "area": [[46,16],[67,31]]},
+    {"name": "Orel, west bank", "area": [[39,2],[55,13]]},
+    {"name": "Belgorod", "area": [[66,151],[87,163]]},
+    {"name": "Prokhorovka", "area": [[84,127],[96,137]]},
+    {"name": "Ponyri", "area": [[54,49],[66,59]]},
+    {"name": "Oboyan", "area": [[52,113],[64,123]]},
+    {"name": "Olkhovatka", "area": [[45,58],[55,65]]},
+    {"name": "Teploye", "area": [[39,56],[49,63]]},
+    {"name": "Maloarkhangelsk", "area": [[65,42],[75,49]]},
+    {"name": "Karachev", "area": [[2,2],[14,12]]},
+    {"name": "Cherkasskoye", "area": [[47,150],[57,157]]},
+    {"name": "Tomarovka", "area": [[51,158],[61,165]]},
+    {"name": "Bogodukhov", "area": [[21,186],[33,196]]},
+    {"name": "Akhtyrka", "area": [[0,181],[12,191]]},
+    {"name": "Kromy", "area": [[31,25],[41,32]]},
+    {"name": "Korocha", "area": [[105,149],[115,156]]},
+    {"name": "Stary Oskol", "area": [[124,112],[134,122]]},
+    {"name": "Volchansk", "area": [[99,180],[109,187]]},
+    {"name": "Fatezh", "area": [[33,69],[43,76]]},
+    {"name": "Ponyri and Olkhovatka ridge", "area": [[42,50],[64,64]]},
+    {"name": "Prokhorovka field", "area": [[80,128],[94,140]]}
+  ]
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Draws a map's terrain types as a picture, to check a generated map by eye.
    python3 tools/historia/terrain_view.py <map folder> <out.png> [scale]"""
+import os
 import re
 import struct
 import sys
@@ -51,6 +52,10 @@ if __name__ == "__main__":
     for x in range(w):
         for y in range(h):
             im.putpixel((x, y), COLOURS.get(grid[x][y], (255, 0, 255)))
-    for line in open(f"{folder}/map.yaml"):
-        pass
+    # What build_map.py put on the terrain: houses grey, landmarks white, mines yellow
+    if os.path.exists(f"{folder}/map.yaml"):
+        for name, kind, x, y in re.findall(r"\t(\w+): ([\w.]+)\n\t\tLocation: (\d+),(\d+)", open(f"{folder}/map.yaml").read()):
+            colour = (250, 250, 250) if kind.startswith("lm.") else (230, 200, 40) if "mine" in kind else (60, 60, 60) if name.startswith("C") else None
+            if colour and int(x) < w and int(y) < h:
+                im.putpixel((int(x), int(y)), colour)
     im.resize((w * scale, h * scale), Image.NEAREST).save(out)

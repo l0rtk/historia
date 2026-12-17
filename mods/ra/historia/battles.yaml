@@ -26,9 +26,13 @@ stalingrad:
 		USSR: button-historia-play-ussr
 		Germany: button-historia-play-germany
 kursk:
+	Map: kursk
 	Title: kursk-title
 	Dates: kursk-dates
 	Intro: kursk-text
+	Sides:
+		USSR: button-historia-play-ussr
+		Germany: button-historia-play-germany
 italy:
 	Title: italy-title
 	Dates: italy-dates

@@ -194,7 +194,7 @@ def build(battle):
                     if x % 7 not in (1, 3, 5):
                         continue
                     edge = min(x - (cx - tw // 2), cx + (tw + 1) // 2 - 1 - x) < 3 or y in (cy - th // 2, cy - th // 2 + 3 * ((th - 1) // 3))
-                    if (edge and tw > 8 and rng.random() < 0.3) or rng.random() < 0.04:
+                    if (edge and tw > 8 and rng.random() < 0.15) or rng.random() < 0.04:
                         continue
                     houses += block(x, y)
             total += houses
