@@ -131,7 +131,29 @@
 .bk-hand span { position: absolute; top: 33px; left: 7px; white-space: nowrap; color: #d0a85c; font-weight: 600; font-size: 13px; background: #0d1318; padding: 0 4px; }
 .bk-hand.end span { left: auto; right: 7px; }
 
-@media (max-width: 900px) {
+/* A phone held sideways: low but wide, so the two pages stay side by side, with less around them */
+@media (max-height: 560px) and (orientation: landscape) {
+	.historia-book.historia-book { --size: 14px; gap: 6px; padding: 6px 10px 8px; }
+	.bk-top { font-size: 13px; }
+	.historia-book.historia-book .bk-tool { height: 28px; min-width: 32px; padding: 0 8px; }
+	.bk-text, .bk-left .bk-text { padding: 16px 22px 14px; }
+	.historia-book.historia-book h1 { font-size: 1.9em; }
+	.historia-book.historia-book h2 { font-size: 1.45em; }
+	.bk-map { inset: 8px 10px 52px 8px; }
+	.bk-caption { left: 8px; right: 10px; bottom: 6px; height: 40px; }
+	.bk-caption div { font-size: 12px; }
+	.historia-book.historia-book .bk-step { width: 32px; height: 32px; }
+	.bk-key { font-size: 11px; gap: 8px; padding: 3px 6px; }
+	.historia-book.historia-book .bk-turn { height: 36px; padding: 0 12px; }
+	.bk-cal { height: 36px; }
+	.historia-book.historia-book .qz-option { min-height: 38px; grid-template-columns: 34px 1fr; }
+	.historia-book.historia-book .qz-q.qz-q { font-size: 1.25em; margin-bottom: .5em; }
+	.qz-options { gap: 6px; }
+	#quiz { padding-bottom: 8px; }
+}
+
+/* Narrow: a phone held upright. The pages come one under the other */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 600px) {
 	.historia-book.historia-book { overflow: auto; display: block; padding: 10px; }
 	.bk-spread { display: block; margin: 10px 0; }
 	.bk-page { box-shadow: none; }
