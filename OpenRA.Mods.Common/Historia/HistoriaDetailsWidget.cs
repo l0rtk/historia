@@ -75,7 +75,7 @@ namespace OpenRA.Mods.Common.Widgets
 			cardSince = Game.RunTime;
 			read.Add(detail);
 			Bridge.Focus(shownAt);
-			LayOutCard(detail.Text, detail.Number, -8);
+			LayOutCard(detail.Title, detail.Text, detail.Number, -8);
 		}
 
 		public override void Tick()
@@ -243,7 +243,7 @@ namespace OpenRA.Mods.Common.Widgets
 				shade = shown == null ? 0 : 1 - shade;
 
 			if (shade > 0)
-				DrawCard(shownAt, shown.Title, shown.Number, shade);
+				DrawCard(shownAt, shade);
 
 			// With a card open the dots step back, but another one can still be picked
 			var appear = Math.Clamp((Game.RunTime - activeSince) / (float)FadeTime, 0, 1);

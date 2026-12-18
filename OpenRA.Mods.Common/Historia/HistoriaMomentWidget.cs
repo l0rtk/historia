@@ -127,7 +127,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		void Layout()
 		{
-			var card = LayOutCard(shown.Text, "", 16 + ButtonHeight - 6);
+			var card = LayOutCard(shown.Title, shown.Text, "", 16 + ButtonHeight - 6);
 			foreach (var button in card.Children)
 				button.Bounds.Y = card.Bounds.Height - Padding + 6 - ButtonHeight;
 		}
@@ -163,7 +163,7 @@ namespace OpenRA.Mods.Common.Widgets
 			if (shade <= 0)
 				return;
 
-			var (x, rise) = DrawCard(shown.Position, shown.Title, "", shade);
+			var (x, rise) = DrawCard(shown.Position, shade);
 
 			// How far along the story is
 			var dots = new Vector2(x, Get("CARD").RenderBounds.Bottom + rise - Padding + 6 - ButtonHeight / 2);

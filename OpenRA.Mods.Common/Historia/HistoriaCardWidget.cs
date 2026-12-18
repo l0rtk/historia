@@ -43,6 +43,8 @@ namespace OpenRA.Mods.Common.Widgets
 		protected readonly HistoriaBridge Bridge;
 
 		string[] lines = [];
+		string[] titleLines = [];
+		string[] numberLines = [];
 
 		protected HistoriaCardWidget(World world, WorldRenderer worldRenderer)
 		{
@@ -53,12 +55,18 @@ namespace OpenRA.Mods.Common.Widgets
 		}
 
 		/// <summary>Sizes the card for its text, with some space left under it.</summary>
-		protected Widget LayOutCard(string text, string number, int below)
+		protected Widget LayOutCard(string title, string text, string number, int below)
 		{
-			lines = WidgetUtils.WrapText(text, CardWidth - 2 * Padding, Game.Renderer.Fonts[TextFont]).Split('\n');
+			// The close button sits at the end of the title's first line
+			string[] Wrap(string s, string font, int less) =>
+				s.Length == 0 ? [] : WidgetUtils.WrapText(s, CardWidth - 2 * Padding - less, Game.Renderer.Fonts[font]).Split('\n');
+			titleLines = Wrap(title, TitleFont, 44);
+			numberLines = Wrap(number, "MediumBold", 0);
+			lines = Wrap(text, TextFont, 0);
 
 			var card = Get("CARD");
-			var height = Padding + 40 + (number.Length > 0 ? 34 : 0) + lines.Length * LineHeight + below + Padding;
+			var height = Padding + 10 + titleLines.Length * 30 + numberLines.Length * 26 + (numberLines.Length > 0 ? 8 : 0)
+				+ lines.Length * LineHeight + below + Padding;
 			card.Bounds.X = (Bounds.Width - CardWidth) / 2;
 			card.Bounds.Y = Bounds.Height - CardBottom - height;
 			card.Bounds.Width = CardWidth;
@@ -67,7 +75,7 @@ namespace OpenRA.Mods.Common.Widgets
 		}
 
 		/// <summary>Returns the left edge of the text, and how far below its place the card still is.</summary>
-		protected (int X, int Rise) DrawCard(WPos position, string title, string number, float shade)
+		protected (int X, int Rise) DrawCard(WPos position, float shade)
 		{
 			var spot = WorldRenderer.Viewport.WorldToViewPx(WorldRenderer.ScreenPxPosition(position)).ToVector2();
 			DrawDark(spot, Color.FromArgb((int)(Darkness * shade), 0, 0, 0));
@@ -78,13 +86,21 @@ namespace OpenRA.Mods.Common.Widgets
 
 			var x = card.X + Padding;
 			var y = card.Y + rise + Padding;
-			DrawText(title, TitleFont, x, y, TitleColor, shade);
-			y += 40;
-			if (number.Length > 0)
+			foreach (var line in titleLines)
 			{
-				DrawText(number, "MediumBold", x, y, DotColor, shade);
-				y += 34;
+				DrawText(line, TitleFont, x, y, TitleColor, shade);
+				y += 30;
 			}
+
+			y += 10;
+			foreach (var line in numberLines)
+			{
+				DrawText(line, "MediumBold", x, y, DotColor, shade);
+				y += 26;
+			}
+
+			if (numberLines.Length > 0)
+				y += 8;
 
 			for (var i = 0; i < lines.Length; i++)
 				DrawText(lines[i], TextFont, x, y + i * LineHeight, TextColor, shade);
