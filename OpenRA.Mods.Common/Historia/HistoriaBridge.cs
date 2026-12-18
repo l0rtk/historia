@@ -26,8 +26,12 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Condition granted to the world actor while the script asks for winter weather. Empty: the battle has none.")]
 		public readonly string WinterCondition = "winter";
 
-		[Desc("Share of the remaining distance the automatic camera covers each second.")]
-		public readonly float CameraEase = 2.2f;
+		[Desc("How quickly the automatic camera follows: the frequency of the spring that pulls it, per second.",
+			"It speeds up and slows down smoothly, and never overshoots.")]
+		public readonly float CameraEase = 2.4f;
+
+		[Desc("The automatic camera's top speed, in screen widths per second.")]
+		public readonly float CameraSpeed = 0.9f;
 
 		public override object Create(ActorInitializer init) { return new HistoriaBridge(init.Self, this); }
 	}
@@ -71,6 +75,7 @@ namespace OpenRA.Mods.Common.Traits
 		int winterToken = Actor.InvalidConditionToken;
 		WPos? cameraTarget;
 		Vector2? lastCamera;
+		Vector2 cameraVelocity;
 		long lastRender;
 
 		WPos? focus;
@@ -214,6 +219,7 @@ namespace OpenRA.Mods.Common.Traits
 			{
 				lastCamera = current;
 				glide = false;
+				cameraVelocity = Vector2.Zero;
 			}
 
 			// The viewer scrolled since the last frame: leave the camera to them
@@ -234,9 +240,33 @@ namespace OpenRA.Mods.Common.Traits
 			if (focus != null)
 				target += new Vector2(0, viewport.ViewportSize.Height * 0.1f);
 
-			var next = lastCamera == null ? target : Vector2.Lerp(current, target, Math.Min(1, info.CameraEase * elapsed));
+			var next = target;
+			if (lastCamera == null)
+				cameraVelocity = Vector2.Zero;
+			else
+			{
+				// A critically damped spring, in small steps: it starts gently, stops gently and does not swing past.
+				// The target itself moves in steps (the script sets it every few ticks); the spring smooths them out.
+				var w = info.CameraEase;
+				var top = info.CameraSpeed * viewport.ViewportSize.Width / viewport.Zoom;
+				next = current;
+				for (var left = elapsed; left > 0; left -= 1 / 120f)
+				{
+					var h = Math.Min(left, 1 / 120f);
+					cameraVelocity += (w * w * (target - next) - 2 * w * cameraVelocity) * h;
+					if (cameraVelocity.Length() > top)
+						cameraVelocity *= top / cameraVelocity.Length();
+
+					next += cameraVelocity * h;
+				}
+			}
+
 			viewport.Scroll((next - current) * viewport.Zoom, false);
 			lastCamera = viewport.CenterLocation;
+
+			// Held at the edge of the map: no speed builds up against it
+			if (Vector2.DistanceSquared(lastCamera.Value, next) > 1)
+				cameraVelocity = Vector2.Zero;
 		}
 	}
 }

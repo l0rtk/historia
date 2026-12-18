@@ -582,7 +582,8 @@ Tick = function()
 		end
 	end
 
-	if Ticked % 5 == 0 and Mode == "watch" then
+	-- Every tick: the camera glides after a target that moves smoothly, not in steps
+	if Mode == "watch" then
 		MoveCamera(false)
 	end
 

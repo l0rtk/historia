@@ -50,6 +50,7 @@ The terrain command reshapes rivers to fit its bridges, so re-run the checker an
 - Watch controls call the script directly (`HistoriaBridge.SendCommand`), not through game orders: fine for a local game, wrong for replays or multiplayer.
 - Lua scripts load in no fixed order: a battle script must not use engine functions at file level, only inside its own functions.
 - Maps not used by Historia live in `mods/ra/unused-maps/`.
+- The Watch camera follows its target on a spring with a top speed (`CameraEase`, `CameraSpeed` on `HistoriaBridge`): it starts and stops gently. The user found the old one jerky.
 - The Watch camera takes any movement it did not make as the viewer scrolling and stops following (it logs `historia camera: left to the viewer`). That is why `historia-battle.yaml` turns screen shake off.
 - In Lua, `actor.Destroy()` waits behind what the unit is doing: call `actor.Stop()` first, or the unit lives on until it finishes its move.
 - Run at most two headless test browsers at once. With five, the game fell behind the clock and a Watch run did not reach its end inside the test's time.
