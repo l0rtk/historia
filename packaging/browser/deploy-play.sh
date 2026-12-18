@@ -27,36 +27,48 @@ python3 OpenRA.Web/pack.py "$SITE/game.data" "$CONTENT"
 # Caddy sends these instead of compressing on every request
 find "$SITE" -type f ! -name '*.png' ! -name '*.gz' -print0 | xargs -0 -P"$(nproc)" -n1 gzip -kf9
 
-running() {
+# A running server that answers over SSH needs nothing from AWS: the AWS login lasts only a day, the server longer
+reachable() {
 	[ -f "$STATE/latest" ] || return 1
 	# shellcheck disable=SC1091
 	. "$STATE/latest"
-	local found
-	found="$(aws ec2 describe-instances --filters "Name=instance-id,Values=$instance" "Name=instance-state-name,Values=running" \
-		--query 'Reservations[].Instances[].InstanceId' --output text)"
-	[ "$found" = "$instance" ]
+	ssh -i "$key" -o UserKnownHostsFile="$STATE/known_hosts" -o ConnectTimeout=10 -o BatchMode=yes -o LogLevel=ERROR "ubuntu@$ip" true 2> /dev/null
 }
 
-# Fail here, rather than starting a second server, if AWS can't be reached
-aws sts get-caller-identity > /dev/null
+if reachable; then
+	echo "The server answers over SSH; AWS is not needed"
+else
+	running() {
+		[ -f "$STATE/latest" ] || return 1
+		# shellcheck disable=SC1091
+		. "$STATE/latest"
+		local found
+		found="$(aws ec2 describe-instances --filters "Name=instance-id,Values=$instance" "Name=instance-state-name,Values=running" \
+			--query 'Reservations[].Instances[].InstanceId' --output text)"
+		[ "$found" = "$instance" ]
+	}
 
-if ! running; then
-	echo "No running server, starting one..."
-	packaging/browser/deploy-aws.sh
-	running
-fi
+	# Fail here, rather than starting a second server, if AWS can't be reached
+	aws sts get-caller-identity > /dev/null
 
-# SSH is open only to the address the server was made from. If this machine's address has changed, move the rule.
-mine="$(curl -fsS https://checkip.amazonaws.com)/32"
-allowed="$(aws ec2 describe-security-groups --group-ids "$security_group" \
-	--query 'SecurityGroups[0].IpPermissions[?FromPort==`22`].IpRanges[].CidrIp' --output text)"
-if [ "$allowed" != "$mine" ]; then
-	echo "Allowing SSH from $mine instead of $allowed..."
-	aws ec2 authorize-security-group-ingress --group-id "$security_group" --protocol tcp --port 22 --cidr "$mine" > /dev/null
-	for old in $allowed; do
-		aws ec2 revoke-security-group-ingress --group-id "$security_group" --protocol tcp --port 22 --cidr "$old" > /dev/null
-	done
-	sleep 3
+	if ! running; then
+		echo "No running server, starting one..."
+		packaging/browser/deploy-aws.sh
+		running
+	fi
+
+	# SSH is open only to the address the server was made from. If this machine's address has changed, move the rule.
+	mine="$(curl -fsS https://checkip.amazonaws.com)/32"
+	allowed="$(aws ec2 describe-security-groups --group-ids "$security_group" \
+		--query 'SecurityGroups[0].IpPermissions[?FromPort==`22`].IpRanges[].CidrIp' --output text)"
+	if [ "$allowed" != "$mine" ]; then
+		echo "Allowing SSH from $mine instead of $allowed..."
+		aws ec2 authorize-security-group-ingress --group-id "$security_group" --protocol tcp --port 22 --cidr "$mine" > /dev/null
+		for old in $allowed; do
+			aws ec2 revoke-security-group-ingress --group-id "$security_group" --protocol tcp --port 22 --cidr "$old" > /dev/null
+		done
+		sleep 3
+	fi
 fi
 
 SSH="ssh -i $key -o UserKnownHostsFile=$STATE/known_hosts -o ConnectTimeout=10 -o LogLevel=ERROR"

@@ -101,7 +101,7 @@ On the server, two Docker containers: `web` (Caddy, HTTPS) and `game` (the strea
 
 https://historia.ge (name in `~/.config/historia-aws/domain`, DNS at domenebi.ge) leads to `/play/` on the same server.
 
-Put the current code at `/play/` with one command. It builds, then updates the running server or starts a new one:
+Put the current code at `/play/` with one command. It builds, then updates the running server or starts a new one. While the server answers over SSH it needs no AWS login (that login lasts only a day); a new server, or a new address of this machine, does:
 
 ```
 packaging/browser/deploy-play.sh     # about 5 minutes; AOT=false for a quicker build that runs slower
