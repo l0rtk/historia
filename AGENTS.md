@@ -8,7 +8,9 @@ The original Red Alert art is not in git. It is in `~/.config/openra/Content`, p
 
 ## What Historia is
 
-A history lesson you watch and play. The menu tells one story, the Second World War, in twelve chapters; each chapter is a real battle that can be watched (two script-driven sides, history always wins) or played as one side. A chapter with no `Map` in `battles.yaml` is shown as coming. Built so far: El Alamein (chapter 4), Stalingrad (5), Kursk (6) and the Bulge (11). A new battle is a map folder with its own data script, plus `Map` and `Sides` on its chapter, a quiz, a book and a picture (`tools/historia/story-art`). Specs: `docs/<battle>-spec.md`. Facts: `reports/<battle> battle game accuracy.md`.
+A history lesson you watch and play, made by a Georgian school team for school students (tried by grades 10 and 11). The pitch's promise: the student is not a reader of history but its investigator. One session is one real event: watch it unfold, then join in as one side, then check what you understood with a quiz whose AI helper guides but never gives the answer. The balance matters: only a game teaches nothing, only a lesson is the textbook again. Georgian first, English second. The team's pitch (`HISTORIA_Pitch_Deck.pptx`, `HISTORIA_Pitch_Script.md`, kept outside the repo) is the source of the ideas, not of the look: its colours were not liked, and the deck itself is not to be changed.
+
+The menu tells one story, the Second World War, in twelve chapters; each chapter is a real battle that can be watched (two script-driven sides, history always wins) or played as one side. A chapter with no `Map` in `battles.yaml` is shown as coming. Built so far: El Alamein (chapter 4), Stalingrad (5), Kursk (6) and the Bulge (11). A new battle is a map folder with its own data script, plus `Map` and `Sides` on its chapter, a quiz, a book and a picture (`tools/historia/story-art`). Specs: `docs/<battle>-spec.md`. Facts: `reports/<battle> battle game accuracy.md`.
 
 | Part | Where |
 | --- | --- |
@@ -17,7 +19,7 @@ A history lesson you watch and play. The menu tells one story, the Second World 
 | Reading book | `OpenRA.Web/wwwroot/book.js`, drawn by the web page (browser version only), opened by `HistoriaBridge.OpenBook`. Its map is `battle-map.js`, shared with the quiz. Text: `tools/historia/book/<battle>.json`. Everything else in it (calendar, army positions, events, names, map sheet) is taken from the battle's own files by `python3 tools/historia/make_book.py`: rerun it after changing a battle |
 | Quiz after a battle | Questions: `OpenRA.Web/wwwroot/quiz/<battle>.json` (English and Georgian). Window: `OpenRA.Web/wwwroot/quiz.js`, drawn by the web page, so it exists only in the browser version. `show` is the day and place the map jumps to on a right answer, `read` the book page about it. The game opens it with a `historia:quiz:` link (`HistoriaBridge.OpenQuiz`, Lua `Historia.Quiz`) |
 | Quiz helper (hints, never the answer) | `tools/historia/tutor/server.py`, asks Claude through a Nakle gateway on the test server (container `tutor`, served at `/tutor`; gateway address in `~/.config/historia-aws/tutor-gateway`, out of git), or through `claude -p` when run locally (port 8140). Public, so capped at 20 answers a minute and 500 a day in all. Without it the quiz works and says the helper is not available |
-| Calendar panel and Watch controls | `HistoriaHudLogic.cs`, `mods/ra/chrome/historia-hud.yaml` |
+| Date, territory bar and Watch controls (pause, ½× to 8×, chapters, camera) | `HistoriaHudLogic.cs`, `mods/ra/chrome/historia-hud.yaml` |
 | Key moments | Watch stops at each on a card: `HistoriaMomentWidget.cs`, data in `Moments` in `<battle>.lua`, text `moment-*` in `map.ftl`. While a battle runs only the date and a territory bar show: the user found the old text panel annoying (a battle without `Moments` still gets it). Play never stops |
 | Details | While a battle is paused, dots on places and units, each opening a card: `HistoriaDetailsWidget.cs` (shares `HistoriaCardWidget.cs` with the key moments), data in `Details` in `<battle>.lua`, text `detail-*` in `map.ftl`. They never open by themselves (the user's wish) |
 | Script-to-interface bridge, camera, snow | `HistoriaBridge.cs` (world trait), `HistoriaGlobal.cs` (Lua global `Historia`) |
@@ -111,8 +113,16 @@ It is done when it prints `Live at`: by then it has checked that the site serves
 
 ## Not done yet
 
+What the pitch promises that is not built:
+
+- After Play, the student's own plan beside what really happened. Play ends with a text only.
+- Players making their own historical events with AI, and paying schools or users (the business model).
+- Better graphics. A 3D look over the same engine was tried on El Alamein (branch `look3d`) and turned down; what to do instead is open.
+
+Also:
+
 - Nobody has played a full game by hand: difficulty of both sides is untuned (`docs/night-report.md` lists what was and was not tested).
 - Kursk: the western face of the bulge is left out, and its Play balance was only tried with scripted games (`docs/kursk-spec.md`, section 5). The menu background is still the Stalingrad map.
-- Sound and saved games are untested in the browser. Online multiplayer does not work there.
+- Phones were tested only as simulated phones in a desktop browser, not on a real one. Sound and saved games are untested in the browser. Online multiplayer does not work there.
 - Both armies share Red Alert's sprites; German and Soviet art, period flags and voice narration are later steps.
 - Open facts from the research (Volga freeze date, Soviet markings, per-division tank counts) are not shown in the game.
