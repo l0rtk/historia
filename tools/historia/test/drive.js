@@ -10,7 +10,7 @@ const T=Date.now();const t=()=>((Date.now()-T)/1000).toFixed(1);
 const seen=[];let n=0;p.on('console',m=>{const x=m.text();seen.push(x);if(/options-time-limit/.test(x))return;if(n++<+(process.env.LOGS||60))console.log(t(),x.slice(0,600))});
 p.on('pageerror',e=>console.log('PAGEERROR',e.message.slice(0,800)));
 await p.goto(url);await p.click('#play',{timeout:120000});
-await p.waitForFunction(()=>document.getElementById('overlay').hidden||!document.getElementById('reload').hidden,null,{timeout:240000});console.log(t(),'STARTED');
+await p.waitForFunction(()=>document.getElementById('overlay').hidden||document.getElementById('reload')?.hidden===false,null,{timeout:240000});console.log(t(),'STARTED');
 const click=async(x,y,btn)=>{await p.mouse.move(x-15,y-8);await p.mouse.move(x,y,{steps:3});await p.waitForTimeout(150);await p.mouse.down({button:btn||'left'});await p.waitForTimeout(80);await p.mouse.up({button:btn||'left'})};
 for(const st of steps.split(';').filter(Boolean)){const i=st.indexOf(':');const k=st.slice(0,i),v=st.slice(i+1);
  if(k==='w')await p.waitForTimeout(+v*1000);
